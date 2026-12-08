@@ -1,5 +1,8 @@
-import type { ErrorResponseInterface, UseApiErrorsInterface } from 'nucleify'
-import { flashToast, resolveErrorMessage } from 'nucleify'
+import { resolveErrorMessage } from './resolve_error_message'
+import { flashToast } from './use_toast'
+
+import type { UseApiErrorsInterface } from '../types/errors/interfaces'
+import type { ErrorResponseInterface } from '../types/errors/variables'
 
 export function apiErrors(
   error: ErrorResponseInterface | Error | unknown

@@ -180,10 +180,15 @@ export function useContactFormPanel(options: Options) {
     loading.value = false
   }
 
+  const setSelectOpen = (value: boolean) => {
+    selectOpen.value = value
+  }
+
   return {
     formOpen,
     formKey,
     selectOpen,
+    setSelectOpen,
     loading,
     email,
     websiteType,

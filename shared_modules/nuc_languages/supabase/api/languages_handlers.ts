@@ -1,5 +1,6 @@
 import { getQuery } from 'h3'
 
+import type { ApiContext, ApiHandlerResult } from 'nuc_api'
 import {
   apiError,
   apiOk,
@@ -10,7 +11,6 @@ import {
   segId,
   segLocale,
 } from 'nuc_api'
-import type { ApiContext, ApiHandlerResult } from 'nuc_server'
 import { formatRowsResponseTimestamps } from 'nuc_server'
 
 export async function handleTranslationCategories(

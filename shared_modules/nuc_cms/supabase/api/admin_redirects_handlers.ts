@@ -1,3 +1,5 @@
+import { requirePermission } from 'nuc_admin'
+import type { ApiContext, ApiHandlerResult } from 'nuc_api'
 import {
   apiBody,
   apiDeleted,
@@ -6,9 +8,6 @@ import {
   fromSupabaseError,
   readJsonBody,
 } from 'nuc_api'
-import type { ApiContext, ApiHandlerResult } from 'nuc_server'
-
-import { requirePermission } from '../../../nuc_admin/utils/permissions'
 
 const REDIRECT_SELECT =
   'id, from_path, to_path, status_code, enabled, created_at, updated_at'
@@ -62,7 +61,8 @@ export async function handleAdminRedirectCreate(
   const status_code = Number(body.status_code ?? body.statusCode ?? 301)
   const enabled = body.enabled !== false
 
-  if (!from_path || !to_path) return apiError(400, 'from_path and to_path required')
+  if (!from_path || !to_path)
+    return apiError(400, 'from_path and to_path required')
   if (![301, 302, 307, 308].includes(status_code)) {
     return apiError(400, 'invalid status_code')
   }
@@ -143,7 +143,10 @@ export async function handleAdminRedirectDelete(
 
   const id = decodeSeg(ctx.segments[2] || '')
   if (!id) return apiError(400, 'id required')
-  const { error } = await ctx.supabase.from('cms_redirects').delete().eq('id', id)
+  const { error } = await ctx.supabase
+    .from('cms_redirects')
+    .delete()
+    .eq('id', id)
   if (error) return fromSupabaseError(error)
   return apiDeleted()
 }

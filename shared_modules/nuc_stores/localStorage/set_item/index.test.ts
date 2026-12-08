@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 
-import * as nucleify from 'nucleify'
+import * as nucleifyMod0 from './index'
 
 describe('localStorageSetItem', (): void => {
   beforeEach((): void => {
@@ -10,7 +10,7 @@ describe('localStorageSetItem', (): void => {
   })
 
   it('sets the item', (): void => {
-    nucleify.localStorageSetItem('key', 'value')
+    nucleifyMod0.localStorageSetItem('key', 'value')
 
     const storedValue = localStorage.getItem('key')
 

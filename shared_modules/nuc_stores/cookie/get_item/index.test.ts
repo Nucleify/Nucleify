@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 
-import * as nucleify from 'nucleify'
+import * as nucleifyMod0 from './index'
 
 describe('cookieGetItem', (): void => {
   beforeEach((): void => {
@@ -12,13 +12,13 @@ describe('cookieGetItem', (): void => {
   it('returns value when key exists', (): void => {
     document.cookie = 'key=stored'
 
-    const result = nucleify.cookieGetItem('key')
+    const result = nucleifyMod0.cookieGetItem('key')
 
     expect(result).toBe('stored')
   })
 
   it('returns undefined when key is missing', (): void => {
-    const result = nucleify.cookieGetItem('missing')
+    const result = nucleifyMod0.cookieGetItem('missing')
 
     expect(result).toBeUndefined()
   })

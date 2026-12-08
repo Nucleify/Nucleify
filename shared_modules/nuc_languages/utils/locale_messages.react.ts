@@ -2,12 +2,14 @@ import {
   assignActiveLocale,
   getActiveLocale,
   getDefaultLocale,
-  isSupportedLocale,
   type LocaleCode,
+} from './active_locale.react'
+import {
+  isSupportedLocale,
   type LocaleDict,
   requireLocaleMessages,
   SUPPORTED_LOCALES,
-} from 'nucleify'
+} from './fetch_locale_messages'
 
 const defaultLocale = getDefaultLocale()
 

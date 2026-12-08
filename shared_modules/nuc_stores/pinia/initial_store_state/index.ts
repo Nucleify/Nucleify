@@ -1,4 +1,5 @@
-import type { StoreStateKeyType, StoreStatesInterface } from 'nucleify'
+import type { StoreStatesInterface } from '../types/interfaces'
+import type { StoreStateKeyType } from '../types/variables'
 
 export function initialStoreState<T>(
   keys: StoreStateKeyType[],

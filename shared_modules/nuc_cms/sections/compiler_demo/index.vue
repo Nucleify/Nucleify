@@ -78,15 +78,15 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 
 import {
   cmsHomeCompilerNodes,
-  compilerReveal,
-  highlightSnippetLine,
-  homeDocsHref,
-  isAutomatedAudit,
   useCmsAttrs,
-  useFrameSectionReveal,
   useHomeCmsCopy,
   useSectionDomId,
-} from '@shared_modules'
+} from '../../cms/use_section_props'
+import { compilerReveal } from './motion'
+import { highlightSnippetLine } from './highlight'
+import { homeDocsHref } from '../../cms/defaults/content/home'
+import { isAutomatedAudit } from '../../utils/is_lab'
+import { useFrameSectionReveal } from '../../composables/use_frame_section_reveal'
 
 defineOptions({ inheritAttrs: false })
 

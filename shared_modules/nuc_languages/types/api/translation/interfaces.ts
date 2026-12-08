@@ -1,16 +1,18 @@
 import type {
-  CategoryItem,
   DeleteEntityRequestType,
   EditEntityRequestType,
-  EntityResultsType,
   GetAllEntitiesRequestType,
-  LoadingRefType,
-  NucTranslationObjectInterface,
-  PaginatedResponse,
   StoreEntityRequestType,
+} from '../../../../nuc_api/types/entity/functions'
+import type { EntityResultsType } from '../../../../nuc_api/types/entity/variables'
+import type { LoadingRefType } from '../../../../nuc_globals/loading/types/loading/variables'
+import type { NucTranslationObjectInterface } from '../../object/translation/interfaces'
+import type {
+  CategoryItem,
+  PaginatedResponse,
   TranslationBatchItem,
   TranslationPageQuery,
-} from 'nucleify'
+} from './core/interfaces'
 
 export interface NucTranslationRequestsInterface {
   results: EntityResultsType<NucTranslationObjectInterface>

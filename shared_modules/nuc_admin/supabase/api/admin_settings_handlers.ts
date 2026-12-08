@@ -1,7 +1,6 @@
+import { resolveUserPermissions } from 'nuc_admin'
+import type { ApiContext, ApiHandlerResult } from 'nuc_api'
 import { apiBody, fromSupabaseError, readJsonBody } from 'nuc_api'
-import type { ApiContext, ApiHandlerResult } from 'nuc_server'
-
-import { resolveUserPermissions } from '../../utils/permissions'
 
 export async function handleAdminMePatch(
   ctx: ApiContext,
@@ -25,6 +24,25 @@ export async function handleAdminMePatch(
   if (body.locale !== undefined) {
     patch.locale = String(body.locale ?? 'en').trim() || 'en'
   }
+  if (
+    body.preferences !== undefined &&
+    body.preferences &&
+    typeof body.preferences === 'object'
+  ) {
+    const { data: current } = await ctx.supabase
+      .from('user_profiles')
+      .select('preferences')
+      .eq('id', userId)
+      .maybeSingle()
+    const prev =
+      current?.preferences && typeof current.preferences === 'object'
+        ? (current.preferences as Record<string, unknown>)
+        : {}
+    patch.preferences = {
+      ...prev,
+      ...(body.preferences as Record<string, unknown>),
+    }
+  }
 
   const { data: existing } = await ctx.supabase
     .from('user_profiles')
@@ -34,14 +52,17 @@ export async function handleAdminMePatch(
 
   if (!existing) {
     const { data: authUser } = await ctx.supabase.auth.admin.getUserById(userId)
-    const { error: upsertError } = await ctx.supabase.from('user_profiles').upsert({
-      id: userId,
-      email: authUser.user?.email ?? null,
-      display_name: String(patch.display_name ?? ''),
-      locale: String(patch.locale ?? 'en'),
-      status: 'active',
-      updated_at: patch.updated_at,
-    })
+    const { error: upsertError } = await ctx.supabase
+      .from('user_profiles')
+      .upsert({
+        id: userId,
+        email: authUser.user?.email ?? null,
+        display_name: String(patch.display_name ?? ''),
+        locale: String(patch.locale ?? 'en'),
+        status: 'active',
+        preferences: (patch.preferences as Record<string, unknown>) ?? {},
+        updated_at: patch.updated_at,
+      })
     if (upsertError) return fromSupabaseError(upsertError)
   } else if (Object.keys(patch).length > 1) {
     const { error } = await ctx.supabase
@@ -53,7 +74,7 @@ export async function handleAdminMePatch(
 
   const { data: profile, error: profileError } = await ctx.supabase
     .from('user_profiles')
-    .select('id, email, display_name, locale, status')
+    .select('id, email, display_name, locale, status, preferences')
     .eq('id', userId)
     .maybeSingle()
   if (profileError) return fromSupabaseError(profileError)
@@ -62,6 +83,10 @@ export async function handleAdminMePatch(
   return apiBody({
     data: {
       ...profile,
+      preferences:
+        profile?.preferences && typeof profile.preferences === 'object'
+          ? profile.preferences
+          : {},
       permissions: resolved.permissions,
       roles: resolved.roles,
       bootstrap: resolved.bootstrap,

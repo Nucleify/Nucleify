@@ -1,4 +1,4 @@
-import { invalidateCookieCache } from 'nucleify'
+import { invalidateCookieCache } from '../get_item'
 
 export function cookieSetItem(
   name: string,

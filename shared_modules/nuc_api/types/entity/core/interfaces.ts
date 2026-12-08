@@ -1,4 +1,4 @@
-import type { ActionType, CloseDialogType } from 'nucleify'
+import type { ActionType, CloseDialogType } from '../../request/variables'
 
 export type EntityRequestsCoreOptions<T extends { id?: number }> = {
   baseUrl: string

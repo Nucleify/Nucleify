@@ -1,6 +1,6 @@
 import { beforeEach, expect, it } from 'vitest'
 
-import { useLoading } from 'nucleify'
+import { useLoading } from '../utils/use_loading'
 
 let loadingInstance: ReturnType<typeof useLoading>
 

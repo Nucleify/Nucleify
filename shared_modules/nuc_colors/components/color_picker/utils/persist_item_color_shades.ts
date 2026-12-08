@@ -1,9 +1,7 @@
-import {
-  applyColorsWithSystemAndUser,
-  createColorShades,
-  setColorWithUserSuffix,
-  updateUserColorInDatabase,
-} from 'nucleify'
+import { applyColorsWithSystemAndUser } from '../../../utils/apply_colors_with_system_and_user'
+import { createColorShades } from '../../../utils/create_color_shades'
+import { setColorWithUserSuffix } from '../../../utils/set_color_with_user_suffix'
+import { updateUserColorInDatabase } from '../../../utils/update_user_colors_in_database'
 
 const shadeMap: Record<string, string> = {
   '': 'c',

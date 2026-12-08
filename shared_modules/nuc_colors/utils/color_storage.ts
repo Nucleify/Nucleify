@@ -1,14 +1,14 @@
+import { cookieGetItem } from '../../nuc_stores/cookie/get_item'
+import { cookieSetItem } from '../../nuc_stores/cookie/set_item'
+import { localStorageGetItem } from '../../nuc_stores/localStorage/get_item'
+import { localStorageSetItem } from '../../nuc_stores/localStorage/set_item'
 import {
-  colorKeys,
-  colorShades,
-  cookieGetItem,
-  cookieSetItem,
-  isNextRuntime,
-  localStorageGetItem,
-  localStorageSetItem,
   mainDefaultColorsNext,
   mainDefaultColorsNuxt,
-} from 'nucleify'
+} from '../constants/default'
+import { isNextRuntime } from '../constants/is_next_runtime'
+import { colorKeys } from '../constants/keys'
+import { colorShades } from '../constants/shades'
 
 export type ColorFramework = 'nuxt' | 'next'
 

@@ -1,12 +1,12 @@
+import type { EntityResultsType } from '../../../../nuc_api/types/entity/variables'
+import type { LoadingType } from '../../../../nuc_globals/loading/types/loading/variables'
+import type { NucTranslationObjectInterface } from '../../object/translation/interfaces'
 import type {
   CategoryItem,
-  EntityResultsType,
-  LoadingType,
-  NucTranslationObjectInterface,
   PaginatedResponse,
   TranslationBatchItem,
   TranslationPageQuery,
-} from 'nucleify'
+} from './core/interfaces'
 
 export interface NucTranslationRequestsInterface {
   results: EntityResultsType<NucTranslationObjectInterface>

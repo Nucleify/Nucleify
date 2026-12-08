@@ -1,11 +1,11 @@
+import { colorKeys } from '../constants/keys'
+import { colorShades } from '../constants/shades'
+import { applyColorsWithSystemAndUser } from '../utils/apply_colors_with_system_and_user'
 import {
-  applyColorsWithSystemAndUser,
-  colorKeys,
-  colorShades,
   colorStorageGet,
   colorStorageSet,
   ensureFrameworkColorStorage,
-} from 'nucleify'
+} from '../utils/color_storage'
 
 export function colorsClientPlugin(): void {
   if (typeof document === 'undefined') return

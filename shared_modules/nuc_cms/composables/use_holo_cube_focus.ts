@@ -42,5 +42,9 @@ export function useHoloCubeFocus(options: Options = {}) {
 
   useRespectfulInterval(nextLane, intervalMs, { respectReducedMotion })
 
-  return { focusId, paused, hovering, onFocus, nextLane }
+  const setHovering = (value: boolean) => {
+    hovering.value = value
+  }
+
+  return { focusId, paused, hovering, setHovering, onFocus, nextLane }
 }

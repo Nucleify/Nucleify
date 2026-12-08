@@ -1,8 +1,9 @@
 'use client'
 
-import { persistItemColorShades, useColors } from 'nucleify'
+import { persistItemColorShades } from './persist_item_color_shades'
 
 import { useCallback, useEffect, useState } from 'react'
+import { useColors } from '../../../utils/use_colors'
 
 export function useColorPicker(item: string) {
   const { colors } = useColors()

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { setColorOpacity } from 'nucleify'
+import { setColorOpacity } from '../../utils/set_color_opacity'
 
 describe('setColorOpacity', (): void => {
   it('should convert hex to rgba with given opacity', (): void => {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { darkenColor } from 'nucleify'
+import { darkenColor } from '../../utils/darken_color'
 
 describe('darkenColor', () => {
   it('should darken a pure red color by 50%', (): void => {

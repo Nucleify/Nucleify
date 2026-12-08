@@ -2,12 +2,12 @@ import type { NuxtApp } from 'nuxt/app'
 import { defineNuxtPlugin, useRuntimeConfig } from 'nuxt/app'
 
 import {
-  registerNucCms,
   registerNucColors,
   registerNucDarkMode,
   registerNucGlobals,
-  registerNucLanguages,
 } from '@shared_modules'
+import { registerNucCms } from '@shared_modules/nuc_cms/nuc_cms'
+import { registerNucLanguages } from '@shared_modules/nuc_languages/nuc_languages'
 
 export default defineNuxtPlugin({
   name: 'modules-registration',

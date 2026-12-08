@@ -1,4 +1,4 @@
-import type { LocaleDict, SupportedLocale } from 'nucleify'
+import type { LocaleDict, SupportedLocale } from './fetch_locale_messages'
 
 import { createInstance, type i18n as I18nInstance } from 'i18next'
 import { initReactI18next } from 'react-i18next'

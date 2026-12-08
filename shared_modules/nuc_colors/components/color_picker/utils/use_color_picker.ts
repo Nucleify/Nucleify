@@ -1,6 +1,8 @@
 import { ref } from 'vue'
 
-import { persistItemColorShades, useColors } from 'nucleify'
+import { persistItemColorShades } from './persist_item_color_shades'
+
+import { useColors } from '../../../utils/use_colors'
 
 export function useColorPicker(item: string) {
   const { colors } = useColors()

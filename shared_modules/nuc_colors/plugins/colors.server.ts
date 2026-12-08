@@ -1,6 +1,6 @@
 import { defineNuxtPlugin, useHead, useRequestHeader } from 'nuxt/app'
 
-import { buildServerColorVariables } from 'nucleify'
+import { buildServerColorVariables } from './build_server_color_variables'
 
 export default defineNuxtPlugin({
   name: 'nuc_colors_server',

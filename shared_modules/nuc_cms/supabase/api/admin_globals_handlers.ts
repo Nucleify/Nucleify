@@ -1,3 +1,7 @@
+import { getQuery } from 'h3'
+
+import { requirePermission } from 'nuc_admin'
+import type { ApiContext, ApiHandlerResult } from 'nuc_api'
 import {
   apiBody,
   apiError,
@@ -5,11 +9,7 @@ import {
   fromSupabaseError,
   readJsonBody,
 } from 'nuc_api'
-import type { ApiContext, ApiHandlerResult } from 'nuc_server'
-import { getQuery } from 'h3'
-
-import { getAdminConfig, getGlobalConfig } from '../../cms/admin_config'
-import { requirePermission } from '../../../nuc_admin/utils/permissions'
+import { getAdminConfig, getGlobalConfig } from 'nuc_cms'
 
 const GLOBAL_SELECT =
   'id, global_slug, locale, status, data, created_at, updated_at'
@@ -22,7 +22,11 @@ export async function handleAdminGlobalsList(
   ctx: ApiContext,
   userId: string
 ): Promise<ApiHandlerResult | null> {
-  if (ctx.method !== 'GET' || ctx.segments.length !== 2 || ctx.segments[1] !== 'globals') {
+  if (
+    ctx.method !== 'GET' ||
+    ctx.segments.length !== 2 ||
+    ctx.segments[1] !== 'globals'
+  ) {
     return null
   }
   const gate = await requirePermission(ctx.supabase, userId, 'cms.read')
@@ -111,8 +115,7 @@ export async function handleAdminGlobalPatch(
 
   const query = getQuery(ctx.event)
   const body = await readJsonBody(ctx)
-  const locale =
-    String(body.locale ?? query.locale ?? 'en').trim() || 'en'
+  const locale = String(body.locale ?? query.locale ?? 'en').trim() || 'en'
   const status = String(body.status ?? 'draft')
   if (status !== 'draft' && status !== 'published') {
     return apiError(400, 'status must be draft or published')

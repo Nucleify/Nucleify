@@ -1,7 +1,7 @@
 import { beforeEach, expect, it, vi } from 'vitest'
 import { nextTick } from 'vue'
 
-import { useThrottle } from 'nucleify'
+import { useThrottle } from '../utils/use_throttle'
 
 beforeEach((): void => {
   vi.useFakeTimers()

@@ -1,9 +1,9 @@
 'use client'
 
-import type { UseDarkModeInterface } from 'nucleify'
-import { applyDarkMode } from 'nucleify'
+import { applyDarkMode } from './apply_dark_mode'
 
 import { useCallback, useEffect, useState } from 'react'
+import type { UseDarkModeInterface } from '../types/interfaces'
 
 const COOKIE_KEY = 'nuc-dark-mode'
 const COOKIE_MAX_AGE = 60 * 60 * 24 * 365

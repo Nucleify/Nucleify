@@ -10,13 +10,16 @@ vi.mock('nitropack/runtime', () => ({
   })),
 }))
 
-vi.mock('../../../shared_modules/index.server', async (importOriginal) => {
-  const actual = await importOriginal<Record<string, unknown>>()
-  return {
-    ...actual,
-    ensureServerEnv: vi.fn(),
+vi.mock(
+  '../../../shared_modules/nuc_api/supabase/api/server_env',
+  async (importOriginal) => {
+    const actual = await importOriginal<Record<string, unknown>>()
+    return {
+      ...actual,
+      ensureServerEnv: vi.fn(),
+    }
   }
-})
+)
 
 import handler, {
   _resetSupabaseClientCache,

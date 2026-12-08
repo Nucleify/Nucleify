@@ -40,15 +40,15 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 
+import { coalesceArray } from '../../cms/merge_props'
+import { NUC_INVESTOR_WEDGE } from '../../cms/defaults/content/investor'
 import {
-  coalesceArray,
-  NUC_INVESTOR_WEDGE,
   useCmsAttrs,
-  useFrameSectionReveal,
   useInvestorCmsCopy,
   useSectionDomId,
-  wedgeReveal,
-} from '@shared_modules'
+} from '../../cms/use_section_props'
+import { useFrameSectionReveal } from '../../composables/use_frame_section_reveal'
+import { wedgeReveal } from './motion'
 
 defineOptions({ inheritAttrs: false })
 

@@ -1,14 +1,14 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import * as nucleify from 'nucleify'
+import * as nucleifyMod0 from '../utils/use_api_errors'
 
 describe('useApiErrors', () => {
-  let apiErrors: ReturnType<typeof nucleify.useApiErrors>['apiErrors'],
+  let apiErrors: ReturnType<typeof nucleifyMod0.useApiErrors>['apiErrors'],
     flashToast: ReturnType<typeof vi.fn>
 
   beforeEach(() => {
     flashToast = vi.fn()
-    vi.spyOn(nucleify, 'useApiErrors').mockReturnValue({
+    vi.spyOn(nucleifyMod0, 'useApiErrors').mockReturnValue({
       apiErrors: flashToast,
     })
 
@@ -17,7 +17,7 @@ describe('useApiErrors', () => {
       querySelector: vi.fn().mockReturnValue({ classList: { add: vi.fn() } }),
       querySelectorAll: vi.fn().mockReturnValue([]),
     })
-    apiErrors = nucleify.useApiErrors().apiErrors
+    apiErrors = nucleifyMod0.useApiErrors().apiErrors
   })
 
   it('calls flashToast for various error types', () => {

@@ -1,4 +1,4 @@
-import * as nucleify from 'nucleify'
+import * as nucleify from '../../..'
 
 export const testCases: {
   value: nucleify.StoreStateType

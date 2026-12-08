@@ -19,7 +19,7 @@ type BrowserSupabaseSlot = {
 type AuthLockFn = <R>(
   name: string,
   acquireTimeout: number,
-  fn: () => Promise<R>,
+  fn: () => Promise<R>
 ) => Promise<R>
 
 /** Bump when browser client options change so HMR/globalThis cannot keep a stale client. */
@@ -73,14 +73,14 @@ export function getBrowserAuthLock(): AuthLockFn {
     const prev = tails.get(name) ?? Promise.resolve()
     const run = prev.then(
       () => fn(),
-      () => fn(),
+      () => fn()
     )
     tails.set(
       name,
       run.then(
         () => undefined,
-        () => undefined,
-      ),
+        () => undefined
+      )
     )
     return run
   }
@@ -159,7 +159,7 @@ function resolveSupabaseConfig(): SupabasePublicConfig {
       readPublicEnv(() => process.env.NEXT_PUBLIC_SUPABASE_URL) ||
       readPublicEnv(() => process.env.SUPABASE_URL) ||
       readPublicEnv(() => process.env.NUXT_PUBLIC_SUPABASE_URL) ||
-      '',
+      ''
   )
   const supabaseKey = String(
     injectedPublicConfig?.supabaseKey ||
@@ -168,12 +168,12 @@ function resolveSupabaseConfig(): SupabasePublicConfig {
       readPublicEnv(() => process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) ||
       readPublicEnv(() => process.env.SUPABASE_KEY) ||
       readPublicEnv(() => process.env.NUXT_PUBLIC_SUPABASE_KEY) ||
-      '',
+      ''
   )
 
   if (!supabaseUrl || !supabaseKey) {
     throw new Error(
-      'Missing Supabase config: set SUPABASE_URL and SUPABASE_KEY in .env (Nuxt: runtimeConfig.public), or NEXT_PUBLIC_* in Next.js / Astro vite.define.',
+      'Missing Supabase config: set SUPABASE_URL and SUPABASE_KEY in .env (Nuxt: runtimeConfig.public), or NEXT_PUBLIC_* in Next.js / Astro vite.define.'
     )
   }
 

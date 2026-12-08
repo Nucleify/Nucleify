@@ -1,3 +1,4 @@
+import type { ApiContext, ApiHandlerResult, Json } from 'nuc_api'
 import {
   apiBody,
   apiError,
@@ -6,7 +7,6 @@ import {
   fromSupabaseError,
   tryJwtUserTable,
 } from 'nuc_api'
-import type { ApiContext, ApiHandlerResult, Json } from 'nuc_server'
 
 export async function handleColorsApi(
   ctx: ApiContext

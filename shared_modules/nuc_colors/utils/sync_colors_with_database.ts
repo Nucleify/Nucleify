@@ -1,14 +1,15 @@
+import { applyColorsWithSystemAndUser } from './apply_colors_with_system_and_user'
 import {
-  apiRequest,
-  applyColorsWithSystemAndUser,
-  colorKeys,
-  colorShades,
   colorStorageGet,
   colorStorageSet,
   getColorStorageKey,
-  resolveApiHandleData,
-  sessionStorageGetItem,
-} from 'nucleify'
+} from './color_storage'
+
+import { apiRequest } from '../../nuc_api/utils/api_request'
+import { resolveApiHandleData } from '../../nuc_api/utils/resolve_api_handle_data'
+import { sessionStorageGetItem } from '../../nuc_stores/sessionStorage/get_item'
+import { colorKeys } from '../constants/keys'
+import { colorShades } from '../constants/shades'
 
 interface UserColorFromDatabase {
   id: number

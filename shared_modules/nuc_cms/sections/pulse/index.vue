@@ -106,15 +106,15 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 
 import {
   cmsHomePulseShells,
-  createPulseScalePlayer,
-  isAutomatedAudit,
-  pulseReveal,
-  scrollFrameTo,
   useCmsAttrs,
-  useFrameSectionReveal,
   useHomeCmsCopy,
   useSectionDomId,
-} from '@shared_modules'
+} from '../../cms/use_section_props'
+import { createPulseScalePlayer } from './player'
+import { isAutomatedAudit } from '../../utils/is_lab'
+import { pulseReveal } from './motion'
+import { scrollFrameTo } from '../../utils/frame_scroll'
+import { useFrameSectionReveal } from '../../composables/use_frame_section_reveal'
 
 defineOptions({ inheritAttrs: false })
 

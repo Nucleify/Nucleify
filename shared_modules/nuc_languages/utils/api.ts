@@ -1,24 +1,22 @@
+import { buildTranslationsPageUrl, unwrapApiBody } from './translation_api'
+
+import type { CloseDialogType } from '../../nuc_api/types/request/variables'
+import { apiHandle } from '../../nuc_api/utils/api_handle'
+import { apiRequest } from '../../nuc_api/utils/api_request'
+import type { AppFramework } from '../../nuc_api/utils/app_framework'
+import { createEntityRequestState } from '../../nuc_api/utils/create_entity_request_state'
+import { createEntityRequestsCore } from '../../nuc_api/utils/create_entity_requests.core'
+import { useApiSuccess } from '../../nuc_api/utils/use_api_success'
+import type { UseLoadingInterface } from '../../nuc_globals/loading/types/loading/interfaces'
+import { useLoading } from '../../nuc_globals/loading/utils/use_loading'
 import type {
-  AppFramework,
   CategoryItem,
-  CloseDialogType,
-  NucTranslationObjectInterface,
-  NucTranslationRequestsInterface,
   PaginatedResponse,
   TranslationBatchItem,
   TranslationPageQuery,
-  UseLoadingInterface,
-} from 'nucleify'
-import {
-  apiHandle,
-  apiRequest,
-  createEntityRequestState,
-  createEntityRequestsCore,
-  useApiSuccess,
-  useLoading,
-} from 'nucleify'
-
-import { buildTranslationsPageUrl, unwrapApiBody } from './translation_api'
+} from '../types/api/translation/core/interfaces'
+import type { NucTranslationRequestsInterface } from '../types/api/translation/interfaces'
+import type { NucTranslationObjectInterface } from '../types/object/translation/interfaces'
 
 const TRANSLATIONS_URL = '/translations'
 

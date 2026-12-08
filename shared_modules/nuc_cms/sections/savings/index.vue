@@ -43,16 +43,16 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 
+import { coalesceArray } from '../../cms/merge_props'
+import { NUC_INVESTOR_SAVINGS } from '../../cms/defaults/content/investor'
+import { savingsReveal } from './motion'
+import { scrollFrameTo } from '../../utils/frame_scroll'
 import {
-  coalesceArray,
-  NUC_INVESTOR_SAVINGS,
-  savingsReveal,
-  scrollFrameTo,
   useCmsAttrs,
-  useFrameSectionReveal,
   useInvestorCmsCopy,
   useSectionDomId,
-} from '@shared_modules'
+} from '../../cms/use_section_props'
+import { useFrameSectionReveal } from '../../composables/use_frame_section_reveal'
 
 defineOptions({ inheritAttrs: false })
 

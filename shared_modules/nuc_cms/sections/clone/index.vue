@@ -72,12 +72,9 @@
 <script setup lang="ts">
 import { computed, nextTick, ref } from 'vue'
 
-import {
-  cloneReveal,
-  useFrameSectionReveal,
-  useHomeCmsCopy,
-  useSectionDomId,
-} from '@shared_modules'
+import { cloneReveal } from './motion'
+import { useFrameSectionReveal } from '../../composables/use_frame_section_reveal'
+import { useHomeCmsCopy, useSectionDomId } from '../../cms/use_section_props'
 
 defineOptions({ inheritAttrs: false })
 

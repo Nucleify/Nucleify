@@ -1,3 +1,7 @@
+import { getQuery } from 'h3'
+
+import { requirePermission } from 'nuc_admin'
+import type { ApiContext, ApiHandlerResult } from 'nuc_api'
 import {
   apiBody,
   apiDeleted,
@@ -6,10 +10,6 @@ import {
   fromSupabaseError,
   readJsonBody,
 } from 'nuc_api'
-import type { ApiContext, ApiHandlerResult } from 'nuc_server'
-import { getQuery } from 'h3'
-
-import { requirePermission } from '../../../nuc_admin/utils/permissions'
 
 const MEDIA_SELECT =
   'id, filename, mime, size, storage_path, alt, caption, folder, public_url, created_by, created_at'
@@ -18,7 +18,11 @@ export async function handleAdminMediaList(
   ctx: ApiContext,
   userId: string
 ): Promise<ApiHandlerResult | null> {
-  if (ctx.method !== 'GET' || ctx.segments.length !== 2 || ctx.segments[1] !== 'media') {
+  if (
+    ctx.method !== 'GET' ||
+    ctx.segments.length !== 2 ||
+    ctx.segments[1] !== 'media'
+  ) {
     return null
   }
   const gate = await requirePermission(ctx.supabase, userId, 'media.read')
@@ -38,7 +42,11 @@ export async function handleAdminMediaCreate(
   ctx: ApiContext,
   userId: string
 ): Promise<ApiHandlerResult | null> {
-  if (ctx.method !== 'POST' || ctx.segments.length !== 2 || ctx.segments[1] !== 'media') {
+  if (
+    ctx.method !== 'POST' ||
+    ctx.segments.length !== 2 ||
+    ctx.segments[1] !== 'media'
+  ) {
     return null
   }
   const gate = await requirePermission(ctx.supabase, userId, 'media.write')
@@ -76,7 +84,8 @@ export async function handleAdminMediaCreate(
     }
   }
 
-  if (!storagePath) return apiError(400, 'storage_path or contentBase64 required')
+  if (!storagePath)
+    return apiError(400, 'storage_path or contentBase64 required')
 
   const { data: publicData } = ctx.supabase.storage
     .from('cms-media')
@@ -122,7 +131,8 @@ export async function handleAdminMediaPatch(
   if (body.alt !== undefined) patch.alt = String(body.alt ?? '')
   if (body.caption !== undefined) patch.caption = String(body.caption ?? '')
   if (body.folder !== undefined) patch.folder = String(body.folder ?? '').trim()
-  if (body.filename !== undefined) patch.filename = String(body.filename ?? '').trim()
+  if (body.filename !== undefined)
+    patch.filename = String(body.filename ?? '').trim()
   if (body.public_url !== undefined || body.publicUrl !== undefined) {
     patch.public_url = String(body.public_url ?? body.publicUrl ?? '')
   }

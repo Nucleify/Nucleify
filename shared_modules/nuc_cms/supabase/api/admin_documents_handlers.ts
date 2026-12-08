@@ -1,3 +1,7 @@
+import { getQuery } from 'h3'
+
+import { requirePermission } from 'nuc_admin'
+import type { ApiContext, ApiHandlerResult } from 'nuc_api'
 import {
   apiBody,
   apiDeleted,
@@ -6,14 +10,13 @@ import {
   fromSupabaseError,
   readJsonBody,
 } from 'nuc_api'
-import type { ApiContext, ApiHandlerResult } from 'nuc_server'
-import { getQuery } from 'h3'
-
-import { buildSearchText, recordCmsActivity } from '../../cms/activity'
-import { getAdminConfig, getCollectionConfig } from '../../cms/admin_config'
-import '../../cms/register_default_widgets'
-import { validateDocumentData } from '../../cms/validate_layout'
-import { requirePermission } from '../../../nuc_admin/utils/permissions'
+import {
+  buildSearchText,
+  getAdminConfig,
+  getCollectionConfig,
+  recordCmsActivity,
+  validateDocumentData,
+} from 'nuc_cms'
 
 const DOC_SELECT =
   'id, collection_slug, locale, title, slug, status, published_at, data, created_at, updated_at, template, translation_group, deleted_at'
@@ -59,7 +62,9 @@ function isPlainObject(value: unknown): value is Record<string, unknown> {
   return Boolean(value) && typeof value === 'object' && !Array.isArray(value)
 }
 
-function buildDataPayload(body: Record<string, unknown>): Record<string, unknown> {
+function buildDataPayload(
+  body: Record<string, unknown>
+): Record<string, unknown> {
   if (isPlainObject(body.data)) return { ...body.data }
   const data: Record<string, unknown> = {}
   if (Array.isArray(body.sections)) {
@@ -81,8 +86,7 @@ function buildDataPayload(body: Record<string, unknown>): Record<string, unknown
     data.footerMenuSlug = String(body.footerMenuSlug ?? '').trim()
   }
   if (body.footerTemplate !== undefined) {
-    data.footerTemplate =
-      String(body.footerTemplate ?? '').trim() || 'home'
+    data.footerTemplate = String(body.footerTemplate ?? '').trim() || 'home'
   }
   if (isPlainObject(body.seo)) data.seo = body.seo
   if (isPlainObject(body.layout)) Object.assign(data, body.layout)
@@ -93,7 +97,11 @@ export async function handleAdminConfigGet(
   ctx: ApiContext,
   userId: string
 ): Promise<ApiHandlerResult | null> {
-  if (ctx.method !== 'GET' || ctx.segments.length !== 2 || ctx.segments[1] !== 'config') {
+  if (
+    ctx.method !== 'GET' ||
+    ctx.segments.length !== 2 ||
+    ctx.segments[1] !== 'config'
+  ) {
     return null
   }
   const gate = await requirePermission(ctx.supabase, userId, 'cms.read')
@@ -195,7 +203,8 @@ export async function handleAdminDocumentsCreate(
     return apiError(400, 'invalid status')
   }
   const data = buildDataPayload(body)
-  const template = String(body.template ?? data.template ?? 'rail').trim() || 'rail'
+  const template =
+    String(body.template ?? data.template ?? 'rail').trim() || 'rail'
 
   if (!slug) return apiError(400, 'slug required')
 
@@ -317,7 +326,10 @@ export async function handleAdminDocumentPatch(
   if (body.template !== undefined) {
     patch.template = String(body.template ?? 'rail').trim() || 'rail'
   }
-  if (body.translation_group !== undefined || body.translationGroup !== undefined) {
+  if (
+    body.translation_group !== undefined ||
+    body.translationGroup !== undefined
+  ) {
     patch.translation_group =
       body.translation_group ?? body.translationGroup ?? null
   }
@@ -333,7 +345,10 @@ export async function handleAdminDocumentPatch(
     patch.status = resolved.status
     patch.published_at = resolved.published_at
     patch.deleted_at = resolved.deleted_at
-  } else if (body.publishedAt !== undefined || body.published_at !== undefined) {
+  } else if (
+    body.publishedAt !== undefined ||
+    body.published_at !== undefined
+  ) {
     const at = body.publishedAt ?? body.published_at
     patch.published_at =
       typeof at === 'string' && at.trim() ? new Date(at).toISOString() : null
@@ -357,7 +372,8 @@ export async function handleAdminDocumentPatch(
   ) {
     const data = buildDataPayload(body)
     if (body.excerpt !== undefined) data.excerpt = body.excerpt
-    if (body.featuredImage !== undefined) data.featuredImage = body.featuredImage
+    if (body.featuredImage !== undefined)
+      data.featuredImage = body.featuredImage
     if (body.body !== undefined) data.body = body.body
     if (body.enableIris !== undefined) data.enableIris = body.enableIris
     if (body.showMenu !== undefined) data.showMenu = body.showMenu
@@ -371,8 +387,7 @@ export async function handleAdminDocumentPatch(
       data.footerMenuSlug = String(body.footerMenuSlug ?? '').trim()
     }
     if (body.footerTemplate !== undefined) {
-      data.footerTemplate =
-        String(body.footerTemplate ?? '').trim() || 'home'
+      data.footerTemplate = String(body.footerTemplate ?? '').trim() || 'home'
     }
     if (collectionSlug === 'pages') {
       const layoutCheck = validateDocumentData(data)
@@ -384,11 +399,7 @@ export async function handleAdminDocumentPatch(
       }
     }
     patch.data = data
-    patch.search_text = buildSearchText([
-      patch.title,
-      patch.slug,
-      data,
-    ])
+    patch.search_text = buildSearchText([patch.title, patch.slug, data])
   }
 
   // Optimistic concurrency: reject stale saves when updated_at mismatches.
@@ -398,10 +409,7 @@ export async function handleAdminDocumentPatch(
       .select('updated_at')
       .eq('id', id)
       .maybeSingle()
-    if (
-      current?.updated_at &&
-      current.updated_at !== body.expectedUpdatedAt
-    ) {
+    if (current?.updated_at && current.updated_at !== body.expectedUpdatedAt) {
       return apiError(409, 'Document was modified by someone else')
     }
   }
@@ -499,7 +507,11 @@ export async function handleAdminDocumentPublish(
     return apiError(404, 'Unknown collection')
   }
 
-  const publishGate = await requirePermission(ctx.supabase, userId, 'cms.publish')
+  const publishGate = await requirePermission(
+    ctx.supabase,
+    userId,
+    'cms.publish'
+  )
   if (!publishGate.ok) {
     const writeGate = await requirePermission(ctx.supabase, userId, 'cms.write')
     if (!writeGate.ok) return apiError(publishGate.status, publishGate.error)

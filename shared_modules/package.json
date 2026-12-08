@@ -10,6 +10,8 @@
     "./nuc_admin/*": "./nuc_admin/*",
     "./nuc_api": "./nuc_api/index.ts",
     "./nuc_api/*": "./nuc_api/*",
+    "./nuc_cms": "./nuc_cms/index.ts",
+    "./nuc_cms/*": "./nuc_cms/*",
     "./nuc_colors": "./nuc_colors/index.ts",
     "./nuc_colors/*": "./nuc_colors/*",
     "./nuc_dark_mode": "./nuc_dark_mode/index.ts",
