@@ -30,7 +30,13 @@
       </div>
     </div>
     <p v-if="error" class="admin-form__error">{{ error }}</p>
-    <p v-if="loading" class="admin-muted">Loading…</p>
+    <AdminDocumentSkeleton
+      v-if="loading"
+      :sections="false"
+      :main-fields="4"
+      :side-fields="4"
+      :checkboxes="2"
+    />
 
     <DocumentForm
       v-else-if="fields.length"
@@ -164,26 +170,30 @@ const moreActions = computed((): AdminAction[] => [
     label: 'Duplicate',
     disabled: !documentId.value,
     onClick: async () => {
-      const doc = await adminApiSend<Record<string, unknown>>(
-        '/api/admin/collections/posts',
-        'POST',
-        {
-          title: `${model.value.title} (copy)`,
-          slug: `${model.value.slug}-copy`,
-          locale: model.value.locale,
-          status: 'draft',
-          data: {
-            version: 1,
-            body: model.value.body,
-            excerpt: model.value.excerpt,
-            featuredImage: model.value.featuredImage,
-            seo: model.value.seo,
-          },
+      try {
+        const doc = await adminApiSend<Record<string, unknown>>(
+          '/api/admin/collections/posts',
+          'POST',
+          {
+            title: `${model.value.title} (copy)`,
+            slug: `${model.value.slug}-copy`,
+            locale: model.value.locale,
+            status: 'draft',
+            data: {
+              version: 1,
+              body: model.value.body,
+              excerpt: model.value.excerpt,
+              featuredImage: model.value.featuredImage,
+              seo: model.value.seo,
+            },
+          }
+        )
+        if (doc?.id) {
+          toast.success('Duplicated.')
+          await navigateTo(`/${lang.value}/collections/posts/${doc.id}`)
         }
-      )
-      if (doc?.id) {
-        toast.success('Duplicated.')
-        await navigateTo(`/${lang.value}/collections/posts/${doc.id}`)
+      } catch (e) {
+        toast.error(e, "Couldn't duplicate this post. Try again.")
       }
     },
   },

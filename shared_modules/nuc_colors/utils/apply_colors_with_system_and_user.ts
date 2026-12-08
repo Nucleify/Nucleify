@@ -1,10 +1,12 @@
-import { colorKeys, colorShades, defaultColors } from 'nucleify'
-
 import {
   colorStorageGet,
   getColorFramework,
   getColorScopeSelector,
 } from './color_storage'
+
+import { defaultColors } from '../constants/default'
+import { colorKeys } from '../constants/keys'
+import { colorShades } from '../constants/shades'
 
 export function applyColorsWithSystemAndUser(): void {
   if (typeof document === 'undefined') return

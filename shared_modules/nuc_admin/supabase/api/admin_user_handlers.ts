@@ -1,3 +1,7 @@
+import { getQuery } from 'h3'
+
+import { clearUserPermissionsCache, requirePermission } from 'nuc_admin'
+import type { ApiContext, ApiHandlerResult } from 'nuc_api'
 import {
   apiBody,
   apiError,
@@ -6,13 +10,6 @@ import {
   normalizeUuid,
   readJsonBody,
 } from 'nuc_api'
-import type { ApiContext, ApiHandlerResult } from 'nuc_server'
-import { getQuery } from 'h3'
-
-import {
-  clearUserPermissionsCache,
-  requirePermission,
-} from '../../utils/permissions'
 
 async function loadUserRoleSlugs(
   ctx: ApiContext,
@@ -41,7 +38,11 @@ export async function handleAdminUsersList(
   ctx: ApiContext,
   userId: string
 ): Promise<ApiHandlerResult | null> {
-  if (ctx.method !== 'GET' || ctx.segments.length !== 2 || ctx.segments[1] !== 'users') {
+  if (
+    ctx.method !== 'GET' ||
+    ctx.segments.length !== 2 ||
+    ctx.segments[1] !== 'users'
+  ) {
     return null
   }
 
@@ -79,7 +80,11 @@ export async function handleAdminUserGet(
   ctx: ApiContext,
   userId: string
 ): Promise<ApiHandlerResult | null> {
-  if (ctx.method !== 'GET' || ctx.segments.length !== 3 || ctx.segments[1] !== 'users') {
+  if (
+    ctx.method !== 'GET' ||
+    ctx.segments.length !== 3 ||
+    ctx.segments[1] !== 'users'
+  ) {
     return null
   }
 
@@ -116,7 +121,11 @@ export async function handleAdminUserCreate(
   ctx: ApiContext,
   userId: string
 ): Promise<ApiHandlerResult | null> {
-  if (ctx.method !== 'POST' || ctx.segments.length !== 2 || ctx.segments[1] !== 'users') {
+  if (
+    ctx.method !== 'POST' ||
+    ctx.segments.length !== 2 ||
+    ctx.segments[1] !== 'users'
+  ) {
     return null
   }
 
@@ -239,7 +248,9 @@ export async function handleAdminUserPatch(
         user_id: id,
         role_id: r.id,
       }))
-      const { error: insError } = await ctx.supabase.from('user_roles').insert(rows)
+      const { error: insError } = await ctx.supabase
+        .from('user_roles')
+        .insert(rows)
       if (insError) return fromSupabaseError(insError)
     }
     clearUserPermissionsCache()

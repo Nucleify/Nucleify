@@ -7,5 +7,5 @@
 </template>
 
 <script setup lang="ts">
-import { CmsFrame } from '@shared_modules'
+import CmsFrame from '@shared_modules/nuc_cms/frame/cms_frame.vue'
 </script>

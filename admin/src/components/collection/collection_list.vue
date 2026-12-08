@@ -71,12 +71,16 @@
       />
     </div>
 
-    <div class="admin-panel admin-panel--flush">
+    <div
+      class="admin-panel admin-panel--flush"
+      :aria-busy="loading ? 'true' : undefined"
+    >
       <table class="admin-table">
         <thead>
           <tr>
             <th v-if="selectable" class="admin-table__check">
               <nui-checkbox
+                v-if="!loading"
                 :key="`all-${allVisibleSelected}-${someVisibleSelected}-${pageRows.length}`"
                 size="small"
                 :checked.prop="allVisibleSelected"
@@ -84,15 +88,21 @@
                 aria-label="Select all"
                 @change="onToggleAll"
               />
+              <AdminSkeleton
+                v-else
+                variant="icon"
+                width="1rem"
+                height="1rem"
+              />
             </th>
             <th
               v-for="col in visibleColumns"
               :key="col.key"
-              @click="col.sortable ? emitSort(col.key) : undefined"
-              :style="col.sortable ? 'cursor:pointer' : undefined"
+              @click="!loading && col.sortable ? emitSort(col.key) : undefined"
+              :style="col.sortable && !loading ? 'cursor:pointer' : undefined"
             >
               {{ col.label }}
-              <span v-if="sortKey === col.key" class="admin-muted">
+              <span v-if="!loading && sortKey === col.key" class="admin-muted">
                 {{ sortDir === 'asc' ? '↑' : '↓' }}
               </span>
             </th>
@@ -100,42 +110,68 @@
           </tr>
         </thead>
         <tbody>
-          <tr v-for="row in pageRows" :key="rowKey(row)">
-            <td v-if="selectable" class="admin-table__check">
-              <nui-checkbox
-                :key="`row-${rowKey(row)}-${selectedIds.includes(rowKey(row))}`"
-                size="small"
-                :checked.prop="selectedIds.includes(rowKey(row))"
-                :aria-label="`Select ${cell(row, visibleColumns[0]?.key || 'id')}`"
-                @change="onToggleOne(rowKey(row), $event)"
-              />
-            </td>
-            <td v-for="col in visibleColumns" :key="col.key">
-              <NuxtLink
-                v-if="col.link && rowLink(row)"
-                :to="rowLink(row)!"
-              >
-                {{ cell(row, col.key) }}
-              </NuxtLink>
-              <span
-                v-else-if="col.badge"
-                class="admin-badge"
-                :class="badgeClass(row, col.key)"
-              >
-                {{ cell(row, col.key) }}
-              </span>
-              <span v-else :class="{ 'admin-muted': col.muted }">
-                {{ cell(row, col.key) }}
-              </span>
-            </td>
-            <td v-if="hasRowActions" class="admin-table__actions">
-              <AdminRowActions :actions="rowActionsFor?.(row) ?? []" />
-            </td>
-          </tr>
+          <template v-if="loading">
+            <tr
+              v-for="r in skeletonRowCount"
+              :key="`sk-${r}`"
+              class="admin-list-skeleton-row"
+            >
+              <td v-if="selectable" class="admin-table__check">
+                <AdminSkeleton variant="icon" width="1rem" height="1rem" />
+              </td>
+              <td v-for="(col, i) in visibleColumns" :key="`sk-${r}-${col.key}`">
+                <AdminSkeleton
+                  variant="text"
+                  :width="skeletonCellWidth(r, i)"
+                />
+              </td>
+              <td v-if="hasRowActions" class="admin-table__actions">
+                <AdminSkeleton
+                  variant="icon"
+                  width="var(--admin-icon-btn)"
+                  height="var(--admin-icon-btn)"
+                />
+              </td>
+            </tr>
+          </template>
+          <template v-else>
+            <tr v-for="row in pageRows" :key="rowKey(row)">
+              <td v-if="selectable" class="admin-table__check">
+                <nui-checkbox
+                  :key="`row-${rowKey(row)}-${selectedIds.includes(rowKey(row))}`"
+                  size="small"
+                  :checked.prop="selectedIds.includes(rowKey(row))"
+                  :aria-label="`Select ${cell(row, visibleColumns[0]?.key || 'id')}`"
+                  @change="onToggleOne(rowKey(row), $event)"
+                />
+              </td>
+              <td v-for="col in visibleColumns" :key="col.key">
+                <NuxtLink
+                  v-if="col.link && rowLink(row)"
+                  :to="rowLink(row)!"
+                >
+                  {{ cell(row, col.key) }}
+                </NuxtLink>
+                <span
+                  v-else-if="col.badge"
+                  class="admin-badge"
+                  :class="badgeClass(row, col.key)"
+                >
+                  {{ cell(row, col.key) }}
+                </span>
+                <span v-else :class="{ 'admin-muted': col.muted }">
+                  {{ cell(row, col.key) }}
+                </span>
+              </td>
+              <td v-if="hasRowActions" class="admin-table__actions">
+                <AdminRowActions :actions="rowActionsFor?.(row) ?? []" />
+              </td>
+            </tr>
+          </template>
         </tbody>
       </table>
       <AdminEmpty
-        v-if="!filteredRows.length"
+        v-if="!loading && !filteredRows.length"
         :title="emptyLabel"
         :description="emptyDescription"
       >
@@ -143,7 +179,10 @@
       </AdminEmpty>
     </div>
 
-    <div v-if="filteredRows.length > perPageLocal" class="admin-list-footer">
+    <div
+      v-if="!loading && filteredRows.length > perPageLocal"
+      class="admin-list-footer"
+    >
       <span class="admin-muted">
         {{ filteredRows.length }} items · page {{ page }} /
         {{ totalPages }}
@@ -200,6 +239,10 @@ const props = withDefaults(
     storageKey?: string
     showToolbar?: boolean
     perPage?: number
+    /** Keep toolbar/headers mounted; only pulse table body. */
+    loading?: boolean
+    /** Skeleton body rows while loading (defaults to a stable mid count). */
+    skeletonRows?: number
   }>(),
   {
     rowIdKey: 'id',
@@ -216,6 +259,8 @@ const props = withDefaults(
     storageKey: '',
     showToolbar: true,
     perPage: 25,
+    loading: false,
+    skeletonRows: 6,
   }
 )
 
@@ -242,6 +287,24 @@ const visibleColumns = computed(() =>
 const hasRowActions = computed(
   () => typeof props.rowActionsFor === 'function'
 )
+
+const skeletonRowCount = computed(() =>
+  Math.max(1, Math.min(props.skeletonRows, props.perPage))
+)
+
+const SKELETON_CELL = [
+  ['42%', '28%', '18%', '22%', '30%', '24%'],
+  ['56%', '20%', '14%', '26%', '24%', '18%'],
+  ['48%', '32%', '16%', '20%', '34%', '22%'],
+  ['62%', '18%', '12%', '18%', '28%', '16%'],
+  ['38%', '26%', '20%', '24%', '22%', '30%'],
+  ['50%', '22%', '15%', '28%', '26%', '20%'],
+]
+
+function skeletonCellWidth(row: number, col: number): string {
+  const preset = SKELETON_CELL[(row - 1) % SKELETON_CELL.length]!
+  return preset[col % preset.length]!
+}
 
 const screenMore = computed((): AdminAction[] => [
   {

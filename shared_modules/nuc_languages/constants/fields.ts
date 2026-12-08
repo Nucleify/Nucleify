@@ -1,4 +1,7 @@
-import type { EntityFieldInterface, UseFieldsInterface } from 'nucleify'
+import type {
+  EntityFieldInterface,
+  UseFieldsInterface,
+} from '../../nuc_api/types/entity/fields'
 
 export function useTranslationFields(): UseFieldsInterface<EntityFieldInterface> {
   const fieldData: readonly [string, string, string][] = [

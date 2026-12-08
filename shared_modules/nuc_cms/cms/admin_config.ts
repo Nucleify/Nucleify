@@ -5,6 +5,7 @@ import { listWidgets } from './registry'
 
 import {
   defaultFooterGlobalData,
+  defaultFooterLinksHome,
   FOOTER_TEMPLATE_OPTIONS,
 } from './defaults/footer'
 import type {
@@ -314,6 +315,7 @@ const headerGlobal: GlobalConfig = {
       type: 'array',
       name: 'links',
       label: 'Nav links (fallback)',
+      defaultValue: defaultFooterLinksHome('en'),
       fields: [
         { type: 'text', name: 'label', label: 'Label', required: true },
         { type: 'text', name: 'href', label: 'Href', required: true },

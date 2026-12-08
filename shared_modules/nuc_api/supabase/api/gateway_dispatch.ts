@@ -1,13 +1,13 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 
-import type { ApiContext, ApiHandlerResult, Json } from 'nuc_server'
+import { handleAdminApi } from 'nuc_admin/supabase/api/handle'
+import { handleCmsAdminApi } from 'nuc_cms/supabase/api/handle'
+import { handlePublicCmsApi } from 'nuc_cms/supabase/api/public_cms_handlers'
+import { handlePublicPagesApi } from 'nuc_cms/supabase/api/public_pages_handlers'
+import { handleColorsApi } from 'nuc_colors/supabase/api/handle'
+import { handleLanguagesApi } from 'nuc_languages/supabase/api/handle'
 
-import { handleAdminApi } from '../../../nuc_admin/supabase/api/handle'
-import { handleCmsAdminApi } from '../../../nuc_cms/supabase/api/handle'
-import { handlePublicCmsApi } from '../../../nuc_cms/supabase/api/public_cms_handlers'
-import { handlePublicPagesApi } from '../../../nuc_cms/supabase/api/public_pages_handlers'
-import { handleColorsApi } from '../../../nuc_colors/supabase/api/handle'
-import { handleLanguagesApi } from '../../../nuc_languages/supabase/api/handle'
+import type { ApiContext, ApiHandlerResult, Json } from '../../types/context'
 
 export const supabaseApiGatewayHandlers = [
   handlePublicCmsApi,

@@ -10,7 +10,8 @@ import { useRoute } from 'nuxt/app'
 import { computed } from 'vue'
 
 import FrameSections from '@shared_modules/nuc_cms/components/FrameSections'
-import { useFramePage, usePublicFramePage } from '@shared_modules'
+import { useFramePage } from '@shared_modules/nuc_cms/composables/use_frame_page'
+import { usePublicFramePage } from '@shared_modules/nuc_cms/composables/use_public_frame_page'
 
 const route = useRoute()
 const slug = computed(() => String(route.params.slug || ''))

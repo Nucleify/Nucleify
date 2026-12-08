@@ -8,9 +8,8 @@
     />
 
     <p v-if="error" class="admin-form__error">{{ error }}</p>
-    <AdminSkeleton v-if="!hydrated" height="12rem" />
     <CollectionList
-      v-else
+      :loading="!hydrated"
       :columns="columns"
       :rows="rows"
       :link-for-row="linkForRow"
@@ -123,6 +122,7 @@ async function load() {
     }
   } catch (e) {
     error.value = e instanceof Error ? e.message : 'Failed to load posts'
+    toast.error(e, "Couldn't load posts. Try refreshing.")
   } finally {
     hydrated.value = true
   }
@@ -151,13 +151,21 @@ const bulkActions = computed((): AdminAction[] => [
 
 async function bulk(action: 'publish' | 'trash') {
   if (!selected.value.length) return
-  await adminApiSend('/api/admin/collections/posts/bulk', 'POST', {
-    ids: selected.value,
-    action,
-  })
-  selected.value = []
-  toast.success(`Bulk ${action} done.`)
-  await load()
+  try {
+    await adminApiSend('/api/admin/collections/posts/bulk', 'POST', {
+      ids: selected.value,
+      action,
+    })
+    selected.value = []
+    toast.success(
+      action === 'publish'
+        ? 'Published selected posts.'
+        : 'Moved selected posts to trash.'
+    )
+    await load()
+  } catch (e) {
+    toast.error(e, "Couldn't update selected posts. Try again.")
+  }
 }
 
 function rowActionsFor(row: Record<string, unknown>): AdminAction[] {

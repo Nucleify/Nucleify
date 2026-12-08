@@ -216,6 +216,7 @@ export function useDocumentForm(collectionSlug: string) {
       applyDoc(doc)
     } catch (e) {
       error.value = e instanceof Error ? e.message : 'Failed to load document'
+      toast.error(e, "Couldn't load this document. Try refreshing.")
     } finally {
       loading.value = false
     }
@@ -334,9 +335,11 @@ export function useDocumentForm(collectionSlug: string) {
         colUrl(`${encodeURIComponent(documentId.value)}${qs}`),
         'DELETE'
       )
+      toast.success(hard ? 'Deleted permanently.' : 'Moved to trash.')
       return true
     } catch (e) {
       error.value = e instanceof Error ? e.message : 'Delete failed'
+      toast.error(e, "Couldn't delete. Try again.")
       return false
     } finally {
       saving.value = false

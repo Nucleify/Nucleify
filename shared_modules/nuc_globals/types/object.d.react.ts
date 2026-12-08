@@ -1,18 +1,7 @@
-import type {
-  NucActivityObjectInterface,
-  NucEntityRecordInterface,
-  NucUserObjectInterface,
-} from 'nucleify'
-
 export {}
 
 declare global {
-  type ObjectType =
-    | NucActivityObjectInterface
-    | NucEntityRecordInterface
-    | NucUserObjectInterface
-    | Record<string, unknown>
-    | undefined
+  type ObjectType = Record<string, unknown> | undefined
 
   type ObjectNameType = string
 

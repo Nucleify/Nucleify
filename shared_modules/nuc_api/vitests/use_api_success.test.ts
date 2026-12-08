@@ -1,15 +1,14 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import * as nucleify from 'nucleify'
-
 import { useApiSuccess } from '../utils/use_api_success'
+import * as nucleifyMod0 from '../utils/use_toast'
 
 describe('useApiSuccess', () => {
   let apiSuccess: ReturnType<typeof useApiSuccess>['apiSuccess']
   let flashToast: ReturnType<typeof vi.spyOn>
 
   beforeEach(() => {
-    flashToast = vi.spyOn(nucleify, 'flashToast').mockImplementation(() => {
+    flashToast = vi.spyOn(nucleifyMod0, 'flashToast').mockImplementation(() => {
       //
     })
     apiSuccess = useApiSuccess().apiSuccess

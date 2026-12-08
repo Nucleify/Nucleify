@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 
-import * as nucleify from 'nucleify'
+import * as nucleifyMod0 from './index'
 
 describe('sessionStorageSetItem', (): void => {
   beforeEach((): void => {
@@ -10,7 +10,7 @@ describe('sessionStorageSetItem', (): void => {
   })
 
   it('sets the item', (): void => {
-    nucleify.sessionStorageSetItem('key', 'value')
+    nucleifyMod0.sessionStorageSetItem('key', 'value')
 
     const storedValue = sessionStorage.getItem('key')
 

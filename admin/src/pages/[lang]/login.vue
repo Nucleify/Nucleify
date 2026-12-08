@@ -3,11 +3,10 @@
     <div class="admin-login__card">
       <h1 class="admin-login__brand">Nucleify</h1>
       <p class="admin-login__sub">Sign in to the admin panel</p>
-      <form class="admin-form" @submit.prevent="onSubmit">
+      <form class="admin-form" novalidate @submit.prevent="onSubmit">
         <FieldText
           :model-value="email"
           label="Email"
-          type="email"
           autocomplete="username"
           placeholder="you@example.com"
           @update:model-value="email = $event"
@@ -27,12 +26,12 @@
         />
         <p v-if="error" class="admin-form__error">{{ error }}</p>
         <nui-button
-          type="submit"
+          type="button"
           variant="filled"
           fluid
           :label="loading ? 'Signing in…' : 'Sign in'"
           :disabled.prop="loading"
-          @click.prevent="onSubmit"
+          @click="onSubmit"
         />
       </form>
     </div>
@@ -40,6 +39,7 @@
 </template>
 
 <script setup lang="ts">
+import { useAdminToast } from '@admin'
 
 definePageMeta({ layout: 'blank' })
 
@@ -49,6 +49,7 @@ const REMEMBER_EMAIL_KEY = 'nucleify-admin-remember-email'
 
 const route = useRoute()
 const auth = useAdminAuth()
+const toast = useAdminToast()
 
 const email = ref('')
 const password = ref('')
@@ -72,12 +73,23 @@ onMounted(() => {
 async function onSubmit() {
   if (loading.value) return
   error.value = ''
+  const nextEmail = email.value.trim()
+  if (!nextEmail) {
+    error.value = 'Enter your email.'
+    toast.error(error.value)
+    return
+  }
+  if (!password.value) {
+    error.value = 'Enter your password.'
+    toast.error(error.value)
+    return
+  }
   loading.value = true
   try {
-    await auth.signIn(email.value, password.value)
+    await auth.signIn(nextEmail, password.value)
     if (typeof localStorage !== 'undefined') {
       if (remember.value) {
-        localStorage.setItem(REMEMBER_EMAIL_KEY, email.value.trim())
+        localStorage.setItem(REMEMBER_EMAIL_KEY, nextEmail)
       } else {
         localStorage.removeItem(REMEMBER_EMAIL_KEY)
       }
@@ -85,6 +97,7 @@ async function onSubmit() {
     await navigateTo(auth.homePath(lang.value))
   } catch (e) {
     error.value = e instanceof Error ? e.message : 'Sign-in failed'
+    toast.error(e, "Couldn't sign in. Check your email and password.")
   } finally {
     loading.value = false
   }

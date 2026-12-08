@@ -1,4 +1,4 @@
-import { humanizeSupabaseError } from 'nucleify'
+import { humanizeSupabaseError } from './humanize_supabase_error'
 
 export function resolveErrorMessage(error: unknown): string {
   if (error && typeof error === 'object') {

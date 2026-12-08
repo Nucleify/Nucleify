@@ -85,7 +85,7 @@
                 fluid
                 :placeholder="copy.askTypePlaceholder"
                 :invalid.prop="Boolean(errors.website_type)"
-                @nui-select-open="selectOpen = true"
+                @nui-select-open="setSelectOpen(true)"
                 @nui-change="onTypeChange"
               />
               <span
@@ -141,17 +141,17 @@
 import { useRoute } from 'nuxt/app'
 import { computed, ref } from 'vue'
 
+import { askReveal } from './motion'
+import { coalesceArray } from '../../cms/merge_props'
+import { NUC_COMPANY_CONTACT_TYPES } from '../../cms/defaults/content/company'
+import { NUC_INVESTOR_CONTACT_TYPES } from '../../cms/defaults/content/investor'
 import {
-  askReveal,
-  coalesceArray,
-  NUC_COMPANY_CONTACT_TYPES,
-  NUC_INVESTOR_CONTACT_TYPES,
   useCmsAttrs,
-  useContactFormPanel,
-  useFrameSectionReveal,
   useInvestorCmsCopy,
   useSectionDomId,
-} from '@shared_modules'
+} from '../../cms/use_section_props'
+import { useContactFormPanel } from '../../composables/use_contact_form_panel'
+import { useFrameSectionReveal } from '../../composables/use_frame_section_reveal'
 
 defineOptions({ inheritAttrs: false })
 
@@ -178,10 +178,11 @@ const typeOptions = contactTypes.map((opt) => ({
 }))
 const defaultWebsiteType = contactTypes[0]?.value ?? contactFallback[0].value
 
-const {
+let {
   formOpen,
   formKey,
   selectOpen,
+  setSelectOpen,
   loading,
   websiteType,
   emailInput,

@@ -33,6 +33,10 @@ const webProject = await defineVitestProject({
         monorepo,
         'shared_modules/nuc_api/supabase/api/server.ts',
       ),
+      nuc_admin: path.join(monorepo, 'shared_modules/nuc_admin'),
+      nuc_cms: path.join(monorepo, 'shared_modules/nuc_cms'),
+      nuc_colors: path.join(monorepo, 'shared_modules/nuc_colors'),
+      nuc_languages: path.join(monorepo, 'shared_modules/nuc_languages'),
       nuc_client: path.join(
         monorepo,
         'shared_modules/nuc_api/supabase/client.ts',
@@ -77,11 +81,15 @@ export default defineConfig({
         root: sharedPkg,
         resolve: {
           alias: {
-            nucleify: path.join(sharedPkg, 'nucleify.ts'),
+            nucleify: path.join(sharedPkg, 'index.ts'),
             nuc_api: path.join(
               sharedPkg,
               'nuc_api/supabase/api/server.ts',
             ),
+            nuc_admin: path.join(sharedPkg, 'nuc_admin'),
+            nuc_cms: path.join(sharedPkg, 'nuc_cms'),
+            nuc_colors: path.join(sharedPkg, 'nuc_colors'),
+            nuc_languages: path.join(sharedPkg, 'nuc_languages'),
             nuc_server: path.join(webPkg, 'src/server/nuc_server.ts'),
           },
         },

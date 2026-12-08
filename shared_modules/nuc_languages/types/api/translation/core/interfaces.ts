@@ -1,4 +1,4 @@
-import type { NucTranslationObjectInterface } from 'nucleify'
+import type { NucTranslationObjectInterface } from '../../../object/translation/interfaces'
 
 export interface CategoryItem {
   name: string

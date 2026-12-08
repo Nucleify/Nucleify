@@ -1,13 +1,13 @@
+import { applyColorsWithSystemAndUser } from './apply_colors_with_system_and_user'
+import { colorStorageGet, colorStorageSet } from './color_storage'
 import {
-  applyColorsWithSystemAndUser,
   clearUserColorsCache,
-  colorKeys,
-  colorShades,
-  colorStorageGet,
-  colorStorageSet,
-  defaultColors,
   updateAllUserColorsInDatabase,
-} from 'nucleify'
+} from './update_user_colors_in_database'
+
+import { defaultColors } from '../constants/default'
+import { colorKeys } from '../constants/keys'
+import { colorShades } from '../constants/shades'
 
 export async function resetColorsToDefault(): Promise<void> {
   if (typeof window === 'undefined') return

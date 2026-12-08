@@ -8,7 +8,7 @@
     />
 
     <p v-if="error" class="admin-form__error">{{ error }}</p>
-    <AdminSkeleton v-if="loading" height="16rem" />
+    <AdminRolesSkeleton v-if="loading" />
 
     <div v-else-if="roles.length" class="roles-layout">
       <aside class="admin-panel admin-panel--flush roles-nav" aria-label="Roles">
@@ -479,6 +479,7 @@ async function load(opts?: { quiet?: boolean }) {
     }
   } catch (e) {
     error.value = e instanceof Error ? e.message : 'Failed to load roles'
+    toast.error(e, "Couldn't load roles. Try refreshing.")
   } finally {
     loading.value = false
   }
@@ -497,7 +498,7 @@ async function saveSelected() {
     await load({ quiet: true })
   } catch (e) {
     error.value = e instanceof Error ? e.message : 'Save failed'
-    toast.error(error.value)
+    toast.error(e, "Couldn't save role. Try again.")
   } finally {
     saving.value = false
   }

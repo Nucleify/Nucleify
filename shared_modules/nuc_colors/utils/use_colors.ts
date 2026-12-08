@@ -1,5 +1,10 @@
-import type { ColorItemInterface, UseColorsInterface } from 'nucleify'
-import { colorKeys, getColorValue } from 'nucleify'
+import { getColorValue } from './get_color_value'
+
+import { colorKeys } from '../constants/keys'
+import type {
+  ColorItemInterface,
+  UseColorsInterface,
+} from '../types/interfaces'
 
 export function useColors(): UseColorsInterface {
   const getItemColors = (key: string): ColorItemInterface => {

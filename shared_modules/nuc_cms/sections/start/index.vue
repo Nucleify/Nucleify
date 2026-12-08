@@ -30,11 +30,11 @@ import { computed } from 'vue'
 
 import {
   cmsHomeModules,
-  scrollFrameTo,
   useCmsAttrs,
   useHomeCmsCopy,
   useSectionDomId,
-} from '@shared_modules'
+} from '../../cms/use_section_props'
+import { scrollFrameTo } from '../../utils/frame_scroll'
 import NucModuleBoard from '@shared_modules/nuc_cms/parts/module_board/index.vue'
 
 defineOptions({ inheritAttrs: false })

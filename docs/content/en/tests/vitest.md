@@ -36,7 +36,7 @@ Root `vitest.config.ts` defines workspace projects:
 - **Environment:** `happy-dom`
 - **Include:** `**/vitests/**/*.{test,spec}.{js,ts}`
 - **Timeout:** 15s
-- **Alias:** `nucleify` → `shared_modules/nucleify.ts`
+- **Alias:** `nucleify` → `shared_modules/index.ts`
 - **Define:** `import.meta.client` / `import.meta.server` shims
 
 Both projects share setup from `.config/vitest_setup.ts` and use threaded pools.

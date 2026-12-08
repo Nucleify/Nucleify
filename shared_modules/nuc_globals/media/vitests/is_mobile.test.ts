@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, expect, it } from 'vitest'
 
-import { isMobile } from 'nucleify'
+import { isMobile } from '../utils/is_mobile'
 
 beforeEach((): void => {
   Object.defineProperty(window.screen, 'width', {

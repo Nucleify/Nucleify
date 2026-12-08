@@ -1,6 +1,5 @@
 import { readBody } from 'h3'
 
-import type { ApiContext, ApiHandlerResult, Json } from 'nuc_server'
 import {
   type GatewayListScope,
   gatewayUserFromJwt,
@@ -17,7 +16,9 @@ import {
   fromSupabaseError,
 } from './response'
 
-export type { ApiContext, Json } from 'nuc_server'
+import type { ApiContext, ApiHandlerResult, Json } from '../../types/context'
+
+export type { ApiContext, Json } from '../../types/context'
 
 export async function requireGatewayScope(
   ctx: ApiContext

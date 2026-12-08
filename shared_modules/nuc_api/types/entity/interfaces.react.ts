@@ -1,8 +1,6 @@
-import type {
-  AuthFormSetFields,
-  EntityCountResultsType,
-  EntityResultsType,
-} from 'nucleify'
+import type { EntityCountResultsType, EntityResultsType } from './variables'
+
+import type { AuthFormSetFields } from '../auth/variables'
 
 export type EntityRequestState<T> = {
   results: EntityResultsType<T>

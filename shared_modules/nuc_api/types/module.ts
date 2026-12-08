@@ -1,6 +1,6 @@
 import type { App } from 'vue'
 
-import type { ApiContext, ApiHandlerResult } from 'nuc_server'
+import type { ApiContext, ApiHandlerResult } from './context'
 
 /** Canonical module metadata - mirrors modules */
 export interface NucModuleConfig {

@@ -1,7 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import * as nucleify from 'nucleify'
-import { createColorShades } from 'nucleify'
+import { createColorShades } from '../../utils/create_color_shades'
+import * as nucleifyMod0 from '../../utils/darken_color'
+import * as nucleifyMod1 from '../../utils/set_color_opacity'
 
 describe('createColorShades', (): void => {
   beforeEach((): void => {
@@ -9,10 +10,10 @@ describe('createColorShades', (): void => {
   })
 
   it('should return an object with all expected keys', (): void => {
-    vi.spyOn(nucleify, 'darkenColor').mockImplementation(
+    vi.spyOn(nucleifyMod0, 'darkenColor').mockImplementation(
       (color, percent) => `darkened(${color},${percent})`
     )
-    vi.spyOn(nucleify, 'setColorOpacity').mockImplementation(
+    vi.spyOn(nucleifyMod1, 'setColorOpacity').mockImplementation(
       (color, opacity) => `opacity(${color},${opacity})`
     )
 
@@ -31,10 +32,10 @@ describe('createColorShades', (): void => {
 
   it('should call darkenColor and setColorOpacity with correct arguments', (): void => {
     const darkenSpy = vi
-      .spyOn(nucleify, 'darkenColor')
+      .spyOn(nucleifyMod0, 'darkenColor')
       .mockReturnValue('darkened')
     const opacitySpy = vi
-      .spyOn(nucleify, 'setColorOpacity')
+      .spyOn(nucleifyMod1, 'setColorOpacity')
       .mockReturnValue('opacity')
 
     createColorShades('#00ff00')

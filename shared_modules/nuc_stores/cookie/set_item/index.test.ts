@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 
-import * as nucleify from 'nucleify'
+import * as nucleifyMod0 from './index'
 
 describe('cookieSetItem', (): void => {
   beforeEach((): void => {
@@ -10,7 +10,7 @@ describe('cookieSetItem', (): void => {
   })
 
   it('sets the item', (): void => {
-    nucleify.cookieSetItem('key', 'value')
+    nucleifyMod0.cookieSetItem('key', 'value')
 
     const storedValue = document.cookie
 

@@ -16,10 +16,14 @@
     />
 
     <p v-if="error" class="admin-form__error">{{ error }}</p>
-    <p v-if="loading" class="admin-muted">Loading…</p>
-    <p v-else-if="!config" class="admin-form__error">Unknown global.</p>
 
-    <div v-else-if="fields.length || isFooter" class="admin-document-grid">
+    <!-- Known globals: real form at default sizes while loading (no skeleton jump). -->
+    <div
+      v-if="showEditor"
+      class="admin-document-grid"
+      :class="{ 'admin-global-loading': loading }"
+      :aria-busy="loading ? 'true' : undefined"
+    >
       <div class="admin-document-main">
         <FooterGlobalEditor
           v-if="isFooter"
@@ -56,6 +60,10 @@
         />
       </DocumentMetaSidebar>
     </div>
+
+    <p v-else-if="!loading && !config" class="admin-form__error">
+      Unknown global.
+    </p>
   </div>
 </template>
 
@@ -63,10 +71,7 @@
 import type { AdminAction } from '@admin'
 import { useGlobalForm } from '@admin'
 import { useAdminToast } from '@admin'
-import {
-  defaultFooterGlobalData,
-  normalizeFooterGlobalData,
-} from '@shared_modules'
+import { defaultFooterGlobalData } from '@shared_modules'
 
 const route = useRoute()
 const toast = useAdminToast()
@@ -93,6 +98,9 @@ const {
 const fields = computed(() => config.value?.fields ?? [])
 const title = computed(() => config.value?.label || slug.value)
 const publishedSnapshot = ref<Record<string, unknown> | null>(null)
+const showEditor = computed(
+  () => Boolean(config.value) && (isFooter.value || fields.value.length > 0)
+)
 
 const crumbs = computed(() => [
   { label: 'Globals' },
@@ -172,9 +180,6 @@ async function onSave(next: string) {
   const doc = await save(next)
   if (doc && next === 'published') {
     publishedSnapshot.value = structuredClone(model.value)
-    toast.success('Published.')
-  } else if (doc) {
-    toast.success('Draft saved.')
   }
 }
 
@@ -184,11 +189,18 @@ function onPreviewImpact() {
 
 useHead({ title: () => title.value })
 
-onMounted(async () => {
-  if (slug.value === 'settings') return
-  await load('en')
+watch(loading, (busy, wasBusy) => {
+  if (busy || !wasBusy) return
   if (status.value === 'published') {
     publishedSnapshot.value = structuredClone(model.value)
   }
 })
 </script>
+
+<style lang="scss">
+.admin-global-loading {
+  pointer-events: none;
+  user-select: none;
+  opacity: 0.72;
+}
+</style>

@@ -49,7 +49,7 @@ export const nitroConfig = {
 		alias: {
 			"@web": resolve(root, "src/index.server.ts"),
 			"@admin": resolve(root, "../admin/src/index.server.ts"),
-			"@shared_modules": resolve(root, "../shared_modules/index.server.ts"),
+			"@shared_modules": resolve(root, "../shared_modules/index.ts"),
 			"@portable": resolve(root, "../portable"),
 			nucleify: resolve(root, "../shared_modules/index.ts"),
 			modules: resolve(root, "../shared_modules"),
@@ -57,6 +57,10 @@ export const nitroConfig = {
 				root,
 				"../shared_modules/nuc_api/supabase/api/server.ts",
 			),
+			nuc_admin: resolve(root, "../shared_modules/nuc_admin"),
+			nuc_cms: resolve(root, "../shared_modules/nuc_cms"),
+			nuc_colors: resolve(root, "../shared_modules/nuc_colors"),
+			nuc_languages: resolve(root, "../shared_modules/nuc_languages"),
 			nuc_client: resolve(
 				root,
 				"../shared_modules/nuc_api/supabase/client.ts",

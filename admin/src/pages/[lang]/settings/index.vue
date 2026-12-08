@@ -8,11 +8,16 @@
     />
 
     <p v-if="error" class="admin-form__error">{{ error }}</p>
-    <AdminSkeleton v-if="loading" height="12rem" />
 
-    <div v-else class="admin-settings-grid">
+    <div class="admin-settings-grid" :aria-busy="loading ? 'true' : undefined">
       <AdminPanel title="Profile">
-        <form class="admin-form" @submit.prevent="onSaveProfile">
+        <AdminFormSkeleton
+          v-if="loading"
+          :field-count="3"
+          max-width="none"
+          :submit="false"
+        />
+        <form v-else class="admin-form" @submit.prevent="onSaveProfile">
           <FieldShell label="Email">
             <p style="margin: 0">{{ me?.email || '—' }}</p>
           </FieldShell>
@@ -31,7 +36,13 @@
       </AdminPanel>
 
       <AdminPanel title="Security">
-        <form class="admin-form" @submit.prevent="onChangePassword">
+        <AdminFormSkeleton
+          v-if="loading"
+          :field-count="1"
+          max-width="none"
+          submit-width="8.5rem"
+        />
+        <form v-else class="admin-form" @submit.prevent="onChangePassword">
           <FieldText
             label="New password"
             type="password"
@@ -40,26 +51,36 @@
             @update:model-value="newPassword = $event"
           />
           <nui-button
-            type="submit"
+            type="button"
             variant="outlined"
             :label="changingPw ? 'Updating…' : 'Update password'"
+            :disabled.prop="changingPw"
+            @click="onChangePassword"
           />
         </form>
       </AdminPanel>
 
       <AdminPanel title="Preferences">
-        <FieldSelect
-          :model-value="theme"
-          label="Theme"
-          :options="themeOptions"
-          @update:model-value="applyTheme"
+        <AdminFormSkeleton
+          v-if="loading"
+          :field-count="2"
+          max-width="none"
+          :submit="false"
         />
-        <FieldSelect
-          :model-value="density"
-          label="Density"
-          :options="densityOptions"
-          @update:model-value="applyDensity"
-        />
+        <template v-else>
+          <FieldSelect
+            :model-value="theme"
+            label="Theme"
+            :options="themeOptions"
+            @update:model-value="applyTheme"
+          />
+          <FieldSelect
+            :model-value="density"
+            label="Density"
+            :options="densityOptions"
+            @update:model-value="applyDensity"
+          />
+        </template>
       </AdminPanel>
     </div>
   </div>
@@ -151,6 +172,7 @@ async function load() {
       : 'light'
   } catch (e) {
     error.value = e instanceof Error ? e.message : 'Failed to load settings'
+    toast.error(e, "Couldn't load settings. Try refreshing.")
   } finally {
     loading.value = false
   }
@@ -167,7 +189,7 @@ async function onSaveProfile() {
     toast.success('Profile saved.')
   } catch (e) {
     error.value = e instanceof Error ? e.message : 'Save failed'
-    toast.error(error.value)
+    toast.error(e, "Couldn't save profile. Try again.")
   } finally {
     saving.value = false
   }
@@ -178,7 +200,8 @@ async function onChangePassword() {
   error.value = ''
   const password = newPassword.value
   if (password.length < 8) {
-    error.value = 'Password must be at least 8 characters'
+    error.value = 'Password must be at least 8 characters.'
+    toast.error(error.value)
     changingPw.value = false
     return
   }
@@ -191,7 +214,7 @@ async function onChangePassword() {
     newPassword.value = ''
   } catch (e) {
     error.value = e instanceof Error ? e.message : 'Password update failed'
-    toast.error(error.value)
+    toast.error(e, "Couldn't update password. Try again.")
   } finally {
     changingPw.value = false
   }

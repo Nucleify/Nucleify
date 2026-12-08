@@ -1,4 +1,4 @@
-import type { NucLocaleInterface } from 'nucleify'
+import type { NucLocaleInterface } from '../types/locale/interfaces'
 
 export const NUC_LOCALES: NucLocaleInterface[] = [
   { code: 'en', language: 'en-US', name: 'English' },

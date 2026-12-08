@@ -6,6 +6,15 @@
     "strict": true,
     "paths": {
       "nucleify": ["."],
+      "nuc_api": ["./nuc_api/supabase/api/server.ts"],
+      "nuc_admin": ["./nuc_admin/index.ts"],
+      "nuc_admin/*": ["./nuc_admin/*"],
+      "nuc_cms": ["./nuc_cms/index.ts"],
+      "nuc_cms/*": ["./nuc_cms/*"],
+      "nuc_colors": ["./nuc_colors/index.ts"],
+      "nuc_colors/*": ["./nuc_colors/*"],
+      "nuc_languages": ["./nuc_languages/index.ts"],
+      "nuc_languages/*": ["./nuc_languages/*"],
       "#nuc-compiler/runtime": ["../compiler/runtime/index.ts"]
     }
   },

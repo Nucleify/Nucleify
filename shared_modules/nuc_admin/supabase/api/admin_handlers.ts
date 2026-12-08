@@ -1,22 +1,20 @@
 import {
-  apiBody,
-  apiError,
-  fromSupabaseError,
-  readJsonBody,
-} from 'nuc_api'
-import type { ApiContext, ApiHandlerResult } from 'nuc_server'
-
-import {
   clearUserPermissionsCache,
   requirePermission,
   resolveUserPermissions,
-} from '../../utils/permissions'
+} from 'nuc_admin'
+import type { ApiContext, ApiHandlerResult } from 'nuc_api'
+import { apiBody, apiError, fromSupabaseError, readJsonBody } from 'nuc_api'
 
 export async function handleAdminMe(
   ctx: ApiContext,
   userId: string
 ): Promise<ApiHandlerResult | null> {
-  if (ctx.method !== 'GET' || ctx.segments.length !== 2 || ctx.segments[1] !== 'me') {
+  if (
+    ctx.method !== 'GET' ||
+    ctx.segments.length !== 2 ||
+    ctx.segments[1] !== 'me'
+  ) {
     return null
   }
 
@@ -25,7 +23,7 @@ export async function handleAdminMe(
     const { data: userData } = await ctx.supabase.auth.admin.getUserById(userId)
     const { data: profile } = await ctx.supabase
       .from('user_profiles')
-      .select('id, email, display_name, locale, status')
+      .select('id, email, display_name, locale, status, preferences')
       .eq('id', userId)
       .maybeSingle()
     return apiBody({
@@ -35,6 +33,10 @@ export async function handleAdminMe(
         display_name: profile?.display_name ?? '',
         locale: profile?.locale ?? 'en',
         status: profile?.status ?? 'active',
+        preferences:
+          profile?.preferences && typeof profile.preferences === 'object'
+            ? profile.preferences
+            : {},
         permissions: resolved.permissions,
         roles: resolved.roles,
         bootstrap: resolved.bootstrap,
@@ -49,7 +51,11 @@ export async function handleAdminRolesList(
   ctx: ApiContext,
   userId: string
 ): Promise<ApiHandlerResult | null> {
-  if (ctx.method !== 'GET' || ctx.segments.length !== 2 || ctx.segments[1] !== 'roles') {
+  if (
+    ctx.method !== 'GET' ||
+    ctx.segments.length !== 2 ||
+    ctx.segments[1] !== 'roles'
+  ) {
     return null
   }
 
@@ -69,7 +75,10 @@ export async function handleAdminRolesList(
 
   const byRole = new Map<string, string[]>()
   for (const row of rp ?? []) {
-    const nested = row.permissions as { slug?: string } | { slug?: string }[] | null
+    const nested = row.permissions as
+      | { slug?: string }
+      | { slug?: string }[]
+      | null
     const slug = Array.isArray(nested) ? nested[0]?.slug : nested?.slug
     if (!slug) continue
     const list = byRole.get(String(row.role_id)) ?? []

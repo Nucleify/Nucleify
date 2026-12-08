@@ -15,7 +15,10 @@ defineProps<{
 
 <style lang="scss">
 .admin-field-group {
-  margin: 0 0 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin: 0;
   padding: 1rem;
   border: 1px solid var(--admin-border);
   background: var(--admin-surface-2);

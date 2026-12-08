@@ -1,3 +1,6 @@
+import { getQuery, readBody } from 'h3'
+
+import type { ApiContext, ApiHandlerResult } from 'nuc_api'
 import {
   apiBody,
   apiError,
@@ -5,11 +8,8 @@ import {
   decodeSeg,
   fromSupabaseError,
 } from 'nuc_api'
-import type { ApiContext, ApiHandlerResult } from 'nuc_server'
-import { getQuery, readBody } from 'h3'
-
-import { footerTemplateForPageSlug } from '../../cms/defaults/footer'
-import { verifyPreviewToken } from '../../cms/preview_token'
+import { footerTemplateForPageSlug } from 'nuc_cms'
+import { verifyPreviewToken } from 'nuc_cms/cms/preview_token'
 
 function filterVisibleSections(rawSections: unknown[]): unknown[] {
   return rawSections.filter((item) => {
@@ -17,12 +17,7 @@ function filterVisibleSections(rawSections: unknown[]): unknown[] {
     const props = (item as { props?: unknown }).props
     if (!props || typeof props !== 'object' || Array.isArray(props)) return true
     const show = (props as { showSection?: unknown }).showSection
-    return !(
-      show === false ||
-      show === 0 ||
-      show === '0' ||
-      show === 'false'
-    )
+    return !(show === false || show === 0 || show === '0' || show === 'false')
   })
 }
 
@@ -105,7 +100,10 @@ export async function handlePublicCmsApi(
     if (error) return fromSupabaseError(error)
     if (!data) return apiError(404, 'Document not found')
     return apiBody({
-      data: { ...documentPayload(data as Record<string, unknown>), preview: true },
+      data: {
+        ...documentPayload(data as Record<string, unknown>),
+        preview: true,
+      },
     })
   }
 
@@ -254,9 +252,15 @@ export async function handlePublicCmsApi(
     if (ctx.method === 'POST' && ctx.segments.length === 2) {
       const body = (await readBody(ctx.event)) as Record<string, unknown>
       const documentId = String(body.documentId ?? '').trim()
-      const authorName = String(body.authorName ?? '').trim().slice(0, 120)
-      const authorEmail = String(body.authorEmail ?? '').trim().slice(0, 200)
-      const text = String(body.body ?? '').trim().slice(0, 4000)
+      const authorName = String(body.authorName ?? '')
+        .trim()
+        .slice(0, 120)
+      const authorEmail = String(body.authorEmail ?? '')
+        .trim()
+        .slice(0, 200)
+      const text = String(body.body ?? '')
+        .trim()
+        .slice(0, 4000)
       if (!documentId || !authorName || !text) {
         return apiError(400, 'documentId, authorName, and body required')
       }

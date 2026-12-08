@@ -1,8 +1,8 @@
 import { readBody } from 'h3'
 
-import type { ApiContext, Json } from 'nuc_server'
-
 import { type ApiHandlerResult, apiBody } from './response'
+
+import type { ApiContext, Json } from '../../types/context'
 
 export type ApiRoute = (ctx: ApiContext) => Promise<ApiHandlerResult | null>
 

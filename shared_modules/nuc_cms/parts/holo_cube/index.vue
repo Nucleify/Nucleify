@@ -229,7 +229,7 @@
 <script setup lang="ts">
 import { useId } from 'vue'
 
-import type { NucHomeModuleLaneId } from '@shared_modules'
+import type { NucHomeModuleLaneId } from '../../cms/defaults/content/home'
 
 defineProps<{
   focus: NucHomeModuleLaneId

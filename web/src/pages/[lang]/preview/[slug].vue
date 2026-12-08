@@ -18,7 +18,7 @@ import { computed } from 'vue'
 import { useRoute } from 'nuxt/app'
 
 import FrameSections from '@shared_modules/nuc_cms/components/FrameSections'
-import { usePreviewFramePage } from '@shared_modules'
+import { usePreviewFramePage } from '@shared_modules/nuc_cms/composables/use_preview_frame_page'
 
 const route = useRoute()
 const { pending, error, frame } = usePreviewFramePage()

@@ -1,4 +1,4 @@
-import type { TranslationPageQuery } from 'nucleify'
+import type { TranslationPageQuery } from '../types/api/translation/core/interfaces'
 
 export function unwrapApiBody<T>(raw: unknown): T | undefined {
   if (raw && typeof raw === 'object' && 'data' in raw) {

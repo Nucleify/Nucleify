@@ -1,7 +1,7 @@
 import type { Ref } from 'vue'
 import { ref } from 'vue'
 
-import type { UseThrottleInterface } from 'nucleify'
+import type { UseThrottleInterface } from '../types/throttle/interfaces'
 
 export function useThrottle(): UseThrottleInterface {
   const isThrottled: Ref<boolean> = ref(false)

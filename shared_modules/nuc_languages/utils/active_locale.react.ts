@@ -1,8 +1,9 @@
 import {
   isSupportedLocale,
-  NUC_DEFAULT_LOCALE,
   type SupportedLocale,
-} from 'nucleify'
+} from './fetch_locale_messages'
+
+import { NUC_DEFAULT_LOCALE } from '../constants/languages'
 
 export type LocaleCode = SupportedLocale
 

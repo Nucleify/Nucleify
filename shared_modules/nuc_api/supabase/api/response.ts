@@ -1,5 +1,4 @@
-import type { SupabaseErrorLike } from 'nucleify'
-
+import type { SupabaseErrorLike } from '../../utils/humanize_supabase_error'
 import { humanizeSupabaseError } from '../../utils/humanize_supabase_error'
 
 export type ApiHandlerResult =

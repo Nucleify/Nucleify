@@ -1,8 +1,8 @@
 import type {
-  NucTranslationObjectInterface,
   PaginatedResponse,
   TranslationBatchItem,
-} from 'nucleify'
+} from '../types/api/translation/core/interfaces'
+import type { NucTranslationObjectInterface } from '../types/object/translation/interfaces'
 
 export function countChangedTranslations(
   editValues: Record<number, string>,

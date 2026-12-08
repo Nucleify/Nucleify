@@ -1,3 +1,6 @@
+import { getQuery } from 'h3'
+
+import type { ApiContext, ApiHandlerResult } from 'nuc_api'
 import {
   apiBody,
   apiError,
@@ -5,11 +8,7 @@ import {
   decodeSeg,
   fromSupabaseError,
 } from 'nuc_api'
-import type { ApiContext, ApiHandlerResult } from 'nuc_server'
-import { getQuery } from 'h3'
-
-import { getCollectionConfig } from '../../cms/admin_config'
-import { footerTemplateForPageSlug } from '../../cms/defaults/footer'
+import { footerTemplateForPageSlug, getCollectionConfig } from 'nuc_cms'
 
 const MEDIA_UUID_RE =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
@@ -72,9 +71,7 @@ export async function handlePublicPagesApi(
     if (error) return fromSupabaseError(error)
     const slugs = [
       ...new Set(
-        (data ?? [])
-          .map((row) => String(row.slug || '').trim())
-          .filter(Boolean)
+        (data ?? []).map((row) => String(row.slug || '').trim()).filter(Boolean)
       ),
     ]
     return apiBody({ data: { locale, slugs } })
@@ -111,12 +108,7 @@ export async function handlePublicPagesApi(
     const props = (item as { props?: unknown }).props
     if (!props || typeof props !== 'object' || Array.isArray(props)) return true
     const show = (props as { showSection?: unknown }).showSection
-    return !(
-      show === false ||
-      show === 0 ||
-      show === '0' ||
-      show === 'false'
-    )
+    return !(show === false || show === 0 || show === '0' || show === 'false')
   })
 
   const seo = await resolveSeoOgImage(ctx, payload.seo ?? null)

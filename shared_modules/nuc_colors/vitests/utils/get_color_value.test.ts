@@ -1,7 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import * as nucleify from 'nucleify'
-import { getColorValue } from 'nucleify'
+import * as nucleifyMod0 from '../../../nuc_stores/cookie/get_item'
+import * as nucleifyMod1 from '../../../nuc_stores/localStorage/get_item'
+import * as nucleifyMod2 from '../../constants/default'
+import { getColorValue } from '../../utils/get_color_value'
 
 describe('getColorValue', () => {
   beforeEach(() => {
@@ -9,9 +11,9 @@ describe('getColorValue', () => {
   })
 
   it('should return value from cookie if available', () => {
-    vi.spyOn(nucleify, 'cookieGetItem').mockReturnValue('#ff0000')
-    vi.spyOn(nucleify, 'localStorageGetItem').mockReturnValue(null)
-    vi.spyOn(nucleify, 'defaultColors', 'get').mockReturnValue({
+    vi.spyOn(nucleifyMod0, 'cookieGetItem').mockReturnValue('#ff0000')
+    vi.spyOn(nucleifyMod1, 'localStorageGetItem').mockReturnValue(null)
+    vi.spyOn(nucleifyMod2, 'defaultColors', 'get').mockReturnValue({
       test: '#000000',
     })
 
@@ -20,9 +22,9 @@ describe('getColorValue', () => {
   })
 
   it('should return value from localStorage if cookie is empty', () => {
-    vi.spyOn(nucleify, 'cookieGetItem').mockReturnValue('')
-    vi.spyOn(nucleify, 'localStorageGetItem').mockReturnValue('#00ff00')
-    vi.spyOn(nucleify, 'defaultColors', 'get').mockReturnValue({
+    vi.spyOn(nucleifyMod0, 'cookieGetItem').mockReturnValue('')
+    vi.spyOn(nucleifyMod1, 'localStorageGetItem').mockReturnValue('#00ff00')
+    vi.spyOn(nucleifyMod2, 'defaultColors', 'get').mockReturnValue({
       test: '#000000',
     })
 
@@ -31,9 +33,9 @@ describe('getColorValue', () => {
   })
 
   it('should return value from defaultColors if both cookie and localStorage are empty', () => {
-    vi.spyOn(nucleify, 'cookieGetItem').mockReturnValue('')
-    vi.spyOn(nucleify, 'localStorageGetItem').mockReturnValue('')
-    vi.spyOn(nucleify, 'defaultColors', 'get').mockReturnValue({
+    vi.spyOn(nucleifyMod0, 'cookieGetItem').mockReturnValue('')
+    vi.spyOn(nucleifyMod1, 'localStorageGetItem').mockReturnValue('')
+    vi.spyOn(nucleifyMod2, 'defaultColors', 'get').mockReturnValue({
       test: '#0000ff',
     })
 
@@ -42,9 +44,9 @@ describe('getColorValue', () => {
   })
 
   it('should return empty string if no value is found', () => {
-    vi.spyOn(nucleify, 'cookieGetItem').mockReturnValue('')
-    vi.spyOn(nucleify, 'localStorageGetItem').mockReturnValue('')
-    vi.spyOn(nucleify, 'defaultColors', 'get').mockReturnValue({})
+    vi.spyOn(nucleifyMod0, 'cookieGetItem').mockReturnValue('')
+    vi.spyOn(nucleifyMod1, 'localStorageGetItem').mockReturnValue('')
+    vi.spyOn(nucleifyMod2, 'defaultColors', 'get').mockReturnValue({})
 
     const result = getColorValue('test')
     expect(result).toBe('')

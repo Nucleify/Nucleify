@@ -1,5 +1,6 @@
-import type { ActionType, CloseDialogType } from 'nucleify'
-import { flashToast } from 'nucleify'
+import { flashToast } from './use_toast'
+
+import type { ActionType, CloseDialogType } from '../types/request/variables'
 
 export function useApiSuccess() {
   async function apiSuccess(

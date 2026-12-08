@@ -69,18 +69,20 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 
+import { coalesceArray } from '../../cms/merge_props'
 import {
-  coalesceArray,
   NUC_INVESTOR_SHELLS,
   NUC_INVESTOR_THESIS,
   nucInvestorShellArcs,
-  scrollFrameTo,
-  thesisReveal,
+} from '../../cms/defaults/content/investor'
+import { scrollFrameTo } from '../../utils/frame_scroll'
+import { thesisReveal } from './motion'
+import {
   useCmsAttrs,
-  useFrameSectionReveal,
   useInvestorCmsCopy,
   useSectionDomId,
-} from '@shared_modules'
+} from '../../cms/use_section_props'
+import { useFrameSectionReveal } from '../../composables/use_frame_section_reveal'
 
 defineOptions({ inheritAttrs: false })
 

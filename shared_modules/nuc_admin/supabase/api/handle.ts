@@ -1,11 +1,10 @@
+import type { ApiAuthRoute, ApiContext, ApiHandlerResult } from 'nuc_api'
 import {
   apiMethodNotAllowed,
   apiNotHandled,
   dispatchAuthRoutes,
   withGatewayUser,
 } from 'nuc_api'
-import type { ApiAuthRoute } from 'nuc_api'
-import type { ApiContext, ApiHandlerResult } from 'nuc_server'
 
 import {
   handleAdminMe,

@@ -1,0 +1,71 @@
+name: 📚 Docs Deploy
+
+# Builds @nucleify/docs in CI and uploads dist to Vercel.
+# Vercel Git builds for this project are ignored (empty monorepo root deploy → 404).
+
+on:
+  push:
+    branches: [prod]
+    paths:
+      - 'docs/**'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - '.github/workflows/docs-deploy.yml'
+  pull_request:
+    paths:
+      - 'docs/**'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - '.github/workflows/docs-deploy.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: docs-deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: build + vercel
+    runs-on: ubuntu-latest
+    env:
+      VERCEL_ORG_ID: team_9XI07RdjAJ3eCQpqxocAdNki
+      VERCEL_PROJECT_ID: prj_Q37BHM5lGPaS7Hn8nhkSkuIntUpi
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build docs
+        run: pnpm --filter @nucleify/docs build
+
+      - name: Require VERCEL_TOKEN
+        if: ${{ !env.VERCEL_TOKEN }}
+        run: |
+          echo "Missing repository secret VERCEL_TOKEN (Vercel → Account Settings → Tokens)."
+          exit 1
+
+      - name: Deploy preview
+        if: github.event_name == 'pull_request'
+        env:
+          VERCEL_ENV: preview
+        run: bash docs/scripts/deploy-vercel-static.sh
+
+      - name: Deploy production
+        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/prod')
+        env:
+          VERCEL_ENV: production
+        run: bash docs/scripts/deploy-vercel-static.sh

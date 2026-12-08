@@ -1,10 +1,8 @@
-import type { ColorFramework } from 'nucleify'
-import {
-  colorKeys,
-  colorShades,
-  getColorStorageCookiePatternForFramework,
-  getDefaultColors,
-} from 'nucleify'
+import { getDefaultColors } from '../constants/default'
+import { colorKeys } from '../constants/keys'
+import { colorShades } from '../constants/shades'
+import type { ColorFramework } from '../utils/color_storage'
+import { getColorStorageCookiePatternForFramework } from '../utils/color_storage'
 
 export function buildServerColorVariables(
   cookies: string,

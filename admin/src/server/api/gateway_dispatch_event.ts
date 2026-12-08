@@ -7,12 +7,8 @@ import {
 } from 'h3'
 import { useRuntimeConfig } from 'nitropack/runtime'
 
-import {
-  dispatchSupabaseApiGateway,
-  ensureServerEnv,
-  getServiceRoleSupabaseClient,
-  parseApiSlug,
-} from '../../../../shared_modules/index.server'
+import { dispatchSupabaseApiGateway, getServiceRoleSupabaseClient, parseApiSlug } from '../../../../shared_modules/nuc_api/supabase/api/gateway_dispatch'
+import { ensureServerEnv } from '../../../../shared_modules/nuc_api/supabase/api/server_env'
 import type { ApiContext, Json } from '../nuc_server'
 
 const GATEWAY_READY_RESPONSE = Object.freeze({

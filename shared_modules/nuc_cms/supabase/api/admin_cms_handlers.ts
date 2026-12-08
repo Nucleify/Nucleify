@@ -1,3 +1,7 @@
+import { getQuery } from 'h3'
+
+import { requirePermission } from 'nuc_admin'
+import type { ApiContext, ApiHandlerResult } from 'nuc_api'
 import {
   apiBody,
   apiDeleted,
@@ -6,16 +10,16 @@ import {
   fromSupabaseError,
   readJsonBody,
 } from 'nuc_api'
-import type { ApiContext, ApiHandlerResult } from 'nuc_server'
-import { getQuery } from 'h3'
-
-import { requirePermission } from '../../../nuc_admin/utils/permissions'
 
 export async function handleAdminCmsList(
   ctx: ApiContext,
   userId: string
 ): Promise<ApiHandlerResult | null> {
-  if (ctx.method !== 'GET' || ctx.segments.length !== 2 || ctx.segments[1] !== 'cms') {
+  if (
+    ctx.method !== 'GET' ||
+    ctx.segments.length !== 2 ||
+    ctx.segments[1] !== 'cms'
+  ) {
     return null
   }
 
@@ -42,7 +46,11 @@ export async function handleAdminCmsGet(
   ctx: ApiContext,
   userId: string
 ): Promise<ApiHandlerResult | null> {
-  if (ctx.method !== 'GET' || ctx.segments.length !== 3 || ctx.segments[1] !== 'cms') {
+  if (
+    ctx.method !== 'GET' ||
+    ctx.segments.length !== 3 ||
+    ctx.segments[1] !== 'cms'
+  ) {
     return null
   }
 
@@ -70,7 +78,11 @@ export async function handleAdminCmsCreate(
   ctx: ApiContext,
   userId: string
 ): Promise<ApiHandlerResult | null> {
-  if (ctx.method !== 'POST' || ctx.segments.length !== 2 || ctx.segments[1] !== 'cms') {
+  if (
+    ctx.method !== 'POST' ||
+    ctx.segments.length !== 2 ||
+    ctx.segments[1] !== 'cms'
+  ) {
     return null
   }
 

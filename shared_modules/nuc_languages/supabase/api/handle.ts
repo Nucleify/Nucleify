@@ -1,5 +1,5 @@
+import type { ApiContext, ApiHandlerResult } from 'nuc_api'
 import { apiMethodNotAllowed, apiNotHandled, dispatchRoutes } from 'nuc_api'
-import type { ApiContext, ApiHandlerResult } from 'nuc_server'
 
 import { translationRoutes } from './languages_routes'
 

@@ -1,6 +1,9 @@
-import type { EntityRequestsCore, EntityRequestsCoreOptions } from 'nucleify'
-
 import { apiHandle } from './api_handle'
+
+import type {
+  EntityRequestsCore,
+  EntityRequestsCoreOptions,
+} from '../types/entity/core/interfaces'
 
 export function createEntityRequestsCore<T extends { id?: number }>({
   baseUrl,

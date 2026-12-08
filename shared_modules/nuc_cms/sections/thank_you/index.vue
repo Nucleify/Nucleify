@@ -50,17 +50,16 @@
 import { useRoute } from 'nuxt/app'
 import { computed } from 'vue'
 
+import { homeHref, homeInvestorHref } from '../../cms/defaults/content/home'
+import { holoCubeFaces } from '../../utils/holo_cube_faces'
+import { THANK_YOU_SECTION_DEFAULTS } from '../../cms/defaults/marketing_props'
 import {
-  homeHref,
-  homeInvestorHref,
-  holoCubeFaces,
-  THANK_YOU_SECTION_DEFAULTS,
   useCmsAttrs,
-  useCubeVisibility,
-  useHoloCubeFocus,
   useHomeCmsCopy,
   useSectionDomId,
-} from '@shared_modules'
+} from '../../cms/use_section_props'
+import { useCubeVisibility } from '../../composables/use_breakpoint_panel'
+import { useHoloCubeFocus } from '../../composables/use_holo_cube_focus'
 import NucHoloCube from '@shared_modules/nuc_cms/parts/holo_cube/index.vue'
 
 defineOptions({ inheritAttrs: false })

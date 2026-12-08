@@ -20,8 +20,8 @@
 
     <div
       class="nuc-stack-stage"
-      @mouseenter="hovering = true"
-      @mouseleave="hovering = false"
+      @mouseenter="setHovering(true)"
+      @mouseleave="setHovering(false)"
     >
       <div class="nuc-stack-spotlight" aria-live="polite">
         <div class="nuc-stack-glow" aria-hidden="true" />
@@ -51,7 +51,7 @@
                     >
                   </code>
                   <nui-tooltip
-                    :ref="(el) => setCopyTip(row.id, el)"
+                    :data-copy-tip="row.id"
                     :value="
                       copiedId === row.id
                         ? copy.stackCopiedLabel || 'Copied!'
@@ -124,19 +124,20 @@ import { computed, nextTick, onBeforeUnmount, ref } from 'vue'
 
 import {
   cmsHomeStack,
-  hideCopiedTip,
-  highlightCommand,
-  type NuiTooltipEl,
-  scrollFrameTo,
-  showCopiedTip,
-  stackReveal,
-  unwrapEl,
-  useAutoRotateIndex,
   useCmsAttrs,
-  useFrameSectionReveal,
   useHomeCmsCopy,
   useSectionDomId,
-} from '@shared_modules'
+} from '../../cms/use_section_props'
+import {
+  hideCopiedTip,
+  type NuiTooltipEl,
+  showCopiedTip,
+} from '../../utils/nui_tooltip_copy'
+import { highlightCommand } from './highlight'
+import { scrollFrameTo } from '../../utils/frame_scroll'
+import { stackReveal } from './motion'
+import { useAutoRotateIndex } from '../../composables/use_auto_rotate_index'
+import { useFrameSectionReveal } from '../../composables/use_frame_section_reveal'
 
 defineOptions({ inheritAttrs: false })
 
@@ -150,13 +151,12 @@ const domId = useSectionDomId('stack')
 const copy = useHomeCmsCopy()
 const stack = computed(() => cmsHomeStack(cms))
 
-const { activeIndex, hovering, select } = useAutoRotateIndex({
+const { activeIndex, hovering, setHovering, select } = useAutoRotateIndex({
   length: () => stack.value.length,
   intervalMs: 2600,
 })
 
 const copiedId = ref<CopyId | null>(null)
-const copyTips = new Map<CopyId, NuiTooltipEl>()
 let copiedTimer: number | undefined
 
 const active = computed(() => stack.value[activeIndex.value] ?? stack.value[0]!)
@@ -179,10 +179,13 @@ const commandRows = computed(() => [
   },
 ])
 
-function setCopyTip(id: CopyId, el: unknown): void {
-  const host = unwrapEl(el)
-  if (host) copyTips.set(id, host as NuiTooltipEl)
-  else copyTips.delete(id)
+/** Copy tooltip for a row; looked up in the DOM so the template needs no per-row ref. */
+function copyTip(id: CopyId): NuiTooltipEl | null {
+  return (
+    rootEl.value?.querySelector<NuiTooltipEl>(
+      `nui-tooltip[data-copy-tip="${id}"]`
+    ) ?? null
+  )
 }
 
 function onCta(): void {
@@ -200,19 +203,19 @@ async function onCopy(id: CopyId, text: string): Promise<void> {
 
   const prev = copiedId.value
   if (prev && prev !== id) {
-    const prevTip = copyTips.get(prev)
+    const prevTip = copyTip(prev)
     if (prevTip) hideCopiedTip(prevTip)
   }
 
   copiedId.value = id
   await nextTick()
 
-  const tip = copyTips.get(id)
+  const tip = copyTip(id)
   const label = copy.value.stackCopiedLabel || 'Copied!'
   if (tip) showCopiedTip(tip, label)
 
   copiedTimer = window.setTimeout(() => {
-    const activeTip = copyTips.get(id)
+    const activeTip = copyTip(id)
     if (activeTip) hideCopiedTip(activeTip)
     if (copiedId.value === id) copiedId.value = null
     copiedTimer = undefined

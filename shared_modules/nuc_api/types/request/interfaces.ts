@@ -1,4 +1,4 @@
-import type { HttpMethodType } from 'nucleify'
+import type { HttpMethodType } from '../http/functions'
 
 export interface ApiHandleOptionsInterface<T> {
   url: string

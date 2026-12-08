@@ -141,7 +141,12 @@
             class="admin-creator__sidebar-loading"
             aria-live="polite"
           >
-            <AdminProgressSpinner label="Loading editor" />
+            <AdminDocumentSkeleton
+              sections
+              :section-count="5"
+              :side-fields="4"
+              :checkboxes="4"
+            />
           </div>
           <slot v-else />
         </div>
@@ -160,12 +165,7 @@
 </template>
 
 <script setup lang="ts">
-import {
-  isPreviewReadyMessage,
-  previewUpdateMessage,
-  type NucHomeModuleLaneId,
-  type PreviewLivePayload,
-} from '@shared_modules'
+import { isPreviewReadyMessage, previewUpdateMessage, type NucHomeModuleLaneId, type PreviewLivePayload } from '@shared_modules'
 import NucHoloCube from '@shared_modules/nuc_cms/parts/holo_cube/index.vue'
 import type { AdminViewport } from '../ui/viewport'
 
@@ -709,12 +709,10 @@ html.admin-creator-active body {
   position: relative;
 }
 .admin-creator__sidebar-loading {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
   min-height: 12rem;
-  height: 100%;
-  padding: 2rem 1rem;
+  width: 100%;
+  padding: 0.25rem 0 1rem;
 }
 .admin-creator__sidebar-body .admin-document-grid {
   grid-template-columns: 1fr;

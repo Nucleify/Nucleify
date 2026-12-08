@@ -3,8 +3,8 @@
     class="nuc-slice"
     :class="visibilityClasses"
     :data-module="active.id"
-    @mouseenter="hovering = true"
-    @mouseleave="hovering = false"
+    @mouseenter="setHovering(true)"
+    @mouseleave="setHovering(false)"
   >
     <div class="nuc-core-board">
       <div class="nuc-core-stage">
@@ -62,17 +62,21 @@ import { computed, ref, watch } from 'vue'
 import {
   coalesceArray,
   coalesceString,
+  type BreakpointVisibility,
+} from '../../cms/merge_props'
+import {
   DEFAULT_SHOW_CUBE_HOME,
   DEFAULT_SHOW_GLANCE_HOME,
-  holoCubeFaces,
+} from '../../utils/breakpoint_panel'
+import { holoCubeFaces } from '../../utils/holo_cube_faces'
+import {
   NUC_HOME_COPY,
   NUC_HOME_MODULES,
-  type BreakpointVisibility,
   type NucHomeModule,
   type NucHomeModuleLaneId,
-  useAutoRotateIndex,
-  useBreakpointPanel,
-} from '@shared_modules'
+} from '../../cms/defaults/content/home'
+import { useAutoRotateIndex } from '../../composables/use_auto_rotate_index'
+import { useBreakpointPanel } from '../../composables/use_breakpoint_panel'
 import NucHomeHoloCube from '@shared_modules/nuc_cms/parts/holo_cube/index.vue'
 
 const props = defineProps<{
@@ -104,10 +108,11 @@ const { showAnyCube, showAnyGlance, visibilityClasses } = useBreakpointPanel(
   DEFAULT_SHOW_GLANCE_HOME
 )
 
-const { activeIndex, paused, hovering, select } = useAutoRotateIndex({
-  length: () => moduleList.value.length,
-  intervalMs: 4800,
-})
+const { activeIndex, paused, hovering, setHovering, select } =
+  useAutoRotateIndex({
+    length: () => moduleList.value.length,
+    intervalMs: 4800,
+  })
 
 const focusId = ref<NucHomeModuleLaneId>('sdk')
 

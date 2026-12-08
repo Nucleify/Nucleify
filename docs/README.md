@@ -11,7 +11,11 @@ pnpm --filter @nucleify/docs dev
 
 ## Deploy
 
-Production host is Vercel (`https://docs.nucleify.io`). One-time link, then deploy:
+Production host is Vercel (`https://docs.nucleify.io`).
+
+**CI (preferred):** `.github/workflows/docs-deploy.yml` builds Astro and uploads `docs/dist` on pushes to `prod` (and preview on docs PRs). Set repository secret `VERCEL_TOKEN` (Vercel → Account Settings → Tokens). Vercel Git builds for this project are ignored on purpose — a root monorepo deploy with an empty build used to 404 the custom domain.
+
+**Local:**
 
 ```bash
 cd docs && pnpm dlx vercel link   # writes .vercel/ at repo root (gitignored)

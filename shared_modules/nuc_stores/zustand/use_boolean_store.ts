@@ -1,6 +1,5 @@
-import type { StoreStateKeyType } from 'nucleify'
-
 import { create } from 'zustand'
+import type { StoreStateKeyType } from '../pinia/types/variables'
 
 interface BooleanStoreActions<K extends string> {
   toggle: (key: K) => void

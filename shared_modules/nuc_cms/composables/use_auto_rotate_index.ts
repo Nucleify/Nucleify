@@ -30,5 +30,9 @@ export function useAutoRotateIndex(options: Options) {
     respectReducedMotion: options.respectReducedMotion,
   })
 
-  return { activeIndex, paused, hovering, select, tick }
+  const setHovering = (value: boolean) => {
+    hovering.value = value
+  }
+
+  return { activeIndex, paused, hovering, setHovering, select, tick }
 }

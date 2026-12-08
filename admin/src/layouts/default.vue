@@ -108,8 +108,11 @@ const {
 .admin-form__field nui-input-text,
 .admin-form__field nui-select,
 .admin-form__field nui-textarea {
+  display: block;
+  width: 100%;
   height: auto;
   min-height: var(--admin-control-h);
+  margin: 0;
   overflow: visible;
 }
 @media (min-width: 961px) {

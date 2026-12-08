@@ -19,13 +19,13 @@ defineProps<{
 .admin-form {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 1.1rem;
   max-width: 28rem;
 }
 .admin-form__field {
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
+  gap: 0.65rem;
   min-width: 0;
 }
 .admin-form__label {

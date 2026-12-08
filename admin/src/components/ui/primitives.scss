@@ -180,11 +180,15 @@ nui-dialog .admin-form {
 .admin-table th.admin-table__check,
 .admin-table td.admin-table__check {
   width: 2rem;
+  min-width: 2rem;
+  max-width: 2rem;
   padding-left: 0.5rem;
   padding-right: 0.25rem;
+  box-sizing: border-box;
 }
 
-.admin-table__check nui-checkbox {
+.admin-table__check nui-checkbox,
+.admin-table__check .admin-skeleton {
   display: inline-flex;
   vertical-align: middle;
 }

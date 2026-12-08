@@ -17,7 +17,7 @@ Backend logic in `shared_modules/nuc_*/supabase/`. Gateway dispatches to handler
 
 ```typescript
 import { apiMethodNotAllowed, apiNotHandled, withGatewayUser } from 'nuc_api'
-import type { ApiContext, ApiHandlerResult } from 'nuc_server'
+import type { ApiContext, ApiHandlerResult } from 'nuc_api'
 
 export async function handleExampleApi(ctx: ApiContext): Promise<ApiHandlerResult> {
   if (ctx.segments[0] !== 'example') return apiNotHandled()
