@@ -1,7 +1,13 @@
 import type { FieldConfig, GlobalConfig } from '@shared_modules'
-import { getGlobalConfig, normalizeFooterGlobalData } from '@shared_modules'
+import {
+  defaultFooterGlobalData,
+  getGlobalConfig,
+  normalizeFooterGlobalData,
+} from '@shared_modules'
 
 import { adminApiGet, adminApiSend } from '@admin'
+
+import { useToast } from './use_toast'
 
 export type GlobalDocumentRow = {
   id: string | null
@@ -41,6 +47,7 @@ function mergeDefaults(
 }
 
 export function useGlobalForm(globalSlug: MaybeRefOrGetter<string>) {
+  const toast = useToast()
   const slug = computed(() => toValue(globalSlug))
   const config = computed<GlobalConfig | undefined>(() =>
     getGlobalConfig(slug.value)
@@ -57,12 +64,22 @@ export function useGlobalForm(globalSlug: MaybeRefOrGetter<string>) {
   const endpoint = (loc?: string) =>
     `/api/admin/globals/${encodeURIComponent(slug.value)}${loc ? `?locale=${encodeURIComponent(loc)}` : ''}`
 
+  function seedDefaults(loc: string) {
+    if (slug.value === 'footer') {
+      model.value = defaultFooterGlobalData(loc)
+      return
+    }
+    model.value = fieldDefaults(config.value?.fields)
+  }
+
   async function load(nextLocale = locale.value) {
     if (!slug.value) return
     loading.value = true
     error.value = ''
     ok.value = ''
     locale.value = nextLocale
+    // Paint real form chrome immediately so layout does not jump when data arrives.
+    seedDefaults(nextLocale)
     try {
       const doc = await adminApiGet<GlobalDocumentRow>(endpoint(nextLocale))
       documentId.value = doc.id
@@ -74,6 +91,7 @@ export function useGlobalForm(globalSlug: MaybeRefOrGetter<string>) {
           : mergeDefaults(raw, fieldDefaults(config.value?.fields))
     } catch (e) {
       error.value = e instanceof Error ? e.message : 'Failed to load global'
+      toast.error(e, "Couldn't load this global. Try refreshing.")
     } finally {
       loading.value = false
     }
@@ -95,18 +113,27 @@ export function useGlobalForm(globalSlug: MaybeRefOrGetter<string>) {
       status.value = doc.status
       model.value = { ...(doc.data ?? {}) }
       ok.value = status.value === 'published' ? 'Published.' : 'Draft saved.'
+      toast.success(ok.value)
       return doc
     } catch (e) {
       error.value = e instanceof Error ? e.message : 'Save failed'
+      toast.error(e, "Couldn't save. Check the fields and try again.")
       return null
     } finally {
       saving.value = false
     }
   }
 
-  watch(slug, () => {
-    void load('en')
-  })
+  watch(
+    slug,
+    (next) => {
+      if (!next) return
+      // Eager defaults so first paint matches loaded form size (header/footer).
+      seedDefaults(locale.value)
+      void load('en')
+    },
+    { immediate: true }
+  )
 
   return {
     config,

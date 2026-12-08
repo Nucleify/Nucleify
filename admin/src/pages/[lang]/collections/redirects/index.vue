@@ -16,7 +16,13 @@
       dismissable-mask
       @hide="showCreate = false"
     >
-      <form id="admin-redirect-create" class="admin-form" @submit.prevent="onCreate">
+      <form
+        id="admin-redirect-create"
+        class="admin-form"
+        novalidate
+        @submit.prevent="onCreate"
+        @keydown.enter.prevent="onCreate"
+      >
         <FieldText
           :model-value="draft.from_path"
           label="From path"
@@ -49,18 +55,17 @@
           @click="showCreate = false"
         />
         <nui-button
-          type="submit"
-          form="admin-redirect-create"
+          type="button"
           variant="filled"
           :label="creating ? 'Creating…' : 'Create'"
-          :disabled="creating"
+          :disabled.prop="creating"
+          @click="onCreate"
         />
       </div>
     </nui-dialog>
 
-    <AdminSkeleton v-if="loading" height="10rem" />
     <CollectionList
-      v-else
+      :loading="loading"
       :columns="columns"
       :rows="listRows"
       :row-actions-for="rowActions"
@@ -157,18 +162,36 @@ async function load() {
     rows.value = (await adminApiGet<RedirectRow[]>('/api/admin/redirects')) ?? []
   } catch (e) {
     error.value = e instanceof Error ? e.message : 'Failed to load redirects'
+    toast.error(e, "Couldn't load redirects. Try refreshing.")
   } finally {
     loading.value = false
   }
 }
 
 async function onCreate() {
-  creating.value = true
   error.value = ''
+  const fromPath = draft.from_path.trim()
+  const toPath = draft.to_path.trim()
+  if (!fromPath) {
+    error.value = 'Enter the path to redirect from.'
+    toast.error(error.value)
+    return
+  }
+  if (!fromPath.startsWith('/')) {
+    error.value = 'From path must start with /.'
+    toast.error(error.value)
+    return
+  }
+  if (!toPath) {
+    error.value = 'Enter the destination path or URL.'
+    toast.error(error.value)
+    return
+  }
+  creating.value = true
   try {
     await adminApiSend('/api/admin/redirects', 'POST', {
-      from_path: draft.from_path,
-      to_path: draft.to_path,
+      from_path: fromPath,
+      to_path: toPath,
       status_code: Number(draft.status_code),
       enabled: draft.enabled,
     })
@@ -181,7 +204,7 @@ async function onCreate() {
     await load()
   } catch (e) {
     error.value = e instanceof Error ? e.message : 'Create failed'
-    toast.error(error.value)
+    toast.error(e, "Couldn't create redirect. Check the paths and try again.")
   } finally {
     creating.value = false
   }
@@ -194,9 +217,13 @@ function rowActions(row: Record<string, unknown>): AdminAction[] {
       label: 'Delete',
       danger: true,
       onClick: async () => {
-        await adminApiSend(`/api/admin/redirects/${row.id}`, 'DELETE')
-        toast.success('Deleted.')
-        await load()
+        try {
+          await adminApiSend(`/api/admin/redirects/${row.id}`, 'DELETE')
+          toast.success('Redirect deleted.')
+          await load()
+        } catch (e) {
+          toast.error(e, "Couldn't delete redirect. Try again.")
+        }
       },
     },
   ]

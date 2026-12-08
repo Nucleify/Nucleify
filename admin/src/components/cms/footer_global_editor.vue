@@ -83,7 +83,7 @@
         <button
           type="button"
           class="admin-control-btn admin-control-btn--filled"
-          @click="addLink"
+          @click="openAddLink"
         >
           Add link
         </button>
@@ -147,24 +147,61 @@
         @update:model-value="setMenuSlug"
       />
     </details>
+
+    <nui-dialog
+      v-if="addOpen"
+      visible
+      header="Add footer link"
+      dismissable-mask
+      @hide="closeAddLink"
+    >
+      <form
+        id="admin-footer-add-link"
+        class="admin-form"
+        style="max-width: none"
+        novalidate
+        @submit.prevent="confirmAddLink"
+        @keydown.enter.prevent="confirmAddLink"
+      >
+        <FieldText
+          :model-value="draftLabel"
+          label="Label"
+          placeholder="Docs"
+          @update:model-value="draftLabel = $event"
+        />
+        <FieldText
+          :model-value="draftHref"
+          label="URL"
+          placeholder="https://"
+          @update:model-value="draftHref = $event"
+        />
+      </form>
+      <div slot="footer" class="admin-actions">
+        <nui-button
+          type="button"
+          variant="outlined"
+          label="Cancel"
+          @click="closeAddLink"
+        />
+        <nui-button
+          type="button"
+          variant="filled"
+          label="Add link"
+          :disabled.prop="!canSubmitDraft"
+          @click="confirmAddLink"
+        />
+      </div>
+    </nui-dialog>
   </div>
 </template>
 
 <script setup lang="ts">
-import {
-  FOOTER_SEPARATOR_DOT,
-  FOOTER_SEPARATOR_OPTIONS,
-  FOOTER_TEMPLATE_HOME,
-  FOOTER_TEMPLATE_OPTIONS,
-  isFooterSeparatorId,
-  type FooterLink,
-  type FooterSeparatorId,
-  type FooterTemplateId,
-  type FooterTemplatesMap,
-  normalizeFooterGlobalData,
-} from '@shared_modules'
+import { FOOTER_SEPARATOR_DOT, FOOTER_SEPARATOR_OPTIONS, FOOTER_TEMPLATE_HOME, FOOTER_TEMPLATE_OPTIONS, isFooterSeparatorId, type FooterLink, type FooterSeparatorId, type FooterTemplateId, type FooterTemplatesMap, normalizeFooterGlobalData } from '@shared_modules'
 
+import { useAdminToast } from '../../composables/use_toast'
 import type { AdminViewport } from '../ui/viewport'
+
+const toast = useAdminToast()
 
 const props = defineProps<{
   modelValue: Record<string, unknown>
@@ -271,10 +308,57 @@ function onLinkInput(
   setLinkField(index, key, target?.value ?? '')
 }
 
-function addLink() {
+const addOpen = ref(false)
+const draftLabel = ref('')
+const draftHref = ref('')
+
+const canSubmitDraft = computed(() => {
+  return Boolean(draftLabel.value.trim() && draftHref.value.trim())
+})
+
+function isValidFooterHref(href: string) {
+  if (href.startsWith('/')) return true
+  try {
+    const url = new URL(href)
+    return url.protocol === 'http:' || url.protocol === 'https:'
+  } catch {
+    return false
+  }
+}
+
+function openAddLink() {
+  draftLabel.value = ''
+  draftHref.value = ''
+  addOpen.value = true
+}
+
+function closeAddLink() {
+  addOpen.value = false
+}
+
+function confirmAddLink() {
+  const label = draftLabel.value.trim()
+  const href = draftHref.value.trim()
+  if (!label) {
+    toast.error('Enter a label for this link.')
+    return
+  }
+  if (!href) {
+    toast.error('Enter a URL for this link.')
+    return
+  }
+  if (!isValidFooterHref(href)) {
+    toast.error(
+      'Use a full URL (https://…) or a site path starting with /.'
+    )
+    return
+  }
+  // Empty rows are stripped by normalizeFooterGlobalData — only persist filled links.
   patchActive({
-    links: [...activeLinks.value, { label: '', href: '' }],
+    links: [...activeLinks.value, { label, href }],
   })
+  toast.success('Link added.')
+  closeAddLink()
 }
 
 function removeLink(index: number) {

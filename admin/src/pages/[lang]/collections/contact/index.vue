@@ -20,9 +20,8 @@
       </button>
     </div>
     <p v-if="error" class="admin-form__error">{{ error }}</p>
-    <AdminSkeleton v-if="loading" height="10rem" />
     <CollectionList
-      v-else
+      :loading="loading"
       :columns="columns"
       :rows="filtered"
       :row-actions-for="rowActions"
@@ -75,13 +74,17 @@ const primary = computed((): AdminAction[] => [
     label: 'Mark all read',
     disabled: !filtered.value.length,
     onClick: async () => {
-      for (const row of filtered.value) {
-        await adminApiSend(`/api/admin/contact/${row.id}`, 'PATCH', {
-          status: 'read',
-        })
+      try {
+        for (const row of filtered.value) {
+          await adminApiSend(`/api/admin/contact/${row.id}`, 'PATCH', {
+            status: 'read',
+          })
+        }
+        toast.success('Marked read.')
+        await load()
+      } catch (e) {
+        toast.error(e, "Couldn't update messages. Try again.")
       }
-      toast.success('Marked read.')
-      await load()
     },
   },
 ])
@@ -92,12 +95,17 @@ const more = computed((): AdminAction[] => [
     id: 'archive-all',
     label: 'Archive visible',
     onClick: async () => {
-      for (const row of filtered.value) {
-        await adminApiSend(`/api/admin/contact/${row.id}`, 'PATCH', {
-          status: 'archived',
-        })
+      try {
+        for (const row of filtered.value) {
+          await adminApiSend(`/api/admin/contact/${row.id}`, 'PATCH', {
+            status: 'archived',
+          })
+        }
+        toast.success('Archived visible messages.')
+        await load()
+      } catch (e) {
+        toast.error(e, "Couldn't archive messages. Try again.")
       }
-      await load()
     },
   },
 ])
@@ -117,6 +125,7 @@ async function load() {
     }))
   } catch (e) {
     error.value = e instanceof Error ? e.message : 'Failed to load inbox'
+    toast.error(e, "Couldn't load inbox. Try refreshing.")
   } finally {
     loading.value = false
   }
@@ -129,20 +138,30 @@ function rowActions(row: Record<string, unknown>): AdminAction[] {
       id: 'read',
       label: 'Mark read',
       onClick: async () => {
-        await adminApiSend(`/api/admin/contact/${id}`, 'PATCH', {
-          status: 'read',
-        })
-        await load()
+        try {
+          await adminApiSend(`/api/admin/contact/${id}`, 'PATCH', {
+            status: 'read',
+          })
+          toast.success('Marked read.')
+          await load()
+        } catch (e) {
+          toast.error(e, "Couldn't update message. Try again.")
+        }
       },
     },
     {
       id: 'archive',
       label: 'Archive',
       onClick: async () => {
-        await adminApiSend(`/api/admin/contact/${id}`, 'PATCH', {
-          status: 'archived',
-        })
-        await load()
+        try {
+          await adminApiSend(`/api/admin/contact/${id}`, 'PATCH', {
+            status: 'archived',
+          })
+          toast.success('Archived.')
+          await load()
+        } catch (e) {
+          toast.error(e, "Couldn't archive message. Try again.")
+        }
       },
     },
   ]

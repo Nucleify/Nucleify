@@ -1,7 +1,6 @@
 <template>
   <div>
     <nui-toast position="top-right" />
-    <AdminToastHost />
     <NuxtLayout>
       <NuxtPage />
     </NuxtLayout>

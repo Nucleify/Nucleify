@@ -48,7 +48,7 @@
       </div>
     </div>
     <p v-if="error" class="admin-form__error">{{ error }}</p>
-    <p v-if="loading" class="admin-muted">Loading…</p>
+    <AdminDocumentSkeleton v-if="loading" sections :section-count="6" />
 
     <DocumentForm
       v-else-if="fields.length"
@@ -278,32 +278,36 @@ const moreActions = computed((): AdminAction[] => [
     label: 'Duplicate',
     disabled: !documentId.value,
     onClick: async () => {
-      const doc = await adminApiSend<Record<string, unknown>>(
-        '/api/admin/collections/pages',
-        'POST',
-        {
-          title: `${model.value.title} (copy)`,
-          slug: `${model.value.slug}-copy`,
-          locale: model.value.locale,
-          status: 'draft',
-          data: {
-            version: 1,
-            sections: model.value.sections,
-            seo: model.value.seo,
-            enableIris: model.value.enableIris,
-            showMenu: model.value.showMenu,
-            menuSlug: model.value.menuSlug,
-            showRail: model.value.showRail,
-            showShear: model.value.showShear,
-            showFooter: model.value.showFooter,
-            footerMenuSlug: model.value.footerMenuSlug,
-            footerTemplate: model.value.footerTemplate,
-          },
+      try {
+        const doc = await adminApiSend<Record<string, unknown>>(
+          '/api/admin/collections/pages',
+          'POST',
+          {
+            title: `${model.value.title} (copy)`,
+            slug: `${model.value.slug}-copy`,
+            locale: model.value.locale,
+            status: 'draft',
+            data: {
+              version: 1,
+              sections: model.value.sections,
+              seo: model.value.seo,
+              enableIris: model.value.enableIris,
+              showMenu: model.value.showMenu,
+              menuSlug: model.value.menuSlug,
+              showRail: model.value.showRail,
+              showShear: model.value.showShear,
+              showFooter: model.value.showFooter,
+              footerMenuSlug: model.value.footerMenuSlug,
+              footerTemplate: model.value.footerTemplate,
+            },
+          }
+        )
+        if (doc?.id) {
+          toast.success('Duplicated.')
+          await navigateTo(`/${lang.value}/collections/pages/${doc.id}`)
         }
-      )
-      if (doc?.id) {
-        toast.success('Duplicated.')
-        await navigateTo(`/${lang.value}/collections/pages/${doc.id}`)
+      } catch (e) {
+        toast.error(e, "Couldn't duplicate this page. Try again.")
       }
     },
   },
@@ -380,25 +384,33 @@ async function doTrash() {
 
 async function saveRevision() {
   if (!documentId.value) return
-  await save(undefined, { silent: true })
-  await adminApiSend(
-    `/api/admin/collections/pages/${documentId.value}/revisions`,
-    'POST',
-    { note: 'Manual revision' }
-  )
-  await refreshRevisions()
-  toast.success('Revision saved.')
+  try {
+    await save(undefined, { silent: true })
+    await adminApiSend(
+      `/api/admin/collections/pages/${documentId.value}/revisions`,
+      'POST',
+      { note: 'Manual revision' }
+    )
+    await refreshRevisions()
+    toast.success('Revision saved.')
+  } catch (e) {
+    toast.error(e, "Couldn't save revision. Try again.")
+  }
 }
 
 async function restoreRevision(revisionId: string) {
   if (!documentId.value) return
-  await adminApiSend(
-    `/api/admin/collections/pages/${documentId.value}/revisions/${revisionId}/restore`,
-    'POST'
-  )
-  await load(documentId.value)
-  await refreshRevisions()
-  toast.success('Revision restored.')
+  try {
+    await adminApiSend(
+      `/api/admin/collections/pages/${documentId.value}/revisions/${revisionId}/restore`,
+      'POST'
+    )
+    await load(documentId.value)
+    await refreshRevisions()
+    toast.success('Revision restored.')
+  } catch (e) {
+    toast.error(e, "Couldn't restore revision. Try again.")
+  }
 }
 
 async function reloadDoc() {

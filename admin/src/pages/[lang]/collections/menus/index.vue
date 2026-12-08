@@ -9,9 +9,8 @@
 
     <p v-if="error" class="admin-form__error">{{ error }}</p>
 
-    <AdminSkeleton v-if="loading" height="10rem" />
     <CollectionList
-      v-else
+      :loading="loading"
       :columns="columns"
       :rows="rows"
       :row-actions-for="rowActions"
@@ -200,7 +199,7 @@
           type="button"
           variant="filled"
           :label="saving ? 'Saving…' : 'Save menu'"
-          :disabled="saving"
+          :disabled.prop="saving"
           @click="save"
         />
       </div>
@@ -394,6 +393,7 @@ async function load() {
     }))
   } catch (e) {
     error.value = e instanceof Error ? e.message : 'Failed to load menus'
+    toast.error(e, "Couldn't load menus. Try refreshing.")
   } finally {
     loading.value = false
   }
@@ -402,7 +402,7 @@ async function load() {
 async function save() {
   error.value = ''
   if (!slug.value.trim()) {
-    error.value = 'Menu slug is required.'
+    error.value = 'Enter a menu slug.'
     toast.error(error.value)
     return
   }
@@ -419,7 +419,7 @@ async function save() {
     await load()
   } catch (e) {
     error.value = e instanceof Error ? e.message : 'Save failed'
-    toast.error(error.value)
+    toast.error(e, "Couldn't save menu. Check the fields and try again.")
   } finally {
     saving.value = false
   }

@@ -119,7 +119,7 @@
         type="button"
         variant="filled"
         :label="uploading ? 'Uploading…' : 'Upload & select'"
-        :disabled="uploading || !pendingFile"
+        :disabled.prop="uploading || !pendingFile"
         @click="upload"
       />
     </div>
@@ -129,6 +129,7 @@
 <script setup lang="ts">
 import { adminApiGet, adminApiSend } from '../../composables/use_api'
 import { useFilePreview } from '../../composables/use_file_preview'
+import { useAdminToast } from '../../composables/use_toast'
 import { mediaPublicUrl } from '../../utils/media_url'
 
 type MediaRow = {
@@ -150,6 +151,7 @@ const emit = defineEmits<{
   select: [id: string]
 }>()
 
+const toast = useAdminToast()
 const config = useRuntimeConfig()
 const supabaseUrl = computed(() =>
   String((config.public as { supabaseUrl?: string }).supabaseUrl || '')
@@ -213,11 +215,15 @@ async function loadLibrary() {
     rows.value = []
     loadError.value =
       e instanceof Error ? e.message : 'Failed to load media'
+    toast.error(e, "Couldn't load media. Try refreshing.")
   }
 }
 
 async function upload() {
-  if (!pendingFile.value) return
+  if (!pendingFile.value) {
+    toast.error('Choose a file to upload.')
+    return
+  }
   uploading.value = true
   uploadError.value = ''
   try {
@@ -232,6 +238,7 @@ async function upload() {
     setPending(null)
     alt.value = ''
     if (fileInput.value) fileInput.value.value = ''
+    toast.success('Uploaded.')
     if (created?.id) {
       emit('select', created.id)
       return
@@ -241,6 +248,7 @@ async function upload() {
   } catch (e) {
     uploadError.value =
       e instanceof Error ? e.message : 'Upload failed'
+    toast.error(e, "Couldn't upload. Check the file and try again.")
   } finally {
     uploading.value = false
   }

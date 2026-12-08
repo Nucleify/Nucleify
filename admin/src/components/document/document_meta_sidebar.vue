@@ -1,7 +1,9 @@
 <template>
   <aside class="admin-document-sidebar">
     <h2 class="admin-document-sidebar__title">Meta</h2>
-    <slot />
+    <div class="admin-form admin-document-sidebar__fields">
+      <slot />
+    </div>
   </aside>
 </template>
 
@@ -21,5 +23,10 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--admin-muted);
+}
+.admin-document-sidebar__fields {
+  max-width: none;
+  width: 100%;
+  gap: 1.1rem;
 }
 </style>

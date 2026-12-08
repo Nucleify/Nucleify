@@ -20,9 +20,8 @@
       </button>
     </div>
     <p v-if="error" class="admin-form__error">{{ error }}</p>
-    <AdminSkeleton v-if="loading" height="10rem" />
     <CollectionList
-      v-else
+      :loading="loading"
       :columns="columns"
       :rows="rows"
       :row-actions-for="rowActions"
@@ -67,10 +66,14 @@ const primary = computed((): AdminAction[] => [
     label: 'Approve visible',
     disabled: !rows.value.length,
     onClick: async () => {
-      for (const row of rows.value) {
-        await setStatusRow(String(row.id), 'approved')
+      try {
+        for (const row of rows.value) {
+          await setStatusRow(String(row.id), 'approved')
+        }
+        toast.success('Approved visible comments.')
+      } catch (e) {
+        toast.error(e, "Couldn't approve comments. Try again.")
       }
-      toast.success('Approved visible comments.')
     },
   },
 ])
@@ -82,8 +85,13 @@ const more = computed((): AdminAction[] => [
     label: 'Mark visible as spam',
     danger: true,
     onClick: async () => {
-      for (const row of rows.value) {
-        await setStatusRow(String(row.id), 'spam')
+      try {
+        for (const row of rows.value) {
+          await setStatusRow(String(row.id), 'spam')
+        }
+        toast.success('Marked visible comments as spam.')
+      } catch (e) {
+        toast.error(e, "Couldn't update comments. Try again.")
       }
     },
   },
@@ -113,6 +121,7 @@ async function load() {
     }))
   } catch (e) {
     error.value = e instanceof Error ? e.message : 'Failed to load comments'
+    toast.error(e, "Couldn't load comments. Try refreshing.")
   } finally {
     loading.value = false
   }
@@ -129,8 +138,13 @@ function rowActions(row: Record<string, unknown>): AdminAction[] {
       id: 'approve',
       label: 'Approve',
       onClick: async () => {
-        await setStatusRow(id, 'approved')
-        await load()
+        try {
+          await setStatusRow(id, 'approved')
+          toast.success('Comment approved.')
+          await load()
+        } catch (e) {
+          toast.error(e, "Couldn't approve comment. Try again.")
+        }
       },
     },
     {
@@ -138,16 +152,26 @@ function rowActions(row: Record<string, unknown>): AdminAction[] {
       label: 'Spam',
       danger: true,
       onClick: async () => {
-        await setStatusRow(id, 'spam')
-        await load()
+        try {
+          await setStatusRow(id, 'spam')
+          toast.success('Marked as spam.')
+          await load()
+        } catch (e) {
+          toast.error(e, "Couldn't update comment. Try again.")
+        }
       },
     },
     {
       id: 'archive',
       label: 'Archive',
       onClick: async () => {
-        await setStatusRow(id, 'archived')
-        await load()
+        try {
+          await setStatusRow(id, 'archived')
+          toast.success('Comment archived.')
+          await load()
+        } catch (e) {
+          toast.error(e, "Couldn't archive comment. Try again.")
+        }
       },
     },
   ]

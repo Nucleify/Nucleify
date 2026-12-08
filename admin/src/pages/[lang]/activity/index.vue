@@ -19,9 +19,8 @@
       </button>
     </div>
     <p v-if="error" class="admin-form__error">{{ error }}</p>
-    <AdminSkeleton v-if="loading" height="10rem" />
     <CollectionList
-      v-else
+      :loading="loading"
       :columns="columns"
       :rows="rows"
       searchable
@@ -33,9 +32,11 @@
 
 <script setup lang="ts">
 import type { AdminAction } from '@admin'
-import { adminApiGet } from '@admin'
+import { adminApiGet, useAdminToast } from '@admin'
 
 useHead({ title: 'Activity' })
+
+const toast = useAdminToast()
 
 type ActivityRow = {
   id: string
@@ -99,6 +100,7 @@ async function load() {
     }))
   } catch (e) {
     error.value = e instanceof Error ? e.message : 'Failed to load activity'
+    toast.error(e, "Couldn't load activity. Try refreshing.")
   } finally {
     loading.value = false
   }

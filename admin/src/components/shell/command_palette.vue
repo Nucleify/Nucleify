@@ -13,7 +13,7 @@
           ref="inputEl"
           v-model="query"
           class="admin-cmdk__input"
-          placeholder="Search pages, posts, media…"
+          placeholder="Search pages, posts, categories, media…"
           @keydown.escape="emit('close')"
           @keydown.down.prevent="move(1)"
           @keydown.up.prevent="move(-1)"
@@ -22,14 +22,35 @@
         <div class="admin-cmdk__list">
           <button
             v-for="(hit, i) in hits"
-            :key="`${hit.collection_slug}-${hit.id}`"
+            :key="`${hit.kind}-${hit.id}`"
             type="button"
             class="admin-cmdk__item"
-            :class="{ 'is-active': i === active }"
+            :class="{
+              'is-active': i === active,
+              [`is-${hit.kind}`]: true,
+            }"
             @click="go(hit)"
           >
-            <span>{{ hit.title || hit.slug || hit.filename || hit.id }}</span>
-            <span class="admin-muted">{{ hit.collection_slug || hit.kind }}</span>
+            <span
+              class="admin-cmdk__icon"
+              aria-hidden="true"
+              v-html="hit.icon"
+            />
+            <span class="admin-cmdk__body">
+              <span class="admin-cmdk__title">{{ hit.title }}</span>
+              <span
+                v-if="hit.kind === 'document' && hit.status"
+                class="admin-muted admin-cmdk__sub"
+              >
+                {{ [hit.locale, hit.status].filter(Boolean).join(' · ') }}
+              </span>
+            </span>
+            <span
+              class="admin-cmdk__badge"
+              :class="`admin-cmdk__badge--${hit.kind}`"
+            >
+              {{ hit.badge }}
+            </span>
           </button>
           <p v-if="query && !hits.length && !loading" class="admin-muted" style="padding: 0.75rem 1rem">
             No results.
@@ -45,6 +66,14 @@
 
 <script setup lang="ts">
 import { adminApiGet } from '../../composables/use_api'
+import {
+  mapApiSearchRow,
+  matchNavDestinations,
+  mergeSearchHits,
+  visibleApiMatch,
+  type AdminSearchApiRow,
+  type AdminSearchHit,
+} from '../../utils/admin_search'
 
 const props = defineProps<{
   open: boolean
@@ -56,7 +85,7 @@ const emit = defineEmits<{
 }>()
 
 const query = ref('')
-const hits = ref<Record<string, unknown>[]>([])
+const hits = ref<AdminSearchHit[]>([])
 const loading = ref(false)
 const active = ref(0)
 const inputEl = ref<HTMLInputElement | null>(null)
@@ -85,15 +114,23 @@ async function runSearch(value: string) {
     hits.value = []
     return
   }
+  const nav = matchNavDestinations(props.lang, q)
   loading.value = true
   try {
-    hits.value =
-      (await adminApiGet<Record<string, unknown>[]>(
+    const rows =
+      (await adminApiGet<AdminSearchApiRow[]>(
         `/api/admin/search?q=${encodeURIComponent(q)}`
       )) ?? []
+    const strict = rows.filter((row) => visibleApiMatch(row, q))
+    const apiRows = strict.length > 0 ? strict : q.length >= 3 ? rows : []
+    const apiHits = apiRows
+      .map((row) => mapApiSearchRow(props.lang, row))
+      .filter((row): row is AdminSearchHit => row !== null)
+    hits.value = mergeSearchHits(nav, apiHits)
     active.value = 0
   } catch {
-    hits.value = []
+    hits.value = mergeSearchHits(nav, [])
+    active.value = 0
   } finally {
     loading.value = false
   }
@@ -109,17 +146,9 @@ function goActive() {
   if (hit) go(hit)
 }
 
-async function go(hit: Record<string, unknown>) {
-  const collection = String(hit.collection_slug || '')
-  const id = String(hit.id || '')
+async function go(hit: AdminSearchHit) {
   emit('close')
-  if (collection === 'media' || hit.kind === 'media') {
-    await navigateTo(`/${props.lang}/collections/media`)
-    return
-  }
-  if (collection && id) {
-    await navigateTo(`/${props.lang}/collections/${collection}/${id}`)
-  }
+  await navigateTo(hit.to)
 }
 </script>
 
@@ -163,7 +192,7 @@ async function go(hit: Record<string, unknown>) {
 }
 .admin-cmdk__item {
   display: flex;
-  justify-content: space-between;
+  align-items: center;
   gap: 0.75rem;
   width: 100%;
   padding: 0.65rem 1rem;
@@ -177,5 +206,58 @@ async function go(hit: Record<string, unknown>) {
 .admin-cmdk__item:hover,
 .admin-cmdk__item.is-active {
   background: var(--admin-surface-2);
+}
+.admin-cmdk__icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  width: 1rem;
+  height: 1rem;
+  color: var(--admin-muted);
+  opacity: 0.9;
+}
+.admin-cmdk__icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.admin-cmdk__item.is-active .admin-cmdk__icon,
+.admin-cmdk__item:hover .admin-cmdk__icon {
+  color: var(--admin-text);
+  opacity: 1;
+}
+.admin-cmdk__item.is-term .admin-cmdk__icon {
+  color: var(--admin-accent, #6ea8fe);
+}
+.admin-cmdk__body {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+.admin-cmdk__title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.admin-cmdk__sub {
+  font-size: 0.72rem;
+}
+.admin-cmdk__badge {
+  flex-shrink: 0;
+  padding: 0.12rem 0.4rem;
+  border: 1px solid var(--admin-border);
+  font-family: var(--admin-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--admin-muted);
+}
+.admin-cmdk__badge--term {
+  border-color: color-mix(in srgb, var(--admin-accent, #6ea8fe) 45%, var(--admin-border));
+  color: var(--admin-accent, #6ea8fe);
+}
+.admin-cmdk__badge--navigate {
+  border-style: dashed;
 }
 </style>

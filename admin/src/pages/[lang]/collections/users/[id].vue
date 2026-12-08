@@ -11,7 +11,7 @@
     </div>
 
     <p v-if="error" class="admin-form__error">{{ error }}</p>
-    <p v-if="loading" class="admin-muted">Loading…</p>
+    <AdminFormSkeleton v-if="loading" :field-count="5" />
 
     <form v-else-if="user" class="admin-form" style="max-width: 32rem" @submit.prevent="onSave">
       <FieldText
@@ -45,15 +45,23 @@
           @update:checked="toggleRole(role.slug, $event)"
         />
       </FieldShell>
-      <nui-button type="submit" variant="filled" :label="saving ? 'Saving…' : 'Save'" />
+      <nui-button
+        type="button"
+        variant="filled"
+        :label="saving ? 'Saving…' : 'Save'"
+        :disabled.prop="saving"
+        @click="onSave"
+      />
     </form>
   </div>
 </template>
 
 <script setup lang="ts">
-import { adminApiGet, adminApiSend } from '@admin'
+import { adminApiGet, adminApiSend, useAdminToast } from '@admin'
 
 useHead({ title: 'User' })
+
+const toast = useAdminToast()
 
 type RoleOpt = { id: string; slug: string; name: string }
 type UserDetail = {
@@ -109,6 +117,7 @@ async function load() {
     locale.value = data.locale || 'en'
   } catch (e) {
     error.value = e instanceof Error ? e.message : 'Failed to load user'
+    toast.error(e, "Couldn't load this user. Try refreshing.")
   } finally {
     loading.value = false
   }
@@ -125,9 +134,11 @@ async function onSave() {
       status: status.value,
       role_slugs: selectedRoles.value,
     })
+    toast.success('User saved.')
     await load()
   } catch (e) {
     error.value = e instanceof Error ? e.message : 'Save failed'
+    toast.error(e, "Couldn't save. Check the fields and try again.")
   } finally {
     saving.value = false
   }

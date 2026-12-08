@@ -232,11 +232,7 @@
 </template>
 
 <script setup lang="ts">
-import {
-  defaultPropsForType,
-  getPostBlock,
-  getWidget,
-} from '@shared_modules'
+import { defaultPropsForType, getPostBlock, getWidget } from '@shared_modules'
 
 import { fieldsFromPropsSchema } from '../../utils/widget_props_fields'
 import type { AdminAction } from '../../types/actions'

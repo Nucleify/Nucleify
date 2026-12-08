@@ -16,10 +16,15 @@
       dismissable-mask
       @hide="showCreate = false"
     >
-      <form id="admin-user-create" class="admin-form" @submit.prevent="onCreate">
+      <form
+        id="admin-user-create"
+        class="admin-form"
+        novalidate
+        @submit.prevent="onCreate"
+        @keydown.enter.prevent="onCreate"
+      >
         <FieldText
           label="Email"
-          type="email"
           placeholder="user@example.com"
           :model-value="newEmail"
           @update:model-value="newEmail = $event"
@@ -46,18 +51,17 @@
           @click="showCreate = false"
         />
         <nui-button
-          type="submit"
-          form="admin-user-create"
+          type="button"
           variant="filled"
           :label="creating ? 'Creating…' : 'Create'"
-          :disabled="creating"
+          :disabled.prop="creating"
+          @click="onCreate"
         />
       </div>
     </nui-dialog>
 
-    <AdminSkeleton v-if="loading" height="10rem" />
     <CollectionList
-      v-else
+      :loading="loading"
       :columns="columns"
       :rows="listRows"
       :link-for-row="linkForRow"
@@ -177,19 +181,37 @@ async function load() {
     users.value = (await adminApiGet<UserRow[]>(path)) ?? []
   } catch (e) {
     error.value = e instanceof Error ? e.message : 'Failed to load users'
+    toast.error(e, "Couldn't load users. Try refreshing.")
   } finally {
     loading.value = false
   }
 }
 
 async function onCreate() {
-  creating.value = true
   error.value = ''
+  const email = newEmail.value.trim()
+  const password = newPassword.value
+  if (!email) {
+    error.value = 'Enter an email address.'
+    toast.error(error.value)
+    return
+  }
+  if (!email.includes('@')) {
+    error.value = 'Enter a valid email address.'
+    toast.error(error.value)
+    return
+  }
+  if (password.length < 8) {
+    error.value = 'Password must be at least 8 characters.'
+    toast.error(error.value)
+    return
+  }
+  creating.value = true
   try {
     await adminApiSend('/api/admin/users', 'POST', {
-      email: newEmail.value,
-      password: newPassword.value,
-      display_name: newName.value,
+      email,
+      password,
+      display_name: newName.value.trim(),
     })
     showCreate.value = false
     newEmail.value = ''
@@ -199,7 +221,7 @@ async function onCreate() {
     await load()
   } catch (e) {
     error.value = e instanceof Error ? e.message : 'Create failed'
-    toast.error(error.value)
+    toast.error(e, "Couldn't create user. Check the details and try again.")
   } finally {
     creating.value = false
   }

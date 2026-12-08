@@ -46,54 +46,57 @@
       </div>
     </div>
 
-    <AdminSkeleton v-if="loading" height="12rem" />
-    <template v-else-if="view === 'grid'">
-      <div v-if="selected.length" class="admin-bulk-bar">
-        <span class="admin-muted">{{ selected.length }} selected</span>
-        <nui-button
-          v-for="action in bulkActions"
-          :key="action.id"
-          type="button"
-          size="small"
-          :variant="action.variant || 'outlined'"
-          :label="action.label"
-          @click="action.onClick"
-        />
-        <nui-button
-          type="button"
-          size="small"
-          variant="outlined"
-          label="Clear"
-          @click="selected = []"
-        />
-      </div>
-      <div v-if="!visibleRows.length">
-        <AdminEmpty title="No media yet." description="Upload your first asset." />
-      </div>
-      <div v-else class="admin-media-grid">
-        <div
-          v-for="row in visibleRows"
-          :key="String(row.id)"
-          class="admin-media-card"
-          :class="{ 'is-selected': selected.includes(String(row.id)) }"
-          @click="toggleSelect(String(row.id))"
-        >
-          <div class="admin-media-card__thumb">
-            <img
-              v-if="String(row.mime || '').startsWith('image/') && thumb(row)"
-              :src="thumb(row)"
-              :alt="String(row.alt || row.filename)"
-            />
-            <span v-else>{{ row.mime || 'file' }}</span>
-          </div>
-          <p class="admin-media-card__name">{{ row.filename }}</p>
-          <p class="admin-media-card__meta">{{ row.size }}</p>
-          <AdminRowActions :actions="rowActions(row)" />
+    <template v-if="view === 'grid'">
+      <AdminMediaSkeleton v-if="loading" :cards="8" />
+      <template v-else>
+        <div v-if="selected.length" class="admin-bulk-bar">
+          <span class="admin-muted">{{ selected.length }} selected</span>
+          <nui-button
+            v-for="action in bulkActions"
+            :key="action.id"
+            type="button"
+            size="small"
+            :variant="action.variant || 'outlined'"
+            :label="action.label"
+            @click="action.onClick"
+          />
+          <nui-button
+            type="button"
+            size="small"
+            variant="outlined"
+            label="Clear"
+            @click="selected = []"
+          />
         </div>
-      </div>
+        <div v-if="!visibleRows.length">
+          <AdminEmpty title="No media yet." description="Upload your first asset." />
+        </div>
+        <div v-else class="admin-media-grid">
+          <div
+            v-for="row in visibleRows"
+            :key="String(row.id)"
+            class="admin-media-card"
+            :class="{ 'is-selected': selected.includes(String(row.id)) }"
+            @click="toggleSelect(String(row.id))"
+          >
+            <div class="admin-media-card__thumb">
+              <img
+                v-if="String(row.mime || '').startsWith('image/') && thumb(row)"
+                :src="thumb(row)"
+                :alt="String(row.alt || row.filename)"
+              />
+              <span v-else>{{ row.mime || 'file' }}</span>
+            </div>
+            <p class="admin-media-card__name">{{ row.filename }}</p>
+            <p class="admin-media-card__meta">{{ row.size }}</p>
+            <AdminRowActions :actions="rowActions(row)" />
+          </div>
+        </div>
+      </template>
     </template>
     <CollectionList
       v-else
+      :loading="loading"
       :columns="columns"
       :rows="visibleRows"
       :selectable="true"
@@ -172,7 +175,7 @@
           type="button"
           variant="filled"
           :label="uploading ? 'Uploading…' : 'Upload'"
-          :disabled="uploading || !pendingFile"
+          :disabled.prop="uploading || !pendingFile"
           @click="upload"
         />
       </div>
@@ -228,6 +231,7 @@ import type { AdminAction } from '@admin'
 import { adminApiGet, adminApiSend } from '@admin'
 import { useAdminToast } from '@admin'
 import { useFilePreview } from '../../../../composables/use_file_preview'
+import { formatFileSize } from '../../../../utils/format_file_size'
 
 useHead({ title: 'Media' })
 
@@ -380,18 +384,22 @@ async function load() {
     const data = (await adminApiGet<MediaRow[]>('/api/admin/media')) ?? []
     rows.value = data.map((row) => ({
       ...row,
-      size: `${row.size} B`,
+      size: formatFileSize(row.size),
       folder: row.folder || '',
     }))
   } catch (e) {
     error.value = e instanceof Error ? e.message : 'Failed to load media'
+    toast.error(e, "Couldn't load media. Try refreshing.")
   } finally {
     loading.value = false
   }
 }
 
 async function upload() {
-  if (!pendingFile.value) return
+  if (!pendingFile.value) {
+    toast.error('Choose a file to upload.')
+    return
+  }
   uploading.value = true
   error.value = ''
   try {
@@ -413,7 +421,7 @@ async function upload() {
     await load()
   } catch (e) {
     error.value = e instanceof Error ? e.message : 'Upload failed'
-    toast.error(error.value)
+    toast.error(e, "Couldn't upload. Check the file and try again.")
   } finally {
     uploading.value = false
   }
@@ -428,12 +436,16 @@ function toggleSelect(id: string) {
 }
 
 async function bulkTrash() {
-  for (const id of selected.value) {
-    await adminApiSend(`/api/admin/media/${id}`, 'DELETE').catch(() => null)
+  try {
+    for (const id of selected.value) {
+      await adminApiSend(`/api/admin/media/${id}`, 'DELETE')
+    }
+    selected.value = []
+    toast.success('Moved to trash.')
+    await load()
+  } catch (e) {
+    toast.error(e, "Couldn't trash media. Try again.")
   }
-  selected.value = []
-  toast.success('Trashed.')
-  await load()
 }
 
 async function copyUrl(row: Record<string, unknown>) {
@@ -450,10 +462,15 @@ async function copyId(id: string) {
 async function patchDetail(key: string, value: string) {
   if (!detail.value) return
   detail.value = { ...detail.value, [key]: value }
-  await adminApiSend(`/api/admin/media/${detail.value.id}`, 'PATCH', {
-    [key]: value,
-  })
-  await load()
+  try {
+    await adminApiSend(`/api/admin/media/${detail.value.id}`, 'PATCH', {
+      [key]: value,
+    })
+    toast.success('Media updated.')
+    await load()
+  } catch (e) {
+    toast.error(e, "Couldn't update media. Try again.")
+  }
 }
 
 function rowActions(row: Record<string, unknown>): AdminAction[] {
@@ -481,8 +498,13 @@ function rowActions(row: Record<string, unknown>): AdminAction[] {
       label: 'Trash',
       danger: true,
       onClick: async () => {
-        await adminApiSend(`/api/admin/media/${id}`, 'DELETE')
-        await load()
+        try {
+          await adminApiSend(`/api/admin/media/${id}`, 'DELETE')
+          toast.success('Moved to trash.')
+          await load()
+        } catch (e) {
+          toast.error(e, "Couldn't trash media. Try again.")
+        }
       },
     },
   ]
