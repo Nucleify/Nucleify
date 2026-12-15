@@ -10,3 +10,8 @@ routes = [
 
 [site]
 bucket = ".output/public"
+
+[vars]
+NUXT_PUBLIC_APP_URL = "https://dev.nucleify.io"
+NUXT_PUBLIC_ADMIN_URL = "https://admin.nucleify.io"
+NUC_ALLOWED_ORIGINS = "https://dev.nucleify.io,https://www.dev.nucleify.io,https://admin.nucleify.io,https://www.admin.nucleify.io"

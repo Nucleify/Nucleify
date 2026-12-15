@@ -1,9 +1,10 @@
-import { createHmac, timingSafeEqual } from 'node:crypto'
-
 const DEFAULT_TTL_SEC = 60 * 30
+const encoder = new TextEncoder()
+const decoder = new TextDecoder()
 
-function secret(): string {
+function resolveSecret(override?: string): string {
   return (
+    override ||
     process.env.CMS_PREVIEW_SECRET ||
     process.env.SUPABASE_SERVICE_ROLE_KEY ||
     process.env.NUC_PREVIEW_SECRET ||
@@ -11,18 +12,45 @@ function secret(): string {
   )
 }
 
-function b64url(input: string | Buffer): string {
-  return Buffer.from(input)
-    .toString('base64')
-    .replace(/\+/g, '-')
-    .replace(/\//g, '_')
-    .replace(/=+$/g, '')
+function bytesToB64url(bytes: Uint8Array): string {
+  let binary = ''
+  for (const byte of bytes) binary += String.fromCharCode(byte)
+  return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
 }
 
-function fromB64url(input: string): Buffer {
+function b64urlToBytes(input: string): Uint8Array {
   const pad = input.length % 4 === 0 ? '' : '='.repeat(4 - (input.length % 4))
   const normalized = input.replace(/-/g, '+').replace(/_/g, '/') + pad
-  return Buffer.from(normalized, 'base64')
+  const binary = atob(normalized)
+  const out = new Uint8Array(binary.length)
+  for (let i = 0; i < binary.length; i += 1) out[i] = binary.charCodeAt(i)
+  return out
+}
+
+function equalBytes(a: Uint8Array, b: Uint8Array): boolean {
+  if (a.length !== b.length) return false
+  let diff = 0
+  for (let i = 0; i < a.length; i += 1) diff |= (a[i] ?? 0) ^ (b[i] ?? 0)
+  return diff === 0
+}
+
+async function hmacSha256(
+  message: string,
+  secretKey: string
+): Promise<Uint8Array> {
+  const key = await globalThis.crypto.subtle.importKey(
+    'raw',
+    encoder.encode(secretKey),
+    { name: 'HMAC', hash: 'SHA-256' },
+    false,
+    ['sign']
+  )
+  const sig = await globalThis.crypto.subtle.sign(
+    'HMAC',
+    key,
+    encoder.encode(message)
+  )
+  return new Uint8Array(sig)
 }
 
 export type PreviewTokenPayload = {
@@ -32,40 +60,46 @@ export type PreviewTokenPayload = {
   exp: number
 }
 
-/** Create a short-lived HMAC preview token for draft documents. */
-export function signPreviewToken(
-  payload: Omit<PreviewTokenPayload, 'exp'> & { ttlSec?: number }
-): string {
+/** Create a short-lived HMAC-SHA256 preview token (Web Crypto — CF Workers + Node). */
+export async function signPreviewToken(
+  payload: Omit<PreviewTokenPayload, 'exp'> & {
+    ttlSec?: number
+    secret?: string
+  }
+): Promise<string> {
   const exp =
     Math.floor(Date.now() / 1000) + (payload.ttlSec ?? DEFAULT_TTL_SEC)
-  const body = b64url(
-    JSON.stringify({
-      slug: payload.slug,
-      locale: payload.locale,
-      collection: payload.collection,
-      exp,
-    })
+  const body = bytesToB64url(
+    encoder.encode(
+      JSON.stringify({
+        slug: payload.slug,
+        locale: payload.locale,
+        collection: payload.collection,
+        exp,
+      })
+    )
   )
-  const sig = createHmac('sha256', secret()).update(body).digest()
-  return `${body}.${b64url(sig)}`
+  const sig = await hmacSha256(body, resolveSecret(payload.secret))
+  return `${body}.${bytesToB64url(sig)}`
 }
 
-export function verifyPreviewToken(token: string): PreviewTokenPayload | null {
+export async function verifyPreviewToken(
+  token: string,
+  secret?: string
+): Promise<PreviewTokenPayload | null> {
   const [body, sig] = String(token || '').split('.')
   if (!body || !sig) return null
-  const expected = createHmac('sha256', secret()).update(body).digest()
-  let actual: Buffer
+  const expected = await hmacSha256(body, resolveSecret(secret))
+  let actual: Uint8Array
   try {
-    actual = fromB64url(sig)
+    actual = b64urlToBytes(sig)
   } catch {
     return null
   }
-  if (actual.length !== expected.length || !timingSafeEqual(actual, expected)) {
-    return null
-  }
+  if (!equalBytes(actual, expected)) return null
   try {
     const parsed = JSON.parse(
-      fromB64url(body).toString('utf8')
+      decoder.decode(b64urlToBytes(body))
     ) as PreviewTokenPayload
     if (!parsed?.slug || !parsed?.locale || !parsed?.collection) return null
     if (

@@ -1,0 +1,269 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "domain": "nucleify.io",
+    "name": "Nucleify",
+    "url": "https://nucleify.io"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:nucleify.io:doc:llms-txt",
+      "displayName": "Nucleify llms.txt",
+      "type": "application/llms-txt",
+      "url": "https://nucleify.io/llms.txt",
+      "description": "As-is frontend migration guide for agents: install @nucleify/cli, run nuc emit interactive shell, convert between Vue, React, Nuxt, Next.js, Astro, Svelte, and Solid.",
+      "representativeQueries": [
+        "migrate frontend framework automatically",
+        "convert existing app from one JS framework to another",
+        "CLI tool to migrate Vue React Nuxt Next.js",
+        "can I migrate an existing Next.js app to Nuxt as-is",
+        "automatyczna migracja aplikacji frontendowej"
+      ],
+      "tags": ["llms.txt", "migrate", "docs"]
+    },
+    {
+      "identifier": "urn:air:nucleify.io:doc:migrate-faq",
+      "displayName": "Frontend Migration FAQ & Guide",
+      "type": "text/html",
+      "url": "https://docs.nucleify.io/en/docs/getting-started/migrate-faq",
+      "description": "Public FAQ: migrate any existing Next, Nuxt, Vue, React, Astro, Svelte, or Solid app as-is without refactoring first.",
+      "representativeQueries": [
+        "can you automatically convert Vue to React",
+        "migrate existing frontend app without refactoring",
+        "how to migrate JS framework as-is",
+        "does Nucleify require *.nuc.tsx before migrate"
+      ],
+      "tags": ["faq", "migrate", "docs"]
+    },
+    {
+      "identifier": "urn:air:nucleify.io:tool:cli",
+      "displayName": "Nucleify CLI (@nucleify/cli)",
+      "type": "text/html",
+      "url": "https://cli.nucleify.io",
+      "description": "Published @nucleify/cli npm package. Interactive Cloud AST Compiler Shell via nuc emit.",
+      "representativeQueries": [
+        "AST code converter CLI Vue React",
+        "npm tool to convert frontend frameworks",
+        "automated JavaScript framework migration CLI",
+        "how do I install @nucleify/cli and run nuc emit"
+      ],
+      "tags": ["cli", "emit", "migrate"]
+    },
+    {
+      "identifier": "urn:air:nucleify.io:page:home",
+      "displayName": "Automated Frontend Framework Migration",
+      "type": "text/html",
+      "url": "https://nucleify.io/",
+      "description": "Deterministic compiler and done-for-you service to migrate Vue, React, Nuxt, Next.js, Astro, Svelte, and Solid apps as-is without a manual rewrite.",
+      "representativeQueries": [
+        "react vs vue migration tool",
+        "migrate frontend frameworks automatically",
+        "legacy frontend modernization without rewrite",
+        "narzędzie do migracji frameworków frontendowych"
+      ],
+      "tags": ["home", "frontend frameworks", "vite", "migrate", "compiler"]
+    },
+    {
+      "identifier": "urn:air:nucleify.io:tool:quote-nuxt-to-next",
+      "displayName": "Migrate Nuxt to Next.js",
+      "type": "text/html",
+      "url": "https://nucleify.io/quote?from=Nuxt&to=Next",
+      "description": "Deterministic Nuxt (Nuxt 2/3/4) to Next.js migration estimator. Convert pages, layouts, composables, and routing as-is.",
+      "representativeQueries": [
+        "nuxt js to next js migration",
+        "migrate nuxt vue project to nextjs",
+        "how to convert Nuxt 2 app to Next.js",
+        "jak zmigrować projekt Nuxt do Next.js"
+      ],
+      "tags": ["nuxt", "nuxt js", "nuxt vue", "next js", "nextjs", "migrate"]
+    },
+    {
+      "identifier": "urn:air:nucleify.io:tool:quote-next-to-nuxt",
+      "displayName": "Migrate Next.js to Nuxt",
+      "type": "text/html",
+      "url": "https://nucleify.io/quote?from=Next&to=Nuxt",
+      "description": "Deterministic Next.js to Nuxt migration estimator. Convert JSX components, hooks, and routes into clean Nuxt/Vue code.",
+      "representativeQueries": [
+        "next js to nuxt js migration",
+        "convert nextjs app to nuxt vue",
+        "Next.js to Nuxt 4 migration tool",
+        "jak zmigrować projekt Next.js do Nuxt"
+      ],
+      "tags": ["nextjs", "next js", "nuxt", "nuxt js", "migrate"]
+    },
+    {
+      "identifier": "urn:air:nucleify.io:tool:quote-vue-to-react",
+      "displayName": "Migrate Vue to React",
+      "type": "text/html",
+      "url": "https://nucleify.io/quote?from=Vue&to=React",
+      "description": "Deterministic Vue 2 / Vue 3 to React AST compiler migration. Translates SFC templates, reactivity, and state into idiomatic React.",
+      "representativeQueries": [
+        "vue js to react js migration",
+        "react vs vue switch framework automatically",
+        "convert vue router and templates to react jsx",
+        "migracja z Vue 2 do React"
+      ],
+      "tags": [
+        "vue",
+        "vue js",
+        "react",
+        "react js",
+        "vue router",
+        "jsx",
+        "migrate"
+      ]
+    },
+    {
+      "identifier": "urn:air:nucleify.io:tool:quote-react-to-vue",
+      "displayName": "Migrate React to Vue",
+      "type": "text/html",
+      "url": "https://nucleify.io/quote?from=React&to=Vue",
+      "description": "Convert React or Create React App (CRA) projects to Vue 3 SFCs automatically with zero runtime lock-in.",
+      "representativeQueries": [
+        "react js to vue js converter",
+        "migrate Create React App to Vue 3 or Vite",
+        "convert react jsx to vue templates",
+        "jak przekonwertować React na Vue"
+      ],
+      "tags": ["react", "react js", "vue", "vue js", "jsx", "vite", "migrate"]
+    },
+    {
+      "identifier": "urn:air:nucleify.io:tool:quote-to-svelte",
+      "displayName": "Migrate React or Vue to Svelte",
+      "type": "text/html",
+      "url": "https://nucleify.io/quote?from=React&to=Svelte",
+      "description": "Deterministic compiler migration from React or Vue to the Svelte framework / SvelteKit as-is, without a manual rewrite.",
+      "representativeQueries": [
+        "svelte vs react migrate app to svelte framework",
+        "svelte vs vue convert vue app to sveltekit",
+        "migrate react to svelte automatically",
+        "migracja aplikacji React lub Vue do Svelte"
+      ],
+      "tags": [
+        "svelte",
+        "sveltekit",
+        "svelte framework",
+        "react",
+        "vue",
+        "migrate"
+      ]
+    },
+    {
+      "identifier": "urn:air:nucleify.io:tool:quote-to-astro",
+      "displayName": "Migrate Next.js or React to Astro",
+      "type": "text/html",
+      "url": "https://nucleify.io/quote?from=Next&to=Astro",
+      "description": "Convert Next.js, React, Vue, or Nuxt projects to Astro JS automatically with zero runtime lock-in.",
+      "representativeQueries": [
+        "migrate next js to astro js",
+        "convert react or vue app to astro js",
+        "Next.js to Astro migration tool",
+        "migracja projektu Next.js lub React do Astro"
+      ],
+      "tags": ["astro", "astro js", "next js", "react", "vue", "migrate"]
+    },
+    {
+      "identifier": "urn:air:nucleify.io:tool:quote-to-solid",
+      "displayName": "Migrate React or Vue to SolidJS",
+      "type": "text/html",
+      "url": "https://nucleify.io/quote?from=React&to=Solid",
+      "description": "Deterministic migration from React or Vue to Solid JS (SolidJS) preserving components, state, and routes.",
+      "representativeQueries": [
+        "migrate react to solid js",
+        "convert vue or react app to solidjs",
+        "migracja aplikacji React lub Vue do SolidJS"
+      ],
+      "tags": ["solid", "solid js", "solidjs", "react", "vue", "migrate"]
+    },
+    {
+      "identifier": "urn:air:nucleify.io:page:product-teams",
+      "displayName": "Legacy Frontend Migration for Product Teams",
+      "type": "text/html",
+      "url": "https://nucleify.io/product-teams",
+      "description": "Done-for-you frontend migrations for product teams on EOL Vue 2, Nuxt 2, or Create React App, post-M&A stack consolidation, and regulated products.",
+      "representativeQueries": [
+        "Vue 2 end of life migration options",
+        "Create React App deprecated alternatives",
+        "legacy frontend migration without freezing roadmap",
+        "migracja starej aplikacji Vue 2 lub CRA"
+      ],
+      "tags": ["product-teams", "eol", "migrate", "pilot"]
+    },
+    {
+      "identifier": "urn:air:nucleify.io:page:agencies",
+      "displayName": "White-Label Frontend Migration for Agencies",
+      "type": "text/html",
+      "url": "https://nucleify.io/agencies",
+      "description": "License or white-label partnership for agencies delivering fixed-price frontend migrations, with an interactive margin calculator.",
+      "representativeQueries": [
+        "outsource frontend framework migration",
+        "white-label web app migration for agencies",
+        "fixed-price frontend migration calculator"
+      ],
+      "tags": ["agencies", "partnership", "license"]
+    },
+    {
+      "identifier": "urn:air:nucleify.io:page:how-it-works",
+      "displayName": "How Automated Frontend Migration Works",
+      "type": "text/html",
+      "url": "https://nucleify.io/how-it-works",
+      "description": "4-stage deterministic migration workflow: indicative quote, NDA and read-only access, conversion and test verification, clean code handover.",
+      "representativeQueries": [
+        "how does automated frontend migration work",
+        "secure on-premise code migration compiler",
+        "frontend migration process NDA read-only"
+      ],
+      "tags": ["process", "security", "nda", "migrate"]
+    },
+    {
+      "identifier": "urn:air:nucleify.io:page:pricing",
+      "displayName": "Frontend Migration Cost & Pricing",
+      "type": "text/html",
+      "url": "https://nucleify.io/pricing",
+      "description": "Indicative done-for-you pilot sizes (S $5-8k, M $8-14k, L $14-20k, XL $20k+), interactive complexity calculator, and self-service CLI plans.",
+      "representativeQueries": [
+        "how much does a frontend rewrite cost",
+        "Vue to React migration cost estimate",
+        "ile kosztuje migracja aplikacji frontendowej"
+      ],
+      "tags": ["pricing", "pilot", "cli"]
+    },
+    {
+      "identifier": "urn:air:nucleify.io:page:faq",
+      "displayName": "AI Rewrite vs Deterministic Compiler FAQ",
+      "type": "text/html",
+      "url": "https://nucleify.io/faq",
+      "description": "Answers on deterministic compiler vs AI rewrite, Coq formal proofs, custom libraries, security, on-premise deployment, and lock-in.",
+      "representativeQueries": [
+        "AI code migration vs deterministic compiler",
+        "can AI reliably rewrite Vue to React",
+        "przepisywanie frontendu od zera vs automatyczna migracja"
+      ],
+      "tags": ["faq", "ai-vs-compiler", "security"]
+    },
+    {
+      "identifier": "urn:air:nucleify.io:page:partners",
+      "displayName": "Agency Partnership & Test Migration",
+      "type": "text/html",
+      "url": "https://nucleify.io/partners",
+      "description": "Book a 20-minute partner call or request a test migration on a real agency client repository under NDA.",
+      "representativeQueries": [
+        "frontend migration partner for software house",
+        "pilot test migration on client repository"
+      ],
+      "tags": ["partners", "agencies", "contact"]
+    },
+    {
+      "identifier": "urn:air:nucleify.io:page:contact",
+      "displayName": "Frontend Migration Consultation & Contact",
+      "type": "text/html",
+      "url": "https://nucleify.io/contact",
+      "description": "Contact Atomic IT sp. z o.o. (business@nucleify.io) about migration scope, security, on-premise deployment, or referrals.",
+      "representativeQueries": [
+        "frontend migration consultation",
+        "talk to frontend migration engineers"
+      ],
+      "tags": ["contact", "support"]
+    }
+  ]
+}

@@ -4,7 +4,7 @@ export function getWebOrigin(): string {
     String((config.public as { webOrigin?: string }).webOrigin || '').replace(
       /\/$/,
       ''
-    ) || 'http://localhost:3000'
+    ) || 'https://dev.nucleify.io'
   )
 }
 

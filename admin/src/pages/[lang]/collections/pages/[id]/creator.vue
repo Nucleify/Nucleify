@@ -115,7 +115,7 @@ function webOrigin() {
     String((config.public as { webOrigin?: string }).webOrigin || '').replace(
       /\/$/,
       ''
-    ) || 'http://127.0.0.1:7777'
+    ) || 'https://dev.nucleify.io'
   )
 }
 
@@ -148,6 +148,7 @@ async function buildPreviewUrl() {
 }
 
 async function bootPreview() {
+  if (!documentId.value) return
   creatorRefreshing.value = true
   try {
     const url = await buildPreviewUrl()
@@ -158,6 +159,10 @@ async function bootPreview() {
     }
     previewUrl.value = url
     frameKey.value += 1
+  } catch (e) {
+    const message = e instanceof Error ? e.message : 'Failed to load preview'
+    error.value = message
+    toast.error(message)
   } finally {
     creatorRefreshing.value = false
   }
@@ -171,6 +176,10 @@ async function refreshCreatorPreview() {
     if (!url) return
     previewUrl.value = url
     frameKey.value += 1
+  } catch (e) {
+    const message = e instanceof Error ? e.message : 'Failed to refresh preview'
+    error.value = message
+    toast.error(message)
   } finally {
     creatorRefreshing.value = false
   }

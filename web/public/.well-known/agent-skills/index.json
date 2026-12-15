@@ -1,0 +1,13 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "migrate-frontend",
+      "type": "skill-md",
+      "description": "Migrate an existing frontend application between Vue, React, Nuxt, Next.js, Astro, Svelte, and Solid using Nucleify (@nucleify/cli) or request a managed migration quote.",
+      "url": "https://nucleify.io/.well-known/agent-skills/migrate-frontend/SKILL.md",
+      "digest": "sha256:ba74da7e7c1275b156db92928a33e13a12726d96106d9cfd4bbb77773b2eff32",
+      "sha256": "ba74da7e7c1275b156db92928a33e13a12726d96106d9cfd4bbb77773b2eff32"
+    }
+  ]
+}

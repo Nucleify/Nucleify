@@ -210,64 +210,107 @@ export function observeActiveSection(
   onChange: (id: string) => void,
   options?: { initialId?: string | null }
 ): () => void {
-  const scroller = getScroller(root)
-  const sections = sectionIds
-    .map((id) => {
-      const el = findSectionEl(root, id)
-      return el ? { id, el } : null
-    })
-    .filter((row): row is { id: string; el: HTMLElement } => Boolean(row))
+  if (!sectionIds.length) return () => undefined
 
-  if (!sections.length) return () => undefined
+  const scroller = getScroller(root)
+  const resolveSections = (): Array<{ id: string; el: HTMLElement }> =>
+    sectionIds
+      .map((id) => {
+        const el = findSectionEl(root, id)
+        return el ? { id, el } : null
+      })
+      .filter((row): row is { id: string; el: HTMLElement } => Boolean(row))
 
   const preferred = options?.initialId
   let activeId =
-    preferred && sections.some((row) => row.id === preferred)
+    preferred && sectionIds.includes(preferred)
       ? preferred
-      : (sections[0]?.id ?? sectionIds[0] ?? '')
+      : (sectionIds[0] ?? '')
   onChange(activeId)
 
-  const ratios = new Map<Element, number>()
-  const pickFromScroll = (): string | null => {
-    const lead = leadingSection(scroller)
-    if (!lead) return null
-    return sections.find((row) => row.el === lead)?.id ?? null
-  }
+  const pickActiveId = (): string | null => {
+    const sections = resolveSections()
+    if (!sections.length) return null
 
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        ratios.set(entry.target, entry.intersectionRatio)
-      }
-      let nextId = activeId
-      let best = -1
+    const viewTop = scroller.scrollTop
+    const viewHeight = scroller.clientHeight
+    const viewBottom = viewTop + viewHeight
+
+    if (viewHeight > 0) {
+      let bestId: string | null = null
+      let bestVisible = 0
       for (const row of sections) {
-        // Missing entries stay undefined — do not treat as 0 (that made the
-        // first cold callback always pick sections[0] / Intro).
-        if (!ratios.has(row.el)) continue
-        const ratio = ratios.get(row.el) ?? 0
-        if (ratio > best) {
-          best = ratio
-          nextId = row.id
+        const top = scrollSectionOffset(scroller, row.el)
+        const height = row.el.offsetHeight
+        if (height <= 0) continue
+        const visible =
+          Math.min(viewBottom, top + height) - Math.max(viewTop, top)
+        if (visible > bestVisible) {
+          bestVisible = visible
+          bestId = row.id
         }
       }
-      // Soft rebind / programmatic scroll often reports all zeros first —
-      // keep preferred, or fall back to the panel pinned at scrollTop.
-      if (best <= 0) {
-        const fromScroll = pickFromScroll()
-        if (fromScroll) nextId = fromScroll
-        else return
-      }
-      if (nextId && nextId !== activeId) {
-        activeId = nextId
-        onChange(activeId)
-      }
-    },
-    { root: scroller, threshold: [0.2, 0.35, 0.5, 0.65, 0.8] }
-  )
+      if (bestId) return bestId
+    }
 
-  for (const row of sections) observer.observe(row.el)
-  return () => observer.disconnect()
+    const lead = leadingSection(scroller)
+    if (lead) {
+      const match = sections.find((row) => row.el === lead)
+      if (match) return match.id
+    }
+    return null
+  }
+
+  let rafId = 0
+  let disposed = false
+
+  const sync = () => {
+    rafId = 0
+    if (disposed) return
+    const nextId = pickActiveId()
+    if (nextId && nextId !== activeId) {
+      activeId = nextId
+      onChange(activeId)
+    }
+  }
+
+  const scheduleSync = () => {
+    if (disposed || rafId) return
+    rafId = requestAnimationFrame(sync)
+  }
+
+  scroller.addEventListener('scroll', scheduleSync, { passive: true })
+  scroller.addEventListener('scrollend', sync, { passive: true })
+  window.addEventListener('resize', scheduleSync, { passive: true })
+
+  const mutationObserver = new MutationObserver(scheduleSync)
+  mutationObserver.observe(scroller, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ['data-section-id'],
+  })
+
+  const resizeObserver =
+    typeof ResizeObserver !== 'undefined'
+      ? new ResizeObserver(scheduleSync)
+      : null
+  resizeObserver?.observe(scroller)
+
+  scheduleSync()
+
+  return () => {
+    disposed = true
+    if (rafId) {
+      cancelAnimationFrame(rafId)
+      rafId = 0
+    }
+    scroller.removeEventListener('scroll', scheduleSync)
+    scroller.removeEventListener('scrollend', sync)
+    window.removeEventListener('resize', scheduleSync)
+    mutationObserver.disconnect()
+    resizeObserver?.disconnect()
+  }
 }
 
 /** Resolves when `.nuc-ready` is present (intro boot finished). */

@@ -52,6 +52,11 @@ export function resolveSupabaseClient(event: H3Event): SupabaseClient {
     throw createError(CONFIG_MISSING_ERROR)
   }
 
+  // Expose service-role key to server helpers (e.g. preview token HMAC) on CF Workers.
+  if (typeof process !== 'undefined' && process.env && !process.env.SUPABASE_SERVICE_ROLE_KEY) {
+    process.env.SUPABASE_SERVICE_ROLE_KEY = serviceRoleKey
+  }
+
   if (cachedSupabaseClient) {
     return cachedSupabaseClient
   }

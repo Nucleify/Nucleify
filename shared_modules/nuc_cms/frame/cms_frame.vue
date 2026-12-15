@@ -108,10 +108,12 @@ let stopAnimations: (() => void) | undefined
 let stopObserver: (() => void) | undefined
 let stopScrollGate: (() => void) | undefined
 const motionGate = { generation: 0 }
+let observerGeneration = 0
 
 function goToSection(id: string): void {
   if (!rootEl.value) return
   menuOpen.value = false
+  activeSection.value = id
   void import('../utils/frame_scroll').then(({ scrollSection }) => {
     scrollSection(rootEl.value!, id)
   })
@@ -130,6 +132,7 @@ function markReady(root: HTMLElement): void {
 }
 
 function stopMotion(): void {
+  observerGeneration += 1
   stopScrollGate?.()
   stopScrollGate = undefined
   stopObserver?.()
@@ -138,9 +141,10 @@ function stopMotion(): void {
   stopAnimations = undefined
 }
 
-/** Re-attach rail intersection observer after soft add/remove/reorder. */
+/** Re-attach rail scroll observer after soft add/remove/reorder. */
 function rebindSectionObserver(initialId?: string | null): void {
   if (!rootEl.value) return
+  const generation = ++observerGeneration
   const root = rootEl.value
   const sectionIds = railSections.value.map((section) => section.id)
   stopObserver?.()
@@ -155,15 +159,30 @@ function rebindSectionObserver(initialId?: string | null): void {
         ? activeSection.value
         : sectionIds[sectionIds.length - 1]
   void import('../utils/frame_scroll').then(async (scroll) => {
-    if (!rootEl.value || rootEl.value !== root) return
+    if (
+      generation !== observerGeneration ||
+      !rootEl.value ||
+      rootEl.value !== root
+    )
+      return
     // Wait until panels expose data-section-id (async section stamp).
     for (let i = 0; i < 12; i++) {
       const found = sectionIds.filter((id) => scroll.findSectionEl(root, id))
       if (found.length >= sectionIds.length) break
       await new Promise<void>((r) => requestAnimationFrame(() => r()))
-      if (!rootEl.value || rootEl.value !== root) return
+      if (
+        generation !== observerGeneration ||
+        !rootEl.value ||
+        rootEl.value !== root
+      )
+        return
     }
-    if (!rootEl.value || rootEl.value !== root) return
+    if (
+      generation !== observerGeneration ||
+      !rootEl.value ||
+      rootEl.value !== root
+    )
+      return
     stopObserver?.()
     stopObserver = scroll.observeActiveSection(
       root,

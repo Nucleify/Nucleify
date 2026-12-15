@@ -1,0 +1,85 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Nucleify Public API",
+    "version": "1.0.0",
+    "description": "Public endpoints for Nucleify automated frontend framework migration inquiries and service health."
+  },
+  "servers": [
+    {
+      "url": "https://nucleify.io"
+    }
+  ],
+  "paths": {
+    "/api/health": {
+      "get": {
+        "operationId": "getHealth",
+        "summary": "Service health check",
+        "responses": {
+          "200": {
+            "description": "Service is healthy",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": { "type": "boolean" },
+                    "service": { "type": "string" }
+                  },
+                  "required": ["ok", "service"]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/inquiry": {
+      "post": {
+        "operationId": "submitInquiry",
+        "summary": "Submit a frontend migration quote, partner, contact, or intro inquiry",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": ["quote", "contact", "partner", "intro"]
+                  },
+                  "email": { "type": "string", "format": "email" },
+                  "name": { "type": "string" },
+                  "from": { "type": "string" },
+                  "to": { "type": "string" },
+                  "message": { "type": "string" }
+                },
+                "required": ["type", "email"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Inquiry accepted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": { "type": "boolean" }
+                  },
+                  "required": ["ok"]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error"
+          }
+        }
+      }
+    }
+  }
+}

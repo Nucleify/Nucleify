@@ -100,6 +100,13 @@ export const nitroConfig = {
 					"../shared_modules/nuc_cms/server/middleware/frame_ancestors.ts",
 				),
 			},
+			{
+				middleware: true,
+				handler: resolve(
+					root,
+					"../shared_modules/nuc_cms/server/middleware/cors.ts",
+				),
+			},
 		],
 		prerender: {
 			crawlLinks: process.env.PRERENDER_CRAWL_LINKS === "true",

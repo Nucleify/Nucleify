@@ -83,7 +83,7 @@ export async function handlePublicCmsApi(
     const query = getQuery(ctx.event)
     const token = String(query.token ?? '')
     const locale = String(query.locale ?? 'en').trim() || 'en'
-    const verified = verifyPreviewToken(token)
+    const verified = await verifyPreviewToken(token)
     if (!verified || verified.slug !== slug || verified.locale !== locale) {
       return apiError(403, 'Invalid or expired preview token')
     }

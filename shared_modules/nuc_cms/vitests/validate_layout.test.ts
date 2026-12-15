@@ -145,13 +145,13 @@ describe('preview tokens', () => {
     const { signPreviewToken, verifyPreviewToken } = await import(
       '../cms/preview_token'
     )
-    const token = signPreviewToken({
+    const token = await signPreviewToken({
       slug: 'home',
       locale: 'en',
       collection: 'pages',
       ttlSec: 60,
     })
-    const payload = verifyPreviewToken(token)
+    const payload = await verifyPreviewToken(token)
     expect(payload?.slug).toBe('home')
     expect(payload?.locale).toBe('en')
     expect(payload?.collection).toBe('pages')

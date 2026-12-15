@@ -1,0 +1,28 @@
+{
+  "serverInfo": {
+    "name": "nucleify",
+    "version": "1.0.0",
+    "description": "Nucleify deterministic frontend framework migration service (Vue, React, Nuxt, Next.js, Astro, Svelte, Solid)."
+  },
+  "transport": {
+    "type": "webmcp",
+    "endpoint": "https://nucleify.io"
+  },
+  "capabilities": {
+    "tools": [
+      {
+        "name": "estimate_migration_tier",
+        "description": "Estimate Nucleify migration tier (S, M, L, XL) and indicative price range from component count."
+      },
+      {
+        "name": "get_supported_frameworks",
+        "description": "List supported source and target frontend frameworks for deterministic AST migration."
+      },
+      {
+        "name": "submit_migration_inquiry",
+        "description": "Submit a quote, contact, or agency partnership inquiry to Nucleify."
+      }
+    ]
+  },
+  "documentation": "https://docs.nucleify.io"
+}

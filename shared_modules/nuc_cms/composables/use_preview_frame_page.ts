@@ -302,7 +302,13 @@ export function usePreviewFramePage() {
   })
 
   function isTrustedAdminOrigin(origin: string): boolean {
-    if (origin === adminOrigin.value) return true
+    if (
+      origin === adminOrigin.value ||
+      origin === 'https://admin.nucleify.io' ||
+      origin === 'https://www.admin.nucleify.io'
+    ) {
+      return true
+    }
     if (!isLocal.value) return false
     return /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin)
   }

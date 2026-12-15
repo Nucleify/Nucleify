@@ -19,5 +19,14 @@ export const nitroConfig = {
       nuc_languages: resolve(root, 'shared_modules/nuc_languages'),
       nuc_server: resolve(adminSrc, 'server/nuc_server.ts'),
     },
+    handlers: [
+      {
+        middleware: true,
+        handler: resolve(
+          root,
+          'shared_modules/nuc_cms/server/middleware/cors.ts'
+        ),
+      },
+    ],
   },
 }

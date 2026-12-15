@@ -6,8 +6,9 @@ export const runtimeConfig = {
 	authEmailFrom: process.env.AUTH_EMAIL_FROM || 'business@nucleify.io',
 	contactFormRecipient:
 		process.env.CONTACT_FORM_EMAIL || 'business@nucleify.io',
+	allowedOrigins: process.env.NUC_ALLOWED_ORIGINS || '',
 	public: {
-		appUrl: process.env.NUXT_PUBLIC_APP_URL || 'https://nucleify.io',
+		appUrl: process.env.NUXT_PUBLIC_APP_URL || 'https://dev.nucleify.io',
 		adminOrigin:
 			process.env.NUXT_PUBLIC_ADMIN_URL || 'https://admin.nucleify.io',
 		apiUrl: process.env.NUXT_PUBLIC_API_URL || '/api',

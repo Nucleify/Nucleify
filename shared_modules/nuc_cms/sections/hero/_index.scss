@@ -81,12 +81,16 @@
     -webkit-text-fill-color: transparent;
 
     /*
-     * Glyph spans stay transparent so the brand-level gradient paints the word.
+     * Glyph spans re-apply the same gradient clip. Parent-only background-clip:text
+     * does not paint when every character is a child span (convert / Chromium).
      * Extra end margin keeps the last letter (y) from clipping the accent tip.
      */
     &-ch,
     .nuc-hero-glyph {
-      background: none;
+      background: inherit;
+      /* stylelint-disable-next-line property-no-vendor-prefix -- Safari gradient text */
+      -webkit-background-clip: text;
+      background-clip: text;
       color: transparent;
       /* stylelint-disable-next-line property-no-vendor-prefix -- Safari fill for clip */
       -webkit-text-fill-color: transparent;

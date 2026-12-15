@@ -26,6 +26,10 @@ endif
 endif
 SKIP_COMPILER ?= 0
 
+# Converted shells serve UI + /api on one port (no Nuxt proxy).
+WEB_PORT ?= 7777
+ADMIN_PORT ?= 8888
+
 # `make deploy web` → goals are deploy + web; pick the app from MAKECMDGOALS.
 DEPLOY_APP := $(firstword $(filter web admin docs,$(MAKECMDGOALS)))
 
@@ -82,6 +86,8 @@ help:
 		"  $${M}TARGET=$${R}$${W}<framework>$${R}   Same as --target= (default: $${C}nuxt$${R})" \
 		"  $${M}target=$${R}$${W}<framework>$${R}   Lowercase alias for TARGET" \
 		"  $${M}SKIP_COMPILER=$${R}$${W}1$${R}      Skip compiler on run/setup (default: 0)" \
+		"  $${M}WEB_PORT=$${R}$${W}<port>$${R}      Converted web UI+/api port (default: $${C}7777$${R})" \
+		"  $${M}ADMIN_PORT=$${R}$${W}<port>$${R}    Converted admin UI+/api port (default: $${C}8888$${R})" \
 		"" \
 		"$${B}$${Y}Examples$${R}" \
 		"  $${G}make run$${R}" \
@@ -91,6 +97,7 @@ help:
 		"  $${G}make web$${R} $${M}--target$${R} $${C}next$${R}" \
 		"  $${G}make web$${R} $${M}-t$${R} $${C}solid$${R}" \
 		"  $${G}make web$${R} $${M}TARGET=$${R}$${C}svelte$${R}" \
+		"  $${G}make web$${R} $${M}TARGET=$${R}$${C}astro$${R} $${M}WEB_PORT=$${R}$${C}7777$${R}" \
 		"  $${G}make admin$${R} $${M}--target=$${R}$${C}next$${R}" \
 		"  $${G}make deploy$${R} $${W}web$${R}" \
 		"  $${G}make deploy$${R} $${W}admin$${R}" \
@@ -134,22 +141,8 @@ ifneq ($(filter deploy,$(MAKECMDGOALS)),)
 	@:
 else ifeq ($(TARGET),nuxt)
 	pnpm --filter @nucleify/web dev
-else ifeq ($(TARGET),next)
-	pnpm exec tsx compiler/src/cli.ts convert web --target=next
-	pnpm exec tsx compiler/src/cli.ts build --app=next
-	cd web_next && pnpm install --ignore-workspace --config.dangerouslyAllowAllBuilds=true && pnpm run --ignore-workspace dev
-else ifeq ($(TARGET),solid)
-	pnpm exec tsx compiler/src/cli.ts convert web --target=solid
-	pnpm exec tsx compiler/src/cli.ts build --app=solid
-	cd web_solid && pnpm install --ignore-workspace --config.dangerouslyAllowAllBuilds=true && pnpm run --ignore-workspace dev
-else ifeq ($(TARGET),svelte)
-	pnpm exec tsx compiler/src/cli.ts convert web --target=svelte
-	pnpm exec tsx compiler/src/cli.ts build --app=svelte
-	cd web_svelte && pnpm install --ignore-workspace --config.dangerouslyAllowAllBuilds=true && pnpm run --ignore-workspace dev
-else ifeq ($(TARGET),astro)
-	pnpm exec tsx compiler/src/cli.ts convert web --target=astro
-	pnpm exec tsx compiler/src/cli.ts build --app=astro
-	cd web_astro && pnpm install --ignore-workspace --config.dangerouslyAllowAllBuilds=true && pnpm run --ignore-workspace dev
+else ifneq ($(filter $(TARGET),next solid svelte astro),)
+	WEB_PORT=$(WEB_PORT) bash .config/bash/dev-converted.sh web $(TARGET)
 else
 	@echo "--target=$(TARGET) is not implemented for web."
 	@echo "Supported: nuxt (default) | next | solid | svelte | astro"
@@ -163,18 +156,8 @@ ifneq ($(filter deploy,$(MAKECMDGOALS)),)
 	@:
 else ifeq ($(TARGET),nuxt)
 	pnpm --filter @nucleify/admin dev
-else ifeq ($(TARGET),next)
-	pnpm exec tsx compiler/src/cli.ts convert admin --target=next
-	cd admin_next && pnpm install --ignore-workspace --config.dangerouslyAllowAllBuilds=true && pnpm run --ignore-workspace dev
-else ifeq ($(TARGET),solid)
-	pnpm exec tsx compiler/src/cli.ts convert admin --target=solid
-	cd admin_solid && pnpm install --ignore-workspace --config.dangerouslyAllowAllBuilds=true && pnpm run --ignore-workspace dev
-else ifeq ($(TARGET),svelte)
-	pnpm exec tsx compiler/src/cli.ts convert admin --target=svelte
-	cd admin_svelte && pnpm install --ignore-workspace --config.dangerouslyAllowAllBuilds=true && pnpm run --ignore-workspace dev
-else ifeq ($(TARGET),astro)
-	pnpm exec tsx compiler/src/cli.ts convert admin --target=astro
-	cd admin_astro && pnpm install --ignore-workspace --config.dangerouslyAllowAllBuilds=true && pnpm run --ignore-workspace dev
+else ifneq ($(filter $(TARGET),next solid svelte astro),)
+	ADMIN_PORT=$(ADMIN_PORT) bash .config/bash/dev-converted.sh admin $(TARGET)
 else
 	@echo "--target=$(TARGET) is not implemented for admin."
 	@echo "Supported: nuxt (default) | next | solid | svelte | astro"
@@ -203,9 +186,10 @@ else
 		exit 1)
 	APP_ENV=production \
 	APP_DEBUG=false \
-	NUXT_PUBLIC_APP_URL=https://nucleify.io \
+	NUXT_PUBLIC_APP_URL=https://dev.nucleify.io \
 	NUXT_PUBLIC_ADMIN_URL=https://admin.nucleify.io \
 	NUC_API_ORIGIN=https://admin.nucleify.io \
+	NUC_ALLOWED_ORIGINS=https://dev.nucleify.io,https://www.dev.nucleify.io,https://admin.nucleify.io,https://www.admin.nucleify.io \
 	pnpm --filter @nucleify/$(DEPLOY_APP) build
 	pnpm --filter @nucleify/$(DEPLOY_APP) exec wrangler deploy
 endif

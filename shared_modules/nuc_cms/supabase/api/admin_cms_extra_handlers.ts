@@ -42,7 +42,7 @@ export async function handleAdminPreviewToken(
   if (error) return fromSupabaseError(error)
   if (!data) return apiError(404, 'Document not found')
 
-  const token = signPreviewToken({
+  const token = await signPreviewToken({
     slug: data.slug,
     locale: data.locale,
     collection: data.collection_slug,
