@@ -1,5 +1,3 @@
-import { defineEventHandler, getQuery, setResponseHeaders } from 'h3'
-
 interface SearchEntry {
   title: string
   url: string

@@ -3,7 +3,6 @@ export const modules = [
 	...(process.env.NODE_ENV === "production" ? ["@nuxtjs/critters"] : []),
 	"@nuxtjs/google-fonts",
 	"@nuxtjs/i18n",
-	"@nuxtjs/robots",
 	"@nuxtjs/sitemap",
 	"nuxt-schema-org",
 	"nuxt-seo-utils",

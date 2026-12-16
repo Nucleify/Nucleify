@@ -1,13 +1,7 @@
 # Nucleify robots.txt (RFC 9309 + Content Signals)
 User-agent: *
-# Content-Signal: ai-train=no, search=yes, ai-input=yes
+Content-Signal: ai-train=no, search=yes, ai-input=yes
 Allow: /
-Disallow: /cgi-bin/
-Disallow: /tmp/
-Disallow: /admin/
-Disallow: /login/
-Disallow: /register/
-Disallow: /logout/
 
 # AI Search & Assistant Crawlers (allowed for search and answers)
 User-agent: OAI-SearchBot
@@ -39,6 +33,3 @@ User-agent: CCBot
 Disallow: /
 
 Sitemap: https://nucleify.io/sitemap.xml
-Sitemap: https://docs.nucleify.io/sitemap.xml
-# Agentmap: https://nucleify.io/.well-known/ard.json
-# Prefer: https://nucleify.io/llms.txt

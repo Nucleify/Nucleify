@@ -52,7 +52,13 @@
           {{ copy.askModalSupport }}
         </p>
 
-        <form class="nuc-close-form" novalidate @submit.prevent="onSubmit">
+        <form
+          class="nuc-close-form"
+          novalidate
+          toolname="ask_migration_question"
+          tooldescription="Ask a question about Nucleify frontend framework migration."
+          @submit.prevent="onSubmit"
+        >
           <div class="nuc-close-grid">
             <div class="nuc-close-field">
               <span class="nuc-close-label">{{ copy.askEmailLabel }}</span>

@@ -1,5 +1,3 @@
-import { defineEventHandler, setResponseHeaders } from 'h3'
-
 export default defineEventHandler((event) => {
   setResponseHeaders(event, {
     'Content-Type': 'application/linkset+json; charset=utf-8',

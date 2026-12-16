@@ -52,7 +52,13 @@
           {{ copy.closeModalSupport }}
         </p>
 
-        <form class="nuc-close-form" novalidate @submit.prevent="onSubmit">
+        <form
+          class="nuc-close-form"
+          novalidate
+          toolname="request_migration_quote"
+          tooldescription="Request an indicative Nucleify frontend framework migration quote or start a project."
+          @submit.prevent="onSubmit"
+        >
           <div class="nuc-close-grid">
             <div class="nuc-close-field">
               <span class="nuc-close-label">{{ copy.closeEmailLabel }}</span>

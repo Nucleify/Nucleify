@@ -16,6 +16,28 @@ export const appConfig = {
 				content:
 					"Yes - migrate any existing Next, Nuxt, Vue, React, or other supported app as-is. npm install -g @nucleify/cli && nuc emit. No *.nuc.tsx rewrite. Vue · React · Nuxt · Next · Astro · Svelte · Solid.",
 			},
+			{
+				"http-equiv": "origin-trial",
+				content:
+					"AlKSLWSP+0sYcDxfK0wOxatRmYElwZHKXzC+xkVJJW1791WZRKyg6XyCUBng83NgLn+JnQmQKDA3iOHwA5ijAQUAAABeeyJvcmlnaW4iOiJodHRwczovL251Y2xlaWZ5LmlvOjQ0MyIsImZlYXR1cmUiOiJXZWJNQ1AiLCJleHBpcnkiOjE4MDYzNjQ4MDAsImlzU3ViZG9tYWluIjp0cnVlfQ==",
+			},
+			{
+				name: "agent:endpoint",
+				content: "https://nucleify.io/.well-known/search?q={query}",
+			},
+			{
+				name: "agent:method",
+				content: "GET",
+			},
+			{
+				name: "agent:instructions",
+				content:
+					"Send GET requests with a URL-encoded q parameter to search Nucleify pages and documentation as Markdown.",
+			},
+			{
+				name: "agent:documentation",
+				content: "https://nucleify.io/llms.txt",
+			},
 		],
 		link: [
 			{ rel: "icon", type: "image/x-icon", href: "/favicon.ico", sizes: "any" },
@@ -24,6 +46,10 @@ export const appConfig = {
 				rel: "ard",
 				type: "application/ard+json",
 				href: "/.well-known/ard.json",
+			},
+			{
+				rel: "ai-catalog" as "alternate",
+				href: "/.well-known/ai-catalog.json",
 			},
 		],
 
