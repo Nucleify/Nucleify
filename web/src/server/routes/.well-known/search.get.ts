@@ -24,29 +24,50 @@ const SITE_INDEX: SearchEntry[] = [
       'svelte',
       'solid',
       'compiler',
+      'ast',
+      'sfc',
+      'jsx',
+      'tsx',
+      'emitter',
+      'cli',
       'about',
     ],
   },
   {
-    title: 'Product Teams - Migrate Your App Without Stopping the Roadmap',
+    title: 'Product Teams - Automated AST Framework Migration',
     url: 'https://nucleify.io/product-teams',
     summary:
-      'For SaaS and product teams stuck on Vue 2, legacy React, or an unwanted framework. Keep shipping features while Nucleify converts the codebase.',
-    keywords: ['product', 'teams', 'saas', 'vue 2', 'legacy', 'roadmap'],
+      'For engineering teams migrating off Vue 2, legacy React, or mismatched meta-frameworks. Deterministic AST transforms preserve component trees, routing, and state.',
+    keywords: [
+      'product',
+      'teams',
+      'saas',
+      'vue 2',
+      'legacy',
+      'ast',
+      'refactor',
+    ],
   },
   {
-    title: 'Agencies - Take On Client Migrations Without Tying Up Seniors',
+    title: 'Agencies - Deterministic Client Codebase Migrations',
     url: 'https://nucleify.io/agencies',
     summary:
-      'White-label or partner frontend framework migrations for software agencies. You keep the client relationship; Nucleify handles deterministic conversion.',
-    keywords: ['agencies', 'agency', 'clients', 'partner', 'white-label'],
+      'White-label AST-driven framework conversions for agencies. Predictable S–XL component-count scoping with zero runtime lock-in.',
+    keywords: [
+      'agencies',
+      'agency',
+      'clients',
+      'partner',
+      'white-label',
+      'ast',
+    ],
   },
   {
-    title: 'How It Works - 4-Step Deterministic Migration Process',
+    title: 'How It Works - 4-Stage AST Compiler Pipeline',
     url: 'https://nucleify.io/how-it-works',
     summary:
-      'Indicative quote (no code needed), NDA and minimal read-only access, deterministic AST conversion and checks, and clean handover with zero Nucleify dependency.',
-    keywords: ['how', 'works', 'process', 'steps', 'nda', 'handover', 'ast'],
+      'Scope assessment, read-only repo snapshot under NDA, deterministic AST parsing/emission with build & test verification, and zero-dependency handover.',
+    keywords: ['how', 'works', 'pipeline', 'ast', 'parser', 'emitter', 'nda'],
   },
   {
     title: 'Pricing - S, M, L, XL Migration Tiers',
@@ -75,6 +96,20 @@ const SITE_INDEX: SearchEntry[] = [
     summary:
       'Partner with Nucleify to deliver faster frontend migrations for your agency clients.',
     keywords: ['partners', 'partnership', 'agency'],
+  },
+  {
+    title: 'Nucleify CLI (cli.nucleify.io)',
+    url: 'https://cli.nucleify.io',
+    summary:
+      'Interactive Cloud AST Compiler Shell (@nucleify/cli). Run npx @nucleify/cli emit to transpile components across frameworks.',
+    keywords: ['cli', 'npx', 'emit', 'terminal', 'ast', 'compiler'],
+  },
+  {
+    title: 'Nucleify Playground (play.nucleify.io)',
+    url: 'https://play.nucleify.io',
+    summary:
+      'Live browser AST transpiler playground for testing Vue, React, Nuxt, Next.js, Astro, Svelte, and Solid conversions.',
+    keywords: ['playground', 'play', 'live', 'demo', 'ast', 'transpiler'],
   },
   {
     title: 'Contact Nucleify',

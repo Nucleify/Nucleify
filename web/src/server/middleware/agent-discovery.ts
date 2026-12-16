@@ -23,21 +23,21 @@ agent:
 ---`
 
 const PAGE_MARKDOWN: Record<string, string> = {
-  '/': `# Nucleify - Keep the product. Migrate the framework.
+  '/': `# Nucleify - Deterministic Frontend AST Compiler
 
-Nucleify moves an existing frontend application between **Vue (2/3), React, Nuxt, Next.js, Astro, Svelte, and Solid** with a deterministic AST compiler - as-is, without a manual rewrite.
+Nucleify compiles and migrates existing frontend codebases between **Vue (2/3), React, Nuxt, Next.js, Astro, Svelte, and Solid** via deterministic AST transformations with zero runtime overhead.
 
-## Two ways to use Nucleify
-- **Product teams** ([/product-teams](https://nucleify.io/product-teams)): Move off a framework you don't want to grow on while your team stays on the roadmap.
-- **Agencies** ([/agencies](https://nucleify.io/agencies)): Deliver client framework migrations without tying up your senior engineers.
-- **Developers / CLI** ([cli.nucleify.io](https://cli.nucleify.io)): Run \`npx @nucleify/cli emit\` for the interactive Cloud AST Compiler Shell.
+## Architecture & Entrypoints
+- **AST Compiler CLI** ([cli.nucleify.io](https://cli.nucleify.io)): Run \`npx @nucleify/cli emit\` for the Cloud AST Compiler Shell.
+- **Interactive AST Playground** ([play.nucleify.io](https://play.nucleify.io)): Test live SFC/JSX/TSX transformations in the browser before migrating.
+- **Product teams** ([/product-teams](https://nucleify.io/product-teams)): Automated framework migration preserving component trees, routing, and state semantics.
+- **Agencies** ([/agencies](https://nucleify.io/agencies)): Repeatable AST-based client migrations with deterministic output.
 
-## Key Links
-- [How it works](https://nucleify.io/how-it-works)
-- [Pricing](https://nucleify.io/pricing)
-- [FAQ](https://nucleify.io/faq)
-- [Get an indicative quote](https://nucleify.io/quote)
-- [Contact](https://nucleify.io/contact)
+## Technical Links
+- [Compiler pipeline](https://nucleify.io/how-it-works)
+- [Pricing tiers](https://nucleify.io/pricing)
+- [Technical FAQ](https://nucleify.io/faq)
+- [Request quote](https://nucleify.io/quote)
 - [LLMs.txt](https://nucleify.io/llms.txt)
 `,
   '/product-teams': `# Nucleify for Product Teams

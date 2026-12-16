@@ -11,13 +11,13 @@
       "displayName": "Nucleify llms.txt",
       "type": "application/llms-txt",
       "url": "https://nucleify.io/llms.txt",
-      "description": "As-is frontend migration guide for agents: install @nucleify/cli, run nuc emit interactive shell, convert between Vue, React, Nuxt, Next.js, Astro, Svelte, and Solid.",
+      "description": "Technical agent guide for Nucleify deterministic AST compiler: install @nucleify/cli, invoke nuc emit, and transpile SFC/JSX/TSX across Vue, React, Nuxt, Next.js, Astro, Svelte, and Solid.",
       "representativeQueries": [
-        "migrate frontend framework automatically",
-        "convert existing app from one JS framework to another",
-        "CLI tool to migrate Vue React Nuxt Next.js",
-        "can I migrate an existing Next.js app to Nuxt as-is",
-        "automatyczna migracja aplikacji frontendowej"
+        "deterministic AST frontend framework transpiler",
+        "convert SFC JSX TSX across JS frameworks",
+        "CLI AST compiler for Vue React Nuxt Next.js",
+        "zero-runtime-overhead Next.js to Nuxt AST migration",
+        "deterministyczny kompilator AST aplikacji frontendowej"
       ],
       "tags": ["llms.txt", "migrate", "docs"]
     },
@@ -34,6 +34,19 @@
         "does Nucleify require *.nuc.tsx before migrate"
       ],
       "tags": ["faq", "migrate", "docs"]
+    },
+    {
+      "identifier": "urn:air:nucleify.io:tool:playground",
+      "displayName": "Nucleify Playground (play.nucleify.io)",
+      "type": "text/html",
+      "url": "https://play.nucleify.io",
+      "description": "Live browser AST transpiler playground for testing SFC/JSX/TSX conversions across Vue, React, Nuxt, Next.js, Astro, Svelte, and Solid.",
+      "representativeQueries": [
+        "live AST frontend transpiler playground",
+        "test Vue to React conversion in browser",
+        "play.nucleify.io AST compiler demo"
+      ],
+      "tags": ["playground", "ast", "transpiler", "demo"]
     },
     {
       "identifier": "urn:air:nucleify.io:tool:cli",
