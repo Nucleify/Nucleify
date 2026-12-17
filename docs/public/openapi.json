@@ -1,0 +1,54 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Nucleify Docs & Public API",
+    "version": "1.0.0",
+    "description": "Public endpoints for Nucleify documentation discovery, automated frontend framework migration inquiries, and service health."
+  },
+  "servers": [
+    {
+      "url": "https://docs.nucleify.io"
+    },
+    {
+      "url": "https://nucleify.io"
+    }
+  ],
+  "paths": {
+    "/llms.txt": {
+      "get": {
+        "operationId": "getLlmsTxt",
+        "summary": "Retrieve the Nucleify documentation index in plain text for LLMs and AI agents",
+        "responses": {
+          "200": {
+            "description": "Plain text llms.txt index",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/.well-known/ai-catalog.json": {
+      "get": {
+        "operationId": "getAiCatalog",
+        "summary": "Retrieve the AI resource discovery catalog for Nucleify Docs",
+        "responses": {
+          "200": {
+            "description": "AI catalog JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

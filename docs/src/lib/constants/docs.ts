@@ -3,7 +3,7 @@ import type { DocCategoryInterface } from '../types/interfaces'
 export const DOC_CATEGORIES: DocCategoryInterface[] = [
   {
     name: { en: 'Getting Started', pl: 'Pierwsze kroki' },
-    slug: 'getting_started',
+    slug: 'getting-started',
     order: 1,
     pages: [
       {
@@ -12,7 +12,7 @@ export const DOC_CATEGORIES: DocCategoryInterface[] = [
         order: 1,
       },
       {
-        slug: 'migrate_faq',
+        slug: 'migrate-faq',
         title: {
           en: 'Migrate FAQ',
           pl: 'FAQ migracji',
@@ -25,7 +25,7 @@ export const DOC_CATEGORIES: DocCategoryInterface[] = [
         order: 3,
       },
       {
-        slug: 'quick_start',
+        slug: 'quick-start',
         title: { en: 'Quick Start', pl: 'Szybki start' },
         order: 4,
       },
@@ -33,7 +33,7 @@ export const DOC_CATEGORIES: DocCategoryInterface[] = [
   },
   {
     name: { en: 'Core Concepts', pl: 'Koncepcje' },
-    slug: 'core_concepts',
+    slug: 'core-concepts',
     order: 2,
     pages: [
       {
@@ -62,7 +62,7 @@ export const DOC_CATEGORIES: DocCategoryInterface[] = [
         order: 5,
       },
       {
-        slug: 'feature_sliced_design',
+        slug: 'feature-sliced-design',
         title: {
           en: 'Feature Sliced Design',
           pl: 'Feature-Sliced Design',
@@ -115,17 +115,17 @@ export const DOC_CATEGORIES: DocCategoryInterface[] = [
         order: 1,
       },
       {
-        slug: 'coding_standards',
+        slug: 'coding-standards',
         title: { en: 'Coding Standards', pl: 'Standardy kodowania' },
         order: 2,
       },
       {
-        slug: 'code_of_conduct',
+        slug: 'code-of-conduct',
         title: { en: 'Code of Conduct', pl: 'Kodeks postępowania' },
         order: 3,
       },
       {
-        slug: 'people_and_credits',
+        slug: 'people-and-credits',
         title: { en: 'People & Credits', pl: 'Ludzie i podziękowania' },
         order: 4,
       },

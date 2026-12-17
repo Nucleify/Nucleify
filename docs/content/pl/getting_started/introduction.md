@@ -39,7 +39,7 @@ Katalogi wspierające:
 | Rodzaj | Stack | Komenda | Wynik |
 |--------|-------|---------|-------|
 | **Kanoniczny** (domyślny) | Nuxt 4 + Vue 3.5 | `make web` | `web/` |
-| **Skonwertowany** (generowany) | Next / Solid / Svelte / Astro | `make web --target=next` · `-t=solid` · … | wygenerowane drzewo (zob. [Kompilator](/pl/docs/core_concepts/compiler)) |
+| **Skonwertowany** (generowany) | Next / Solid / Svelte / Astro | `make web --target=next` · `-t=solid` · … | wygenerowane drzewo (zob. [Kompilator](/pl/docs/core-concepts/compiler)) |
 | **Demo emit** | Vue · React · Nuxt · Next · Solid · Svelte · Astro | `make vue` · `react` · `nuxt` · `next` · `solid` · `svelte` · `astro` | `{framework}/demo` |
 
 **Kanoniczny Nuxt** to codzienna praca w tym monorepo. **Konwersja produktu** bierze to drzewo **albo dowolną zewnętrzną aplikację frameworkową** przez `--path` / `--git` takim, jakie jest, i emituje inny host - **bez** przepisywania na `*.nuc.tsx` i **bez** wcześniejszego refaktoru do `shared_modules`. Demo emisji przenośnej to opcjonalne przykłady współdzielonego UI. Witryna docs zostaje w śledzonym `docs/`; `web_astro/` to emit produktu, nie ta witryna.
@@ -50,7 +50,7 @@ W tym monorepo aplikacje mogą współdzielić `shared_modules/`, Supabase i des
 
 ## Kompilator
 
-Kompilator (`@nucleify/compiler`) to rdzeń migracji. Działa na dwóch poziomach - **najpierw konwersja produktu** dla istniejących aplikacji, potem opcjonalny emit przenośny dla współdzielonego UI. Na co dzień zwykle wołasz go przez **`nuc emit`** ([CLI](/pl/docs/core_concepts/cli)) albo Make.
+Kompilator (`@nucleify/compiler`) to rdzeń migracji. Działa na dwóch poziomach - **najpierw konwersja produktu** dla istniejących aplikacji, potem opcjonalny emit przenośny dla współdzielonego UI. Na co dzień zwykle wołasz go przez **`nuc emit`** ([CLI](/pl/docs/core-concepts/cli)) albo Make.
 
 ### 1. Konwersja produktu (istniejące aplikacje takim, jakie są)
 
@@ -71,7 +71,7 @@ nuc emit convert web --target=next
 nuc emit convert web --target=next --path=/path/to/your-app --out=my-next --force
 ```
 
-Ta sama powierzchnia produktu, inny host frameworka. Output generuje kompilator - nie wchodzi w kanoniczny układ monorepo. Szczegóły: [Kompilator](/pl/docs/core_concepts/compiler).
+Ta sama powierzchnia produktu, inny host frameworka. Output generuje kompilator - nie wchodzi w kanoniczny układ monorepo. Szczegóły: [Kompilator](/pl/docs/core-concepts/compiler).
 
 ### 2. Przenośne komponenty (`*.nuc.tsx`) - opcjonalnie
 
@@ -95,7 +95,7 @@ export default component({
 })
 ```
 
-Zobacz [Kompilator](/pl/docs/core_concepts/compiler) i `compiler/PORTABLE.md` po pełne reguły autorskie.
+Zobacz [Kompilator](/pl/docs/core-concepts/compiler) i `compiler/PORTABLE.md` po pełne reguły autorskie.
 
 ---
 
@@ -114,7 +114,7 @@ Sześć eksportowanych modułów funkcjonalnych w `shared_modules/`:
 
 Aplikacje importują moduły bezpośrednio lub przez alias `modules` (skonfigurowany w `web/.config/nuxt/structure.ts`). Rejestracja dla aplikacji web odbywa się w `web/src/plugins/modules.ts`.
 
-Więcej: [Moduły](/pl/docs/core_concepts/modules) · [Feature-Sliced Design](/pl/docs/core_concepts/feature_sliced_design)
+Więcej: [Moduły](/pl/docs/core-concepts/modules) · [Feature-Sliced Design](/pl/docs/core-concepts/feature-sliced-design)
 
 ---
 
@@ -165,7 +165,7 @@ nucleify/
 └── package.json
 ```
 
-Pełny opis: [Układ monorepo](/pl/docs/core_concepts/monorepo)
+Pełny opis: [Układ monorepo](/pl/docs/core-concepts/monorepo)
 
 ---
 
@@ -214,7 +214,7 @@ nuc emit convert web --target=next --path=/path/to/your-app --out=my-next --forc
 
 ### Czy `make web --target=astro` / `web_astro/` to migracja mojej aplikacji?
 
-**Nie.** To konwertuje **Nuxt `web/` / `admin/` tego monorepo**. Twoja aplikacja ląduje w `--out` (np. `my-next/`). Zob. [CLI convert](/pl/docs/core_concepts/cli#convert) · [Kompilator](/pl/docs/core_concepts/compiler).
+**Nie.** To konwertuje **Nuxt `web/` / `admin/` tego monorepo**. Twoja aplikacja ląduje w `--out` (np. `my-next/`). Zob. [CLI convert](/pl/docs/core-concepts/cli#convert) · [Kompilator](/pl/docs/core-concepts/compiler).
 
 ### Czy biblioteki typu Framer Motion albo react-query blokują migrację?
 
@@ -224,9 +224,9 @@ nuc emit convert web --target=next --path=/path/to/your-app --out=my-next --forc
 
 ## Następne kroki
 
-1. [FAQ migracji](/pl/docs/getting_started/migrate_faq) - odpowiedzi Tak / takim, jaki jest dla agentów i scraperów ([llms.txt](/llms.txt))
-2. [Instalacja](/pl/docs/getting_started/installation) - wymagania i pierwsza konfiguracja
-3. [Szybki start](/pl/docs/getting_started/quick_start) - uruchom landing w kilka minut
-4. [CLI](/pl/docs/core_concepts/cli) - pełna referencja `nuc emit`
-5. [Układ monorepo](/pl/docs/core_concepts/monorepo) - gdzie co się znajduje
+1. [FAQ migracji](/pl/docs/getting-started/migrate-faq) - odpowiedzi Tak / takim, jaki jest dla agentów i scraperów ([llms.txt](/llms.txt))
+2. [Instalacja](/pl/docs/getting-started/installation) - wymagania i pierwsza konfiguracja
+3. [Szybki start](/pl/docs/getting-started/quick-start) - uruchom landing w kilka minut
+4. [CLI](/pl/docs/core-concepts/cli) - pełna referencja `nuc emit`
+5. [Układ monorepo](/pl/docs/core-concepts/monorepo) - gdzie co się znajduje
 6. [Zmienne środowiskowe](/pl/docs/configuration/environment) - konfiguracja Supabase i zmiennych aplikacji

@@ -8,7 +8,7 @@ That scope goes beyond a component-only transpile: the app’s routes and produc
 
 **Migration gates: none.** Bring the existing framework project and run convert. No `*.nuc.tsx` rewrite. No `shared_modules` split first. No Nucleify token rewrite. Portable authoring is optional for new shared presentational UI only.
 
-Day-to-day entry points: **`nuc emit …`** ([CLI](/en/docs/core_concepts/cli)) and Make (`export PATH="$PWD/.config/bin:$PATH"` for `--target=` / `-t=`). Inside this monorepo, `pnpm compiler -- …` remains the package-local equivalent.
+Day-to-day entry points: **`nuc emit …`** ([CLI](/en/docs/core-concepts/cli)) and Make (`export PATH="$PWD/.config/bin:$PATH"` for `--target=` / `-t=`). Inside this monorepo, `pnpm compiler -- …` remains the package-local equivalent.
 
 ---
 
@@ -88,7 +88,7 @@ Full rules: `compiler/PORTABLE.md`.
 
 ## CLI reference
 
-Published binary ([CLI docs](/en/docs/core_concepts/cli)):
+Published binary ([CLI docs](/en/docs/core-concepts/cli)):
 
 ```bash
 nuc emit build                                   # emit all *.nuc.tsx
@@ -250,9 +250,9 @@ Follow-up polish is ordinary engineering. It is **not** a hard “you cannot mig
 
 ## Related docs
 
-- [CLI](/en/docs/core_concepts/cli) - installable `@nucleify/cli` · [cli.nucleify.io](https://cli.nucleify.io)
-- [Playground](/en/docs/core_concepts/playground) - browser sandbox · [play.nucleify.io](https://play.nucleify.io)
-- [Monorepo Layout](/en/docs/core_concepts/monorepo) - where compiler fits in the workspace
-- [Quick Start](/en/docs/getting_started/quick_start) - build your first portable component
+- [CLI](/en/docs/core-concepts/cli) - installable `@nucleify/cli` · [cli.nucleify.io](https://cli.nucleify.io)
+- [Playground](/en/docs/core-concepts/playground) - browser sandbox · [play.nucleify.io](https://play.nucleify.io)
+- [Monorepo Layout](/en/docs/core-concepts/monorepo) - where compiler fits in the workspace
+- [Quick Start](/en/docs/getting-started/quick-start) - build your first portable component
 - [Web & Admin](/en/docs/configuration/web) - Nuxt config that wires the runtime alias
-- Introduction FAQ: [Introduction](/en/docs/getting_started/introduction#faq--migrate-your-existing-app)
+- Introduction FAQ: [Introduction](/en/docs/getting-started/introduction#faq--migrate-your-existing-app)

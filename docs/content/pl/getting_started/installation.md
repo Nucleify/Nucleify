@@ -154,6 +154,6 @@ corepack prepare pnpm@10.33.0 --activate
 
 ## Następne kroki
 
-- [Szybki start](/pl/docs/getting_started/quick_start) - przegląd repozytorium i typowe workflow
+- [Szybki start](/pl/docs/getting-started/quick-start) - przegląd repozytorium i typowe workflow
 - [Konfiguracja Web & Admin](/pl/docs/configuration/web) - rozdzielona konfiguracja Nuxt i aliasy
-- [Układ monorepo](/pl/docs/core_concepts/monorepo) - referencja katalogów
+- [Układ monorepo](/pl/docs/core-concepts/monorepo) - referencja katalogów

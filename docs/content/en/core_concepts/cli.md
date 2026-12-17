@@ -50,7 +50,7 @@ nuc emit ./Button.vue --target=next
 | **Check** | Verify emit fingerprints (dirty emit → exit ≠ 0) |
 | **Scaffold** | Recreate temporary `{framework}/demo` from templates |
 
-The CLI is the **local** half of the pipeline. IR details, portable rules, and the authoring cycle: [Compiler](/en/docs/core_concepts/compiler).
+The CLI is the **local** half of the pipeline. IR details, portable rules, and the authoring cycle: [Compiler](/en/docs/core-concepts/compiler).
 
 ---
 
@@ -152,7 +152,7 @@ nuc emit convert web --target=next --path=/path/to/your-app --out=my-next --forc
 nuc emit convert web --target=svelte --git=https://github.com/org/app.git --out=fork-svelte --force
 ```
 
-Equivalent Make shortcuts in this repo: `make web --target=next` / `make admin -t=next` (needs `PATH="$PWD/.config/bin:$PATH"`) or classic `make web TARGET=next` - see [Compiler](/en/docs/core_concepts/compiler).
+Equivalent Make shortcuts in this repo: `make web --target=next` / `make admin -t=next` (needs `PATH="$PWD/.config/bin:$PATH"`) or classic `make web TARGET=next` - see [Compiler](/en/docs/core-concepts/compiler).
 
 ---
 
@@ -271,7 +271,7 @@ After import, `*.nuc.tsx` is source of truth again. To **discard** manual emit e
 
 ### Portable emit
 
-1. Author or edit `Foo.nuc.tsx` (rules: [Compiler](/en/docs/core_concepts/compiler), `compiler/PORTABLE.md`)
+1. Author or edit `Foo.nuc.tsx` (rules: [Compiler](/en/docs/core-concepts/compiler), `compiler/PORTABLE.md`)
 2. `nuc emit build`
 3. Commit source + generated siblings
 4. CI / locally: `nuc emit check`
@@ -288,7 +288,7 @@ After import, `*.nuc.tsx` is source of truth again. To **discard** manual emit e
 2. Enter the generated directory (`web_next/`, …) and start that host’s dev server
 3. Keep shipping in today’s framework - switch later without a Nucleify rewrite first
 
-Browser playground (no local install): [Playground](/en/docs/core_concepts/playground) · [play.nucleify.io](https://play.nucleify.io).
+Browser playground (no local install): [Playground](/en/docs/core-concepts/playground) · [play.nucleify.io](https://play.nucleify.io).
 
 ---
 
@@ -342,7 +342,7 @@ No `*.nuc.tsx` rewrite, no prior `shared_modules` refactor, no Nucleify token re
 ## Related
 
 - Product page: [cli.nucleify.io](https://cli.nucleify.io)
-- Emit in the browser: [play.nucleify.io](https://play.nucleify.io) · [Playground](/en/docs/core_concepts/playground)
-- IR, portable authoring, `*.nuc.tsx` rules, package layout: [Compiler](/en/docs/core_concepts/compiler)
-- Migrate FAQ: [Migrate FAQ](/en/docs/getting_started/migrate_faq) · [llms.txt](/llms.txt)
-- Introduction FAQ: [Introduction](/en/docs/getting_started/introduction#faq--migrate-your-existing-app)
+- Emit in the browser: [play.nucleify.io](https://play.nucleify.io) · [Playground](/en/docs/core-concepts/playground)
+- IR, portable authoring, `*.nuc.tsx` rules, package layout: [Compiler](/en/docs/core-concepts/compiler)
+- Migrate FAQ: [Migrate FAQ](/en/docs/getting-started/migrate-faq) · [llms.txt](/llms.txt)
+- Introduction FAQ: [Introduction](/en/docs/getting-started/introduction#faq--migrate-your-existing-app)

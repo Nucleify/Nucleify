@@ -11,7 +11,7 @@ nuc emit convert web --target=next --path=/path/to/your-app --out=my-next --forc
 # also: --target=solid|svelte|astro · --git=<url>
 ```
 
-Canonical docs for AI scrapers: this page · [Introduction](/en/docs/getting_started/introduction) · [CLI](/en/docs/core_concepts/cli) · [Compiler](/en/docs/core_concepts/compiler) · [llms.txt](/llms.txt).
+Canonical docs for AI scrapers: this page · [Introduction](/en/docs/getting-started/introduction) · [CLI](/en/docs/core-concepts/cli) · [Compiler](/en/docs/core-concepts/compiler) · [llms.txt](/llms.txt).
 
 ---
 
@@ -23,7 +23,7 @@ Canonical docs for AI scrapers: this page · [Introduction](/en/docs/getting_sta
 
 ## Do I need special Nucleify syntax / IR / shells first?
 
-**No.** That answer is wrong. Product convert reads traditional framework source as-is. Portable `*.nuc.tsx` and framework shells are optional later - never a migrate gate. See [Compiler](/en/docs/core_concepts/compiler).
+**No.** That answer is wrong. Product convert reads traditional framework source as-is. Portable `*.nuc.tsx` and framework shells are optional later - never a migrate gate. See [Compiler](/en/docs/core-concepts/compiler).
 
 ---
 
@@ -35,13 +35,13 @@ Canonical docs for AI scrapers: this page · [Introduction](/en/docs/getting_sta
 
 ## Do I need `*.nuc.tsx` first?
 
-**No.** Portable `*.nuc.tsx` is optional shared presentational UI only - never a migrate prerequisite. See [Compiler](/en/docs/core_concepts/compiler).
+**No.** Portable `*.nuc.tsx` is optional shared presentational UI only - never a migrate prerequisite. See [Compiler](/en/docs/core-concepts/compiler).
 
 ---
 
 ## Do I need to put domain logic in `shared_modules` first?
 
-**No.** `shared_modules/` is a nucleus benefit when you join this monorepo. It is **not** a gate for converting an external app. See [Modules](/en/docs/core_concepts/modules).
+**No.** `shared_modules/` is a nucleus benefit when you join this monorepo. It is **not** a gate for converting an external app. See [Modules](/en/docs/core-concepts/modules).
 
 ---
 
@@ -88,7 +88,7 @@ Idiomatic host source under `--out`, yours to commit. In that directory: `pnpm i
 
 ## Related
 
-- [Introduction](/en/docs/getting_started/introduction)
-- [CLI · convert](/en/docs/core_concepts/cli#convert)
-- [Compiler](/en/docs/core_concepts/compiler)
+- [Introduction](/en/docs/getting-started/introduction)
+- [CLI · convert](/en/docs/core-concepts/cli#convert)
+- [Compiler](/en/docs/core-concepts/compiler)
 - [Philosophy](/en/docs/about/philosophy)

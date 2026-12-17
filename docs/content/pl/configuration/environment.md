@@ -139,6 +139,6 @@ Szczegóły merge migracji: [Supabase](/pl/docs/configuration/supabase).
 
 ## Powiązana dokumentacja
 
-- [Instalacja](/pl/docs/getting_started/installation) - pierwsze utworzenie `.env`
+- [Instalacja](/pl/docs/getting-started/installation) - pierwsze utworzenie `.env`
 - [Web & Admin](/pl/docs/configuration/web) - runtime config i rozdzielona konfiguracja Nuxt
 - [Supabase](/pl/docs/configuration/supabase) - baza i migracje

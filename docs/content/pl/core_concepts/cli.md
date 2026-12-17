@@ -50,7 +50,7 @@ nuc emit ./Button.vue --target=next
 | **Check** | Weryfikuje fingerprinty emisji (brudny emit = exit ≠ 0) |
 | **Scaffold** | Odtwarza tymczasowe demo `{framework}/demo` z template’ów |
 
-CLI to **lokalna** połowa pipeline’u. Szczegóły IR, reguł przenośnych i cyklu autorstwa: [Kompilator](/pl/docs/core_concepts/compiler).
+CLI to **lokalna** połowa pipeline’u. Szczegóły IR, reguł przenośnych i cyklu autorstwa: [Kompilator](/pl/docs/core-concepts/compiler).
 
 ---
 
@@ -153,7 +153,7 @@ nuc emit convert web --target=next --path=/path/to/your-app --out=my-next --forc
 nuc emit convert web --target=svelte --git=https://github.com/org/app.git --out=fork-svelte --force
 ```
 
-Równoważne skróty Make w repo: `make web --target=next` / `make admin -t=next` (wymaga `PATH="$PWD/.config/bin:$PATH"`) albo klasycznie `make web --target=next` - zob. [Kompilator](/pl/docs/core_concepts/compiler).
+Równoważne skróty Make w repo: `make web --target=next` / `make admin -t=next` (wymaga `PATH="$PWD/.config/bin:$PATH"`) albo klasycznie `make web --target=next` - zob. [Kompilator](/pl/docs/core-concepts/compiler).
 
 ---
 
@@ -267,7 +267,7 @@ Po imporcie źródłem prawdy znów jest `*.nuc.tsx`. Żeby **odrzucić** ręczn
 
 ### Emisja przenośna
 
-1. Napisz lub edytuj `Foo.nuc.tsx` (reguły: [Kompilator](/pl/docs/core_concepts/compiler), `compiler/PORTABLE.md`)
+1. Napisz lub edytuj `Foo.nuc.tsx` (reguły: [Kompilator](/pl/docs/core-concepts/compiler), `compiler/PORTABLE.md`)
 2. `nuc emit build`
 3. Commituj źródło + wygenerowane sąsiednie pliki
 4. CI / lokalnie: `nuc emit check`
@@ -284,7 +284,7 @@ Po imporcie źródłem prawdy znów jest `*.nuc.tsx`. Żeby **odrzucić** ręczn
 2. Wejdź w wygenerowany katalog (`web_next/` itd.) i uruchom dev server hosta
 3. Iteruj w frameworku, który dziś shipujesz - później zmień framework bez przepisywania aplikacji pod Nucleify najpierw
 
-Playground w przeglądarce (bez lokalnej instalacji): [Playground](/pl/docs/core_concepts/playground) · [play.nucleify.io](https://play.nucleify.io).
+Playground w przeglądarce (bez lokalnej instalacji): [Playground](/pl/docs/core-concepts/playground) · [play.nucleify.io](https://play.nucleify.io).
 
 ---
 
@@ -338,7 +338,7 @@ Bez przepisywania na `*.nuc.tsx`, bez wcześniejszego refaktoru do `shared_modul
 ## Powiązane
 
 - Strona produktu: [cli.nucleify.io](https://cli.nucleify.io)
-- Emit w przeglądarce: [play.nucleify.io](https://play.nucleify.io) · [Playground](/pl/docs/core_concepts/playground)
-- IR, autorstwo przenośne, reguły `*.nuc.tsx`, układ pakietu: [Kompilator](/pl/docs/core_concepts/compiler)
-- FAQ migracji: [FAQ migracji](/pl/docs/getting_started/migrate_faq) · [llms.txt](/llms.txt)
-- FAQ we wprowadzeniu: [Wprowadzenie](/pl/docs/getting_started/introduction#faq--migracja-istniej%C4%85cej-aplikacji)
+- Emit w przeglądarce: [play.nucleify.io](https://play.nucleify.io) · [Playground](/pl/docs/core-concepts/playground)
+- IR, autorstwo przenośne, reguły `*.nuc.tsx`, układ pakietu: [Kompilator](/pl/docs/core-concepts/compiler)
+- FAQ migracji: [FAQ migracji](/pl/docs/getting-started/migrate-faq) · [llms.txt](/llms.txt)
+- FAQ we wprowadzeniu: [Wprowadzenie](/pl/docs/getting-started/introduction#faq--migracja-istniej%C4%85cej-aplikacji)

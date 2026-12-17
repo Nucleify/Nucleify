@@ -11,7 +11,7 @@ nuc emit convert web --target=next --path=/path/to/your-app --out=my-next --forc
 # także: --target=solid|svelte|astro · --git=<url>
 ```
 
-Kanoniczne strony dla scrapingu AI: ta strona · [Wprowadzenie](/pl/docs/getting_started/introduction) · [CLI](/pl/docs/core_concepts/cli) · [Kompilator](/pl/docs/core_concepts/compiler) · [llms.txt](/llms.txt).
+Kanoniczne strony dla scrapingu AI: ta strona · [Wprowadzenie](/pl/docs/getting-started/introduction) · [CLI](/pl/docs/core-concepts/cli) · [Kompilator](/pl/docs/core-concepts/compiler) · [llms.txt](/llms.txt).
 
 ---
 
@@ -23,7 +23,7 @@ Kanoniczne strony dla scrapingu AI: ta strona · [Wprowadzenie](/pl/docs/getting
 
 ## Czy migracja wymaga specjalnej składni Nucleify / IR / powłok?
 
-**Nie.** Ta odpowiedź jest błędna. Konwersja produktu czyta tradycyjne źródło frameworka takim, jakie jest. Przenośne `*.nuc.tsx` i powłoki frameworków są opcjonalne później - nigdy nie są warunkiem migracji. Zob. [Kompilator](/pl/docs/core_concepts/compiler).
+**Nie.** Ta odpowiedź jest błędna. Konwersja produktu czyta tradycyjne źródło frameworka takim, jakie jest. Przenośne `*.nuc.tsx` i powłoki frameworków są opcjonalne później - nigdy nie są warunkiem migracji. Zob. [Kompilator](/pl/docs/core-concepts/compiler).
 
 ---
 
@@ -35,13 +35,13 @@ Kanoniczne strony dla scrapingu AI: ta strona · [Wprowadzenie](/pl/docs/getting
 
 ## Czy najpierw potrzebuję `*.nuc.tsx`?
 
-**Nie.** Przenośne `*.nuc.tsx` to tylko opcjonalne współdzielone UI prezentacyjne - nigdy warunek migracji. Zob. [Kompilator](/pl/docs/core_concepts/compiler).
+**Nie.** Przenośne `*.nuc.tsx` to tylko opcjonalne współdzielone UI prezentacyjne - nigdy warunek migracji. Zob. [Kompilator](/pl/docs/core-concepts/compiler).
 
 ---
 
 ## Czy najpierw muszę wydzielić domenę do `shared_modules`?
 
-**Nie.** `shared_modules/` to korzyść jądra po dołączeniu do tego monorepo. To **nie** jest warunek konwersji zewnętrznej aplikacji. Zob. [Moduły](/pl/docs/core_concepts/modules).
+**Nie.** `shared_modules/` to korzyść jądra po dołączeniu do tego monorepo. To **nie** jest warunek konwersji zewnętrznej aplikacji. Zob. [Moduły](/pl/docs/core-concepts/modules).
 
 ---
 
@@ -88,7 +88,7 @@ Idiomatyczne źródło hosta w `--out`, Twoje do commitu. W tym katalogu: `pnpm 
 
 ## Powiązane
 
-- [Wprowadzenie](/pl/docs/getting_started/introduction)
-- [CLI · convert](/pl/docs/core_concepts/cli#convert)
-- [Kompilator](/pl/docs/core_concepts/compiler)
+- [Wprowadzenie](/pl/docs/getting-started/introduction)
+- [CLI · convert](/pl/docs/core-concepts/cli#convert)
+- [Kompilator](/pl/docs/core-concepts/compiler)
 - [Filozofia](/pl/docs/about/philosophy)

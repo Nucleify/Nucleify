@@ -1,0 +1,5 @@
+{
+  "resource": "https://docs.nucleify.io",
+  "authorization_servers": ["https://docs.nucleify.io"],
+  "scopes_supported": ["read", "write"]
+}

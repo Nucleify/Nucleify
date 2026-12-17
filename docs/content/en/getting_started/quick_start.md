@@ -107,7 +107,7 @@ nuc emit build
 nuc emit check
 ```
 
-Full FAQ: [Migrate FAQ](/en/docs/getting_started/migrate_faq).
+Full FAQ: [Migrate FAQ](/en/docs/getting-started/migrate-faq).
 
 ---
 
@@ -157,7 +157,7 @@ web/src/composables/useAuth.ts
   → overrides/web/src/composables/useAuth.ts
 ```
 
-See [Overriding](/en/docs/core_concepts/overriding).
+See [Overriding](/en/docs/core-concepts/overriding).
 
 ### Author a portable component
 
@@ -169,10 +169,10 @@ Create `Foo.nuc.tsx` next to where it will be consumed. Run `nuc emit build`. Co
 
 | Topic | Doc |
 |-------|-----|
-| Migrate any existing app | [Migrate FAQ](/en/docs/getting_started/migrate_faq) |
-| Directory map | [Monorepo Layout](/en/docs/core_concepts/monorepo) |
-| Module anatomy | [Modules](/en/docs/core_concepts/modules) |
-| Compiler cycles | [Compiler](/en/docs/core_concepts/compiler) |
+| Migrate any existing app | [Migrate FAQ](/en/docs/getting-started/migrate-faq) |
+| Directory map | [Monorepo Layout](/en/docs/core-concepts/monorepo) |
+| Module anatomy | [Modules](/en/docs/core-concepts/modules) |
+| Compiler cycles | [Compiler](/en/docs/core-concepts/compiler) |
 | Nuxt config | [Web & Admin](/en/docs/configuration/web) |
 | Supabase workflow | [Supabase](/en/docs/configuration/supabase) |
 | Testing | [Vitest](/en/docs/tests/vitest) |

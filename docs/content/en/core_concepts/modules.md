@@ -2,7 +2,7 @@
 
 Nucleify ships **six exported** feature modules from `@nucleify/shared-modules`. Each is a self-contained domain package with frontend utilities, optional Supabase API handlers, migrations, types, and tests - consumed by `web/`, `admin/`, `docs/`, and generated hosts (Next, Solid, Svelte, …).
 
-**Migrate gate: none.** Joining `shared_modules` is a nucleus benefit **after** you convert an existing app - not a prerequisite. External apps migrate **as-is** with product convert (`--path` / `--git`). See [Migrate FAQ](/en/docs/getting_started/migrate_faq).
+**Migrate gate: none.** Joining `shared_modules` is a nucleus benefit **after** you convert an existing app - not a prerequisite. External apps migrate **as-is** with product convert (`--path` / `--git`). See [Migrate FAQ](/en/docs/getting-started/migrate-faq).
 
 There is no root-level `modules/` folder. Apps import via relative paths or the Nuxt alias `modules` → `shared_modules/`. Auth flows live inside `nuc_api` (there is no separate `nuc_users` / `nuc_auth` package).
 
@@ -193,12 +193,12 @@ The compiler and product convert use these when emitting Next, Solid, and Svelte
 7. Add gateway handler to `gateway_dispatch.ts` if it exposes API routes
 8. Add `vitests/` and run `pnpm test:shared`
 
-See [Feature-Sliced Design](/en/docs/core_concepts/feature_sliced_design) for architectural rationale.
+See [Feature-Sliced Design](/en/docs/core-concepts/feature-sliced-design) for architectural rationale.
 
 ---
 
 ## Related docs
 
-- [Feature-Sliced Design](/en/docs/core_concepts/feature_sliced_design)
+- [Feature-Sliced Design](/en/docs/core-concepts/feature-sliced-design)
 - [Supabase](/en/docs/configuration/supabase)
-- [Overriding](/en/docs/core_concepts/overriding) - patch module files without editing upstream
+- [Overriding](/en/docs/core-concepts/overriding) - patch module files without editing upstream

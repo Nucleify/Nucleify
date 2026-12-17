@@ -113,6 +113,6 @@ Gdy zachowanie różni się od tego, co widzisz w źródle:
 
 ## Powiązane docs
 
-- [Układ monorepo](/pl/docs/core_concepts/monorepo) - `overrides/` w kontekście
-- [Moduły](/pl/docs/core_concepts/modules) - kiedy rozszerzyć moduł vs nadpisać
-- [Kompilator](/pl/docs/core_concepts/compiler) - override poza cyklem import
+- [Układ monorepo](/pl/docs/core-concepts/monorepo) - `overrides/` w kontekście
+- [Moduły](/pl/docs/core-concepts/modules) - kiedy rozszerzyć moduł vs nadpisać
+- [Kompilator](/pl/docs/core-concepts/compiler) - override poza cyklem import

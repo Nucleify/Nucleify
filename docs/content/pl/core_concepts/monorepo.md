@@ -2,7 +2,7 @@
 
 Nucleify to workspace pnpm zbudowany pod **migrację między frameworkami** jako pierwszorzędną zdolność produktu. Każdy pakiet ma wyraźną granicę, współdzielone narzędzia są w `.config/`, a aplikacje produktowe (`web/`, `admin/`, `docs/`) konsumują logikę funkcjonalną z `shared_modules/` - nigdy odwrotnie. Kompilator prowadzi emit, import i konwersję produktu; generowane shelle (Next, Solid, Svelte, Astro, …) to output, nie drugie źródło prawdy.
 
-**Twój produkt vs to monorepo:** zewnętrzne aplikacje migrują **takim, jakie są** przez `--path` / `--git` + `--out` ([FAQ migracji](/pl/docs/getting_started/migrate_faq)). `make web --target=…` → `web_next/` / `web_astro/` konwertuje drzewa Nuxt **tego** repo - to nie zastępuje Twojego `--path`.
+**Twój produkt vs to monorepo:** zewnętrzne aplikacje migrują **takim, jakie są** przez `--path` / `--git` + `--out` ([FAQ migracji](/pl/docs/getting-started/migrate-faq)). `make web --target=…` → `web_next/` / `web_astro/` konwertuje drzewa Nuxt **tego** repo - to nie zastępuje Twojego `--path`.
 
 ---
 
@@ -145,7 +145,7 @@ overrides/
 └── shared_modules/nuc_*/…
 ```
 
-Nadpisania zastępują oryginalny plik w całości - bez merge. Tylko Nuxt; nie jest częścią importu kompilatora. Zobacz [Nadpisywanie](/pl/docs/core_concepts/overriding).
+Nadpisania zastępują oryginalny plik w całości - bez merge. Tylko Nuxt; nie jest częścią importu kompilatora. Zobacz [Nadpisywanie](/pl/docs/core-concepts/overriding).
 
 ---
 
@@ -207,6 +207,6 @@ web / admin / docs
 
 ## Powiązana dokumentacja
 
-- [Moduły](/pl/docs/core_concepts/modules) - wewnętrzna struktura modułu
-- [Kompilator](/pl/docs/core_concepts/compiler) - kanoniczny Nuxt vs konwersja produktu
+- [Moduły](/pl/docs/core-concepts/modules) - wewnętrzna struktura modułu
+- [Kompilator](/pl/docs/core-concepts/compiler) - kanoniczny Nuxt vs konwersja produktu
 - [Web & Admin](/pl/docs/configuration/web) - szczegóły konfiguracji Nuxt

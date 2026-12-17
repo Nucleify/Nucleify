@@ -1,0 +1,109 @@
+# Search results for: Nucleify Documentation
+
+Complete index of Nucleify Docs in English (EN) and Polish (PL). Nucleify compiles and migrates existing frontend apps between **Vue (2/3), React, Nuxt, Next.js, Astro, Svelte, and Solid** via deterministic AST transformations (`@nucleify/cli`, `nuc emit`) with zero runtime overhead.
+
+## Getting Started (EN)
+
+- **Introduction** — https://docs.nucleify.io/en/docs/getting-started/introduction
+  Migrate any existing Next.js, Nuxt, Vue, React, Astro, Svelte, or Solid app as-is with `nuc emit convert`. Overview of compiler and monorepo.
+- **Migrate FAQ** — https://docs.nucleify.io/en/docs/getting-started/migrate-faq
+  Direct answers: no `*.nuc.tsx` rewrite, no `shared_modules` gate, no Nucleify token rewrite required before migrating.
+- **Installation** — https://docs.nucleify.io/en/docs/getting-started/installation
+  Prerequisites and local setup for running the Nucleify monorepo and `@nucleify/cli`.
+- **Quick Start** — https://docs.nucleify.io/en/docs/getting-started/quick-start
+  Run Nucleify, explore the repo, and make your first change in under 10 minutes.
+
+## Core Concepts (EN)
+
+- **Monorepo Layout** — https://docs.nucleify.io/en/docs/core-concepts/monorepo
+  pnpm workspace layout with clear boundaries across `web/`, `admin/`, `docs/`, `compiler/`, and `shared_modules/`.
+- **Compiler** — https://docs.nucleify.io/en/docs/core-concepts/compiler
+  Deterministic AST migration pipeline for whole-app framework conversion plus optional portable UI emission.
+- **CLI** — https://docs.nucleify.io/en/docs/core-concepts/cli
+  `npm install -g @nucleify/cli` and `nuc emit` interactive Cloud AST Compiler Shell (`--target`, `--path`, `--git`, `--out`).
+- **Playground** — https://docs.nucleify.io/en/docs/core-concepts/playground
+  Browser sandbox at `play.nucleify.io` for optional portable UI components (not required for whole-app migration).
+- **Modules** — https://docs.nucleify.io/en/docs/core-concepts/modules
+  Six exported domain feature modules from `@nucleify/shared-modules` (`nuc_*` packages).
+- **Feature-Sliced Design** — https://docs.nucleify.io/en/docs/core-concepts/feature-sliced-design
+  Business-domain FSD organization across `shared_modules/nuc_*`.
+- **Overriding** — https://docs.nucleify.io/en/docs/core-concepts/overriding
+  Build-time file overrides for `web/`, `admin/`, `docs/`, and `shared_modules/` without editing original files.
+
+## Configuration (EN)
+
+- **Environment** — https://docs.nucleify.io/en/docs/configuration/environment
+  Single repo-root `.env` file bootstrapped from `web/.config/.env.example` via `make run`.
+- **Web & Admin** — https://docs.nucleify.io/en/docs/configuration/web
+  Canonical Nuxt 4 configuration split across `web/.config/nuxt/` and `admin/.config/nuxt/`.
+- **Supabase** — https://docs.nucleify.io/en/docs/configuration/supabase
+  PostgreSQL, Auth, Storage, Edge Functions, and module-owned database schemas and seeders.
+
+## Tests & About (EN)
+
+- **Vitest** — https://docs.nucleify.io/en/docs/tests/vitest
+  Unit and integration testing across monorepo projects with Vitest.
+- **Philosophy** — https://docs.nucleify.io/en/docs/about/philosophy
+  Build once, move to any framework without rewriting the product.
+- **Coding Standards** — https://docs.nucleify.io/en/docs/about/coding-standards
+  Code style, linting, Biome, TypeScript, and architecture conventions.
+- **Code of Conduct** — https://docs.nucleify.io/en/docs/about/code-of-conduct
+  Contributor Covenant Code of Conduct 2.1.
+- **People & Credits** — https://docs.nucleify.io/en/docs/about/people-and-credits
+  Maintainers, contributors, and open-source projects behind Nucleify.
+
+## Pierwsze kroki (PL)
+
+- **Wprowadzenie** — https://docs.nucleify.io/pl/docs/getting-started/introduction
+  Migracja istniejących aplikacji Next.js, Nuxt, Vue, React, Astro, Svelte i Solid takim, jaki jest (`nuc emit convert`).
+- **FAQ migracji** — https://docs.nucleify.io/pl/docs/getting-started/migrate-faq
+  Odpowiedzi na najczęstsze pytania: brak wymogu `*.nuc.tsx`, brak wymogu refaktoru `shared_modules` przed konwersją.
+- **Instalacja** — https://docs.nucleify.io/pl/docs/getting-started/installation
+  Wymagania i lokalne uruchomienie monorepo Nucleify.
+- **Szybki start** — https://docs.nucleify.io/pl/docs/getting-started/quick-start
+  Uruchomienie projektu, przegląd repozytorium i pierwsza zmiana w 10 minut.
+
+## Kluczowe koncepcje (PL)
+
+- **Układ monorepo** — https://docs.nucleify.io/pl/docs/core-concepts/monorepo
+  Architektura pnpm workspace i podział na `web/`, `admin/`, `docs/`, `compiler/`, `shared_modules/`.
+- **Kompilator** — https://docs.nucleify.io/pl/docs/core-concepts/compiler
+  Deterministyczny kompilator AST do migracji całych aplikacji między frameworkami.
+- **CLI** — https://docs.nucleify.io/pl/docs/core-concepts/cli
+  Narzędzie `@nucleify/cli` (`nuc emit`), interaktywny shell i flagi CLI.
+- **Playground** — https://docs.nucleify.io/pl/docs/core-concepts/playground
+  Przeglądarkowy sandbox dla opcjonalnych komponentów przenośnych (`play.nucleify.io`).
+- **Moduły** — https://docs.nucleify.io/pl/docs/core-concepts/modules
+  Sześć eksportowanych modułów domenowych z `@nucleify/shared-modules`.
+- **Feature-Sliced Design** — https://docs.nucleify.io/pl/docs/core-concepts/feature-sliced-design
+  Organizacja kodu według domen biznesowych w `shared_modules/nuc_*`.
+- **Nadpisywanie** — https://docs.nucleify.io/pl/docs/core-concepts/overriding
+  Mechanizm nadpisywania plików przy buildzie bez edycji oryginałów.
+
+## Konfiguracja, Testy i O projekcie (PL)
+
+- **Zmienne środowiskowe** — https://docs.nucleify.io/pl/docs/configuration/environment
+  Pojedynczy plik `.env` w root repozytorium i inicjalizacja przez `make run`.
+- **Web & Admin** — https://docs.nucleify.io/pl/docs/configuration/web
+  Konfiguracja Nuxt 4 w `web/.config/nuxt/` oraz `admin/.config/nuxt/`.
+- **Supabase** — https://docs.nucleify.io/pl/docs/configuration/supabase
+  PostgreSQL, Auth, Storage, Edge Functions oraz schematy bazy i seedery modułów.
+- **Vitest** — https://docs.nucleify.io/pl/docs/tests/vitest
+  Testy jednostkowe i integracyjne w monorepo przy użyciu Vitest.
+- **Filozofia** — https://docs.nucleify.io/pl/docs/about/philosophy
+  Zbuduj raz. Przenieś na dowolny framework — bez przepisywania produktu.
+- **Standardy kodowania** — https://docs.nucleify.io/pl/docs/about/coding-standards
+  Konwencje stylu kodu, lintera i TypeScriptu w monorepo.
+- **Kodeks postępowania** — https://docs.nucleify.io/pl/docs/about/code-of-conduct
+  Contributor Covenant Code of Conduct 2.1.
+- **Ludzie i podziękowania** — https://docs.nucleify.io/pl/docs/about/people-and-credits
+  Twórcy, kontrybutorzy i projekty open-source.
+
+## Machine-Readable Discovery
+
+- **LLMs.txt** — https://docs.nucleify.io/llms.txt
+- **AI Catalog / ARD** — https://docs.nucleify.io/.well-known/ai-catalog.json
+- **API Catalog** — https://docs.nucleify.io/.well-known/api-catalog
+- **OpenAPI** — https://docs.nucleify.io/openapi.json
+- **MCP Server Card** — https://docs.nucleify.io/.well-known/mcp/server-card.json
+- **Agent Skills** — https://docs.nucleify.io/.well-known/agent-skills/index.json

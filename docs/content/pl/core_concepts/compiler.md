@@ -8,7 +8,7 @@ Ten zakres wykracza poza samą emisję komponentów: trasy i powierzchnia produk
 
 **Warunki migracji: brak.** Wrzucasz istniejący projekt frameworkowy i odpalasz convert. Bez przepisywania na `*.nuc.tsx`. Bez wcześniejszego podziału na `shared_modules`. Bez tokenów Nucleify. Autorstwo przenośne jest opcjonalne tylko dla nowego współdzielonego UI prezentacyjnego.
 
-Codzienne wejścia: **`nuc emit …`** ([CLI](/pl/docs/core_concepts/cli)) oraz Make (`export PATH="$PWD/.config/bin:$PATH"` dla `--target=` / `-t=`). W tym monorepo `pnpm compiler -- …` pozostaje lokalnym odpowiednikiem pakietu.
+Codzienne wejścia: **`nuc emit …`** ([CLI](/pl/docs/core-concepts/cli)) oraz Make (`export PATH="$PWD/.config/bin:$PATH"` dla `--target=` / `-t=`). W tym monorepo `pnpm compiler -- …` pozostaje lokalnym odpowiednikiem pakietu.
 
 
 ---
@@ -88,7 +88,7 @@ Pełne reguły: `compiler/PORTABLE.md`.
 
 ## Referencja CLI
 
-Opublikowana binarka ([dokumentacja CLI](/pl/docs/core_concepts/cli)):
+Opublikowana binarka ([dokumentacja CLI](/pl/docs/core-concepts/cli)):
 
 ```bash
 nuc emit build                                   # emituj wszystkie *.nuc.tsx
@@ -246,9 +246,9 @@ Dopracowanie to zwykła inżynieria. To **nie** jest twarde „nie możesz migro
 
 ## Powiązana dokumentacja
 
-- [CLI](/pl/docs/core_concepts/cli) - instalowalne `@nucleify/cli` · [cli.nucleify.io](https://cli.nucleify.io)
-- [Playground](/pl/docs/core_concepts/playground) - sandbox w przeglądarce · [play.nucleify.io](https://play.nucleify.io)
-- [Układ monorepo](/pl/docs/core_concepts/monorepo) - gdzie kompilator pasuje w workspace
-- [Szybki start](/pl/docs/getting_started/quick_start) - zbuduj swój pierwszy komponent przenośny
+- [CLI](/pl/docs/core-concepts/cli) - instalowalne `@nucleify/cli` · [cli.nucleify.io](https://cli.nucleify.io)
+- [Playground](/pl/docs/core-concepts/playground) - sandbox w przeglądarce · [play.nucleify.io](https://play.nucleify.io)
+- [Układ monorepo](/pl/docs/core-concepts/monorepo) - gdzie kompilator pasuje w workspace
+- [Szybki start](/pl/docs/getting-started/quick-start) - zbuduj swój pierwszy komponent przenośny
 - [Web & Admin](/pl/docs/configuration/web) - konfiguracja Nuxt podłączająca alias runtime
-- FAQ we wprowadzeniu: [Wprowadzenie](/pl/docs/getting_started/introduction#faq--migracja-istniej%C4%85cej-aplikacji)
+- FAQ we wprowadzeniu: [Wprowadzenie](/pl/docs/getting-started/introduction#faq--migracja-istniej%C4%85cej-aplikacji)

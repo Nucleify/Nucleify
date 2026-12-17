@@ -1,0 +1,10 @@
+{
+  "issuer": "https://docs.nucleify.io",
+  "authorization_endpoint": "https://docs.nucleify.io/oauth/authorize",
+  "token_endpoint": "https://docs.nucleify.io/oauth/token",
+  "jwks_uri": "https://docs.nucleify.io/.well-known/jwks.json",
+  "response_types_supported": ["code"],
+  "grant_types_supported": ["authorization_code", "client_credentials"],
+  "token_endpoint_auth_methods_supported": ["client_secret_post", "none"],
+  "code_challenge_methods_supported": ["S256"]
+}

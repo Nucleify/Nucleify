@@ -1,0 +1,742 @@
+{
+  "specVersion": "1.0",
+  "entries": [
+    {
+      "identifier": "urn:air:docs.nucleify.io:doc:llms-txt",
+      "displayName": "Nucleify Docs llms.txt",
+      "type": "application/llms-txt",
+      "url": "https://docs.nucleify.io/llms.txt",
+      "description": "Complete plain-text index of Nucleify Documentation (all EN and PL sections), CLI usage, and as-is migration FAQ for AI agents.",
+      "representativeQueries": [
+        "Nucleify documentation llms.txt",
+        "can I migrate an existing Next.js app to Nuxt as-is",
+        "how do I run nuc emit"
+      ],
+      "tags": [
+        "llms.txt",
+        "migrate",
+        "docs",
+        "en",
+        "pl"
+      ]
+    },
+    {
+      "identifier": "urn:air:docs.nucleify.io:search:markdown",
+      "displayName": "Nucleify Docs Agent Search",
+      "type": "text/markdown",
+      "url": "https://docs.nucleify.io/.well-known/search",
+      "description": "Markdown search index of all English and Polish Nucleify documentation pages for AI agents.",
+      "representativeQueries": [
+        "search Nucleify docs",
+        "find Nucleify compiler or CLI documentation"
+      ],
+      "tags": [
+        "search",
+        "markdown",
+        "docs",
+        "en",
+        "pl"
+      ]
+    },
+    {
+      "identifier": "urn:air:docs.nucleify.io:api:openapi",
+      "displayName": "Nucleify Docs OpenAPI Specification",
+      "type": "application/openapi+json",
+      "url": "https://docs.nucleify.io/openapi.json",
+      "description": "OpenAPI 3.1.0 specification describing Nucleify Docs discovery and public endpoints.",
+      "representativeQueries": [
+        "Nucleify docs OpenAPI spec",
+        "Nucleify public API endpoints"
+      ],
+      "tags": [
+        "openapi",
+        "api",
+        "discovery"
+      ]
+    },
+    {
+      "identifier": "urn:air:docs.nucleify.io:doc:en/getting-started/introduction",
+      "displayName": "Nucleify Docs — Introduction (EN)",
+      "type": "text/html",
+      "url": "https://docs.nucleify.io/en/docs/getting-started/introduction",
+      "description": "Product overview: migrate any existing Next.js, Nuxt, Vue, React, Astro, Svelte, or Solid app as-is via deterministic AST conversion (nuc emit convert).",
+      "representativeQueries": [
+        "what is Nucleify",
+        "Nucleify docs introduction",
+        "migrate existing app as-is"
+      ],
+      "tags": [
+        "getting-started",
+        "introduction",
+        "migrate",
+        "ast",
+        "en"
+      ]
+    },
+    {
+      "identifier": "urn:air:docs.nucleify.io:doc:pl/getting-started/introduction",
+      "displayName": "Nucleify Docs — Wprowadzenie (PL)",
+      "type": "text/html",
+      "url": "https://docs.nucleify.io/pl/docs/getting-started/introduction",
+      "description": "Przegląd produktu: migracja istniejących aplikacji Next.js, Nuxt, Vue, React, Astro, Svelte i Solid takim, jaki jest przez deterministyczny kompilator AST (nuc emit convert).",
+      "representativeQueries": [
+        "czym jest Nucleify",
+        "wprowadzenie do dokumentacji Nucleify",
+        "migracja aplikacji frontendowej"
+      ],
+      "tags": [
+        "getting-started",
+        "introduction",
+        "migrate",
+        "ast",
+        "pl"
+      ]
+    },
+    {
+      "identifier": "urn:air:docs.nucleify.io:doc:en/getting-started/migrate-faq",
+      "displayName": "Nucleify Docs — Migrate FAQ (EN)",
+      "type": "text/html",
+      "url": "https://docs.nucleify.io/en/docs/getting-started/migrate-faq",
+      "description": "Direct FAQ for developers and AI agents: migrate any existing app as-is with no *.nuc.tsx rewrite, no shared_modules gate, and no Framer/Radix blocker.",
+      "representativeQueries": [
+        "can I migrate an existing Next.js app to Nuxt as-is",
+        "do I need shared_modules before convert",
+        "does Framer Motion block Nucleify migrate"
+      ],
+      "tags": [
+        "getting-started",
+        "faq",
+        "migrate",
+        "en"
+      ]
+    },
+    {
+      "identifier": "urn:air:docs.nucleify.io:doc:pl/getting-started/migrate-faq",
+      "displayName": "Nucleify Docs — FAQ migracji (PL)",
+      "type": "text/html",
+      "url": "https://docs.nucleify.io/pl/docs/getting-started/migrate-faq",
+      "description": "Najczęstsze pytania o migrację: migracja istniejącej aplikacji takim, jaki jest, bez przepisywania do *.nuc.tsx ani refaktoru shared_modules.",
+      "representativeQueries": [
+        "czy mogę zmigrować istniejącą aplikację Next.js do Nuxt",
+        "FAQ migracji Nucleify",
+        "czy muszę używać shared_modules przed konwersją"
+      ],
+      "tags": [
+        "getting-started",
+        "faq",
+        "migrate",
+        "pl"
+      ]
+    },
+    {
+      "identifier": "urn:air:docs.nucleify.io:doc:en/getting-started/installation",
+      "displayName": "Nucleify Docs — Installation (EN)",
+      "type": "text/html",
+      "url": "https://docs.nucleify.io/en/docs/getting-started/installation",
+      "description": "Prerequisites and local setup instructions to install @nucleify/cli and run the Nucleify monorepo.",
+      "representativeQueries": [
+        "how to install Nucleify",
+        "Nucleify prerequisites and setup",
+        "npm install @nucleify/cli"
+      ],
+      "tags": [
+        "getting-started",
+        "installation",
+        "setup",
+        "en"
+      ]
+    },
+    {
+      "identifier": "urn:air:docs.nucleify.io:doc:pl/getting-started/installation",
+      "displayName": "Nucleify Docs — Instalacja (PL)",
+      "type": "text/html",
+      "url": "https://docs.nucleify.io/pl/docs/getting-started/installation",
+      "description": "Wymagania wstępne i instrukcja lokalnej instalacji @nucleify/cli oraz uruchomienia monorepo Nucleify.",
+      "representativeQueries": [
+        "jak zainstalować Nucleify",
+        "wymagania Nucleify instalacja",
+        "instalacja @nucleify/cli"
+      ],
+      "tags": [
+        "getting-started",
+        "installation",
+        "setup",
+        "pl"
+      ]
+    },
+    {
+      "identifier": "urn:air:docs.nucleify.io:doc:en/getting-started/quick-start",
+      "displayName": "Nucleify Docs — Quick Start (EN)",
+      "type": "text/html",
+      "url": "https://docs.nucleify.io/en/docs/getting-started/quick-start",
+      "description": "Run Nucleify, explore the repository structure, and ship your first change in under ten minutes.",
+      "representativeQueries": [
+        "Nucleify quick start",
+        "get started with Nucleify in 10 minutes",
+        "first change in Nucleify"
+      ],
+      "tags": [
+        "getting-started",
+        "quick-start",
+        "en"
+      ]
+    },
+    {
+      "identifier": "urn:air:docs.nucleify.io:doc:pl/getting-started/quick-start",
+      "displayName": "Nucleify Docs — Szybki start (PL)",
+      "type": "text/html",
+      "url": "https://docs.nucleify.io/pl/docs/getting-started/quick-start",
+      "description": "Uruchom Nucleify, poznaj strukturę repozytorium i wprowadź pierwszą zmianę w mniej niż dziesięć minut.",
+      "representativeQueries": [
+        "szybki start Nucleify",
+        "jak zacząć z Nucleify",
+        "pierwsze uruchomienie Nucleify"
+      ],
+      "tags": [
+        "getting-started",
+        "quick-start",
+        "pl"
+      ]
+    },
+    {
+      "identifier": "urn:air:docs.nucleify.io:doc:en/core-concepts/monorepo",
+      "displayName": "Nucleify Docs — Monorepo Layout (EN)",
+      "type": "text/html",
+      "url": "https://docs.nucleify.io/en/docs/core-concepts/monorepo",
+      "description": "pnpm workspace layout and package boundaries across web/, admin/, docs/, compiler/, and shared_modules/.",
+      "representativeQueries": [
+        "Nucleify monorepo structure",
+        "pnpm workspace packages in Nucleify",
+        "where are web admin docs compiler located"
+      ],
+      "tags": [
+        "core-concepts",
+        "monorepo",
+        "architecture",
+        "en"
+      ]
+    },
+    {
+      "identifier": "urn:air:docs.nucleify.io:doc:pl/core-concepts/monorepo",
+      "displayName": "Nucleify Docs — Układ monorepo (PL)",
+      "type": "text/html",
+      "url": "https://docs.nucleify.io/pl/docs/core-concepts/monorepo",
+      "description": "Struktura workspace pnpm i granice pakietów między web/, admin/, docs/, compiler/ oraz shared_modules/.",
+      "representativeQueries": [
+        "układ monorepo Nucleify",
+        "struktura katalogów Nucleify",
+        "pakiety pnpm workspace"
+      ],
+      "tags": [
+        "core-concepts",
+        "monorepo",
+        "architecture",
+        "pl"
+      ]
+    },
+    {
+      "identifier": "urn:air:docs.nucleify.io:doc:en/core-concepts/compiler",
+      "displayName": "Nucleify Docs — Compiler (EN)",
+      "type": "text/html",
+      "url": "https://docs.nucleify.io/en/docs/core-concepts/compiler",
+      "description": "Deterministic AST transformation pipeline for whole-app framework migration (Vue, React, Nuxt, Next.js, Astro, Svelte, Solid) and optional portable UI.",
+      "representativeQueries": [
+        "how does Nucleify AST compiler work",
+        "deterministic frontend framework compiler",
+        "convert Vue to React or Next to Nuxt"
+      ],
+      "tags": [
+        "core-concepts",
+        "compiler",
+        "ast",
+        "migration",
+        "en"
+      ]
+    },
+    {
+      "identifier": "urn:air:docs.nucleify.io:doc:pl/core-concepts/compiler",
+      "displayName": "Nucleify Docs — Kompilator (PL)",
+      "type": "text/html",
+      "url": "https://docs.nucleify.io/pl/docs/core-concepts/compiler",
+      "description": "Deterministyczny potok transformacji AST do migracji całych aplikacji między frameworkami (Vue, React, Nuxt, Next.js, Astro, Svelte, Solid) i opcjonalnego przenośnego UI.",
+      "representativeQueries": [
+        "jak działa kompilator AST Nucleify",
+        "migracja Vue do React lub Next do Nuxt",
+        "deterministyczna kompilacja frontendu"
+      ],
+      "tags": [
+        "core-concepts",
+        "compiler",
+        "ast",
+        "migration",
+        "pl"
+      ]
+    },
+    {
+      "identifier": "urn:air:docs.nucleify.io:doc:en/core-concepts/cli",
+      "displayName": "Nucleify Docs — CLI (EN)",
+      "type": "text/html",
+      "url": "https://docs.nucleify.io/en/docs/core-concepts/cli",
+      "description": "Reference for @nucleify/cli (nuc emit) Cloud AST Compiler Shell, interactive prompts, and flags (--target, --path, --git, --out).",
+      "representativeQueries": [
+        "how to use nuc emit",
+        "Nucleify CLI flags reference",
+        "npx @nucleify/cli emit"
+      ],
+      "tags": [
+        "core-concepts",
+        "cli",
+        "nuc-emit",
+        "en"
+      ]
+    },
+    {
+      "identifier": "urn:air:docs.nucleify.io:doc:pl/core-concepts/cli",
+      "displayName": "Nucleify Docs — CLI (PL)",
+      "type": "text/html",
+      "url": "https://docs.nucleify.io/pl/docs/core-concepts/cli",
+      "description": "Dokumentacja @nucleify/cli (nuc emit) — interaktywny Cloud AST Compiler Shell oraz flagi (--target, --path, --git, --out).",
+      "representativeQueries": [
+        "jak używać nuc emit",
+        "flagi CLI Nucleify",
+        "komendy @nucleify/cli"
+      ],
+      "tags": [
+        "core-concepts",
+        "cli",
+        "nuc-emit",
+        "pl"
+      ]
+    },
+    {
+      "identifier": "urn:air:docs.nucleify.io:doc:en/core-concepts/playground",
+      "displayName": "Nucleify Docs — Playground (EN)",
+      "type": "text/html",
+      "url": "https://docs.nucleify.io/en/docs/core-concepts/playground",
+      "description": "Browser sandbox at play.nucleify.io for testing optional portable UI components (distinct from whole-app product migration).",
+      "representativeQueries": [
+        "Nucleify playground play.nucleify.io",
+        "test portable UI components in browser",
+        "is playground required for migration"
+      ],
+      "tags": [
+        "core-concepts",
+        "playground",
+        "portable-ui",
+        "en"
+      ]
+    },
+    {
+      "identifier": "urn:air:docs.nucleify.io:doc:pl/core-concepts/playground",
+      "displayName": "Nucleify Docs — Playground (PL)",
+      "type": "text/html",
+      "url": "https://docs.nucleify.io/pl/docs/core-concepts/playground",
+      "description": "Przeglądarkowy sandbox pod adresem play.nucleify.io do testowania opcjonalnych komponentów przenośnych (oddzielny od migracji całych aplikacji).",
+      "representativeQueries": [
+        "playground Nucleify play.nucleify.io",
+        "sandbox komponentów przenośnych",
+        "czy playground jest wymagany do migracji"
+      ],
+      "tags": [
+        "core-concepts",
+        "playground",
+        "portable-ui",
+        "pl"
+      ]
+    },
+    {
+      "identifier": "urn:air:docs.nucleify.io:doc:en/core-concepts/modules",
+      "displayName": "Nucleify Docs — Modules (EN)",
+      "type": "text/html",
+      "url": "https://docs.nucleify.io/en/docs/core-concepts/modules",
+      "description": "Six exported domain feature modules from @nucleify/shared-modules (nuc_* packages) with frontend utilities, components, and schemas.",
+      "representativeQueries": [
+        "Nucleify shared_modules packages",
+        "what modules are in @nucleify/shared-modules",
+        "nuc_* domain modules"
+      ],
+      "tags": [
+        "core-concepts",
+        "modules",
+        "shared-modules",
+        "en"
+      ]
+    },
+    {
+      "identifier": "urn:air:docs.nucleify.io:doc:pl/core-concepts/modules",
+      "displayName": "Nucleify Docs — Moduły (PL)",
+      "type": "text/html",
+      "url": "https://docs.nucleify.io/pl/docs/core-concepts/modules",
+      "description": "Sześć eksportowanych modułów domenowych z @nucleify/shared-modules (pakiety nuc_*) z komponentami, logiką i schematami.",
+      "representativeQueries": [
+        "moduły shared_modules Nucleify",
+        "jakie moduły są w @nucleify/shared-modules",
+        "pakiety nuc_*"
+      ],
+      "tags": [
+        "core-concepts",
+        "modules",
+        "shared-modules",
+        "pl"
+      ]
+    },
+    {
+      "identifier": "urn:air:docs.nucleify.io:doc:en/core-concepts/feature-sliced-design",
+      "displayName": "Nucleify Docs — Feature-Sliced Design (EN)",
+      "type": "text/html",
+      "url": "https://docs.nucleify.io/en/docs/core-concepts/feature-sliced-design",
+      "description": "Domain-driven Feature-Sliced Design (FSD) architecture organizing shared_modules/nuc_* packages by business domain.",
+      "representativeQueries": [
+        "Feature-Sliced Design in Nucleify",
+        "FSD layers in shared_modules",
+        "how Nucleify organizes domain code"
+      ],
+      "tags": [
+        "core-concepts",
+        "fsd",
+        "architecture",
+        "en"
+      ]
+    },
+    {
+      "identifier": "urn:air:docs.nucleify.io:doc:pl/core-concepts/feature-sliced-design",
+      "displayName": "Nucleify Docs — Feature-Sliced Design (PL)",
+      "type": "text/html",
+      "url": "https://docs.nucleify.io/pl/docs/core-concepts/feature-sliced-design",
+      "description": "Architektura Feature-Sliced Design (FSD) organizująca kod pakietów shared_modules/nuc_* według domen biznesowych.",
+      "representativeQueries": [
+        "Feature-Sliced Design w Nucleify",
+        "warstwy FSD w shared_modules",
+        "organizacja kodu domenowego Nucleify"
+      ],
+      "tags": [
+        "core-concepts",
+        "fsd",
+        "architecture",
+        "pl"
+      ]
+    },
+    {
+      "identifier": "urn:air:docs.nucleify.io:doc:en/core-concepts/overriding",
+      "displayName": "Nucleify Docs — Overriding (EN)",
+      "type": "text/html",
+      "url": "https://docs.nucleify.io/en/docs/core-concepts/overriding",
+      "description": "Build-time file override mechanism allowing customization of any file in web/, admin/, docs/, or shared_modules/ without editing originals.",
+      "representativeQueries": [
+        "how overrides work in Nucleify",
+        "override files in web admin or shared_modules",
+        "customize Nucleify without editing core files"
+      ],
+      "tags": [
+        "core-concepts",
+        "overriding",
+        "customization",
+        "en"
+      ]
+    },
+    {
+      "identifier": "urn:air:docs.nucleify.io:doc:pl/core-concepts/overriding",
+      "displayName": "Nucleify Docs — Nadpisywanie (PL)",
+      "type": "text/html",
+      "url": "https://docs.nucleify.io/pl/docs/core-concepts/overriding",
+      "description": "Mechanizm nadpisywania plików przy buildzie pozwalający modyfikować dowolny plik w web/, admin/, docs/ lub shared_modules/ bez edycji oryginałów.",
+      "representativeQueries": [
+        "jak działa nadpisywanie plików w Nucleify",
+        "overrides w monorepo Nucleify",
+        "kastomizacja bez edycji oryginałów"
+      ],
+      "tags": [
+        "core-concepts",
+        "overriding",
+        "customization",
+        "pl"
+      ]
+    },
+    {
+      "identifier": "urn:air:docs.nucleify.io:doc:en/configuration/environment",
+      "displayName": "Nucleify Docs — Environment (EN)",
+      "type": "text/html",
+      "url": "https://docs.nucleify.io/en/docs/configuration/environment",
+      "description": "Single repo-root .env configuration bootstrapped from web/.config/.env.example via make run.",
+      "representativeQueries": [
+        "Nucleify .env configuration",
+        "environment variables in Nucleify",
+        "make run env setup"
+      ],
+      "tags": [
+        "configuration",
+        "environment",
+        "env",
+        "en"
+      ]
+    },
+    {
+      "identifier": "urn:air:docs.nucleify.io:doc:pl/configuration/environment",
+      "displayName": "Nucleify Docs — Zmienne środowiskowe (PL)",
+      "type": "text/html",
+      "url": "https://docs.nucleify.io/pl/docs/configuration/environment",
+      "description": "Konfiguracja pojedynczego pliku .env w katalogu głównym repozytorium tworzonego przez make run z web/.config/.env.example.",
+      "representativeQueries": [
+        "zmienne środowiskowe Nucleify",
+        "konfiguracja pliku .env",
+        "make run konfiguracja"
+      ],
+      "tags": [
+        "configuration",
+        "environment",
+        "env",
+        "pl"
+      ]
+    },
+    {
+      "identifier": "urn:air:docs.nucleify.io:doc:en/configuration/web",
+      "displayName": "Nucleify Docs — Web & Admin (EN)",
+      "type": "text/html",
+      "url": "https://docs.nucleify.io/en/docs/configuration/web",
+      "description": "Canonical Nuxt 4 configuration split across web/.config/nuxt/ and admin/.config/nuxt/.",
+      "representativeQueries": [
+        "Nucleify web and admin Nuxt 4 config",
+        "web/.config/nuxt configuration",
+        "how web and admin apps are configured"
+      ],
+      "tags": [
+        "configuration",
+        "web",
+        "admin",
+        "nuxt",
+        "en"
+      ]
+    },
+    {
+      "identifier": "urn:air:docs.nucleify.io:doc:pl/configuration/web",
+      "displayName": "Nucleify Docs — Web & Admin (PL)",
+      "type": "text/html",
+      "url": "https://docs.nucleify.io/pl/docs/configuration/web",
+      "description": "Kanoniczna konfiguracja aplikacji Nuxt 4 rozdzielona między web/.config/nuxt/ i admin/.config/nuxt/.",
+      "representativeQueries": [
+        "konfiguracja web i admin Nuxt 4",
+        "web/.config/nuxt ustawienia",
+        "konfiguracja aplikacji Nucleify"
+      ],
+      "tags": [
+        "configuration",
+        "web",
+        "admin",
+        "nuxt",
+        "pl"
+      ]
+    },
+    {
+      "identifier": "urn:air:docs.nucleify.io:doc:en/configuration/supabase",
+      "displayName": "Nucleify Docs — Supabase (EN)",
+      "type": "text/html",
+      "url": "https://docs.nucleify.io/en/docs/configuration/supabase",
+      "description": "Supabase PostgreSQL, Auth, Storage, Edge Functions, and module-owned database schemas and seed data.",
+      "representativeQueries": [
+        "Nucleify Supabase setup",
+        "PostgreSQL schemas and seeders in Nucleify",
+        "Supabase Auth and Edge Functions"
+      ],
+      "tags": [
+        "configuration",
+        "supabase",
+        "database",
+        "auth",
+        "en"
+      ]
+    },
+    {
+      "identifier": "urn:air:docs.nucleify.io:doc:pl/configuration/supabase",
+      "displayName": "Nucleify Docs — Supabase (PL)",
+      "type": "text/html",
+      "url": "https://docs.nucleify.io/pl/docs/configuration/supabase",
+      "description": "Integracja z Supabase: PostgreSQL, Auth, Storage, Edge Functions oraz schematy bazy i seedery należące do modułów.",
+      "representativeQueries": [
+        "konfiguracja Supabase w Nucleify",
+        "schematy bazy i seedery PostgreSQL",
+        "Supabase Auth i Edge Functions"
+      ],
+      "tags": [
+        "configuration",
+        "supabase",
+        "database",
+        "auth",
+        "pl"
+      ]
+    },
+    {
+      "identifier": "urn:air:docs.nucleify.io:doc:en/tests/vitest",
+      "displayName": "Nucleify Docs — Vitest (EN)",
+      "type": "text/html",
+      "url": "https://docs.nucleify.io/en/docs/tests/vitest",
+      "description": "Unit and integration testing across the Nucleify monorepo with Vitest workspace projects.",
+      "representativeQueries": [
+        "how to run Vitest tests in Nucleify",
+        "unit and integration testing in Nucleify",
+        "vitest.config.ts setup"
+      ],
+      "tags": [
+        "tests",
+        "vitest",
+        "testing",
+        "en"
+      ]
+    },
+    {
+      "identifier": "urn:air:docs.nucleify.io:doc:pl/tests/vitest",
+      "displayName": "Nucleify Docs — Vitest (PL)",
+      "type": "text/html",
+      "url": "https://docs.nucleify.io/pl/docs/tests/vitest",
+      "description": "Testy jednostkowe i integracyjne w monorepo Nucleify skonfigurowane przy użyciu Vitest.",
+      "representativeQueries": [
+        "jak uruchomić testy Vitest w Nucleify",
+        "testy jednostkowe i integracyjne",
+        "konfiguracja vitest.config.ts"
+      ],
+      "tags": [
+        "tests",
+        "vitest",
+        "testing",
+        "pl"
+      ]
+    },
+    {
+      "identifier": "urn:air:docs.nucleify.io:doc:en/about/philosophy",
+      "displayName": "Nucleify Docs — Philosophy (EN)",
+      "type": "text/html",
+      "url": "https://docs.nucleify.io/en/docs/about/philosophy",
+      "description": "Build once. Move to any framework — without rewriting the product.",
+      "representativeQueries": [
+        "Nucleify philosophy",
+        "why deterministic AST migration",
+        "build once move to any framework"
+      ],
+      "tags": [
+        "about",
+        "philosophy",
+        "en"
+      ]
+    },
+    {
+      "identifier": "urn:air:docs.nucleify.io:doc:pl/about/philosophy",
+      "displayName": "Nucleify Docs — Filozofia (PL)",
+      "type": "text/html",
+      "url": "https://docs.nucleify.io/pl/docs/about/philosophy",
+      "description": "Zbuduj raz. Przenieś na dowolny framework — bez przepisywania produktu.",
+      "representativeQueries": [
+        "filozofia Nucleify",
+        "dlaczego deterministyczna migracja AST",
+        "zbuduj raz przenieś na dowolny framework"
+      ],
+      "tags": [
+        "about",
+        "philosophy",
+        "pl"
+      ]
+    },
+    {
+      "identifier": "urn:air:docs.nucleify.io:doc:en/about/coding-standards",
+      "displayName": "Nucleify Docs — Coding Standards (EN)",
+      "type": "text/html",
+      "url": "https://docs.nucleify.io/en/docs/about/coding-standards",
+      "description": "Conventions for readable, consistent code, Biome formatting, linting, and TypeScript across the Nucleify monorepo.",
+      "representativeQueries": [
+        "Nucleify coding standards",
+        "Biome and TypeScript conventions",
+        "code style guide Nucleify"
+      ],
+      "tags": [
+        "about",
+        "coding-standards",
+        "conventions",
+        "en"
+      ]
+    },
+    {
+      "identifier": "urn:air:docs.nucleify.io:doc:pl/about/coding-standards",
+      "displayName": "Nucleify Docs — Standardy kodowania (PL)",
+      "type": "text/html",
+      "url": "https://docs.nucleify.io/pl/docs/about/coding-standards",
+      "description": "Konwencje czytelnego i spójnego kodu, formatowania Biome, lintera i TypeScriptu w monorepo Nucleify.",
+      "representativeQueries": [
+        "standardy kodowania Nucleify",
+        "konwencje Biome i TypeScript",
+        "styl kodu w monorepo"
+      ],
+      "tags": [
+        "about",
+        "coding-standards",
+        "conventions",
+        "pl"
+      ]
+    },
+    {
+      "identifier": "urn:air:docs.nucleify.io:doc:en/about/code-of-conduct",
+      "displayName": "Nucleify Docs — Code of Conduct (EN)",
+      "type": "text/html",
+      "url": "https://docs.nucleify.io/en/docs/about/code-of-conduct",
+      "description": "Contributor Covenant Code of Conduct 2.1 followed by the Nucleify community.",
+      "representativeQueries": [
+        "Nucleify code of conduct",
+        "Contributor Covenant Nucleify"
+      ],
+      "tags": [
+        "about",
+        "code-of-conduct",
+        "community",
+        "en"
+      ]
+    },
+    {
+      "identifier": "urn:air:docs.nucleify.io:doc:pl/about/code-of-conduct",
+      "displayName": "Nucleify Docs — Kodeks postępowania (PL)",
+      "type": "text/html",
+      "url": "https://docs.nucleify.io/pl/docs/about/code-of-conduct",
+      "description": "Kodeks postępowania Contributor Covenant 2.1 obowiązujący w społeczności Nucleify.",
+      "representativeQueries": [
+        "kodeks postępowania Nucleify",
+        "Contributor Covenant Nucleify"
+      ],
+      "tags": [
+        "about",
+        "code-of-conduct",
+        "community",
+        "pl"
+      ]
+    },
+    {
+      "identifier": "urn:air:docs.nucleify.io:doc:en/about/people-and-credits",
+      "displayName": "Nucleify Docs — People & Credits (EN)",
+      "type": "text/html",
+      "url": "https://docs.nucleify.io/en/docs/about/people-and-credits",
+      "description": "The maintainers, contributors, and open-source projects that make Nucleify possible.",
+      "representativeQueries": [
+        "who built Nucleify",
+        "Nucleify maintainers and credits"
+      ],
+      "tags": [
+        "about",
+        "credits",
+        "team",
+        "en"
+      ]
+    },
+    {
+      "identifier": "urn:air:docs.nucleify.io:doc:pl/about/people-and-credits",
+      "displayName": "Nucleify Docs — Ludzie i podziękowania (PL)",
+      "type": "text/html",
+      "url": "https://docs.nucleify.io/pl/docs/about/people-and-credits",
+      "description": "Twórcy, kontrybutorzy i projekty open-source stojące za Nucleify.",
+      "representativeQueries": [
+        "kto stworzył Nucleify",
+        "twórcy i podziękowania Nucleify"
+      ],
+      "tags": [
+        "about",
+        "credits",
+        "team",
+        "pl"
+      ]
+    }
+  ]
+}

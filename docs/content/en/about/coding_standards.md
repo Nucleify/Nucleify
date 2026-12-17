@@ -78,7 +78,7 @@ web/src/
 
 - Vue SFCs: `<template>` first, then `<script setup lang="ts">`, then `<style>` (template-first block order)
 - UI: `nui-*` from `nucleify-ui`
-- Domain logic (inside this monorepo): prefer `shared_modules/`, not `web/src/` - **not** a gate before converting an external app ([Migrate FAQ](/en/docs/getting_started/migrate_faq))
+- Domain logic (inside this monorepo): prefer `shared_modules/`, not `web/src/` - **not** a gate before converting an external app ([Migrate FAQ](/en/docs/getting-started/migrate-faq))
 
 ---
 
@@ -128,7 +128,7 @@ const open = ref(false)
 
 ## Portable components (optional)
 
-`*.nuc.tsx` is **optional shared presentational UI** - not a migration gate. Product convert migrates an existing framework app **as-is** (`--path` / `--git` + `--out` for your product; `make web --target=…` for this monorepo’s shells). See [Migrate FAQ](/en/docs/getting_started/migrate_faq).
+`*.nuc.tsx` is **optional shared presentational UI** - not a migration gate. Product convert migrates an existing framework app **as-is** (`--path` / `--git` + `--out` for your product; `make web --target=…` for this monorepo’s shells). See [Migrate FAQ](/en/docs/getting-started/migrate-faq).
 
 When you do use portable authoring, follow `compiler/PORTABLE.md`:
 
@@ -200,9 +200,9 @@ Husky runs these on pre-commit via `.config/bash/hook-checks.sh` (pre-push is a 
 
 ## Related docs
 
-- [Modules](/en/docs/core_concepts/modules)
-- [Feature-Sliced Design](/en/docs/core_concepts/feature_sliced_design)
+- [Modules](/en/docs/core-concepts/modules)
+- [Feature-Sliced Design](/en/docs/core-concepts/feature-sliced-design)
 - [Vitest](/en/docs/tests/vitest)
-- [Code of Conduct](/en/docs/about/code_of_conduct)
+- [Code of Conduct](/en/docs/about/code-of-conduct)
 
 Root reference: `CODE_STANDARDS.md` in the repository (keep in sync with this page).

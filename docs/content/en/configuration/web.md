@@ -173,13 +173,13 @@ nuc emit convert web --target=solid --path=/path/to/app --out=my-solid --force
 nuc emit convert web --target=svelte --path=/path/to/app --out=my-svelte --force
 ```
 
-Develop in Nuxt (`web/`, `admin/`), convert when you need another framework deployment. Astro `docs/` convert is not available yet. See [Compiler](/en/docs/core_concepts/compiler) · [CLI](/en/docs/core_concepts/cli).
+Develop in Nuxt (`web/`, `admin/`), convert when you need another framework deployment. Astro `docs/` convert is not available yet. See [Compiler](/en/docs/core-concepts/compiler) · [CLI](/en/docs/core-concepts/cli).
 
 ---
 
 ## Overrides
 
-Per-deployment customizations go in `overrides/web/` or `overrides/admin/`, mirroring the original file path. See [Overriding](/en/docs/core_concepts/overriding).
+Per-deployment customizations go in `overrides/web/` or `overrides/admin/`, mirroring the original file path. See [Overriding](/en/docs/core-concepts/overriding).
 
 ---
 
@@ -200,4 +200,4 @@ Default ports (every technology): landing `web*` → `7777` (`WEB_PORT`), `admin
 
 - [Environment](/en/docs/configuration/environment) - `.env` variables
 - [Supabase](/en/docs/configuration/supabase) - backend and API handlers
-- [Modules](/en/docs/core_concepts/modules) - shared module structure
+- [Modules](/en/docs/core-concepts/modules) - shared module structure

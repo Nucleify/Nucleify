@@ -101,7 +101,7 @@ Zapraszamy wkłady wszelkiego rodzaju:
 - Ulepszenia dokumentacji
 - Wkład kodowy
 
-Zacznij od [Standardów kodowania](/pl/docs/about/coding_standards) i [Kodeksu postępowania](/pl/docs/about/code_of_conduct).
+Zacznij od [Standardów kodowania](/pl/docs/about/coding-standards) i [Kodeksu postępowania](/pl/docs/about/code-of-conduct).
 
 ---
 

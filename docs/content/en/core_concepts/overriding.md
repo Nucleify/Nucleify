@@ -113,6 +113,6 @@ When behavior differs from what you expect in source:
 
 ## Related docs
 
-- [Monorepo Layout](/en/docs/core_concepts/monorepo) - `overrides/` in context
-- [Modules](/en/docs/core_concepts/modules) - when to extend a module vs override
-- [Compiler](/en/docs/core_concepts/compiler) - overrides excluded from import cycle
+- [Monorepo Layout](/en/docs/core-concepts/monorepo) - `overrides/` in context
+- [Modules](/en/docs/core-concepts/modules) - when to extend a module vs override
+- [Compiler](/en/docs/core-concepts/compiler) - overrides excluded from import cycle

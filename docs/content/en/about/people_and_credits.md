@@ -101,7 +101,7 @@ We welcome contributions of all kinds:
 - Documentation improvements
 - Code contributions
 
-Start with [Coding Standards](/en/docs/about/coding_standards) and [Code of Conduct](/en/docs/about/code_of_conduct).
+Start with [Coding Standards](/en/docs/about/coding-standards) and [Code of Conduct](/en/docs/about/code-of-conduct).
 
 ---
 

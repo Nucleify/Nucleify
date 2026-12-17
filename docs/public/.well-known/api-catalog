@@ -1,0 +1,31 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://docs.nucleify.io",
+      "service-desc": [
+        {
+          "href": "https://docs.nucleify.io/openapi.json",
+          "type": "application/openapi+json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://docs.nucleify.io",
+          "type": "text/html"
+        }
+      ],
+      "describedby": [
+        {
+          "href": "https://docs.nucleify.io/llms.txt",
+          "type": "text/plain"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://nucleify.io/api/health",
+          "type": "application/json"
+        }
+      ]
+    }
+  ]
+}

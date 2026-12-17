@@ -104,5 +104,5 @@ Odpowiedzi na często zadawane pytania dotyczące tego kodeksu postępowania zna
 
 ## Powiązane
 
-- [Standardy kodowania](/pl/docs/about/coding_standards) - wytyczne techniczne dla kontrybucji
-- [Ludzie i podziękowania](/pl/docs/about/people_and_credits) - zespół i podziękowania
+- [Standardy kodowania](/pl/docs/about/coding-standards) - wytyczne techniczne dla kontrybucji
+- [Ludzie i podziękowania](/pl/docs/about/people-and-credits) - zespół i podziękowania

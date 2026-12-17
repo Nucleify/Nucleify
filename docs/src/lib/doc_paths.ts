@@ -31,8 +31,8 @@ export function findDocPage(
   slug: string,
   lang: string = DEFAULT_LANG,
 ): ResolvedDocPage | null {
-  const normCat = category.replace(/-/g, '_')
-  const normSlug = slug.replace(/-/g, '_')
+  const normCat = category.replace(/_/g, '-')
+  const normSlug = slug.replace(/_/g, '-')
   const cat = DOC_CATEGORIES.find(
     (c) => c.slug === category || c.slug === normCat
   )
@@ -50,6 +50,6 @@ export function docHref(lang: string, category: string, slug: string): string {
 
 export const DEFAULT_DOC_ROUTE = {
   lang: 'en',
-  category: 'getting_started',
+  category: 'getting-started',
   slug: 'introduction',
 } as const

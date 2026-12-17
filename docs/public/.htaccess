@@ -1,3 +1,7 @@
+<IfModule mod_headers.c>
+    Header add Link "</.well-known/api-catalog>; rel=\"api-catalog\", </.well-known/ai-catalog.json>; rel=\"ai-catalog\", </llms.txt>; rel=\"describedby\""
+</IfModule>
+
 <IfModule mod_rewrite.c>
     Options -MultiViews -Indexes
     RewriteEngine On

@@ -12,7 +12,8 @@ const preloadHrefs = [
 ]
 ---
 
-<script define:vars={{ preloadHrefs }}>
+<script id="nuc-docs-preload" type="application/json" set:html={JSON.stringify(preloadHrefs)}></script>
+<script>
   declare global {
     interface Window {
       __nucDocsSoftNav?: boolean
@@ -319,6 +320,10 @@ const preloadHrefs = [
       html: '<!doctype html>' + document.documentElement.outerHTML,
       url: location.href,
     })
-    void warmCache(preloadHrefs as string[])
+    const preloadEl = document.getElementById('nuc-docs-preload')
+    const preloadHrefs: string[] = preloadEl?.textContent
+      ? (JSON.parse(preloadEl.textContent) as string[])
+      : []
+    void warmCache(preloadHrefs)
   }
 </script>

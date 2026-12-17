@@ -1,6 +1,6 @@
 # Playground
 
-Playground Nucleify to **przeglądarkowy sandbox opcjonalnych komponentów przenośnych** - nie ścieżka migracji produktu. **Tak - migrujesz dowolną istniejącą aplikację Next, Nuxt, Vue, React albo inny wspierany stack takim, jaki jest** przez [konwersję produktu](/pl/docs/core_concepts/cli#convert) (`nuc emit convert`). Bez przepisywania na `*.nuc.tsx`. Bez wcześniejszego refaktoru do `shared_modules`.
+Playground Nucleify to **przeglądarkowy sandbox opcjonalnych komponentów przenośnych** - nie ścieżka migracji produktu. **Tak - migrujesz dowolną istniejącą aplikację Next, Nuxt, Vue, React albo inny wspierany stack takim, jaki jest** przez [konwersję produktu](/pl/docs/core-concepts/cli#convert) (`nuc emit convert`). Bez przepisywania na `*.nuc.tsx`. Bez wcześniejszego refaktoru do `shared_modules`.
 
 Tu edytujesz źródło przenośne po lewej i na żywo oglądasz emit do nowoczesnych frameworków po prawej - bez lokalnej instalacji.
 
@@ -17,7 +17,7 @@ Playground odpowiada na pytanie: *czy opcjonalny emit przenośny wygląda jak co
 - Otwórz [play.nucleify.io](https://play.nucleify.io)
 - Edytuj przenośny TypeScript tylko gdy chcesz współdzielone UI prezentacyjne (`props`, `state`, `derived`, `handler`, style)
 - Zobacz idiomatyczny wynik dla React, Vue, Svelte, Astro, Solid (oraz powiązanych hostów Nuxt / Next, gdy są pokazane)
-- Dla migracji prawdziwej aplikacji: [FAQ migracji](/pl/docs/getting_started/migrate_faq) · [CLI convert](/pl/docs/core_concepts/cli) · [Kompilator](/pl/docs/core_concepts/compiler)
+- Dla migracji prawdziwej aplikacji: [FAQ migracji](/pl/docs/getting-started/migrate-faq) · [CLI convert](/pl/docs/core-concepts/cli) · [Kompilator](/pl/docs/core-concepts/compiler)
 
 Żądania kompilacji z playgroundu trafiają na tę samą chmurową powierzchnię co CLI (`compileApiUrl` → `https://cli.nucleify.io`).
 
@@ -65,15 +65,15 @@ Użyj playgroundu, żeby zweryfikować reguły opcjonalnego autorstwa przenośne
 
 ## Kolejne kroki
 
-1. Migruj istniejącą aplikację takim, jaki jest: `nuc emit convert web --target=next --path=/path/to/your-app --out=my-next --force` · [FAQ migracji](/pl/docs/getting_started/migrate_faq)
+1. Migruj istniejącą aplikację takim, jaki jest: `nuc emit convert web --target=next --path=/path/to/your-app --out=my-next --force` · [FAQ migracji](/pl/docs/getting-started/migrate-faq)
 2. Opcjonalnie eksperymentuj z przenośnym UI na [play.nucleify.io](https://play.nucleify.io)
 3. Zainstaluj CLI z [cli.nucleify.io](https://cli.nucleify.io)
-4. Przeczytaj [Kompilator](/pl/docs/core_concepts/compiler) pod kątem convert vs emit przenośny
+4. Przeczytaj [Kompilator](/pl/docs/core-concepts/compiler) pod kątem convert vs emit przenośny
 
 ---
 
 ## Powiązane
 
 - Playground: [play.nucleify.io](https://play.nucleify.io)
-- CLI: [cli.nucleify.io](https://cli.nucleify.io) · [CLI](/pl/docs/core_concepts/cli)
-- Głębsze omówienie kompilatora: [Kompilator](/pl/docs/core_concepts/compiler)
+- CLI: [cli.nucleify.io](https://cli.nucleify.io) · [CLI](/pl/docs/core-concepts/cli)
+- Głębsze omówienie kompilatora: [Kompilator](/pl/docs/core-concepts/compiler)

@@ -104,5 +104,5 @@ For answers to common questions about this code of conduct, see the [FAQ](https:
 
 ## Related
 
-- [Coding Standards](/en/docs/about/coding_standards) - technical contribution guidelines
-- [People & Credits](/en/docs/about/people_and_credits) - team and acknowledgments
+- [Coding Standards](/en/docs/about/coding-standards) - technical contribution guidelines
+- [People & Credits](/en/docs/about/people-and-credits) - team and acknowledgments

@@ -1,0 +1,28 @@
+{
+  "serverInfo": {
+    "name": "nucleify-docs",
+    "version": "1.0.0",
+    "description": "Nucleify Documentation & deterministic frontend framework migration reference (Vue, React, Nuxt, Next.js, Astro, Svelte, Solid)."
+  },
+  "transport": {
+    "type": "webmcp",
+    "endpoint": "https://docs.nucleify.io"
+  },
+  "capabilities": {
+    "tools": [
+      {
+        "name": "search_nucleify_docs",
+        "description": "Search Nucleify documentation and pages via the Nucleify agentic search endpoint."
+      },
+      {
+        "name": "get_docs_llms_txt",
+        "description": "Fetch the Nucleify docs llms.txt index for AI agents."
+      },
+      {
+        "name": "get_supported_frameworks",
+        "description": "List supported source and target frontend frameworks for deterministic AST migration."
+      }
+    ]
+  },
+  "documentation": "https://docs.nucleify.io"
+}

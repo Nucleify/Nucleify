@@ -154,6 +154,6 @@ corepack prepare pnpm@10.33.0 --activate
 
 ## Next steps
 
-- [Quick Start](/en/docs/getting_started/quick_start) - tour the repo and common workflows
+- [Quick Start](/en/docs/getting-started/quick-start) - tour the repo and common workflows
 - [Web & Admin Configuration](/en/docs/configuration/web) - Nuxt config split and aliases
-- [Monorepo Layout](/en/docs/core_concepts/monorepo) - directory reference
+- [Monorepo Layout](/en/docs/core-concepts/monorepo) - directory reference

@@ -2,7 +2,7 @@
 
 Nucleify is a pnpm workspace built for **migration across frameworks** as a first-class product capability. Every package has a clear boundary, shared tooling lives in `.config/`, and product apps (`web/`, `admin/`, `docs/`) consume feature logic from `shared_modules/` - never the other way around. The compiler owns emit, import, and product convert; generated hosts (Next, Solid, Svelte, Astro, …) are output, not a second source of truth.
 
-**Your product vs this monorepo:** external apps migrate **as-is** via `--path` / `--git` + `--out` ([Migrate FAQ](/en/docs/getting_started/migrate_faq)). `make web --target=…` → `web_next/` / `web_astro/` converts **this** repo’s Nuxt trees - not a substitute for your `--path`.
+**Your product vs this monorepo:** external apps migrate **as-is** via `--path` / `--git` + `--out` ([Migrate FAQ](/en/docs/getting-started/migrate-faq)). `make web --target=…` → `web_next/` / `web_astro/` converts **this** repo’s Nuxt trees - not a substitute for your `--path`.
 
 ---
 
@@ -145,7 +145,7 @@ overrides/
 └── shared_modules/nuc_*/…
 ```
 
-Overrides replace the original file entirely - no merge. Nuxt-only; not part of compiler import. See [Overriding](/en/docs/core_concepts/overriding).
+Overrides replace the original file entirely - no merge. Nuxt-only; not part of compiler import. See [Overriding](/en/docs/core-concepts/overriding).
 
 ---
 
@@ -207,6 +207,6 @@ web / admin / docs
 
 ## Related docs
 
-- [Modules](/en/docs/core_concepts/modules) - module internal structure
-- [Compiler](/en/docs/core_concepts/compiler) - canonical Nuxt vs converted product apps
+- [Modules](/en/docs/core-concepts/modules) - module internal structure
+- [Compiler](/en/docs/core-concepts/compiler) - canonical Nuxt vs converted product apps
 - [Web & Admin](/en/docs/configuration/web) - Nuxt config details

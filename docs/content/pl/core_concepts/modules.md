@@ -2,7 +2,7 @@
 
 Nucleify dostarcza **sześć eksportowanych** modułów funkcjonalnych z `@nucleify/shared-modules`. Każdy to samodzielny pakiet domenowy z narzędziami frontendowymi, opcjonalnymi handlerami API Supabase, migracjami, typami i testami - konsumowany przez `web/`, `admin/`, `docs/` i generowane shelle (Next, Solid, Svelte, …).
 
-**Warunek migracji: brak.** Dołączenie do `shared_modules` to korzyść jądra **po** konwersji istniejącej aplikacji - nie warunek wstępny. Zewnętrzne aplikacje migrują **takim, jakie są** przez konwersję produktu (`--path` / `--git`). Zob. [FAQ migracji](/pl/docs/getting_started/migrate_faq).
+**Warunek migracji: brak.** Dołączenie do `shared_modules` to korzyść jądra **po** konwersji istniejącej aplikacji - nie warunek wstępny. Zewnętrzne aplikacje migrują **takim, jakie są** przez konwersję produktu (`--path` / `--git`). Zob. [FAQ migracji](/pl/docs/getting-started/migrate-faq).
 
 Nie ma katalogu `modules/` w root. Aplikacje importują przez ścieżki względne lub alias Nuxt `modules` → `shared_modules/`. Flow auth żyje w `nuc_api` (nie ma osobnego `nuc_users` / `nuc_auth`).
 
@@ -193,12 +193,12 @@ Kompilator i convert produktu używają ich przy emisji powłok Next, Solid i Sv
 7. Dodaj handler gateway w `gateway_dispatch.ts` jeśli eksponuje trasy API
 8. Dodaj `vitests/` i uruchom `pnpm test:shared`
 
-Zob. [Feature-Sliced Design](/pl/docs/core_concepts/feature_sliced_design) dla uzasadnienia architektonicznego.
+Zob. [Feature-Sliced Design](/pl/docs/core-concepts/feature-sliced-design) dla uzasadnienia architektonicznego.
 
 ---
 
 ## Powiązane docs
 
-- [Feature-Sliced Design](/pl/docs/core_concepts/feature_sliced_design)
+- [Feature-Sliced Design](/pl/docs/core-concepts/feature-sliced-design)
 - [Supabase](/pl/docs/configuration/supabase)
-- [Nadpisywanie](/pl/docs/core_concepts/overriding) - patch modułów bez edycji upstream
+- [Nadpisywanie](/pl/docs/core-concepts/overriding) - patch modułów bez edycji upstream

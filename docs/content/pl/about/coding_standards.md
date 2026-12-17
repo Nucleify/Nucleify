@@ -78,7 +78,7 @@ web/src/
 
 - Vue SFC: zawsze `<template>` jako pierwszy, potem `<script setup lang="ts">`, na końcu `<style>`
 - UI: `nui-*` z `nucleify-ui`
-- Logika domenowa (w tym monorepo): preferuj `shared_modules/`, nie `web/src/` - **nie** warunek przed konwersją zewnętrznej aplikacji ([FAQ migracji](/pl/docs/getting_started/migrate_faq))
+- Logika domenowa (w tym monorepo): preferuj `shared_modules/`, nie `web/src/` - **nie** warunek przed konwersją zewnętrznej aplikacji ([FAQ migracji](/pl/docs/getting-started/migrate-faq))
 
 ---
 
@@ -128,7 +128,7 @@ const open = ref(false)
 
 ## Komponenty przenośne (opcjonalne)
 
-`*.nuc.tsx` to **opcjonalne współdzielone UI prezentacyjne** - nie warunek migracji. Konwersja produktu migruje istniejącą aplikację frameworkową **takim, jaki jest** (`--path` / `--git` + `--out` dla Twojego produktu; `make web --target=…` dla shelli tego monorepo). Zob. [FAQ migracji](/pl/docs/getting_started/migrate_faq).
+`*.nuc.tsx` to **opcjonalne współdzielone UI prezentacyjne** - nie warunek migracji. Konwersja produktu migruje istniejącą aplikację frameworkową **takim, jaki jest** (`--path` / `--git` + `--out` dla Twojego produktu; `make web --target=…` dla shelli tego monorepo). Zob. [FAQ migracji](/pl/docs/getting-started/migrate-faq).
 
 Gdy używasz autorstwa przenośnego, trzymaj się `compiler/PORTABLE.md`:
 
@@ -200,9 +200,9 @@ Husky uruchamia to na pre-commit przez `.config/bash/hook-checks.sh` (pre-push j
 
 ## Powiązana dokumentacja
 
-- [Moduły](/pl/docs/core_concepts/modules)
-- [Feature-Sliced Design](/pl/docs/core_concepts/feature_sliced_design)
+- [Moduły](/pl/docs/core-concepts/modules)
+- [Feature-Sliced Design](/pl/docs/core-concepts/feature-sliced-design)
 - [Vitest](/pl/docs/tests/vitest)
-- [Kodeks postępowania](/pl/docs/about/code_of_conduct)
+- [Kodeks postępowania](/pl/docs/about/code-of-conduct)
 
 Referencja root: `CODE_STANDARDS.md` w repozytorium (utrzymuj w sync z tą stroną).
