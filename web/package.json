@@ -23,7 +23,7 @@
 		"lit": "^3.3.3",
 		"nucleify-ui": "^0.3.7",
 		"nuxt": "4.7.1",
-		"nuxt-schema-org": "5.0.5",
+		"nuxt-schema-org": "7.2.0",
 		"nuxt-seo-utils": "9.2.1",
 		"nuxt-vitalizer": "0.10.0",
 		"vue": "^3.5.48",
@@ -33,7 +33,7 @@
 		"@nuxtjs/html-validator": "2.2.0",
 		"nuxt-link-checker": "6.1.0",
 		"sass": "1.89.0",
-		"supabase": "2.98.1",
+		"supabase": "3.8.0",
 		"wrangler": "4.177.0"
 	}
 }

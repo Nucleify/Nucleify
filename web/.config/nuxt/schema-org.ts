@@ -1,7 +1,6 @@
 import {
 	defineOrganization,
 	definePerson,
-	defineSoftwareApp,
 	defineWebSite,
 } from "nuxt-schema-org/schema";
 
@@ -52,7 +51,8 @@ export const schemaOrgConfig = {
 		},
 	}),
 
-	softwareApplication: defineSoftwareApp({
+	softwareApplication: {
+		"@type": "SoftwareApplication",
 		name: "Nucleify",
 		applicationCategory: "DeveloperApplication",
 		operatingSystem: "Web",
@@ -77,5 +77,5 @@ export const schemaOrgConfig = {
 
 		programmingLanguage: ["TypeScript", "Vue", "React"],
 		runtimePlatform: ["Node.js", "Nuxt", "Next.js"],
-	}),
+	},
 };

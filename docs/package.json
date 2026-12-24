@@ -9,7 +9,7 @@
     "generate:markdown-bundle": "node scripts/generate-doc-markdown-bundle.mjs"
   },
   "dependencies": {
-    "astro": "^5.18.2",
+    "astro": "^7.5.3",
     "highlight.js": "^11.13.0",
     "marked": "^15.0.12"
   }

@@ -8,7 +8,7 @@ packages:
 allowedDeprecatedVersions:
   unplugin-vue-router: '*'
   whatwg-encoding: '*'
-autoInstallPeers: true
+autoInstallPeers: false
 childConcurrency: 5
 
 ignoredBuiltDependencies:
@@ -20,6 +20,23 @@ onlyBuiltDependencies:
   - "@parcel/watcher"
   - sharp
   - supabase
+overrides:
+  css-what@>=2.0.0 <8.1.0: '>=8.1.0'
+  css-what@>=3.0.0 <8.1.0: '>=8.1.0'
+  domutils@>=1.0.0 <=4.0.2: '>=4.1.0'
+  domutils@>=1.1.0 <=4.0.2: '>=4.1.0'
+  domutils@>=1.3.0 <=4.0.2: '>=4.1.0'
+  domutils@>=1.5.0 <=4.0.2: '>=4.1.0'
+  domutils@>=2.8.0 <=4.0.2: '>=4.1.0'
+  domutils@>=3.1.0 <=4.0.2: '>=4.1.0'
+  minimatch@>=7.0.0 <11.0.1: '>=11.0.1'
+  minimatch@>=7.4.0 <=11.0.7: '>=11.0.8'
+  tar@<8.0.0: '>=8.0.0'
+  tar@<8.0.2: '>=8.0.2'
+  tar@>=7.0.0 <8.0.0: '>=8.0.0'
+  tar@>=7.5.0 <8.0.0: '>=8.0.0'
+  tar@>=7.5.22 <8.0.0: '>=8.0.0'
+  tar@>=7.5.5 <8.0.0: '>=8.0.0'
 packageImportMethod: copy
 
 peerDependencyRules:
