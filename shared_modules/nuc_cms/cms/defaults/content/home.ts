@@ -167,7 +167,7 @@ export const NUC_HOME_SEO = {
   title: 'Nucleify - Yes, Migrate Any Existing App Between Frameworks As-Is',
   description:
     'Yes - migrate a finished Next, Nuxt, Vue, or React app as-is. npm i -g @nucleify/cli && nuc emit. No Nucleify syntax rewrite. No *.nuc.tsx gate. No shared_modules refactor first. Any framework → any other.',
-  ogImage: 'https://nucleify.io/img/og-image.png',
+  ogImage: 'https://dev.nucleify.io/img/og-image.png',
 } as const
 
 export const NUC_HOME_DOCS = {

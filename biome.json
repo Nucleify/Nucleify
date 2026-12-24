@@ -13,6 +13,7 @@
       "shared_modules/**",
       "!**/node_modules",
       "!**/vendor",
+      "!!compiler",
       "!!**/.nuxt",
       "!!**/.next",
       "!!**/.output",

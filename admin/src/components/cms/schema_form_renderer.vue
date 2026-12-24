@@ -66,6 +66,7 @@
         :label="field.label || field.name"
         :description="field.admin?.description"
         :type="field.type === 'email' ? 'email' : 'text'"
+        :placeholder="fieldPlaceholders?.[field.name] || ''"
         :model-value="stringValue(field.name)"
         :disabled="Boolean(field.admin?.readOnly)"
         @update:model-value="setField(field.name, $event)"
@@ -143,6 +144,7 @@
 <script setup lang="ts">
 import type { FieldConfig } from '@shared_modules'
 import { listWidgets } from '@shared_modules'
+import { FIELD_PLACEHOLDERS_KEY } from './field_placeholders'
 
 
 const props = withDefaults(
@@ -161,6 +163,8 @@ const emit = defineEmits<{
 }>()
 
 const activeTab = ref(0)
+
+const fieldPlaceholders = inject(FIELD_PLACEHOLDERS_KEY, null)
 
 const widgetTypes = listWidgets().map((w) => w.type)
 

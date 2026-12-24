@@ -23,12 +23,25 @@
 <script setup lang="ts">
 import type { FieldConfig } from '@shared_modules'
 import type { DocumentFormModel } from '@admin'
+import { FIELD_PLACEHOLDERS_KEY } from '../cms/field_placeholders'
+import { defaultCanonicalUrl } from '../../utils/web_origin'
 
-
-defineProps<{
+const props = defineProps<{
   fields: FieldConfig[]
   modelValue: DocumentFormModel
+  collection?: string
 }>()
+
+provide(
+  FIELD_PLACEHOLDERS_KEY,
+  computed(() => ({
+    canonical: defaultCanonicalUrl(
+      props.collection || 'pages',
+      props.modelValue.locale,
+      props.modelValue.slug
+    ),
+  }))
+)
 
 const emit = defineEmits<{
   'update:modelValue': [value: DocumentFormModel]

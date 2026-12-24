@@ -313,15 +313,21 @@ export function playCipherDecode(options: CipherDecodeOptions): void {
   } = options
 
   const startCipher = () => {
+    // Target children are Vue-owned; glyphs go in a removable layer so later
+    // reactive updates (live preview) still land in the visible DOM.
+    const layer = document.createElement('span')
+    layer.className = 'nuc-cipher-layer'
+    layer.setAttribute('aria-hidden', 'true')
     target.classList.add('is-decoding')
     target.setAttribute('aria-label', text)
-    target.textContent = ''
+    target.appendChild(layer)
 
     let lockedCount = 0
     let settled = false
     const settle = () => {
       if (settled) return
       settled = true
+      layer.remove()
       target.classList.remove('is-decoding')
     }
 
@@ -338,7 +344,7 @@ export function playCipherDecode(options: CipherDecodeOptions): void {
       slot.className = glyphClass
       slot.textContent =
         CIPHER_GLYPHS[Math.floor(Math.random() * CIPHER_GLYPHS.length)] || '·'
-      target.appendChild(slot)
+      layer.appendChild(slot)
 
       const state = { p: 0 }
       track(

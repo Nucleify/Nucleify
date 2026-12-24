@@ -714,6 +714,10 @@ a.nuc-next {
   }
 }
 
+.is-decoding > :not(.nuc-cipher-layer) {
+  display: none;
+}
+
 .nuc-hero-glyph {
   display: inline;
   margin: 0;

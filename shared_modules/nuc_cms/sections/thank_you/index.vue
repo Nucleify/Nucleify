@@ -22,7 +22,7 @@
 
         <div class="nuc-thank-you-copy">
           <h1 class="nuc-thank-you-title" :aria-label="copy.thankYouTitle">
-            {{ copy.thankYouTitle }}
+            <span>{{ copy.thankYouTitle }}</span>
           </h1>
           <p class="nuc-thank-you-support">{{ copy.thankYouSupport }}</p>
 

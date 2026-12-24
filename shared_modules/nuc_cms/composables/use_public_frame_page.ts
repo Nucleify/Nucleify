@@ -1,4 +1,11 @@
-import { navigateTo, useNuxtApp, useRoute, useSeoMeta } from 'nuxt/app'
+import {
+  navigateTo,
+  useHead,
+  useNuxtApp,
+  useRoute,
+  useRuntimeConfig,
+  useSeoMeta,
+} from 'nuxt/app'
 import { type ComputedRef, computed, type Ref, unref, watch } from 'vue'
 
 import { type FrameVariant, useFramePage } from './use_frame_page'
@@ -7,7 +14,7 @@ import { type PublicPagePayload, usePublicPage } from './use_public_page'
 import { defaultSeoForSlug } from '../cms/default_pages'
 import { DEFAULT_OG_IMAGE } from '../cms/defaults/marketing_props'
 
-const SITE_ORIGIN = 'https://nucleify.io'
+const DEFAULT_SITE_ORIGIN = 'https://dev.nucleify.io'
 
 const VARIANT_BY_SLUG: Record<string, FrameVariant> = {
   home: 'product',
@@ -62,9 +69,19 @@ export async function usePublicFramePage(
   const frame = useFramePage()
   const { page, pending, error, refresh, ready } = usePublicPage(slug, lang)
 
-  const seoUrl = computed(
-    () => `${SITE_ORIGIN}/${lang.value}/${slugValue.value}`
+  const siteOrigin = String(
+    useRuntimeConfig().public.appUrl || DEFAULT_SITE_ORIGIN
+  ).replace(/\/$/, '')
+
+  const canonicalUrl = computed(
+    () =>
+      page.value.seo?.canonical?.trim() ||
+      `${siteOrigin}/${lang.value}/${slugValue.value}`
   )
+
+  useHead({
+    link: [{ key: 'canonical', rel: 'canonical', href: canonicalUrl }],
+  })
 
   useSeoMeta({
     title: () => pageTitle(page.value, slugValue.value),
@@ -73,7 +90,7 @@ export async function usePublicFramePage(
       page.value.seo?.shareTitle || pageTitle(page.value, slugValue.value),
     ogDescription: () => pageDescription(page.value, slugValue.value),
     ogType: 'website',
-    ogUrl: () => page.value.seo?.canonical || seoUrl.value,
+    ogUrl: () => canonicalUrl.value,
     ogImage: () =>
       page.value.seo?.ogImage || seoFallback(slugValue.value).ogImage,
     twitterCard: 'summary',

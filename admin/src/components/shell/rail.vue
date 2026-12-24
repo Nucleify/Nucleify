@@ -94,6 +94,7 @@ const emit = defineEmits<{
   'sign-out': []
 }>()
 
+const route = useRoute()
 const dashboardTo = computed(() => `/${props.lang}`)
 const groupCollapsed = ref<Record<string, boolean>>({})
 
@@ -126,7 +127,6 @@ function toggleGroup(label: string) {
 }
 
 function isActive(to: string, exact = false): boolean {
-  const route = useRoute()
   const path = route.path.replace(/\/$/, '') || '/'
   if (exact) return path === to
   return path === to || path.startsWith(`${to}/`)

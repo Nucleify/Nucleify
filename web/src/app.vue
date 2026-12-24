@@ -19,10 +19,9 @@ const config = useRuntimeConfig()
 
 /** Never strip path slashes - that caused GSC smash URLs like /enhometerms-of-service. */
 const canonicalHref = computed(() => {
-  const base = String(config.public.appUrl || 'https://nucleify.io').replace(
-    /\/$/,
-    ''
-  )
+  const base = String(
+    config.public.appUrl || 'https://dev.nucleify.io'
+  ).replace(/\/$/, '')
   const path = route.path.startsWith('/') ? route.path : `/${route.path}`
   return joinURL(base, path)
 })

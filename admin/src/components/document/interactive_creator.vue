@@ -19,7 +19,12 @@
             <nui-icon icon="mdi:exit-to-app" width="1.15em" height="1.15em" />
           </button>
           <AdminViewportToggle v-model="viewport" label="Preview size" />
-          <p class="admin-creator__draft-badge">Draft preview — not published</p>
+          <p
+            class="admin-creator__draft-badge"
+            :class="{ 'is-live': statusBadge.live }"
+          >
+            {{ statusBadge.label }}
+          </p>
           <p class="admin-creator__viewport-hint">
             Resizes the preview frame only — does not reload, so animations stay
             intact.
@@ -191,6 +196,9 @@ const props = withDefaults(
     showUnpublish?: boolean
     livePayload?: PreviewLivePayload | null
     targetOrigin?: string
+    status?: string
+    dirty?: boolean
+    hasDraft?: boolean
   }>(),
   {
     previewUrl: '',
@@ -206,8 +214,23 @@ const props = withDefaults(
     showUnpublish: false,
     livePayload: null,
     targetOrigin: '',
+    status: '',
+    dirty: false,
+    hasDraft: false,
   }
 )
+
+const statusBadge = computed(() => {
+  if (props.dirty) return { label: 'Unsaved changes', live: false }
+  if (props.status === 'published' && props.hasDraft) {
+    return { label: 'Draft saved — publish to go live', live: false }
+  }
+  if (props.status === 'published') return { label: 'Published', live: true }
+  if (props.status === 'scheduled') {
+    return { label: 'Scheduled — not live yet', live: false }
+  }
+  return { label: 'Draft preview — not published', live: false }
+})
 
 const emit = defineEmits<{
   refresh: []
@@ -441,6 +464,11 @@ html.admin-creator-active body {
   font-weight: 600;
   letter-spacing: 0.01em;
   white-space: nowrap;
+}
+.admin-creator__draft-badge.is-live {
+  border-color: rgba(74, 222, 128, 0.35);
+  background: rgba(74, 222, 128, 0.1);
+  color: #4ade80;
 }
 .admin-creator__viewport-hint {
   margin: 0;

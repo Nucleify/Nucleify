@@ -12,6 +12,9 @@
       :publish-disabled="saving || sidebarLoading"
       :unpublish-disabled="saving || sidebarLoading"
       :show-unpublish="model.status === 'published'"
+      :status="String(model.status || '')"
+      :dirty="dirty"
+      :has-draft="hasDraft"
       :draft-label="saving ? 'Saving…' : dirty ? 'Save draft*' : 'Save draft'"
       :publish-label="saving ? 'Publishing…' : 'Publish'"
       @refresh="refreshCreatorPreview"
@@ -78,10 +81,12 @@ const {
   loading,
   saving,
   dirty,
+  hasDraft,
   conflict,
   error,
   load,
   save,
+  saveDraft,
   publish,
   unpublish,
   preview,
@@ -186,7 +191,7 @@ async function refreshCreatorPreview() {
 }
 
 async function onCreatorDraft() {
-  await save('draft')
+  await saveDraft()
   await refreshCreatorPreview()
 }
 

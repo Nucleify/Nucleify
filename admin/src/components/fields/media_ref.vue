@@ -1,11 +1,18 @@
 <template>
   <FieldShell :label="label" :description="description" :error="error">
     <div class="admin-media-ref">
-      <div v-if="previewSrc" class="admin-media-ref__frame">
+      <div
+        v-if="previewSrc && previewFailed"
+        class="admin-media-ref__empty admin-media-ref__empty--error"
+      >
+        Couldn't load image
+      </div>
+      <div v-else-if="previewSrc" class="admin-media-ref__frame">
         <img
           :src="previewSrc"
           :alt="previewAlt"
           class="admin-media-ref__img"
+          @error="previewFailed = true"
         />
       </div>
       <div v-else class="admin-media-ref__empty">
@@ -67,6 +74,7 @@ import {
   isMediaUrl,
   mediaPublicUrl,
 } from '../../utils/media_url'
+import { getWebOrigin } from '../../utils/web_origin'
 
 const props = withDefaults(
   defineProps<{
@@ -117,8 +125,19 @@ const selected = computed(() => {
 
 const previewSrc = computed(() => {
   if (!props.modelValue) return ''
-  if (isExternalUrl.value) return props.modelValue.trim()
+  if (isExternalUrl.value) {
+    const url = props.modelValue.trim()
+    return url.startsWith('/') && !url.startsWith('//')
+      ? `${getWebOrigin()}${url}`
+      : url
+  }
   return selected.value?.publicUrl || ''
+})
+
+const previewFailed = ref(false)
+
+watch(previewSrc, () => {
+  previewFailed.value = false
 })
 
 const previewAlt = computed(
@@ -196,6 +215,9 @@ watch(
   place-items: center;
   color: var(--admin-muted);
   font-size: 0.75rem;
+}
+.admin-media-ref__empty--error {
+  color: var(--admin-danger, var(--admin-muted));
 }
 .admin-media-ref__img {
   display: block;

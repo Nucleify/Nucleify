@@ -1,6 +1,5 @@
 <template>
-  <p v-if="showPending" class="nuc-frame__status">Loading…</p>
-  <Suspense v-else>
+  <Suspense>
     <FrameSections :sections="sections" />
   </Suspense>
 </template>
@@ -20,9 +19,6 @@ await usePublicFramePage(slug)
 
 const frame = useFramePage()
 const sections = computed(() => frame.value.sections)
-const showPending = computed(
-  () => frame.value.pending && sections.value.length === 0
-)
 </script>
 
 <style scoped>

@@ -13,28 +13,27 @@
 	"dependencies": {
 		"@iconify-json/mdi": "1.2.3",
 		"@nuxt/icon": "1.15.0",
-		"@nuxt/kit": "4.6.3",
+		"@nuxt/kit": "4.7.1",
 		"@nuxtjs/critters": "0.9.0",
 		"@nuxtjs/google-fonts": "3.2.0",
-		"@nuxtjs/i18n": "10.3.0",
-		"@nuxtjs/sitemap": "7.6.0",
-		"@supabase/supabase-js": "^2.105.1",
+		"@nuxtjs/i18n": "10.8.0",
+		"@nuxtjs/sitemap": "9.4.1",
+		"@supabase/supabase-js": "^2.121.0",
 		"animejs": "^4.5.0",
 		"lit": "^3.3.3",
 		"nucleify-ui": "^0.3.7",
-		"nuxt": "4.6.3",
+		"nuxt": "4.7.1",
 		"nuxt-schema-org": "5.0.5",
-		"nuxt-seo-utils": "7.0.11",
+		"nuxt-seo-utils": "9.2.1",
 		"nuxt-vitalizer": "0.10.0",
-		"vue": "^3.5.39",
-		"vue-router": "5.2.0"
+		"vue": "^3.5.48",
+		"vue-router": "5.7.6"
 	},
 	"devDependencies": {
-		"@nuxtjs/html-validator": "2.1.0",
-		"html-validate": "9.5.3",
-		"nuxt-link-checker": "4.3.0",
+		"@nuxtjs/html-validator": "2.2.0",
+		"nuxt-link-checker": "6.1.0",
 		"sass": "1.89.0",
 		"supabase": "2.98.1",
-		"wrangler": "4.80.0"
+		"wrangler": "4.177.0"
 	}
 }

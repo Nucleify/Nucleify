@@ -19,7 +19,7 @@ import { NUC_HOME_SEO } from './content/home'
 import { NUC_INVESTOR_SEO } from './content/investor'
 
 /** Absolute OG image used when CMS `seo.ogImage` is empty. */
-export const DEFAULT_OG_IMAGE = 'https://nucleify.io/img/og-image.png'
+export const DEFAULT_OG_IMAGE = 'https://dev.nucleify.io/img/og-image.png'
 
 export type PageSeoDefaults = {
   title: string

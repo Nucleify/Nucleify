@@ -51,7 +51,12 @@ type PostPayload = {
   title: string
   excerpt?: string
   body: Record<string, unknown>[]
-  seo?: { title?: string; description?: string; robots?: string } | null
+  seo?: {
+    title?: string
+    description?: string
+    robots?: string
+    canonical?: string
+  } | null
 }
 
 const post = ref<PostPayload | null>(null)
@@ -88,6 +93,15 @@ watchEffect(async () => {
             content: post.value.seo?.robots || 'index,follow',
           },
         ],
+        link: post.value.seo?.canonical?.trim()
+          ? [
+              {
+                key: 'canonical',
+                rel: 'canonical',
+                href: post.value.seo.canonical.trim(),
+              },
+            ]
+          : [],
       })
       const list = await $fetch<{ data?: typeof comments.value }>(
         `/api/public/comments/${post.value.id}`

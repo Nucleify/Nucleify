@@ -90,7 +90,7 @@ export async function handlePublicCmsApi(
     const { data, error } = await ctx.supabase
       .from('cms_documents')
       .select(
-        'id, collection_slug, locale, title, slug, status, published_at, data, updated_at, template'
+        'id, collection_slug, locale, title, slug, status, published_at, data, draft_data, updated_at, template'
       )
       .eq('collection_slug', verified.collection)
       .eq('slug', slug)
@@ -99,9 +99,13 @@ export async function handlePublicCmsApi(
       .maybeSingle()
     if (error) return fromSupabaseError(error)
     if (!data) return apiError(404, 'Document not found')
+    const { draft_data: draft, ...row } = data as Record<string, unknown>
+    if (draft && typeof draft === 'object' && !Array.isArray(draft)) {
+      row.data = draft
+    }
     return apiBody({
       data: {
-        ...documentPayload(data as Record<string, unknown>),
+        ...documentPayload(row),
         preview: true,
       },
     })

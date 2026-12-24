@@ -42,6 +42,7 @@
       v-else-if="fields.length"
       :model-value="model"
       :fields="fields"
+      collection="posts"
       @update:model-value="onModel"
     />
 
@@ -83,6 +84,7 @@ const {
   load,
   resetCreate,
   save,
+  saveDraft,
   publish,
   unpublish,
   preview,
@@ -214,7 +216,7 @@ function onModel(next: typeof model.value) {
 }
 
 async function onDraft() {
-  const doc = await save('draft')
+  const doc = await saveDraft()
   if (doc && isNew.value) {
     await navigateTo(`/${lang.value}/collections/posts/${doc.id}`, {
       replace: true,

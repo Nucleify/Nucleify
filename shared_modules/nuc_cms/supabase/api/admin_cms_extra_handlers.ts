@@ -171,13 +171,23 @@ export async function handleAdminRevisionRestore(
   if (revError) return fromSupabaseError(revError)
   if (!revision) return apiError(404, 'Revision not found')
 
+  const { data: current } = await ctx.supabase
+    .from('cms_documents')
+    .select('status')
+    .eq('collection_slug', collectionSlug)
+    .eq('id', id)
+    .maybeSingle()
+  if (!current) return apiError(404, 'Document not found')
+
   const now = new Date().toISOString()
   const { data, error } = await ctx.supabase
     .from('cms_documents')
     .update({
       title: revision.title,
       slug: revision.slug,
-      data: revision.data,
+      ...(current.status === 'published'
+        ? { draft_data: revision.data }
+        : { data: revision.data, draft_data: null }),
       updated_at: now,
     })
     .eq('collection_slug', collectionSlug)
@@ -192,7 +202,13 @@ export async function handleAdminRevisionRestore(
     entityId: id,
     meta: { revisionId },
   })
-  return apiBody({ data })
+  return apiBody({
+    data: {
+      ...data,
+      data: revision.data,
+      has_draft: current.status === 'published',
+    },
+  })
 }
 
 export async function handleAdminSchedulePromote(
@@ -843,6 +859,22 @@ export async function handleAdminDocumentsBulk(
       .in('id', ids)
     if (error) return fromSupabaseError(error)
   } else {
+    if (action === 'publish' || action === 'draft') {
+      const { data: drafts, error: draftsError } = await ctx.supabase
+        .from('cms_documents')
+        .select('id, draft_data')
+        .eq('collection_slug', collectionSlug)
+        .in('id', ids)
+        .not('draft_data', 'is', null)
+      if (draftsError) return fromSupabaseError(draftsError)
+      for (const row of drafts ?? []) {
+        const { error } = await ctx.supabase
+          .from('cms_documents')
+          .update({ data: row.draft_data, draft_data: null })
+          .eq('id', row.id)
+        if (error) return fromSupabaseError(error)
+      }
+    }
     const patch =
       action === 'publish'
         ? {

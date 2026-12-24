@@ -4,29 +4,29 @@ packages:
   - "docs"
   - "compiler"
   - "shared_modules"
-  - "web_next"
-  - "admin_next"
-  - "web_solid"
-  - "admin_solid"
 
-# pnpm-only (npm ignores this file - avoids unknown .npmrc key warnings)
-publicHoistPattern:
-  - "*"
+allowedDeprecatedVersions:
+  unplugin-vue-router: '*'
+  whatwg-encoding: '*'
 autoInstallPeers: true
-strictPeerDependencies: false
 childConcurrency: 5
+
+ignoredBuiltDependencies:
+  - workerd
 networkConcurrency: 32
-packageImportMethod: copy
 
 onlyBuiltDependencies:
   - esbuild
   - "@parcel/watcher"
   - sharp
   - supabase
+packageImportMethod: copy
 
-ignoredBuiltDependencies:
-  - workerd
+peerDependencyRules:
+  allowedVersions:
+    nucleify-ui>lit: '3'
 
-allowedDeprecatedVersions:
-  unplugin-vue-router: '*'
-  whatwg-encoding: '*'
+# pnpm-only (npm ignores this file - avoids unknown .npmrc key warnings)
+publicHoistPattern:
+  - "*"
+strictPeerDependencies: false

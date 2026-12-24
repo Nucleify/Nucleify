@@ -38,6 +38,8 @@ export type CmsDocumentRow = {
   template?: string
   translation_group?: string | null
   data: Record<string, unknown>
+  /** Published document has saved edits that are not live yet. */
+  has_draft?: boolean
   updated_at?: string
   created_at?: string
 }
@@ -177,6 +179,7 @@ export function useDocumentForm(collectionSlug: string) {
   const error = ref('')
   const ok = ref('')
   const conflict = ref(false)
+  const hasDraft = ref(false)
 
   let autosaveTimer: ReturnType<typeof setTimeout> | null = null
 
@@ -187,7 +190,13 @@ export function useDocumentForm(collectionSlug: string) {
     documentId.value = doc.id
     updatedAt.value = doc.updated_at ?? null
     model.value = fromDocument(doc)
+    hasDraft.value = doc.has_draft === true
     dirty.value = false
+  }
+
+  /** Save edits without taking a live document offline. */
+  function saveDraft() {
+    return save(model.value.status === 'published' ? undefined : 'draft')
   }
 
   function markDirty() {
@@ -255,8 +264,9 @@ export function useDocumentForm(collectionSlug: string) {
       const doc = await adminApiSend<CmsDocumentRow>(url, method, payload)
       applyDoc(doc)
       if (!opts?.silent) {
-        const message =
-          payload.status === 'published'
+        const message = doc.has_draft
+          ? 'Draft saved. Publish to make it live.'
+          : payload.status === 'published'
             ? 'Published.'
             : payload.status === 'scheduled'
               ? 'Scheduled.'
@@ -373,11 +383,13 @@ export function useDocumentForm(collectionSlug: string) {
     saving,
     dirty,
     conflict,
+    hasDraft,
     error,
     ok,
     load,
     resetCreate,
     save,
+    saveDraft,
     publish,
     unpublish,
     preview,

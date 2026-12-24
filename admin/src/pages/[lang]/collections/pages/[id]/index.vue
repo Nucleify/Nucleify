@@ -113,6 +113,7 @@ const {
   load,
   resetCreate,
   save,
+  saveDraft,
   publish,
   unpublish,
   preview,
@@ -347,7 +348,7 @@ async function refreshRevisions() {
 }
 
 async function onDraft() {
-  const doc = await save('draft')
+  const doc = await saveDraft()
   if (doc && isNew.value) {
     await navigateTo(`/${lang.value}/collections/pages/${doc.id}`, {
       replace: true,

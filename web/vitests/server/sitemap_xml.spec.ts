@@ -1,5 +1,5 @@
 import type { H3Event } from 'h3'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import handler, {
   buildSitemapXml,
@@ -10,6 +10,15 @@ import handler, {
 } from '../../src/server/routes/sitemap.xml'
 
 describe('sitemap.xml server route', () => {
+  // The Nuxt test environment loads the root .env, which sets the deploy origin.
+  beforeEach(() => {
+    vi.stubEnv('NUXT_PUBLIC_APP_URL', '')
+  })
+
+  afterEach(() => {
+    vi.unstubAllEnvs()
+  })
+
   describe('escapeXml', () => {
     it('escapes special XML characters', () => {
       const input = 'https://nucleify.io/page?a=1&b=2<test>"quote"\'apos\''

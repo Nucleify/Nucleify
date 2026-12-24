@@ -19,7 +19,14 @@ import {
 } from 'nuc_cms'
 
 const DOC_SELECT =
-  'id, collection_slug, locale, title, slug, status, published_at, data, created_at, updated_at, template, translation_group, deleted_at'
+  'id, collection_slug, locale, title, slug, status, published_at, data, draft_data, created_at, updated_at, template, translation_group, deleted_at'
+
+/** Admin edits the working copy: unpublished edits win over the live `data`. */
+function toAdminRow(row: Record<string, unknown>): Record<string, unknown> {
+  const { draft_data: draft, ...rest } = row
+  const hasDraft = isPlainObject(draft)
+  return { ...rest, data: hasDraft ? draft : rest.data, has_draft: hasDraft }
+}
 
 const ALLOWED_STATUSES = new Set(['draft', 'published', 'scheduled', 'trash'])
 
@@ -251,7 +258,7 @@ export async function handleAdminDocumentsCreate(
     entityId: row.id,
     meta: { collection: collectionSlug, slug },
   })
-  return apiBody({ data: row }, 201)
+  return apiBody({ data: toAdminRow(row) }, 201)
 }
 
 export async function handleAdminDocumentGet(
@@ -284,7 +291,7 @@ export async function handleAdminDocumentGet(
     .maybeSingle()
   if (error) return fromSupabaseError(error)
   if (!data) return apiError(404, 'Document not found')
-  return apiBody({ data })
+  return apiBody({ data: toAdminRow(data) })
 }
 
 export async function handleAdminDocumentPatch(
@@ -313,6 +320,15 @@ export async function handleAdminDocumentPatch(
   const patch: Record<string, unknown> = {
     updated_at: new Date().toISOString(),
   }
+
+  const { data: current, error: currentError } = await ctx.supabase
+    .from('cms_documents')
+    .select('status, updated_at')
+    .eq('collection_slug', collectionSlug)
+    .eq('id', id)
+    .maybeSingle()
+  if (currentError) return fromSupabaseError(currentError)
+  if (!current) return apiError(404, 'Document not found')
 
   if (body.title !== undefined) patch.title = String(body.title ?? '').trim()
   if (body.slug !== undefined) {
@@ -398,20 +414,27 @@ export async function handleAdminDocumentPatch(
         if (layoutCheck.layout.seo) data.seo = layoutCheck.layout.seo
       }
     }
-    patch.data = data
-    patch.search_text = buildSearchText([patch.title, patch.slug, data])
+    // Live pages keep serving `data` until an explicit publish.
+    const staysLive =
+      current.status === 'published' &&
+      (patch.status === undefined || patch.status === 'published')
+    if (staysLive) {
+      patch.draft_data = data
+    } else {
+      patch.data = data
+      patch.draft_data = null
+      patch.search_text = buildSearchText([patch.title, patch.slug, data])
+    }
   }
 
   // Optimistic concurrency: reject stale saves when updated_at mismatches.
-  if (typeof body.expectedUpdatedAt === 'string' && body.expectedUpdatedAt) {
-    const { data: current } = await ctx.supabase
-      .from('cms_documents')
-      .select('updated_at')
-      .eq('id', id)
-      .maybeSingle()
-    if (current?.updated_at && current.updated_at !== body.expectedUpdatedAt) {
-      return apiError(409, 'Document was modified by someone else')
-    }
+  if (
+    typeof body.expectedUpdatedAt === 'string' &&
+    body.expectedUpdatedAt &&
+    current.updated_at &&
+    current.updated_at !== body.expectedUpdatedAt
+  ) {
+    return apiError(409, 'Document was modified by someone else')
   }
 
   const { data, error } = await ctx.supabase
@@ -429,7 +452,7 @@ export async function handleAdminDocumentPatch(
     entityId: id,
     meta: { collection: collectionSlug },
   })
-  return apiBody({ data })
+  return apiBody({ data: toAdminRow(data) })
 }
 
 export async function handleAdminDocumentDelete(
@@ -538,15 +561,24 @@ export async function handleAdminDocumentPublish(
     })
   }
 
+  const working = isPlainObject(existing.draft_data)
+    ? existing.draft_data
+    : existing.data
+  const promoted = {
+    data: working ?? {},
+    draft_data: null,
+    search_text: buildSearchText([existing.title, existing.slug, working]),
+  }
   const patch =
     action === 'publish'
       ? {
+          ...promoted,
           status: 'published',
           published_at: now,
           updated_at: now,
           deleted_at: null,
         }
-      : { status: 'draft', updated_at: now }
+      : { ...promoted, status: 'draft', updated_at: now }
 
   const { data, error } = await ctx.supabase
     .from('cms_documents')
@@ -563,5 +595,5 @@ export async function handleAdminDocumentPublish(
     entityId: id,
     meta: { collection: collectionSlug },
   })
-  return apiBody({ data })
+  return apiBody({ data: toAdminRow(data) })
 }

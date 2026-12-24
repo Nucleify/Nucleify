@@ -129,7 +129,7 @@ run:
 setup:
 	pnpm install
 	pnpm prepare:husky
-	pnpm --filter @nucleify/web prepare
+	pnpm --filter ./web prepare
 	pnpm sync-rules
 ifeq ($(SKIP_COMPILER),0)
 	$(MAKE) compiler
@@ -140,7 +140,7 @@ web:
 ifneq ($(filter deploy,$(MAKECMDGOALS)),)
 	@:
 else ifeq ($(TARGET),nuxt)
-	pnpm --filter @nucleify/web dev
+	pnpm --filter ./web dev
 else ifneq ($(filter $(TARGET),next solid svelte astro),)
 	WEB_PORT=$(WEB_PORT) bash .config/bash/dev-converted.sh web $(TARGET)
 else
@@ -155,7 +155,7 @@ admin:
 ifneq ($(filter deploy,$(MAKECMDGOALS)),)
 	@:
 else ifeq ($(TARGET),nuxt)
-	pnpm --filter @nucleify/admin dev
+	pnpm --filter ./admin dev
 else ifneq ($(filter $(TARGET),next solid svelte astro),)
 	ADMIN_PORT=$(ADMIN_PORT) bash .config/bash/dev-converted.sh admin $(TARGET)
 else
@@ -190,8 +190,8 @@ else
 	NUXT_PUBLIC_ADMIN_URL=https://admin.nucleify.io \
 	NUC_API_ORIGIN=https://admin.nucleify.io \
 	NUC_ALLOWED_ORIGINS=https://dev.nucleify.io,https://www.dev.nucleify.io,https://admin.nucleify.io,https://www.admin.nucleify.io \
-	pnpm --filter @nucleify/$(DEPLOY_APP) build
-	pnpm --filter @nucleify/$(DEPLOY_APP) exec wrangler deploy
+	pnpm --filter ./$(DEPLOY_APP) build
+	pnpm --filter ./$(DEPLOY_APP) exec wrangler deploy
 endif
 
 docs:
