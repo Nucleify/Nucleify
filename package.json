@@ -68,7 +68,7 @@
     "deploy:docs": "pnpm -s --filter @nucleify/docs build && bash docs/scripts/deploy-vercel-static.sh"
   },
   "imports": {
-    "#nuc-compiler/runtime": "./compiler/runtime/index.ts"
+    "#nuc-compiler/runtime": "./compiler/src/kernel/runtime/index.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "2.4.16",

@@ -21,7 +21,7 @@ export const structureConfig = {
 		nuc_colors: resolve(root, "shared_modules/nuc_colors"),
 		nuc_languages: resolve(root, "shared_modules/nuc_languages"),
 		nuc_server: resolve(webSrc, "server/nuc_server.ts"),
-		"#nuc-compiler/runtime": resolve(root, "compiler/runtime/index.ts"),
+		"#nuc-compiler/runtime": resolve(root, "compiler/src/kernel/runtime/index.ts"),
 	},
 	components: [],
 	imports: {

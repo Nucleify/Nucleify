@@ -15,7 +15,7 @@
       "nuc_colors/*": ["./nuc_colors/*"],
       "nuc_languages": ["./nuc_languages/index.ts"],
       "nuc_languages/*": ["./nuc_languages/*"],
-      "#nuc-compiler/runtime": ["../compiler/runtime/index.ts"]
+      "#nuc-compiler/runtime": ["../compiler/src/kernel/runtime/index.ts"]
     }
   },
   "include": ["**/*.ts", "**/*.tsx"]
