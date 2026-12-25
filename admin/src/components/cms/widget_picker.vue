@@ -6,15 +6,15 @@
       placeholder="Name or type"
       @update:model-value="query = $event"
     />
-    <p v-if="recent.length" class="admin-form__label" style="margin-top: 0.75rem">
+    <p v-if="recent.length" class="admin-form-label" style="margin-top: 0.75rem">
       Recently used
     </p>
-    <div v-if="recent.length" class="admin-widget-picker__grid">
+    <div v-if="recent.length" class="admin-widget-picker-grid">
       <button
         v-for="widget in recent"
         :key="`r-${widget.type}`"
         type="button"
-        class="admin-widget-picker__item"
+        class="admin-widget-picker-item"
         @click="pick(widget.type)"
       >
         <strong>{{ widget.label }}</strong>
@@ -22,13 +22,13 @@
       </button>
     </div>
     <template v-for="group in groups" :key="group.label">
-      <p class="admin-form__label" style="margin-top: 0.75rem">{{ group.label }}</p>
-      <div class="admin-widget-picker__grid">
+      <p class="admin-form-label" style="margin-top: 0.75rem">{{ group.label }}</p>
+      <div class="admin-widget-picker-grid">
         <button
           v-for="widget in group.items"
           :key="widget.type"
           type="button"
-          class="admin-widget-picker__item"
+          class="admin-widget-picker-item"
           @click="pick(widget.type)"
         >
           <strong>{{ widget.label }}</strong>
@@ -123,26 +123,30 @@ function pick(type: string) {
 </script>
 
 <style lang="scss">
-.admin-widget-picker__grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
-  gap: 0.5rem;
-  margin-top: 0.5rem;
-}
-.admin-widget-picker__item {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  align-items: flex-start;
-  padding: 0.75rem;
-  border: 1px solid var(--admin-border);
-  background: var(--admin-surface-2);
-  color: var(--admin-text);
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-.admin-widget-picker__item:hover {
-  border-color: var(--admin-text);
+.admin-widget-picker {
+  &-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+  }
+
+  &-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    align-items: flex-start;
+    padding: 0.75rem;
+    border: 1px solid var(--admin-border);
+    background: var(--admin-surface-2);
+    color: var(--admin-text);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+
+    &:hover {
+      border-color: var(--admin-text);
+    }
+  }
 }
 </style>

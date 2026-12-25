@@ -1,7 +1,7 @@
 <template>
   <Teleport to="body">
     <div v-if="open" class="admin-drawer" role="dialog" aria-modal="true">
-      <div class="admin-drawer__head">
+      <div class="admin-drawer-head">
         <h2 style="margin: 0; font-size: 1rem">Revisions</h2>
         <nui-button
           type="button"
@@ -10,7 +10,7 @@
           @click="emit('close')"
         />
       </div>
-      <div class="admin-drawer__body">
+      <div class="admin-drawer-body">
         <div class="admin-actions" style="margin-bottom: 0.75rem">
           <nui-button
             type="button"
@@ -24,7 +24,7 @@
         <div
           v-for="rev in revisions"
           :key="rev.id"
-          class="admin-drawer__item"
+          class="admin-drawer-item"
         >
           <span class="admin-muted" style="font-size: 0.85rem">
             {{ rev.note || 'Revision' }} · {{ formatTime(rev.created_at) }}

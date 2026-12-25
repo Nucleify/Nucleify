@@ -1,7 +1,7 @@
 <template>
   <div>
     <div v-if="showToolbar" class="admin-list-toolbar">
-      <div v-if="searchable" class="admin-list-toolbar__search">
+      <div v-if="searchable" class="admin-list-toolbar-search">
         <FieldText
           :model-value="search"
           label="Search"
@@ -24,7 +24,7 @@
       </div>
       <AdminOverflowMenu
         v-if="screenMore.length"
-        class="admin-list-toolbar__options"
+        class="admin-list-toolbar-options"
         :actions="screenMore"
         label="Screen options"
         icon="options"
@@ -40,9 +40,9 @@
         :checked="visibleKeys.includes(col.key)"
         @update:checked="toggleColumn(col.key, $event)"
       />
-      <label class="admin-form__field" style="min-width: 8rem">
-        <span class="admin-form__label">Per page</span>
-        <select v-model.number="perPageLocal" class="admin-cmdk__input">
+      <label class="admin-form-field" style="min-width: 8rem">
+        <span class="admin-form-label">Per page</span>
+        <select v-model.number="perPageLocal" class="admin-cmdk-input">
           <option :value="10">10</option>
           <option :value="25">25</option>
           <option :value="50">50</option>
@@ -78,7 +78,7 @@
       <table class="admin-table">
         <thead>
           <tr>
-            <th v-if="selectable" class="admin-table__check">
+            <th v-if="selectable" class="admin-table-check">
               <nui-checkbox
                 v-if="!loading"
                 :key="`all-${allVisibleSelected}-${someVisibleSelected}-${pageRows.length}`"
@@ -106,7 +106,7 @@
                 {{ sortDir === 'asc' ? '↑' : '↓' }}
               </span>
             </th>
-            <th v-if="hasRowActions" class="admin-table__actions" />
+            <th v-if="hasRowActions" class="admin-table-actions" />
           </tr>
         </thead>
         <tbody>
@@ -116,7 +116,7 @@
               :key="`sk-${r}`"
               class="admin-list-skeleton-row"
             >
-              <td v-if="selectable" class="admin-table__check">
+              <td v-if="selectable" class="admin-table-check">
                 <AdminSkeleton variant="icon" width="1rem" height="1rem" />
               </td>
               <td v-for="(col, i) in visibleColumns" :key="`sk-${r}-${col.key}`">
@@ -125,7 +125,7 @@
                   :width="skeletonCellWidth(r, i)"
                 />
               </td>
-              <td v-if="hasRowActions" class="admin-table__actions">
+              <td v-if="hasRowActions" class="admin-table-actions">
                 <AdminSkeleton
                   variant="icon"
                   width="var(--admin-icon-btn)"
@@ -136,7 +136,7 @@
           </template>
           <template v-else>
             <tr v-for="row in pageRows" :key="rowKey(row)">
-              <td v-if="selectable" class="admin-table__check">
+              <td v-if="selectable" class="admin-table-check">
                 <nui-checkbox
                   :key="`row-${rowKey(row)}-${selectedIds.includes(rowKey(row))}`"
                   size="small"
@@ -163,7 +163,7 @@
                   {{ cell(row, col.key) }}
                 </span>
               </td>
-              <td v-if="hasRowActions" class="admin-table__actions">
+              <td v-if="hasRowActions" class="admin-table-actions">
                 <AdminRowActions :actions="rowActionsFor?.(row) ?? []" />
               </td>
             </tr>

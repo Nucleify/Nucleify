@@ -22,7 +22,7 @@ const sections = computed(() => frame.value.sections)
 </script>
 
 <style scoped>
-.nuc-frame__status {
+.nuc-frame-status {
   min-height: 100%;
   margin: 0;
   padding: 1rem 1.5rem;

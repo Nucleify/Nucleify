@@ -44,9 +44,9 @@ const { title, categoryName, html, headings } = Astro.props
   <DocsSidebar slot="sidebar" lang={lang!} category={category!} slug={slug!} />
   <DocsToc slot="toc" lang={lang!} headings={headings} />
 
-  <header class="docs-article__header">
-    <p class="docs-article__eyebrow">{categoryName}</p>
-    <h1 class="docs-article__title">{title}</h1>
+  <header class="docs-article-header">
+    <p class="docs-article-eyebrow">{categoryName}</p>
+    <h1 class="docs-article-title">{title}</h1>
   </header>
   <div class="docs-content" set:html={html} />
 </DocsLayout>

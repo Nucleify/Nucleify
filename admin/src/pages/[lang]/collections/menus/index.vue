@@ -7,7 +7,7 @@
       :more="more"
     />
 
-    <p v-if="error" class="admin-form__error">{{ error }}</p>
+    <p v-if="error" class="admin-form-error">{{ error }}</p>
 
     <CollectionList
       :loading="loading"
@@ -50,8 +50,8 @@
           />
         </div>
 
-        <div class="admin-menu-editor__items-head">
-          <h3 class="admin-menu-editor__items-title">Items</h3>
+        <div class="admin-menu-editor-items-head">
+          <h3 class="admin-menu-editor-items-title">Items</h3>
           <nui-button
             type="button"
             size="small"
@@ -71,14 +71,14 @@
           <div
             v-for="(item, index) in menuItems"
             :key="`item-${index}`"
-            class="admin-menu-tree__item"
+            class="admin-menu-tree-item"
           >
-            <div class="admin-menu-tree__toolbar">
-              <span class="admin-menu-tree__index">{{ index + 1 }}</span>
-              <div class="admin-menu-tree__move">
+            <div class="admin-menu-tree-toolbar">
+              <span class="admin-menu-tree-index">{{ index + 1 }}</span>
+              <div class="admin-menu-tree-move">
                 <button
                   type="button"
-                  class="admin-overflow__trigger"
+                  class="admin-overflow-trigger"
                   aria-label="Move up"
                   :disabled="index === 0"
                   @click="moveItem(index, -1)"
@@ -87,7 +87,7 @@
                 </button>
                 <button
                   type="button"
-                  class="admin-overflow__trigger"
+                  class="admin-overflow-trigger"
                   aria-label="Move down"
                   :disabled="index === menuItems.length - 1"
                   @click="moveItem(index, 1)"
@@ -97,7 +97,7 @@
               </div>
               <AdminRowActions :actions="itemActions(index)" />
             </div>
-            <div class="admin-menu-tree__row">
+            <div class="admin-menu-tree-row">
               <FieldText
                 :model-value="item.label"
                 label="Label"
@@ -114,21 +114,21 @@
 
             <div
               v-if="item.children?.length"
-              class="admin-menu-tree__children"
+              class="admin-menu-tree-children"
             >
               <div
                 v-for="(child, cIndex) in item.children"
                 :key="`child-${index}-${cIndex}`"
-                class="admin-menu-tree__item admin-menu-tree__item--child"
+                class="admin-menu-tree-item admin-menu-tree-item--child"
               >
-                <div class="admin-menu-tree__toolbar">
-                  <span class="admin-menu-tree__index">
+                <div class="admin-menu-tree-toolbar">
+                  <span class="admin-menu-tree-index">
                     {{ index + 1 }}.{{ cIndex + 1 }}
                   </span>
-                  <div class="admin-menu-tree__move">
+                  <div class="admin-menu-tree-move">
                     <button
                       type="button"
-                      class="admin-overflow__trigger"
+                      class="admin-overflow-trigger"
                       aria-label="Move child up"
                       :disabled="cIndex === 0"
                       @click="moveChild(index, cIndex, -1)"
@@ -137,7 +137,7 @@
                     </button>
                     <button
                       type="button"
-                      class="admin-overflow__trigger"
+                      class="admin-overflow-trigger"
                       aria-label="Move child down"
                       :disabled="cIndex === (item.children?.length || 0) - 1"
                       @click="moveChild(index, cIndex, 1)"
@@ -151,7 +151,7 @@
                   </div>
                   <AdminRowActions :actions="childActions(index, cIndex)" />
                 </div>
-                <div class="admin-menu-tree__row">
+                <div class="admin-menu-tree-row">
                   <FieldText
                     :model-value="child.label"
                     label="Label"
@@ -441,90 +441,109 @@ onMounted(() => {
 </script>
 
 <style lang="scss">
-.admin-menu-editor {
-  display: flex;
-  flex-direction: column;
-  gap: var(--admin-space-4);
-}
-.admin-menu-editor__items-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--admin-space-3);
-}
-.admin-menu-editor__items-title {
-  margin: 0;
-  font-size: 0.8125rem;
-  font-weight: 600;
-}
-.admin-menu-meta {
-  display: grid;
-  gap: var(--admin-space-3);
-  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
-}
-.admin-menu-meta > .admin-form__field {
-  min-width: 0;
-}
-.admin-menu-tree {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-.admin-menu-tree__item {
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-  padding: 0.75rem;
-  border: 1px solid var(--admin-border);
-  background: var(--admin-surface-2);
-}
-.admin-menu-tree__item--child {
-  background: var(--admin-surface);
-}
-.admin-menu-tree__toolbar {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-}
-.admin-menu-tree__index {
-  min-width: 1.75rem;
-  font-family: var(--admin-mono);
-  font-size: 0.7rem;
-  color: var(--admin-muted);
-}
-.admin-menu-tree__move {
-  display: inline-flex;
-  gap: 0.15rem;
-  margin-right: auto;
-}
-.admin-menu-tree__row {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
-  gap: 0.75rem;
-  align-items: start;
-  width: 100%;
-}
-.admin-menu-tree__row > .admin-form__field {
-  min-width: 0;
-  width: 100%;
-}
-.admin-menu-tree__children {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  margin-left: 0.35rem;
-  padding-left: 0.75rem;
-  border-left: 1px solid var(--admin-border);
-}
-.admin-menu-advanced {
-  margin-top: var(--admin-space-4);
-}
-.admin-menu-advanced summary {
-  cursor: pointer;
-  user-select: none;
+.admin-menu {
+  &-editor {
+    display: flex;
+    flex-direction: column;
+    gap: var(--admin-space-4);
+
+    &-items {
+      &-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--admin-space-3);
+      }
+
+      &-title {
+        margin: 0;
+        font-size: 0.8125rem;
+        font-weight: 600;
+      }
+    }
+  }
+
+  &-meta {
+    display: grid;
+    gap: var(--admin-space-3);
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+
+    > .admin-form-field {
+      min-width: 0;
+    }
+  }
+
+  &-tree {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+
+    &-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      padding: 0.75rem;
+      border: 1px solid var(--admin-border);
+      background: var(--admin-surface-2);
+
+      &--child {
+        background: var(--admin-surface);
+      }
+    }
+
+    &-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    &-index {
+      min-width: 1.75rem;
+      font-family: var(--admin-mono);
+      font-size: 0.7rem;
+      color: var(--admin-muted);
+    }
+
+    &-move {
+      display: inline-flex;
+      gap: 0.15rem;
+      margin-right: auto;
+    }
+
+    &-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+      gap: 0.75rem;
+      align-items: start;
+      width: 100%;
+
+      > .admin-form-field {
+        min-width: 0;
+        width: 100%;
+      }
+    }
+
+    &-children {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-left: 0.35rem;
+      padding-left: 0.75rem;
+      border-left: 1px solid var(--admin-border);
+    }
+  }
+
+  &-advanced {
+    margin-top: var(--admin-space-4);
+
+    summary {
+      cursor: pointer;
+      user-select: none;
+    }
+  }
 }
 
-nui-dialog .admin-menu-editor .admin-form__field {
+nui-dialog .admin-menu-editor .admin-form-field {
   width: 100%;
 }
 </style>

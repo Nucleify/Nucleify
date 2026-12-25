@@ -410,17 +410,17 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nuc-pillars-share-slice {
-    animation: none;
-  }
-
   .nuc-pillars {
+    &-share-slice {
+      animation: none;
+    }
+
     .nuc-eyebrow,
     .nuc-title,
     .nuc-support,
-    .nuc-pillars-cta,
-    .nuc-pillars-share,
-    .nuc-pillars-item {
+    & &-cta,
+    & &-share,
+    & &-item {
       opacity: 1;
     }
   }

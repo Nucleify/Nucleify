@@ -459,21 +459,23 @@ onBeforeUnmount(() => {
 <style lang="scss">
 @import './frame';
 
-.nuc-frame__unknown {
-  padding: 1rem 1.5rem;
-  color: var(--frame-muted, #8a8a8a);
-  font-family: ui-monospace, monospace;
-  font-size: 0.85rem;
-}
+.nuc-frame {
+  &-unknown {
+    padding: 1rem 1.5rem;
+    color: var(--frame-muted, #8a8a8a);
+    font-family: ui-monospace, monospace;
+    font-size: 0.85rem;
+  }
 
-.nuc-frame--bare.nuc-frame {
-  min-height: 100%;
-}
+  &--bare.nuc-frame {
+    min-height: 100%;
+  }
 
-.nuc-frame--bare .nuc-inner,
-.nuc-frame--bare .nuc-scroller {
-  height: auto;
-  min-height: 100%;
-  overflow: visible;
+  &--bare .nuc-inner,
+  &--bare .nuc-scroller {
+    height: auto;
+    min-height: 100%;
+    overflow: visible;
+  }
 }
 </style>

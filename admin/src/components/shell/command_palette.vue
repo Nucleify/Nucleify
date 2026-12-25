@@ -7,24 +7,24 @@
       aria-modal="true"
       aria-label="Search"
     >
-      <div class="admin-cmdk__backdrop" @click="emit('close')" />
-      <div class="admin-cmdk__panel">
+      <div class="admin-cmdk-backdrop" @click="emit('close')" />
+      <div class="admin-cmdk-panel">
         <input
           ref="inputEl"
           v-model="query"
-          class="admin-cmdk__input"
+          class="admin-cmdk-input"
           placeholder="Search pages, posts, categories, media…"
           @keydown.escape="emit('close')"
           @keydown.down.prevent="move(1)"
           @keydown.up.prevent="move(-1)"
           @keydown.enter.prevent="goActive"
         />
-        <div class="admin-cmdk__list">
+        <div class="admin-cmdk-list">
           <button
             v-for="(hit, i) in hits"
             :key="`${hit.kind}-${hit.id}`"
             type="button"
-            class="admin-cmdk__item"
+            class="admin-cmdk-item"
             :class="{
               'is-active': i === active,
               [`is-${hit.kind}`]: true,
@@ -32,22 +32,22 @@
             @click="go(hit)"
           >
             <span
-              class="admin-cmdk__icon"
+              class="admin-cmdk-icon"
               aria-hidden="true"
               v-html="hit.icon"
             />
-            <span class="admin-cmdk__body">
-              <span class="admin-cmdk__title">{{ hit.title }}</span>
+            <span class="admin-cmdk-body">
+              <span class="admin-cmdk-title">{{ hit.title }}</span>
               <span
                 v-if="hit.kind === 'document' && hit.status"
-                class="admin-muted admin-cmdk__sub"
+                class="admin-muted admin-cmdk-sub"
               >
                 {{ [hit.locale, hit.status].filter(Boolean).join(' · ') }}
               </span>
             </span>
             <span
-              class="admin-cmdk__badge"
-              :class="`admin-cmdk__badge--${hit.kind}`"
+              class="admin-cmdk-badge"
+              :class="`admin-cmdk-badge--${hit.kind}`"
             >
               {{ hit.badge }}
             </span>
@@ -160,104 +160,122 @@ async function go(hit: AdminSearchHit) {
   display: grid;
   place-items: start center;
   padding: 12vh 1rem 1rem;
-}
-.admin-cmdk__backdrop {
-  position: absolute;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.55);
-}
-.admin-cmdk__panel {
-  position: relative;
-  z-index: 1;
-  width: min(100%, 32rem);
-  background: var(--admin-surface);
-  border: 1px solid var(--admin-border);
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
-}
-.admin-cmdk__input {
-  width: 100%;
-  padding: 0.9rem 1rem;
-  border: 0;
-  border-bottom: 1px solid var(--admin-border);
-  background: transparent;
-  color: var(--admin-text);
-  font: inherit;
-  font-size: 1rem;
-  outline: none;
-}
-.admin-cmdk__list {
-  max-height: 20rem;
-  overflow: auto;
-  padding: 0.35rem 0;
-}
-.admin-cmdk__item {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  width: 100%;
-  padding: 0.65rem 1rem;
-  border: 0;
-  background: transparent;
-  color: var(--admin-text);
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-.admin-cmdk__item:hover,
-.admin-cmdk__item.is-active {
-  background: var(--admin-surface-2);
-}
-.admin-cmdk__icon {
-  flex-shrink: 0;
-  display: inline-flex;
-  width: 1rem;
-  height: 1rem;
-  color: var(--admin-muted);
-  opacity: 0.9;
-}
-.admin-cmdk__icon svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-.admin-cmdk__item.is-active .admin-cmdk__icon,
-.admin-cmdk__item:hover .admin-cmdk__icon {
-  color: var(--admin-text);
-  opacity: 1;
-}
-.admin-cmdk__item.is-term .admin-cmdk__icon {
-  color: var(--admin-accent, #6ea8fe);
-}
-.admin-cmdk__body {
-  flex: 1 1 auto;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.1rem;
-}
-.admin-cmdk__title {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.admin-cmdk__sub {
-  font-size: 0.72rem;
-}
-.admin-cmdk__badge {
-  flex-shrink: 0;
-  padding: 0.12rem 0.4rem;
-  border: 1px solid var(--admin-border);
-  font-family: var(--admin-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--admin-muted);
-}
-.admin-cmdk__badge--term {
-  border-color: color-mix(in srgb, var(--admin-accent, #6ea8fe) 45%, var(--admin-border));
-  color: var(--admin-accent, #6ea8fe);
-}
-.admin-cmdk__badge--navigate {
-  border-style: dashed;
+
+  &-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+  }
+
+  &-panel {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 32rem);
+    background: var(--admin-surface);
+    border: 1px solid var(--admin-border);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
+  }
+
+  &-input {
+    width: 100%;
+    padding: 0.9rem 1rem;
+    border: 0;
+    border-bottom: 1px solid var(--admin-border);
+    background: transparent;
+    color: var(--admin-text);
+    font: inherit;
+    font-size: 1rem;
+    outline: none;
+  }
+
+  &-list {
+    max-height: 20rem;
+    overflow: auto;
+    padding: 0.35rem 0;
+  }
+
+  &-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 0.65rem 1rem;
+    border: 0;
+    background: transparent;
+    color: var(--admin-text);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+
+    &:hover,
+    &.is-active {
+      background: var(--admin-surface-2);
+    }
+  }
+
+  &-icon {
+    flex-shrink: 0;
+    display: inline-flex;
+    width: 1rem;
+    height: 1rem;
+    color: var(--admin-muted);
+    opacity: 0.9;
+
+    svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+  }
+
+  &-item {
+    &.is-active .admin-cmdk-icon,
+    &:hover .admin-cmdk-icon {
+      color: var(--admin-text);
+      opacity: 1;
+    }
+
+    &.is-term .admin-cmdk-icon {
+      color: var(--admin-accent, #6ea8fe);
+    }
+  }
+
+  &-body {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+
+  &-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &-sub {
+    font-size: 0.72rem;
+  }
+
+  &-badge {
+    flex-shrink: 0;
+    padding: 0.12rem 0.4rem;
+    border: 1px solid var(--admin-border);
+    font-family: var(--admin-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--admin-muted);
+
+    &--term {
+      border-color: color-mix(in srgb, var(--admin-accent, #6ea8fe) 45%, var(--admin-border));
+      color: var(--admin-accent, #6ea8fe);
+    }
+
+    &--navigate {
+      border-style: dashed;
+    }
+  }
 }
 </style>

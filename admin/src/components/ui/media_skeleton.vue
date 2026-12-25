@@ -17,16 +17,16 @@
 
     <div class="admin-media-grid">
       <div v-for="i in cards" :key="`m-${i}`" class="admin-media-card">
-        <div class="admin-media-card__thumb">
+        <div class="admin-media-card-thumb">
           <AdminSkeleton height="100%" width="100%" />
         </div>
-        <p class="admin-media-card__name">
+        <p class="admin-media-card-name">
           <AdminSkeleton variant="text" :width="nameWidth(i)" height="0.75rem" />
         </p>
-        <p class="admin-media-card__meta">
+        <p class="admin-media-card-meta">
           <AdminSkeleton variant="text" width="3.25rem" height="0.65rem" />
         </p>
-        <div class="admin-media-skeleton__actions">
+        <div class="admin-media-skeleton-actions">
           <AdminSkeleton
             variant="icon"
             width="var(--admin-icon-btn)"
@@ -66,15 +66,19 @@ function nameWidth(i: number): string {
 </script>
 
 <style lang="scss">
-.admin-media-card__name .admin-skeleton,
-.admin-media-card__meta .admin-skeleton {
-  display: inline-block;
-  vertical-align: middle;
-}
+.admin-media {
+  &-card {
+    &-name .admin-skeleton,
+    &-meta .admin-skeleton {
+      display: inline-block;
+      vertical-align: middle;
+    }
+  }
 
-.admin-media-skeleton__actions {
-  display: flex;
-  justify-content: flex-end;
-  min-height: var(--admin-icon-btn);
+  &-skeleton-actions {
+    display: flex;
+    justify-content: flex-end;
+    min-height: var(--admin-icon-btn);
+  }
 }
 </style>

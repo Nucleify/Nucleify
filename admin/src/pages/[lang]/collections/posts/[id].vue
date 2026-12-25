@@ -21,7 +21,7 @@
     />
 
     <div v-if="conflict" class="admin-conflict-banner">
-      <p class="admin-form__error" style="margin: 0">
+      <p class="admin-form-error" style="margin: 0">
         Someone else edited this post. Reload before saving again.
       </p>
       <div class="admin-actions">
@@ -29,7 +29,7 @@
         <nui-button type="button" variant="filled" label="Overwrite" @click="onOverwrite" />
       </div>
     </div>
-    <p v-if="error" class="admin-form__error">{{ error }}</p>
+    <p v-if="error" class="admin-form-error">{{ error }}</p>
     <AdminDocumentSkeleton
       v-if="loading"
       :sections="false"

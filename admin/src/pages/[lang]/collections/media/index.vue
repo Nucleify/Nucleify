@@ -7,7 +7,7 @@
       :more="more"
     />
 
-    <p v-if="error" class="admin-form__error">{{ error }}</p>
+    <p v-if="error" class="admin-form-error">{{ error }}</p>
 
     <div class="admin-list-toolbar">
       <div class="admin-filter-chips">
@@ -79,7 +79,7 @@
             :class="{ 'is-selected': selected.includes(String(row.id)) }"
             @click="toggleSelect(String(row.id))"
           >
-            <div class="admin-media-card__thumb">
+            <div class="admin-media-card-thumb">
               <img
                 v-if="String(row.mime || '').startsWith('image/') && thumb(row)"
                 :src="thumb(row)"
@@ -87,8 +87,8 @@
               />
               <span v-else>{{ row.mime || 'file' }}</span>
             </div>
-            <p class="admin-media-card__name">{{ row.filename }}</p>
-            <p class="admin-media-card__meta">{{ row.size }}</p>
+            <p class="admin-media-card-name">{{ row.filename }}</p>
+            <p class="admin-media-card-meta">{{ row.size }}</p>
             <AdminRowActions :actions="rowActions(row)" />
           </div>
         </div>
@@ -119,7 +119,7 @@
     >
       <div class="admin-form admin-media-upload">
         <label
-          class="admin-media-picker__dropzone"
+          class="admin-media-picker-dropzone"
           :class="{
             'is-dragover': dragOver,
             'has-preview': Boolean(previewUrl),
@@ -131,23 +131,23 @@
           <input
             ref="fileInput"
             type="file"
-            class="admin-media-picker__file"
+            class="admin-media-picker-file"
             @change="onFileInput"
           />
           <img
             v-if="previewUrl"
             :src="previewUrl"
             :alt="pendingFile?.name || 'Preview'"
-            class="admin-media-picker__preview"
+            class="admin-media-picker-preview"
           />
-          <span v-else-if="pendingFile" class="admin-media-picker__filename">
+          <span v-else-if="pendingFile" class="admin-media-picker-filename">
             {{ pendingFile.name }}
           </span>
           <span v-else>Drop a file here, or click to browse</span>
         </label>
         <p
           v-if="pendingFile && previewUrl"
-          class="admin-muted admin-media-picker__filename-note"
+          class="admin-muted admin-media-picker-filename-note"
         >
           {{ pendingFile.name }}
         </p>
@@ -183,7 +183,7 @@
 
     <Teleport to="body">
       <div v-if="detail" class="admin-drawer" role="dialog" aria-modal="true">
-        <div class="admin-drawer__head">
+        <div class="admin-drawer-head">
           <h2 style="margin: 0; font-size: 1rem">{{ detail.filename }}</h2>
           <nui-button
             type="button"
@@ -192,7 +192,7 @@
             @click="detail = null"
           />
         </div>
-        <div class="admin-drawer__body">
+        <div class="admin-drawer-body">
           <FieldText
             :model-value="String(detail.alt || '')"
             label="Alt"
@@ -516,23 +516,28 @@ onMounted(() => {
 </script>
 
 <style lang="scss">
-.admin-media-upload {
-  display: flex;
-  flex-direction: column;
-  gap: var(--admin-space-3);
-}
-.admin-dropzone {
-  display: flex;
-  flex-direction: column;
-  gap: var(--admin-space-3);
-  padding: 1.25rem;
-  margin-bottom: 1rem;
-  border-style: dashed;
-}
-.admin-dropzone.is-dragover {
-  border-color: var(--admin-text);
-}
-.admin-dropzone input[type='file'] {
-  margin: 0;
+.admin {
+  &-media-upload {
+    display: flex;
+    flex-direction: column;
+    gap: var(--admin-space-3);
+  }
+
+  &-dropzone {
+    display: flex;
+    flex-direction: column;
+    gap: var(--admin-space-3);
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+    border-style: dashed;
+
+    &.is-dragover {
+      border-color: var(--admin-text);
+    }
+
+    input[type='file'] {
+      margin: 0;
+    }
+  }
 }
 </style>

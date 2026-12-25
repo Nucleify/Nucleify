@@ -8,7 +8,7 @@
       <div
         v-for="i in 8"
         :key="`stat-${i}`"
-        class="admin-dashboard-stat admin-dashboard-skeleton__stat"
+        class="admin-dashboard-stat admin-dashboard-skeleton-stat"
       >
         <AdminSkeleton variant="label" width="4.5rem" />
         <AdminSkeleton width="3rem" height="1.65rem" />
@@ -34,7 +34,7 @@
         class="admin-panel admin-dashboard-card"
       >
         <AdminSkeleton variant="text" width="5rem" height="1rem" />
-        <div class="admin-dashboard-skeleton__lines">
+        <div class="admin-dashboard-skeleton-lines">
           <AdminSkeleton
             v-for="line in 4"
             :key="`line-${panel}-${line}`"
@@ -54,15 +54,17 @@ function lineWidth(i: number): string {
 </script>
 
 <style lang="scss">
-.admin-dashboard-skeleton__stat {
-  pointer-events: none;
-  cursor: default;
-}
+.admin-dashboard-skeleton {
+  &-stat {
+    pointer-events: none;
+    cursor: default;
+  }
 
-.admin-dashboard-skeleton__lines {
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-  margin-top: 0.25rem;
+  &-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    margin-top: 0.25rem;
+  }
 }
 </style>

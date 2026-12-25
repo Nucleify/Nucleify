@@ -1,34 +1,34 @@
 <template>
   <aside class="admin-rail" aria-label="Admin navigation">
-    <div class="admin-rail__brand">
-      <span class="admin-rail__brand-name">Nucleify</span>
-      <span class="admin-rail__brand-meta">Admin</span>
+    <div class="admin-rail-brand">
+      <span class="admin-rail-brand-name">Nucleify</span>
+      <span class="admin-rail-brand-meta">Admin</span>
     </div>
-    <nav class="admin-rail__nav">
+    <nav class="admin-rail-nav">
       <NuxtLink
         :to="dashboardTo"
-        class="admin-rail__link"
+        class="admin-rail-link"
         :class="{ 'is-active': isActive(dashboardTo, true) }"
         :aria-current="isActive(dashboardTo, true) ? 'page' : undefined"
       >
-        <span class="admin-rail__link-icon" aria-hidden="true" v-html="iconSvg('Dashboard')" />
-        <span class="admin-rail__link-label">Dashboard</span>
+        <span class="admin-rail-link-icon" aria-hidden="true" v-html="iconSvg('Dashboard')" />
+        <span class="admin-rail-link-label">Dashboard</span>
       </NuxtLink>
 
       <div
         v-for="group in groups"
         :key="group.label"
-        class="admin-rail__group"
+        class="admin-rail-group"
       >
         <button
           type="button"
-          class="admin-rail__group-label"
+          class="admin-rail-group-label"
           :aria-expanded="!groupCollapsed[group.label]"
           @click="toggleGroup(group.label)"
         >
-          <span class="admin-rail__group-label-text">{{ group.label }}</span>
+          <span class="admin-rail-group-label-text">{{ group.label }}</span>
           <span
-            class="admin-rail__group-chevron"
+            class="admin-rail-group-chevron"
             :class="{ 'is-collapsed': groupCollapsed[group.label] }"
             aria-hidden="true"
           />
@@ -38,19 +38,19 @@
             v-for="item in group.items"
             :key="item.to"
             :to="item.to"
-            class="admin-rail__link"
+            class="admin-rail-link"
             :class="{ 'is-active': isActive(item.to) }"
             :aria-current="isActive(item.to) ? 'page' : undefined"
           >
             <span
-              class="admin-rail__link-icon"
+              class="admin-rail-link-icon"
               aria-hidden="true"
               v-html="iconSvg(item.label)"
             />
-            <span class="admin-rail__link-label">{{ item.label }}</span>
+            <span class="admin-rail-link-label">{{ item.label }}</span>
             <span
               v-if="item.badge"
-              class="admin-rail__link-badge"
+              class="admin-rail-link-badge"
             >
               {{ item.badge }}
             </span>
@@ -58,8 +58,8 @@
         </template>
       </div>
     </nav>
-    <div class="admin-rail__footer">
-      <p class="admin-muted admin-rail__footer-email" style="margin: 0 0 0.75rem; font-size: 0.75rem">
+    <div class="admin-rail-footer">
+      <p class="admin-muted admin-rail-footer-email" style="margin: 0 0 0.75rem; font-size: 0.75rem">
         {{ email }}
       </p>
       <nui-button
@@ -155,136 +155,157 @@ function isActive(to: string, exact = false): boolean {
     width 0.18s ease,
     padding 0.18s ease,
     border-color 0.18s ease;
-}
-.admin-rail__brand {
-  flex-shrink: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
-  padding: 0.35rem 0.75rem 1.25rem;
-  border-bottom: 1px solid var(--admin-rail-border);
-  margin-bottom: 1rem;
-}
-.admin-rail__brand-name {
-  font-size: 0.95rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-}
-.admin-rail__brand-meta {
-  font-family: var(--admin-mono);
-  font-size: 0.65rem;
-  color: var(--admin-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-.admin-rail__nav {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow-x: hidden;
-  overflow-y: auto;
-}
-.admin-rail__group {
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
-  padding-top: 0.35rem;
-}
-.admin-rail__group-label {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  width: 100%;
-  margin: 0 0 0.35rem;
-  padding: 0.55rem 0.75rem;
-  border: 0;
-  border-top: 1px solid var(--admin-rail-border);
-  border-bottom: 1px solid var(--admin-rail-border);
-  background: color-mix(in srgb, var(--admin-surface-2) 70%, transparent);
-  font-family: var(--admin-mono);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--admin-text);
-  text-align: left;
-  cursor: pointer;
-}
-.admin-rail__group-label:hover {
-  background: var(--admin-surface-2);
-}
-.admin-rail__group-label-text {
-  min-width: 0;
-}
-.admin-rail__group-chevron {
-  flex-shrink: 0;
-  width: 0.4rem;
-  height: 0.4rem;
-  border-right: 1.5px solid var(--admin-muted);
-  border-bottom: 1.5px solid var(--admin-muted);
-  transform: rotate(45deg);
-  transition: transform 0.12s ease;
-}
-.admin-rail__group-chevron.is-collapsed {
-  transform: rotate(-45deg);
-}
-.admin-rail__link {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  padding: 0.55rem 0.75rem;
-  border-radius: var(--admin-radius);
-  color: var(--admin-muted);
-  font-size: 0.875rem;
-  transition:
-    background 0.12s ease,
-    color 0.12s ease;
-}
-.admin-rail__link-icon {
-  flex-shrink: 0;
-  display: inline-flex;
-  width: 1rem;
-  height: 1rem;
-  opacity: 0.85;
-}
-.admin-rail__link-icon svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-.admin-rail__link-label {
-  min-width: 0;
-  flex: 1 1 auto;
-}
-.admin-rail__link:hover {
-  color: var(--admin-text);
-  background: var(--admin-surface-2);
-}
-.admin-rail__link:hover .admin-rail__link-icon,
-.admin-rail__link.is-active .admin-rail__link-icon {
-  opacity: 1;
-}
-.admin-rail__link.is-active {
-  color: var(--admin-text);
-  background: var(--admin-surface-2);
-  border-left: 2px solid var(--admin-accent);
-  padding-left: calc(0.75rem - 2px);
-}
-.admin-rail__footer {
-  flex-shrink: 0;
-  padding: 0.75rem;
-  border-top: 1px solid var(--admin-rail-border);
-  margin-top: 1rem;
-}
-.admin-rail__link-badge {
-  margin-left: 0.35rem;
-  padding: 0.05rem 0.35rem;
-  border: 1px solid var(--admin-border);
-  font-family: var(--admin-mono);
-  font-size: 0.6rem;
-  color: var(--admin-muted);
+
+  &-brand {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.35rem 0.75rem 1.25rem;
+    border-bottom: 1px solid var(--admin-rail-border);
+    margin-bottom: 1rem;
+
+    &-name {
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    &-meta {
+      font-family: var(--admin-mono);
+      font-size: 0.65rem;
+      color: var(--admin-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+  }
+
+  &-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  &-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding-top: 0.35rem;
+
+    &-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      width: 100%;
+      margin: 0 0 0.35rem;
+      padding: 0.55rem 0.75rem;
+      border: 0;
+      border-top: 1px solid var(--admin-rail-border);
+      border-bottom: 1px solid var(--admin-rail-border);
+      background: color-mix(in srgb, var(--admin-surface-2) 70%, transparent);
+      font-family: var(--admin-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--admin-text);
+      text-align: left;
+      cursor: pointer;
+
+      &:hover {
+        background: var(--admin-surface-2);
+      }
+
+      &-text {
+        min-width: 0;
+      }
+    }
+
+    &-chevron {
+      flex-shrink: 0;
+      width: 0.4rem;
+      height: 0.4rem;
+      border-right: 1.5px solid var(--admin-muted);
+      border-bottom: 1.5px solid var(--admin-muted);
+      transform: rotate(45deg);
+      transition: transform 0.12s ease;
+
+      &.is-collapsed {
+        transform: rotate(-45deg);
+      }
+    }
+  }
+
+  &-link {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.55rem 0.75rem;
+    border-radius: var(--admin-radius);
+    color: var(--admin-muted);
+    font-size: 0.875rem;
+    transition:
+      background 0.12s ease,
+      color 0.12s ease;
+
+    &-icon {
+      flex-shrink: 0;
+      display: inline-flex;
+      width: 1rem;
+      height: 1rem;
+      opacity: 0.85;
+
+      svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+    }
+
+    &-label {
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    &:hover {
+      color: var(--admin-text);
+      background: var(--admin-surface-2);
+    }
+
+    &:hover &-icon,
+    &.is-active &-icon {
+      opacity: 1;
+    }
+
+    &.is-active {
+      color: var(--admin-text);
+      background: var(--admin-surface-2);
+      border-left: 2px solid var(--admin-accent);
+      padding-left: calc(0.75rem - 2px);
+    }
+  }
+
+  &-footer {
+    flex-shrink: 0;
+    padding: 0.75rem;
+    border-top: 1px solid var(--admin-rail-border);
+    margin-top: 1rem;
+  }
+
+  &-link {
+    &-badge {
+      margin-left: 0.35rem;
+      padding: 0.05rem 0.35rem;
+      border: 1px solid var(--admin-border);
+      font-family: var(--admin-mono);
+      font-size: 0.6rem;
+      color: var(--admin-muted);
+    }
+  }
 }
 </style>

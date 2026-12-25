@@ -8,7 +8,7 @@
       :more="more"
     />
 
-    <p v-if="error" class="admin-form__error">{{ error }}</p>
+    <p v-if="error" class="admin-form-error">{{ error }}</p>
 
     <AdminDashboardEditBar
       v-if="editing"
@@ -50,11 +50,11 @@
                 class="admin-dashboard-stat is-skeleton"
                 :class="[`tone-${stat.tone}`, { 'is-tile-hidden': editing && stat.layoutHidden }]"
               >
-                <span class="admin-dashboard-stat__label">{{ stat.label }}</span>
-                <span class="admin-dashboard-stat__value">
+                <span class="admin-dashboard-stat-label">{{ stat.label }}</span>
+                <span class="admin-dashboard-stat-value">
                   <AdminSkeleton width="2.75rem" height="1em" />
                 </span>
-                <span class="admin-dashboard-stat__hint admin-muted">
+                <span class="admin-dashboard-stat-hint admin-muted">
                   <AdminSkeleton variant="text" width="5.5rem" height="0.75rem" />
                 </span>
               </div>
@@ -66,7 +66,7 @@
                 class="admin-dashboard-stat-wrap"
                 :class="{ 'is-tile-hidden': editing && stat.layoutHidden }"
               >
-                <div v-if="editing" class="admin-dashboard-stat__edit">
+                <div v-if="editing" class="admin-dashboard-stat-edit">
                   <button type="button" aria-label="Move tile left" @click="moveStat(stat.id, -1)">
                     ←
                   </button>
@@ -84,12 +84,12 @@
                   :tabindex="editing ? -1 : undefined"
                   @click="editing ? $event.preventDefault() : undefined"
                 >
-                  <span class="admin-dashboard-stat__top">
-                    <span class="admin-dashboard-stat__label">{{ stat.label }}</span>
-                    <span v-if="stat.value > 0 && stat.pulse" class="admin-dashboard-stat__dot" />
+                  <span class="admin-dashboard-stat-top">
+                    <span class="admin-dashboard-stat-label">{{ stat.label }}</span>
+                    <span v-if="stat.value > 0 && stat.pulse" class="admin-dashboard-stat-dot" />
                   </span>
-                  <span class="admin-dashboard-stat__value">{{ formatCount(stat.value) }}</span>
-                  <span class="admin-dashboard-stat__hint admin-muted">{{ stat.hint }}</span>
+                  <span class="admin-dashboard-stat-value">{{ formatCount(stat.value) }}</span>
+                  <span class="admin-dashboard-stat-hint admin-muted">{{ stat.hint }}</span>
                 </NuxtLink>
               </div>
             </template>
@@ -103,7 +103,7 @@
           class="admin-dashboard-card"
         >
           <template #actions>
-            <NuxtLink class="admin-dashboard-card__link" :to="`/${lang}/activity`">
+            <NuxtLink class="admin-dashboard-card-link" :to="`/${lang}/activity`">
               Open log
             </NuxtLink>
           </template>
@@ -111,7 +111,7 @@
           <template v-else>
             <div class="admin-dashboard-chart-summary">
               <div>
-                <span class="admin-dashboard-chart-summary__value">{{
+                <span class="admin-dashboard-chart-summary-value">{{
                   formatCount(activityTotal14)
                 }}</span>
                 <span class="admin-muted"> actions</span>
@@ -136,7 +136,7 @@
           class="admin-dashboard-card"
         >
           <template #actions>
-            <NuxtLink class="admin-dashboard-card__link" :to="`/${lang}/collections/pages`">
+            <NuxtLink class="admin-dashboard-card-link" :to="`/${lang}/collections/pages`">
               Browse
             </NuxtLink>
           </template>
@@ -144,7 +144,7 @@
           <template v-else>
             <div class="admin-dashboard-chart-summary">
               <div>
-                <span class="admin-dashboard-chart-summary__value">{{
+                <span class="admin-dashboard-chart-summary-value">{{
                   formatCount(docsTotal)
                 }}</span>
                 <span class="admin-muted"> documents</span>
@@ -153,7 +153,7 @@
                 <span
                   v-for="(row, i) in data.charts.statusBreakdown"
                   :key="row.label"
-                  class="admin-dashboard-status-legend__item"
+                  class="admin-dashboard-status-legend-item"
                 >
                   <i :style="{ background: STATUS_BORDERS[i] }" />
                   {{ row.label }}
@@ -177,7 +177,7 @@
           class="admin-dashboard-card"
         >
           <div v-if="loading" class="admin-dashboard-attention">
-            <div v-for="n in 3" :key="`att-sk-${n}`" class="admin-dashboard-attention__card is-skel">
+            <div v-for="n in 3" :key="`att-sk-${n}`" class="admin-dashboard-attention-card is-skel">
               <AdminSkeleton width="2rem" height="1.4rem" />
               <AdminSkeleton variant="text" width="70%" />
             </div>
@@ -192,14 +192,14 @@
               v-for="row in data.attention"
               :key="row.id"
               :to="`/${lang}/${row.href}`"
-              class="admin-dashboard-attention__card"
+              class="admin-dashboard-attention-card"
               :class="`tone-${attentionTone(row.id)}`"
             >
-              <span class="admin-dashboard-attention__count">{{
+              <span class="admin-dashboard-attention-count">{{
                 formatCount(row.count)
               }}</span>
-              <span class="admin-dashboard-attention__label">{{ row.label }}</span>
-              <span class="admin-dashboard-attention__go admin-muted">Open →</span>
+              <span class="admin-dashboard-attention-label">{{ row.label }}</span>
+              <span class="admin-dashboard-attention-go admin-muted">Open →</span>
             </NuxtLink>
           </div>
         </AdminPanel>
@@ -308,10 +308,10 @@
               v-for="link in shortcutLinks"
               :key="link.to"
               :to="link.to"
-              class="admin-dashboard-shortcuts__item"
+              class="admin-dashboard-shortcuts-item"
             >
-              <span class="admin-dashboard-shortcuts__label">{{ link.label }}</span>
-              <span class="admin-dashboard-shortcuts__hint admin-muted">{{
+              <span class="admin-dashboard-shortcuts-label">{{ link.label }}</span>
+              <span class="admin-dashboard-shortcuts-hint admin-muted">{{
                 link.hint
               }}</span>
             </NuxtLink>
@@ -324,11 +324,11 @@
           class="admin-dashboard-card"
         >
           <template #actions>
-            <NuxtLink class="admin-dashboard-card__link" :to="`/${lang}/collections/pages`">
+            <NuxtLink class="admin-dashboard-card-link" :to="`/${lang}/collections/pages`">
               Browse
             </NuxtLink>
           </template>
-          <div v-if="loading" class="admin-dashboard-skeleton__lines">
+          <div v-if="loading" class="admin-dashboard-skeleton-lines">
             <AdminSkeleton v-for="n in 4" :key="`cal-${n}`" variant="text" :width="n % 2 ? '70%' : '48%'" />
           </div>
           <AdminEmpty
@@ -340,9 +340,9 @@
             <section
               v-for="day in data.calendar"
               :key="day.day"
-              class="admin-dashboard-calendar__day"
+              class="admin-dashboard-calendar-day"
             >
-              <h3 class="admin-dashboard-calendar__date">{{ formatDay(day.day) }}</h3>
+              <h3 class="admin-dashboard-calendar-date">{{ formatDay(day.day) }}</h3>
               <ul>
                 <li v-for="item in day.items" :key="item.id">
                   <NuxtLink
@@ -378,7 +378,7 @@
           class="admin-dashboard-card"
         >
           <div v-if="loading" class="admin-dashboard-health">
-            <div v-for="n in 4" :key="`hsk-${n}`" class="admin-dashboard-health__item">
+            <div v-for="n in 4" :key="`hsk-${n}`" class="admin-dashboard-health-item">
               <AdminSkeleton variant="text" width="5rem" />
               <AdminSkeleton variant="text" width="8rem" />
             </div>
@@ -387,14 +387,14 @@
             <div
               v-for="row in data.health"
               :key="row.id"
-              class="admin-dashboard-health__item"
+              class="admin-dashboard-health-item"
               :class="`is-${row.status}`"
             >
-              <div class="admin-dashboard-health__top">
-                <span class="admin-dashboard-health__label">{{ row.label }}</span>
+              <div class="admin-dashboard-health-top">
+                <span class="admin-dashboard-health-label">{{ row.label }}</span>
                 <AdminStatusPill :status="healthBadge(row.status)" :label="row.status" />
               </div>
-              <p class="admin-muted admin-dashboard-health__detail">{{ row.detail }}</p>
+              <p class="admin-muted admin-dashboard-health-detail">{{ row.detail }}</p>
             </div>
           </div>
         </AdminPanel>
@@ -405,11 +405,11 @@
           class="admin-dashboard-card"
         >
           <template #actions>
-            <NuxtLink class="admin-dashboard-card__link" :to="`/${lang}/roles`">
+            <NuxtLink class="admin-dashboard-card-link" :to="`/${lang}/roles`">
               Manage
             </NuxtLink>
           </template>
-          <div v-if="loading" class="admin-dashboard-skeleton__lines">
+          <div v-if="loading" class="admin-dashboard-skeleton-lines">
             <AdminSkeleton v-for="n in 3" :key="`ask-${n}`" variant="text" width="60%" />
           </div>
           <AdminEmpty
@@ -423,7 +423,7 @@
                 <strong>{{ row.name }}</strong>
                 <span class="admin-muted"> · {{ row.slug }}</span>
               </div>
-              <span class="admin-dashboard-access__users">
+              <span class="admin-dashboard-access-users">
                 {{ formatCount(row.users) }}
                 {{ row.users === 1 ? 'user' : 'users' }}
               </span>
@@ -437,11 +437,11 @@
           class="admin-dashboard-card"
         >
           <template #actions>
-            <NuxtLink class="admin-dashboard-card__link" :to="`/${lang}/collections/redirects`">
+            <NuxtLink class="admin-dashboard-card-link" :to="`/${lang}/collections/redirects`">
               Redirects
             </NuxtLink>
           </template>
-          <div v-if="loading" class="admin-dashboard-skeleton__lines">
+          <div v-if="loading" class="admin-dashboard-skeleton-lines">
             <AdminSkeleton v-for="n in 4" :key="`gsk-${n}`" variant="text" :width="n % 2 ? '72%' : '50%'" />
           </div>
           <AdminEmpty
@@ -1235,425 +1235,451 @@ onMounted(() => {
 </script>
 
 <style lang="scss">
-.admin-dashboard-board {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-  align-items: start;
-}
-
-.admin-dashboard-stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
-  gap: 0.75rem;
-}
-
-.admin-dashboard-stat-wrap {
-  position: relative;
-  min-width: 0;
-}
-
-.admin-dashboard-stat-wrap.is-tile-hidden,
-.admin-dashboard-stat.is-tile-hidden {
-  opacity: 0.45;
-}
-
-.admin-dashboard-stat__edit {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem;
-  margin-bottom: 0.35rem;
-}
-
-.admin-dashboard-stat__edit button {
-  padding: 0.15rem 0.4rem;
-  border: 1px solid var(--admin-border);
-  background: transparent;
-  color: var(--admin-muted);
-  font: inherit;
-  font-size: 0.7rem;
-  cursor: pointer;
-}
-
-.admin-dashboard-stat__edit button:hover {
-  color: var(--admin-text);
-}
-
-.admin-dashboard-stat {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-  height: 100%;
-  padding: 0.95rem 1rem;
-  background: var(--admin-surface);
-  border: 1px solid var(--admin-border);
-  border-left: 2px solid var(--admin-border);
-  color: inherit;
-  text-decoration: none;
-  transition:
-    background 0.12s ease,
-    border-color 0.12s ease;
-}
-.admin-dashboard-stat.tone-ok {
-  border-left-color: #86efac;
-}
-.admin-dashboard-stat.tone-info {
-  border-left-color: #93c5fd;
-}
-.admin-dashboard-stat.tone-warn {
-  border-left-color: #fde68a;
-}
-.admin-dashboard-stat.tone-danger {
-  border-left-color: #fca5a5;
-}
-.admin-dashboard-stat.tone-neutral {
-  border-left-color: color-mix(in srgb, var(--admin-text) 28%, var(--admin-border));
-}
-.admin-dashboard-stat.is-zero {
-  opacity: 0.72;
-}
-.admin-dashboard-stat:hover {
-  background: var(--admin-surface-2);
-  border-color: color-mix(in srgb, var(--admin-text) 25%, var(--admin-border));
-}
-.admin-dashboard-stat.is-skeleton {
-  pointer-events: none;
-  cursor: default;
-}
-.admin-dashboard-stat.is-skeleton:hover {
-  background: var(--admin-surface);
-  border-color: var(--admin-border);
-}
-
-.admin-dashboard-stat__top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-}
-
-.admin-dashboard-stat__label {
-  font-family: var(--admin-mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--admin-muted);
-}
-
-.admin-dashboard-stat__dot {
-  width: 0.4rem;
-  height: 0.4rem;
-  border-radius: 999px;
-  background: currentColor;
-  box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 18%, transparent);
-}
-
-.admin-dashboard-stat.tone-warn .admin-dashboard-stat__dot,
-.admin-dashboard-stat.tone-info .admin-dashboard-stat__dot {
-  color: #fde68a;
-}
-.admin-dashboard-stat.tone-info .admin-dashboard-stat__dot {
-  color: #93c5fd;
-}
-.admin-dashboard-stat.tone-danger .admin-dashboard-stat__dot {
-  color: #fca5a5;
-}
-
-.admin-dashboard-stat__value {
-  font-size: 1.75rem;
-  font-weight: 650;
-  line-height: 1.05;
-  letter-spacing: -0.03em;
-  font-variant-numeric: tabular-nums;
-}
-
-.admin-dashboard-stat__hint {
-  font-size: 0.75rem;
-}
-
-.admin-dashboard-card {
-  padding: 1rem 1.25rem;
-  height: 100%;
-}
-
-.admin-dashboard-chart-summary {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.5rem 1rem;
-  margin-bottom: 0.85rem;
-  font-size: 0.8rem;
-}
-
-.admin-dashboard-chart-summary__value {
-  font-size: 1.35rem;
-  font-weight: 650;
-  letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
-}
-
-.admin-dashboard-status-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem 0.85rem;
-}
-
-.admin-dashboard-status-legend__item {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-size: 0.72rem;
-  color: var(--admin-muted);
-}
-
-.admin-dashboard-status-legend__item i {
-  width: 0.5rem;
-  height: 0.5rem;
-  display: inline-block;
-}
-
-.admin-dashboard-status-legend__item strong {
-  color: var(--admin-text);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-
-.admin-dashboard-attention {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
-  gap: 0.65rem;
-}
-
-.admin-dashboard-attention__card {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  min-height: 5.5rem;
-  padding: 0.85rem 0.95rem;
-  border: 1px solid var(--admin-border);
-  border-left: 2px solid var(--admin-border);
-  background: var(--admin-surface-2);
-  color: inherit;
-  text-decoration: none;
-  transition:
-    background 0.12s ease,
-    border-color 0.12s ease;
-}
-.admin-dashboard-attention__card.tone-info {
-  border-left-color: #93c5fd;
-}
-.admin-dashboard-attention__card.tone-warn {
-  border-left-color: #fde68a;
-}
-.admin-dashboard-attention__card:hover {
-  background: color-mix(in srgb, var(--admin-text) 5%, var(--admin-surface-2));
-}
-.admin-dashboard-attention__card.is-skel {
-  pointer-events: none;
-}
-
-.admin-dashboard-attention__count {
-  font-size: 1.5rem;
-  font-weight: 650;
-  letter-spacing: -0.03em;
-  font-variant-numeric: tabular-nums;
-}
-
-.admin-dashboard-attention__label {
-  font-size: 0.85rem;
-  line-height: 1.3;
-}
-
-.admin-dashboard-attention__go {
-  margin-top: auto;
-  font-size: 0.7rem;
-}
-
-.admin-dashboard-shortcuts {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.55rem;
-}
-
-.admin-dashboard-shortcuts__item {
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
-  padding: 0.75rem 0.85rem;
-  border: 1px solid var(--admin-border);
-  background: var(--admin-surface-2);
-  color: inherit;
-  text-decoration: none;
-  transition:
-    background 0.12s ease,
-    border-color 0.12s ease;
-}
-.admin-dashboard-shortcuts__item:hover {
-  background: color-mix(in srgb, var(--admin-text) 5%, var(--admin-surface-2));
-  border-color: color-mix(in srgb, var(--admin-text) 22%, var(--admin-border));
-}
-
-.admin-dashboard-shortcuts__label {
-  font-size: 0.88rem;
-  font-weight: 560;
-}
-
-.admin-dashboard-shortcuts__hint {
-  font-family: var(--admin-mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.admin-dashboard-skeleton__lines {
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-  min-height: 5.5rem;
-}
-
-.admin-dashboard-calendar {
-  display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
-}
-
-.admin-dashboard-calendar__day {
-  padding-bottom: 0.65rem;
-  border-bottom: 1px solid var(--admin-border);
-}
-.admin-dashboard-calendar__day:last-child {
-  border-bottom: 0;
-  padding-bottom: 0;
-}
-
-.admin-dashboard-calendar__date {
-  margin: 0 0 0.4rem;
-  font-family: var(--admin-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--admin-muted);
-}
-
-.admin-dashboard-calendar ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.admin-dashboard-calendar li {
-  margin: 0.3rem 0;
-}
-
-.admin-dashboard-health {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
-  gap: 0.65rem;
-}
-
-.admin-dashboard-health__item {
-  padding: 0.8rem 0.9rem;
-  border: 1px solid var(--admin-border);
-  border-left: 2px solid var(--admin-border);
-  background: var(--admin-surface-2);
-}
-.admin-dashboard-health__item.is-ok {
-  border-left-color: #86efac;
-}
-.admin-dashboard-health__item.is-warn {
-  border-left-color: #fde68a;
-}
-.admin-dashboard-health__item.is-error {
-  border-left-color: #fca5a5;
-}
-.admin-dashboard-health__item.is-info {
-  border-left-color: #93c5fd;
-}
-
-.admin-dashboard-health__top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  margin-bottom: 0.35rem;
-}
-
-.admin-dashboard-health__label {
-  font-weight: 560;
-  font-size: 0.88rem;
-}
-
-.admin-dashboard-health__detail {
-  margin: 0;
-  font-size: 0.75rem;
-  line-height: 1.35;
-}
-
-.admin-dashboard-access {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.admin-dashboard-access li {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.55rem 0;
-  border-bottom: 1px solid var(--admin-border);
-}
-.admin-dashboard-access li:last-child {
-  border-bottom: 0;
-}
-
-.admin-dashboard-access__users {
-  font-family: var(--admin-mono);
-  font-size: 0.72rem;
-  color: var(--admin-muted);
-  white-space: nowrap;
-}
-
-.admin-dashboard-gaps {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.admin-dashboard-gaps h3 {
-  margin: 0 0 0.4rem;
-  font-size: 0.78rem;
-  font-family: var(--admin-mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--admin-muted);
-}
-
-.admin-dashboard-gaps ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.admin-dashboard-gaps li {
-  margin: 0.3rem 0;
-  font-size: 0.88rem;
-}
-
-.admin-dashboard-gaps code {
-  font-family: var(--admin-mono);
-  font-size: 0.78rem;
-}
-
-@media (max-width: 900px) {
-  .admin-dashboard-board {
-    grid-template-columns: 1fr;
+.admin-dashboard {
+  &-board {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    align-items: start;
   }
 
-  .admin-dashboard-shortcuts {
-    grid-template-columns: 1fr;
+  &-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+    gap: 0.75rem;
+  }
+
+  &-stat {
+    &-wrap {
+      position: relative;
+      min-width: 0;
+    }
+
+    &-wrap.is-tile-hidden,
+    &.is-tile-hidden {
+      opacity: 0.45;
+    }
+
+    &-edit {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+      margin-bottom: 0.35rem;
+
+      button {
+        padding: 0.15rem 0.4rem;
+        border: 1px solid var(--admin-border);
+        background: transparent;
+        color: var(--admin-muted);
+        font: inherit;
+        font-size: 0.7rem;
+        cursor: pointer;
+      }
+
+      button:hover {
+        color: var(--admin-text);
+      }
+    }
+  }
+
+  &-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    height: 100%;
+    padding: 0.95rem 1rem;
+    background: var(--admin-surface);
+    border: 1px solid var(--admin-border);
+    border-left: 2px solid var(--admin-border);
+    color: inherit;
+    text-decoration: none;
+    transition:
+      background 0.12s ease,
+      border-color 0.12s ease;
+
+    &.tone-ok {
+      border-left-color: #86efac;
+    }
+
+    &.tone-info {
+      border-left-color: #93c5fd;
+    }
+
+    &.tone-warn {
+      border-left-color: #fde68a;
+    }
+
+    &.tone-danger {
+      border-left-color: #fca5a5;
+    }
+
+    &.tone-neutral {
+      border-left-color: color-mix(in srgb, var(--admin-text) 28%, var(--admin-border));
+    }
+
+    &.is-zero {
+      opacity: 0.72;
+    }
+
+    &:hover {
+      background: var(--admin-surface-2);
+      border-color: color-mix(in srgb, var(--admin-text) 25%, var(--admin-border));
+    }
+
+    &.is-skeleton {
+      pointer-events: none;
+      cursor: default;
+    }
+
+    &.is-skeleton:hover {
+      background: var(--admin-surface);
+      border-color: var(--admin-border);
+    }
+
+    &-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    &-label {
+      font-family: var(--admin-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--admin-muted);
+    }
+
+    &-dot {
+      width: 0.4rem;
+      height: 0.4rem;
+      border-radius: 999px;
+      background: currentColor;
+      box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 18%, transparent);
+    }
+
+    &.tone-warn &-dot,
+    &.tone-info &-dot {
+      color: #fde68a;
+    }
+
+    &.tone-info &-dot {
+      color: #93c5fd;
+    }
+
+    &.tone-danger &-dot {
+      color: #fca5a5;
+    }
+
+    &-value {
+      font-size: 1.75rem;
+      font-weight: 650;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    &-hint {
+      font-size: 0.75rem;
+    }
+  }
+
+  &-card {
+    padding: 1rem 1.25rem;
+    height: 100%;
+  }
+
+  &-chart-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    margin-bottom: 0.85rem;
+    font-size: 0.8rem;
+
+    &-value {
+      font-size: 1.35rem;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  &-status-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 0.85rem;
+
+    &-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.72rem;
+      color: var(--admin-muted);
+
+      i {
+        width: 0.5rem;
+        height: 0.5rem;
+        display: inline-block;
+      }
+
+      strong {
+        color: var(--admin-text);
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+    }
+  }
+
+  &-attention {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    gap: 0.65rem;
+
+    &-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      min-height: 5.5rem;
+      padding: 0.85rem 0.95rem;
+      border: 1px solid var(--admin-border);
+      border-left: 2px solid var(--admin-border);
+      background: var(--admin-surface-2);
+      color: inherit;
+      text-decoration: none;
+      transition:
+        background 0.12s ease,
+        border-color 0.12s ease;
+
+      &.tone-info {
+        border-left-color: #93c5fd;
+      }
+
+      &.tone-warn {
+        border-left-color: #fde68a;
+      }
+
+      &:hover {
+        background: color-mix(in srgb, var(--admin-text) 5%, var(--admin-surface-2));
+      }
+
+      &.is-skel {
+        pointer-events: none;
+      }
+    }
+
+    &-count {
+      font-size: 1.5rem;
+      font-weight: 650;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    &-label {
+      font-size: 0.85rem;
+      line-height: 1.3;
+    }
+
+    &-go {
+      margin-top: auto;
+      font-size: 0.7rem;
+    }
+  }
+
+  &-shortcuts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+
+    &-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      padding: 0.75rem 0.85rem;
+      border: 1px solid var(--admin-border);
+      background: var(--admin-surface-2);
+      color: inherit;
+      text-decoration: none;
+      transition:
+        background 0.12s ease,
+        border-color 0.12s ease;
+
+      &:hover {
+        background: color-mix(in srgb, var(--admin-text) 5%, var(--admin-surface-2));
+        border-color: color-mix(in srgb, var(--admin-text) 22%, var(--admin-border));
+      }
+    }
+
+    &-label {
+      font-size: 0.88rem;
+      font-weight: 560;
+    }
+
+    &-hint {
+      font-family: var(--admin-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+  }
+
+  &-skeleton-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    min-height: 5.5rem;
+  }
+
+  &-calendar {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+
+    &-day {
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--admin-border);
+
+      &:last-child {
+        border-bottom: 0;
+        padding-bottom: 0;
+      }
+    }
+
+    &-date {
+      margin: 0 0 0.4rem;
+      font-family: var(--admin-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--admin-muted);
+    }
+
+    ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    li {
+      margin: 0.3rem 0;
+    }
+  }
+
+  &-health {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    gap: 0.65rem;
+
+    &-item {
+      padding: 0.8rem 0.9rem;
+      border: 1px solid var(--admin-border);
+      border-left: 2px solid var(--admin-border);
+      background: var(--admin-surface-2);
+
+      &.is-ok {
+        border-left-color: #86efac;
+      }
+
+      &.is-warn {
+        border-left-color: #fde68a;
+      }
+
+      &.is-error {
+        border-left-color: #fca5a5;
+      }
+
+      &.is-info {
+        border-left-color: #93c5fd;
+      }
+    }
+
+    &-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.35rem;
+    }
+
+    &-label {
+      font-weight: 560;
+      font-size: 0.88rem;
+    }
+
+    &-detail {
+      margin: 0;
+      font-size: 0.75rem;
+      line-height: 1.35;
+    }
+  }
+
+  &-access {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    li {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.55rem 0;
+      border-bottom: 1px solid var(--admin-border);
+    }
+
+    li:last-child {
+      border-bottom: 0;
+    }
+
+    &-users {
+      font-family: var(--admin-mono);
+      font-size: 0.72rem;
+      color: var(--admin-muted);
+      white-space: nowrap;
+    }
+  }
+
+  &-gaps {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    h3 {
+      margin: 0 0 0.4rem;
+      font-size: 0.78rem;
+      font-family: var(--admin-mono);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--admin-muted);
+    }
+
+    ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    li {
+      margin: 0.3rem 0;
+      font-size: 0.88rem;
+    }
+
+    code {
+      font-family: var(--admin-mono);
+      font-size: 0.78rem;
+    }
+  }
+
+  @media (max-width: 900px) {
+    &-board {
+      grid-template-columns: 1fr;
+    }
+
+    &-shortcuts {
+      grid-template-columns: 1fr;
+    }
   }
 }
 </style>

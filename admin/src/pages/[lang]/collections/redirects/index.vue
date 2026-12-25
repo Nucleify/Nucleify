@@ -7,7 +7,7 @@
       :more="more"
     />
 
-    <p v-if="error" class="admin-form__error">{{ error }}</p>
+    <p v-if="error" class="admin-form-error">{{ error }}</p>
 
     <nui-dialog
       v-if="showCreate"

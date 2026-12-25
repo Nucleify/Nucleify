@@ -87,7 +87,7 @@ export default defineComponent({
             'p',
             {
               key: `unknown-${section.id}`,
-              class: 'nuc-frame__unknown',
+              class: 'nuc-frame-unknown',
             },
             `Unknown section type: ${section.type}`
           )

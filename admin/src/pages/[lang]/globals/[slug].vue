@@ -15,7 +15,7 @@
       @preview="onPreviewImpact"
     />
 
-    <p v-if="error" class="admin-form__error">{{ error }}</p>
+    <p v-if="error" class="admin-form-error">{{ error }}</p>
 
     <!-- Known globals: real form at default sizes while loading (no skeleton jump). -->
     <div
@@ -61,7 +61,7 @@
       </DocumentMetaSidebar>
     </div>
 
-    <p v-else-if="!loading && !config" class="admin-form__error">
+    <p v-else-if="!loading && !config" class="admin-form-error">
       Unknown global.
     </p>
   </div>

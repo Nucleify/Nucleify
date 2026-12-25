@@ -53,18 +53,20 @@ const emit = defineEmits<{
   display: flex;
   flex-direction: column;
   gap: 1rem;
-}
-.admin-blocks__row {
-  padding: 1rem;
-  border: 1px solid var(--admin-border);
-  background: var(--admin-surface);
-}
-.admin-blocks__meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  margin-bottom: 0.75rem;
+
+  &-row {
+    padding: 1rem;
+    border: 1px solid var(--admin-border);
+    background: var(--admin-surface);
+  }
+
+  &-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
 }
 </style>

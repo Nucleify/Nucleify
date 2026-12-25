@@ -25,7 +25,7 @@
       :aria-expanded="!railCollapsed"
       @click="toggleCollapse"
     >
-      <span class="admin-rail-edge__icon" aria-hidden="true">
+      <span class="admin-rail-edge-icon" aria-hidden="true">
         <svg
           viewBox="0 0 16 16"
           width="14"
@@ -84,131 +84,158 @@ const {
 </script>
 
 <style lang="scss">
-.admin-shell {
-  display: flex;
-  min-height: 100vh;
-  background: var(--admin-bg);
-}
-.admin-shell,
-.admin-shell *,
-.admin-login,
-.admin-login * {
-  border-radius: var(--admin-radius) !important;
-}
-.admin-shell nui-input-text,
-.admin-shell nui-select {
-  min-height: var(--admin-control-h);
-  height: var(--admin-control-h);
-}
-/* Form fields: host must grow with shadow control (36px shell height
-   was clipping nui inputs onto the next label). Beat .admin-shell host height. */
-.admin-shell .admin-form__field nui-input-text,
-.admin-shell .admin-form__field nui-select,
-.admin-shell .admin-form__field nui-textarea,
-.admin-form__field nui-input-text,
-.admin-form__field nui-select,
-.admin-form__field nui-textarea {
-  display: block;
-  width: 100%;
-  height: auto;
-  min-height: var(--admin-control-h);
-  margin: 0;
-  overflow: visible;
-}
-@media (min-width: 961px) {
-  .admin-shell.is-rail-collapsed {
-    --admin-rail-width: 0px;
+.admin {
+  &-shell {
+    display: flex;
+    min-height: 100vh;
+    background: var(--admin-bg);
   }
 
-  .admin-shell.is-rail-collapsed .admin-rail {
-    width: 0;
-    padding: 0;
-    border-right-color: transparent;
-    overflow: hidden;
-    pointer-events: none;
+  &-shell,
+  &-shell *,
+  &-login,
+  &-login * {
+    border-radius: var(--admin-radius) !important;
   }
 
-  .admin-shell.is-rail-collapsed .admin-rail-edge {
-    left: 0;
-    transform: translate(0, -50%);
-    border-left: 0;
-  }
-}
-@media (max-width: 960px) {
-  .admin-rail-edge {
-    display: none;
+  &-shell {
+    nui-input-text,
+    nui-select {
+      min-height: var(--admin-control-h);
+      height: var(--admin-control-h);
+    }
   }
 
-  .admin-rail {
-    transform: translateX(-105%);
-    transition: transform 0.18s ease;
-  }
+  /* Form fields: host must grow with shadow control (36px shell height
+    was clipping nui inputs onto the next label). Beat .admin-shell host height. */
 
-  .admin-shell.is-rail-open .admin-rail {
-    transform: translateX(0);
-  }
-
-  .admin-rail-backdrop {
+  &-shell &-form-field nui-input-text,
+  &-shell &-form-field nui-select,
+  &-shell &-form-field nui-textarea,
+  &-form-field nui-input-text,
+  &-form-field nui-select,
+  &-form-field nui-textarea {
     display: block;
-    position: fixed;
-    inset: 0;
-    z-index: 19;
-    background: rgba(0, 0, 0, 0.45);
+    width: 100%;
+    height: auto;
+    min-height: var(--admin-control-h);
+    margin: 0;
+    overflow: visible;
   }
 
-  .admin-main {
-    margin-left: 0;
+  &-shell {
+    @media (min-width: 961px) {
+      &.is-rail-collapsed {
+        --admin-rail-width: 0px;
+      }
+
+      &.is-rail-collapsed .admin-rail {
+        width: 0;
+        padding: 0;
+        border-right-color: transparent;
+        overflow: hidden;
+        pointer-events: none;
+      }
+
+      &.is-rail-collapsed .admin-rail-edge {
+        left: 0;
+        transform: translate(0, -50%);
+        border-left: 0;
+      }
+    }
   }
 
-  .admin-content {
-    padding: 1.25rem 1.25rem 2rem;
+  @media (max-width: 960px) {
+    &-rail {
+      &-edge {
+        display: none;
+      }
+    }
+
+    &-rail {
+      transform: translateX(-105%);
+      transition: transform 0.18s ease;
+    }
+
+    &-shell {
+      &.is-rail-open .admin-rail {
+        transform: translateX(0);
+      }
+    }
+
+    &-rail {
+      &-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 19;
+        background: rgba(0, 0, 0, 0.45);
+      }
+    }
+
+    &-main {
+      margin-left: 0;
+    }
+
+    &-content {
+      padding: 1.25rem 1.25rem 2rem;
+    }
   }
-}
-.admin-main {
-  flex: 1;
-  min-width: 0;
-  margin-left: var(--admin-rail-width);
-  display: flex;
-  flex-direction: column;
-  transition: margin-left 0.18s ease;
-}
-.admin-content {
-  flex: 1;
-  padding: 1.75rem 2rem 2.25rem;
-}
-.admin-rail-edge {
-  position: fixed;
-  top: 50%;
-  left: var(--admin-rail-width);
-  z-index: 21;
-  box-sizing: border-box;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.5rem;
-  height: 2.5rem;
-  padding: 0;
-  border: 1px solid var(--admin-border);
-  background: var(--admin-surface);
-  color: var(--admin-muted);
-  transform: translate(-50%, -50%);
-  cursor: pointer;
-}
-.admin-rail-edge:hover {
-  color: var(--admin-text);
-  border-color: var(--admin-text);
-  background: var(--admin-surface-2);
-}
-.admin-rail-edge__icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  line-height: 0;
-}
-.admin-rail-edge__icon svg {
-  display: block;
-}
-.admin-rail-backdrop {
-  display: none;
+
+  &-main {
+    flex: 1;
+    min-width: 0;
+    margin-left: var(--admin-rail-width);
+    display: flex;
+    flex-direction: column;
+    transition: margin-left 0.18s ease;
+  }
+
+  &-content {
+    flex: 1;
+    padding: 1.75rem 2rem 2.25rem;
+  }
+
+  &-rail {
+    &-edge {
+      position: fixed;
+      top: 50%;
+      left: var(--admin-rail-width);
+      z-index: 21;
+      box-sizing: border-box;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.5rem;
+      height: 2.5rem;
+      padding: 0;
+      border: 1px solid var(--admin-border);
+      background: var(--admin-surface);
+      color: var(--admin-muted);
+      transform: translate(-50%, -50%);
+      cursor: pointer;
+
+      &:hover {
+        color: var(--admin-text);
+        border-color: var(--admin-text);
+        background: var(--admin-surface-2);
+      }
+
+      &-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        line-height: 0;
+
+        svg {
+          display: block;
+        }
+      }
+    }
+
+    &-backdrop {
+      display: none;
+    }
+  }
 }
 </style>

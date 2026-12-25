@@ -19,7 +19,7 @@
   }
 
   @media (max-width: $md) {
-    .nuc-holo-cube-bloom path {
+    & &-bloom path {
       stroke-width: 3.6;
     }
   }
@@ -39,27 +39,27 @@
 
   &.is-compact {
     width: 100%;
+  }
 
-    .nuc-holo-cube-spin {
-      animation-duration: 11s;
-    }
+  &.is-compact &-spin {
+    animation-duration: 11s;
+  }
 
-    .nuc-holo-cube-bloom path {
-      stroke-width: 3.6;
-    }
+  &.is-compact &-bloom path {
+    stroke-width: 3.6;
+  }
 
-    .nuc-holo-cube-rim {
-      stroke-width: 2.2;
-    }
+  &.is-compact &-rim {
+    stroke-width: 2.2;
+  }
 
-    .nuc-holo-cube-near.is-hi {
-      stroke-width: 2.55;
-    }
+  &.is-compact &-near.is-hi {
+    stroke-width: 2.55;
+  }
 
-    .nuc-holo-cube-back-edge {
-      stroke-width: 0.9;
-      opacity: 0.12;
-    }
+  &.is-compact &-back-edge {
+    stroke-width: 0.9;
+    opacity: 0.12;
   }
 
   &-glob {
@@ -270,8 +270,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nuc-holo-cube-spin {
-    animation: none;
-    transform: rotateY(-4deg);
+  .nuc-holo-cube {
+    &-spin {
+      animation: none;
+      transform: rotateY(-4deg);
+    }
   }
 }

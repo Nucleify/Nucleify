@@ -4,7 +4,7 @@
       <div
         v-for="(row, index) in rows"
         :key="index"
-        class="admin-array__row"
+        class="admin-array-row"
       >
         <SchemaFormRenderer
           :fields="fields"
@@ -83,13 +83,14 @@ function updateRow(index: number, value: Record<string, unknown>) {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-}
-.admin-array__row {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  padding: 0.85rem;
-  border: 1px solid var(--admin-border);
-  background: var(--admin-surface);
+
+  &-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 0.85rem;
+    border: 1px solid var(--admin-border);
+    background: var(--admin-surface);
+  }
 }
 </style>

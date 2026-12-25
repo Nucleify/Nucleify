@@ -1,33 +1,44 @@
 <template>
   <FieldShell :label="label" :description="description" :error="error">
     <div class="admin-layout-editor">
-      <div class="admin-layout-editor__toolbar">
-        <div class="admin-layout-editor__toolbar-secondary">
+      <div
+        class="admin-layout-editor-toolbar"
+        :class="{ 'has-clipboard': Boolean(clipboard) }"
+      >
+        <div class="admin-layout-editor-toolbar-secondary">
           <nui-button
             type="button"
             variant="outlined"
+            icon="mdi:unfold-less-horizontal"
             label="Collapse all"
+            fluid
             @click="collapseAll"
           />
           <nui-button
             type="button"
             variant="outlined"
+            icon="mdi:unfold-more-horizontal"
             label="Expand all"
+            fluid
             @click="expandAll"
           />
         </div>
-        <div class="admin-layout-editor__toolbar-primary">
+        <div class="admin-layout-editor-toolbar-primary">
           <nui-button
             v-if="clipboard"
             type="button"
             variant="outlined"
+            icon="mdi:content-paste"
             label="Paste props"
+            fluid
             @click="pasteOntoFirst"
           />
           <nui-button
             type="button"
             variant="filled"
+            icon="mdi:plus"
             label="Add section"
+            fluid
             @click="pickerOpen = true"
           />
         </div>
@@ -37,7 +48,7 @@
         ref="listEl"
         name="admin-layout-editor-shift"
         tag="div"
-        class="admin-layout-editor__list"
+        class="admin-layout-editor-list"
         :class="{ 'is-dragging': dragIndex !== null }"
       >
           <div
@@ -45,9 +56,9 @@
             :key="item.key"
             :class="
               item.kind === 'placeholder'
-                ? 'admin-layout-editor__placeholder'
+                ? 'admin-layout-editor-placeholder'
                 : [
-                    'admin-layout-editor__row',
+                    'admin-layout-editor-row',
                     {
                       'is-collapsed': isCollapsed(item.section.id),
                       'is-draggable': item.kind === 'section',
@@ -70,10 +81,10 @@
             "
           >
             <template v-if="item.kind === 'section'">
-              <div class="admin-layout-editor__handle">
+              <div class="admin-layout-editor-handle">
                 <button
                   type="button"
-                  class="admin-layout-editor__move"
+                  class="admin-layout-editor-move"
                   aria-label="Move up"
                   :disabled="item.sourceIndex === 0"
                   @click.stop="move(item.sourceIndex, -1)"
@@ -83,7 +94,7 @@
                 </button>
                 <button
                   type="button"
-                  class="admin-layout-editor__move"
+                  class="admin-layout-editor-move"
                   aria-label="Move down"
                   :disabled="item.sourceIndex >= sections.length - 1"
                   @click.stop="move(item.sourceIndex, 1)"
@@ -92,27 +103,27 @@
                   ↓
                 </button>
               </div>
-              <div class="admin-layout-editor__body">
-                <div class="admin-layout-editor__meta">
-                  <div class="admin-layout-editor__meta-main">
+              <div class="admin-layout-editor-body">
+                <div class="admin-layout-editor-meta">
+                  <div class="admin-layout-editor-meta-main">
                     <button
                       type="button"
-                      class="admin-filter-chip admin-layout-editor__toggle"
+                      class="admin-filter-chip admin-layout-editor-toggle"
                       :aria-expanded="
                         isCollapsed(item.section.id) ? 'false' : 'true'
                       "
                       @click="toggleCollapsed(item.section.id)"
                     >
                       <span
-                        class="admin-layout-editor__toggle-icon"
+                        class="admin-layout-editor-toggle-icon"
                         aria-hidden="true"
                       >
                         {{ isCollapsed(item.section.id) ? '›' : '⌄' }}
                       </span>
-                      <span class="admin-layout-editor__toggle-label">
+                      <span class="admin-layout-editor-toggle-label">
                         {{ railLabel(item.section) }}
                       </span>
-                      <span class="admin-layout-editor__type">
+                      <span class="admin-layout-editor-type">
                         {{ item.section.type }}
                       </span>
                     </button>
@@ -130,7 +141,7 @@
                     </span>
                   </div>
                   <div
-                    class="admin-layout-editor__actions"
+                    class="admin-layout-editor-actions"
                     @pointerdown.stop
                   >
                     <AdminRowActions
@@ -141,13 +152,13 @@
 
                 <div
                   v-if="!isCollapsed(item.section.id)"
-                  class="admin-layout-editor__body-fields"
+                  class="admin-layout-editor-body-fields"
                   @pointerdown.stop
                 >
-                  <div class="admin-layout-editor__tabs">
+                  <div class="admin-layout-editor-tabs">
                     <button
                       type="button"
-                      class="admin-layout-editor__tab"
+                      class="admin-layout-editor-tab"
                       :class="{
                         'is-active': tabFor(item.section.id) === 'content',
                       }"
@@ -157,7 +168,7 @@
                     </button>
                     <button
                       type="button"
-                      class="admin-layout-editor__tab"
+                      class="admin-layout-editor-tab"
                       :class="{
                         'is-active': tabFor(item.section.id) === 'advanced',
                       }"
@@ -575,7 +586,7 @@ function updateDropSlotFromPoint(clientY: number) {
   const root = listRoot()
   if (!root || dragIndex.value === null) return
   const rows = [
-    ...root.querySelectorAll<HTMLElement>('.admin-layout-editor__row'),
+    ...root.querySelectorAll<HTMLElement>('.admin-layout-editor-row'),
   ]
   if (!rows.length) {
     dropSlot.value = 0
@@ -614,7 +625,7 @@ function beginDrag(index: number, row: HTMLElement, clientX: number, clientY: nu
 
   const rect = row.getBoundingClientRect()
   const clone = row.cloneNode(true) as HTMLElement
-  clone.classList.add('admin-layout-editor__row--ghost')
+  clone.classList.add('admin-layout-editor-row--ghost')
   clone.style.width = `${rect.width}px`
   clone.style.position = 'fixed'
   clone.style.margin = '0'
@@ -633,7 +644,7 @@ function beginDrag(index: number, row: HTMLElement, clientX: number, clientY: nu
 function onRowPointerDown(index: number, event: PointerEvent) {
   if (event.button !== 0) return
   const row = event.currentTarget as HTMLElement
-  if (!row.classList.contains('admin-layout-editor__row')) return
+  if (!row.classList.contains('admin-layout-editor-row')) return
 
   dragMoved = false
   dragArmed = false
@@ -709,235 +720,296 @@ function teardownDrag() {
   display: flex;
   flex-direction: column;
   gap: var(--admin-space-3);
-}
-.admin-layout-editor__list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--admin-space-3);
-}
-.admin-layout-editor__list.is-dragging {
-  cursor: grabbing;
-  user-select: none;
-}
-.admin-layout-editor__row {
-  display: grid;
-  grid-template-columns: var(--admin-control-h) minmax(0, 1fr);
-  gap: var(--admin-space-3);
-  align-items: start;
-  padding: var(--admin-space-2) var(--admin-space-3);
-  border: 1px solid var(--admin-border);
-  background: var(--admin-surface);
-}
-.admin-layout-editor__row.is-collapsed {
-  align-items: center;
-}
-.admin-layout-editor__row.is-draggable {
-  cursor: grab;
-  touch-action: none;
-}
-.admin-layout-editor__list.is-dragging .admin-layout-editor__row.is-draggable {
-  cursor: grabbing;
-}
-.admin-layout-editor__row--ghost {
-  box-sizing: border-box;
-  box-shadow: 0 12px 28px rgb(0 0 0 / 45%);
-  opacity: 0.96;
-  cursor: grabbing;
-}
-.admin-layout-editor__placeholder {
-  box-sizing: border-box;
-  border: 1px dashed color-mix(in srgb, var(--admin-border) 55%, var(--admin-text) 45%);
-  background: repeating-linear-gradient(
-    -45deg,
-    transparent,
-    transparent 5px,
-    color-mix(in srgb, var(--admin-border) 55%, transparent) 5px,
-    color-mix(in srgb, var(--admin-border) 55%, transparent) 10px
-  );
-}
-/* FLIP reorder while dragging — no enter/leave flash on mount or placeholder swap. */
-.admin-layout-editor-shift-move {
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.admin-layout-editor-shift-enter-active,
-.admin-layout-editor-shift-leave-active {
-  transition: none;
-}
-.admin-layout-editor__handle {
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  justify-content: stretch;
-  width: var(--admin-control-h);
-  height: var(--admin-control-h);
-  gap: 0;
-  border: 1px solid var(--admin-border);
-  background: var(--admin-surface-2);
-  cursor: grab;
-  user-select: none;
-  touch-action: none;
-}
-.admin-layout-editor__handle:active {
-  cursor: grabbing;
-}
-.admin-layout-editor__move {
-  box-sizing: border-box;
-  display: inline-flex;
-  flex: 1 1 0;
-  align-items: center;
-  justify-content: center;
-  min-height: 0;
-  padding: 0;
-  border: 0;
-  border-bottom: 1px solid var(--admin-border);
-  background: transparent;
-  color: var(--admin-muted);
-  font: inherit;
-  font-size: 0.7rem;
-  line-height: 1;
-  cursor: pointer;
-}
-.admin-layout-editor__move:last-child {
-  border-bottom: 0;
-}
-.admin-layout-editor__move:hover:not(:disabled) {
-  color: var(--admin-text);
-  background: color-mix(in srgb, var(--admin-surface-2) 50%, var(--admin-text) 8%);
-}
-.admin-layout-editor__move:disabled {
-  opacity: 0.35;
-  cursor: not-allowed;
-}
-.admin-layout-editor__body {
-  min-width: 0;
-}
-.admin-layout-editor__meta {
-  display: flex;
-  flex-wrap: nowrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--admin-space-2);
-  min-height: var(--admin-control-h);
-  margin-bottom: var(--admin-space-3);
-}
-.admin-layout-editor__meta-main {
-  display: flex;
-  flex: 1 1 auto;
-  flex-wrap: nowrap;
-  align-items: center;
-  gap: var(--admin-space-2);
-  min-width: 0;
-}
-.admin-layout-editor__toggle {
-  display: flex;
-  flex: 1 1 auto;
-  gap: 0.45rem;
-  box-sizing: border-box;
-  width: 100%;
-  min-width: 0;
-  max-width: 100%;
-  justify-content: flex-start;
-  padding-inline: 0.4rem 0.75rem;
-}
-.admin-layout-editor__toggle-icon {
-  display: inline-flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  width: 1em;
-  height: 1em;
-  color: var(--admin-muted);
-  font-size: 1rem;
-  font-weight: 600;
-  line-height: 1;
-}
-.admin-layout-editor__toggle-label {
-  flex: 0 1 auto;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.admin-layout-editor__type {
-  flex-shrink: 0;
-  margin-left: auto;
-  font-family: var(--admin-mono);
-  font-size: 0.7rem;
-  line-height: 1;
-  color: var(--admin-muted);
-  white-space: nowrap;
-}
-.admin-layout-editor__actions {
-  flex-shrink: 0;
-}
-.admin-layout-editor__meta .admin-overflow {
-  flex-shrink: 0;
-}
-.admin-layout-editor__meta .admin-overflow__trigger {
-  width: var(--admin-control-h);
-  height: var(--admin-control-h);
-}
-.admin-layout-editor__toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--admin-space-2);
-  margin-bottom: var(--admin-space-1);
-}
-.admin-layout-editor__toolbar-secondary,
-.admin-layout-editor__toolbar-primary {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--admin-space-2);
-}
-.admin-layout-editor__toolbar-primary {
-  margin-left: auto;
-}
-@media (max-width: 768px) {
-  .admin-layout-editor__toolbar {
+  container-type: inline-size;
+
+  &-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--admin-space-3);
+
+    &.is-dragging {
+      cursor: grabbing;
+      user-select: none;
+    }
+  }
+
+  &-row {
+    display: grid;
+    grid-template-columns: var(--admin-control-h) minmax(0, 1fr);
+    gap: var(--admin-space-3);
+    align-items: start;
+    padding: var(--admin-space-2) var(--admin-space-3);
+    border: 1px solid var(--admin-border);
+    background: var(--admin-surface);
+
+    &.is-collapsed {
+      align-items: center;
+    }
+
+    &.is-draggable {
+      cursor: grab;
+      touch-action: none;
+    }
+  }
+
+  &-list {
+    &.is-dragging .admin-layout-editor-row.is-draggable {
+      cursor: grabbing;
+    }
+  }
+
+  &-row {
+    &--ghost {
+      box-sizing: border-box;
+      box-shadow: 0 12px 28px rgb(0 0 0 / 45%);
+      opacity: 0.96;
+      cursor: grabbing;
+    }
+  }
+
+  &-placeholder {
+    box-sizing: border-box;
+    border: 1px dashed color-mix(in srgb, var(--admin-border) 55%, var(--admin-text) 45%);
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 5px,
+      color-mix(in srgb, var(--admin-border) 55%, transparent) 5px,
+      color-mix(in srgb, var(--admin-border) 55%, transparent) 10px
+      );
+  }
+
+  &-shift {
+    /* FLIP reorder while dragging — no enter/leave flash on mount or placeholder swap. */
+
+    &-move {
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    &-enter-active,
+    &-leave-active {
+      transition: none;
+    }
+  }
+
+  &-handle {
+    box-sizing: border-box;
+    display: flex;
     flex-direction: column;
     align-items: stretch;
+    justify-content: stretch;
+    width: var(--admin-control-h);
+    height: var(--admin-control-h);
+    gap: 0;
+    border: 1px solid var(--admin-border);
+    background: var(--admin-surface-2);
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+
+    &:active {
+      cursor: grabbing;
+    }
   }
 
-  .admin-layout-editor__toolbar-secondary {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  &-move {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex: 1 1 0;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-bottom: 1px solid var(--admin-border);
+    background: transparent;
+    color: var(--admin-muted);
+    font: inherit;
+    font-size: 0.7rem;
+    line-height: 1;
+    cursor: pointer;
+
+    &:last-child {
+      border-bottom: 0;
+    }
+
+    &:hover:not(:disabled) {
+      color: var(--admin-text);
+      background: color-mix(in srgb, var(--admin-surface-2) 50%, var(--admin-text) 8%);
+    }
+
+    &:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
   }
 
-  .admin-layout-editor__toolbar-primary {
-    margin-left: 0;
+  &-body {
+    min-width: 0;
   }
 
-  .admin-layout-editor__toolbar-primary nui-button,
-  .admin-layout-editor__toolbar-secondary nui-button {
+  &-meta {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--admin-space-2);
+    min-height: var(--admin-control-h);
+    margin-bottom: var(--admin-space-3);
+
+    &-main {
+      display: flex;
+      flex: 1 1 auto;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: var(--admin-space-2);
+      min-width: 0;
+    }
+  }
+
+  &-toggle {
+    display: flex;
+    flex: 1 1 auto;
+    gap: 0.45rem;
+    box-sizing: border-box;
     width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    justify-content: flex-start;
+    padding-inline: 0.4rem 0.75rem;
+
+    &-icon {
+      display: inline-flex;
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: center;
+      width: 1em;
+      height: 1em;
+      color: var(--admin-muted);
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    &-label {
+      flex: 0 1 auto;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
   }
-}
-.admin-layout-editor__row.is-collapsed .admin-layout-editor__body-fields {
-  display: none;
-}
-.admin-layout-editor__row.is-collapsed .admin-layout-editor__meta {
-  margin-bottom: 0;
-}
-.admin-layout-editor__tabs {
-  display: flex;
-  gap: 0.35rem;
-  margin-bottom: 0.75rem;
-}
-.admin-layout-editor__tab {
-  padding: 0.3rem 0.55rem;
-  border: 1px solid var(--admin-border);
-  background: transparent;
-  color: var(--admin-muted);
-  font: inherit;
-  font-size: 0.75rem;
-  cursor: pointer;
-}
-.admin-layout-editor__tab.is-active {
-  color: var(--admin-text);
-  border-color: var(--admin-text);
+
+  &-type {
+    flex-shrink: 0;
+    margin-left: auto;
+    font-family: var(--admin-mono);
+    font-size: 0.7rem;
+    line-height: 1;
+    color: var(--admin-muted);
+    white-space: nowrap;
+  }
+
+  &-actions {
+    flex-shrink: 0;
+  }
+
+  &-meta {
+    .admin-overflow {
+      & {
+        flex-shrink: 0;
+      }
+
+      &-trigger {
+        width: var(--admin-control-h);
+        height: var(--admin-control-h);
+      }
+    }
+  }
+
+  &-toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    gap: var(--admin-space-2);
+    margin-bottom: var(--admin-space-1);
+
+    &-secondary,
+    &-primary {
+      display: grid;
+      align-items: stretch;
+      gap: var(--admin-space-2);
+      min-width: 0;
+    }
+
+    &-secondary {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    &-primary {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    &.has-clipboard &-primary {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    nui-button {
+      display: block;
+      width: 100%;
+      min-width: 0;
+    }
+
+    @container (min-width: 30rem) {
+      & {
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+      }
+
+      &-secondary {
+        width: max-content;
+        grid-template-columns: max-content max-content;
+      }
+
+      &-primary,
+      &.has-clipboard &-primary {
+        grid-auto-flow: column;
+        grid-auto-columns: max-content;
+        grid-template-columns: none;
+        justify-content: end;
+      }
+    }
+  }
+
+  &-row {
+    &.is-collapsed .admin-layout-editor-body-fields {
+      display: none;
+    }
+
+    &.is-collapsed .admin-layout-editor-meta {
+      margin-bottom: 0;
+    }
+  }
+
+  &-tabs {
+    display: flex;
+    gap: 0.35rem;
+    margin-bottom: 0.75rem;
+  }
+
+  &-tab {
+    padding: 0.3rem 0.55rem;
+    border: 1px solid var(--admin-border);
+    background: transparent;
+    color: var(--admin-muted);
+    font: inherit;
+    font-size: 0.75rem;
+    cursor: pointer;
+
+    &.is-active {
+      color: var(--admin-text);
+      border-color: var(--admin-text);
+    }
+  }
 }
 </style>

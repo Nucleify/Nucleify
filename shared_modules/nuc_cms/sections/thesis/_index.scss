@@ -260,7 +260,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nuc-thesis-viz-slice {
-    animation: none;
+  .nuc-thesis {
+    &-viz-slice {
+      animation: none;
+    }
   }
 }

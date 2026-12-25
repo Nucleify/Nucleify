@@ -501,7 +501,7 @@
      * Pitch layout stays centered even while is-form fades it out.
      * Gating on :not(.is-form) snapped alignment left mid-transition.
      */
-    .nuc-close-panel {
+    & &-panel {
       flex-direction: column;
       place-content: center;
       place-items: center;
@@ -509,13 +509,13 @@
       text-align: center;
     }
 
-    .nuc-close-copy {
+    & &-copy {
       width: 100%;
       max-width: 100%;
       min-width: 0;
     }
 
-    .nuc-close-cta {
+    & &-cta {
       width: 100%;
       margin-left: 0;
       justify-content: center;
@@ -613,8 +613,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nuc-close-pitch,
-  .nuc-close-commerce {
-    transition: none;
+  .nuc-close {
+    &-pitch,
+    &-commerce {
+      transition: none;
+    }
   }
 }

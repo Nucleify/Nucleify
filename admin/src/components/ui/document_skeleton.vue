@@ -5,37 +5,37 @@
     aria-label="Loading document"
   >
     <div class="admin-document-main">
-      <div class="admin-form admin-document-skeleton__main-form">
-        <div class="admin-form__field">
+      <div class="admin-form admin-document-skeleton-main-form">
+        <div class="admin-form-field">
           <AdminSkeleton variant="label" width="2.75rem" />
           <AdminSkeleton variant="input" />
         </div>
       </div>
 
       <div v-if="sections" class="admin-layout-editor">
-        <div class="admin-form__field">
+        <div class="admin-form-field">
           <AdminSkeleton variant="label" width="4.5rem" />
           <AdminSkeleton variant="text" width="16rem" height="0.75rem" />
         </div>
-        <div class="admin-layout-editor__toolbar">
-          <div class="admin-layout-editor__toolbar-secondary">
-            <AdminSkeleton variant="button" width="6.5rem" />
-            <AdminSkeleton variant="button" width="5.75rem" />
+        <div class="admin-layout-editor-toolbar">
+          <div class="admin-layout-editor-toolbar-secondary">
+            <AdminSkeleton variant="button" width="100%" />
+            <AdminSkeleton variant="button" width="100%" />
           </div>
-          <div class="admin-layout-editor__toolbar-primary">
-            <AdminSkeleton variant="button" width="6.25rem" />
+          <div class="admin-layout-editor-toolbar-primary">
+            <AdminSkeleton variant="button" width="100%" />
           </div>
         </div>
-        <div class="admin-layout-editor__list">
+        <div class="admin-layout-editor-list">
           <div
             v-for="i in sectionCount"
             :key="`sec-${i}`"
-            class="admin-layout-editor__row is-collapsed"
+            class="admin-layout-editor-row is-collapsed"
           >
-            <div class="admin-layout-editor__handle" aria-hidden="true" />
-            <div class="admin-layout-editor__body">
-              <div class="admin-layout-editor__meta">
-                <div class="admin-layout-editor__meta-main">
+            <div class="admin-layout-editor-handle" aria-hidden="true" />
+            <div class="admin-layout-editor-body">
+              <div class="admin-layout-editor-meta">
+                <div class="admin-layout-editor-meta-main">
                   <AdminSkeleton
                     variant="chip"
                     width="var(--admin-control-h)"
@@ -62,11 +62,11 @@
         </div>
       </div>
 
-      <div v-else class="admin-form admin-document-skeleton__main-form">
+      <div v-else class="admin-form admin-document-skeleton-main-form">
         <div
           v-for="i in mainFields"
           :key="`mf-${i}`"
-          class="admin-form__field"
+          class="admin-form-field"
         >
           <AdminSkeleton variant="label" :width="mainLabel(i)" />
           <AdminSkeleton
@@ -76,12 +76,12 @@
         </div>
       </div>
 
-      <div class="admin-form admin-document-skeleton__main-form">
-        <div class="admin-form__field">
+      <div class="admin-form admin-document-skeleton-main-form">
+        <div class="admin-form-field">
           <AdminSkeleton variant="label" width="5rem" />
           <AdminSkeleton variant="input" />
         </div>
-        <div class="admin-form__field">
+        <div class="admin-form-field">
           <AdminSkeleton variant="label" width="7.5rem" />
           <AdminSkeleton variant="input" height="4.5rem" />
         </div>
@@ -89,12 +89,12 @@
     </div>
 
     <aside class="admin-document-sidebar">
-      <h2 class="admin-document-sidebar__title">Meta</h2>
-      <div class="admin-form admin-document-sidebar__fields admin-document-skeleton__side-form">
+      <h2 class="admin-document-sidebar-title">Meta</h2>
+      <div class="admin-form admin-document-sidebar-fields admin-document-skeleton-side-form">
         <div
           v-for="i in sideFields"
           :key="`sf-${i}`"
-          class="admin-form__field"
+          class="admin-form-field"
         >
           <AdminSkeleton variant="label" :width="sideLabel(i)" />
           <AdminSkeleton variant="input" />
@@ -102,7 +102,7 @@
         <div
           v-for="i in checkboxes"
           :key="`cb-${i}`"
-          class="admin-document-skeleton__check"
+          class="admin-document-skeleton-check"
         >
           <AdminSkeleton variant="icon" width="1rem" height="1rem" />
           <AdminSkeleton variant="text" :width="checkLabel(i)" />
@@ -149,28 +149,32 @@ function checkLabel(i: number): string {
 </script>
 
 <style lang="scss">
-.admin-document-skeleton__main-form {
-  max-width: none;
-  margin-bottom: 1.25rem;
-}
+.admin-document-skeleton {
+  &-main-form {
+    max-width: none;
+    margin-bottom: 1.25rem;
+  }
 
-.admin-document-skeleton__side-form {
-  max-width: none;
-  gap: 0.85rem;
-}
+  &-side-form {
+    max-width: none;
+    gap: 0.85rem;
+  }
 
-.admin-document-skeleton__check {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  min-height: var(--admin-control-h-sm);
-}
+  &-check {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: var(--admin-control-h-sm);
+  }
 
-.admin-document-skeleton .admin-layout-editor__meta {
-  min-height: var(--admin-control-h);
-}
+  .admin-layout-editor {
+    &-meta {
+      min-height: var(--admin-control-h);
+    }
 
-.admin-document-skeleton .admin-layout-editor__handle {
-  pointer-events: none;
+    &-handle {
+      pointer-events: none;
+    }
+  }
 }
 </style>

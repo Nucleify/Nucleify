@@ -31,17 +31,17 @@ const flatHeadings = flattenHeadings(headings)
 
 {flatHeadings.length > 0 ? (
   <div class="docs-toc">
-    <p class="docs-toc__title">{onThisPage}</p>
-    <ul class="docs-toc__list">
+    <p class="docs-toc-title">{onThisPage}</p>
+    <ul class="docs-toc-list">
       {flatHeadings.map((item) => (
         <li
           class:list={[
-            item.depth > 0 && 'docs-toc__item--nested',
+            item.depth > 0 && 'docs-toc-item--nested',
           ]}
           style={item.depth > 0 ? `--toc-depth: ${item.depth}` : undefined}
         >
-          <a class="docs-toc__link" href={`#${item.id}`} data-heading-id={item.id}>
-            <span class="docs-toc__label" set:html={item.html ?? item.text} />
+          <a class="docs-toc-link" href={`#${item.id}`} data-heading-id={item.id}>
+            <span class="docs-toc-label" set:html={item.html ?? item.text} />
           </a>
         </li>
       ))}
@@ -71,7 +71,7 @@ const flatHeadings = flattenHeadings(headings)
 
       const main = document.querySelector('.docs-content')
       const links = Array.from(
-        document.querySelectorAll<HTMLAnchorElement>('.docs-toc__link'),
+        document.querySelectorAll<HTMLAnchorElement>('.docs-toc-link'),
       )
       if (!main || !links.length) return
 

@@ -24,7 +24,7 @@
       @unpublish="onUnpublish"
     >
       <div v-if="conflict" class="admin-conflict-banner">
-        <p class="admin-form__error" style="margin: 0">
+        <p class="admin-form-error" style="margin: 0">
           Someone else edited this page. Reload before saving again.
         </p>
         <div class="admin-actions">
@@ -40,7 +40,7 @@
           </button>
         </div>
       </div>
-      <p v-if="error" class="admin-form__error">{{ error }}</p>
+      <p v-if="error" class="admin-form-error">{{ error }}</p>
       <DocumentForm
         v-if="fields.length"
         :model-value="model"

@@ -5,7 +5,7 @@
     aria-busy="true"
     aria-label="Loading form"
   >
-    <div v-for="(field, i) in fields" :key="`f-${i}`" class="admin-form__field">
+    <div v-for="(field, i) in fields" :key="`f-${i}`" class="admin-form-field">
       <AdminSkeleton variant="label" :width="field.label" />
       <AdminSkeleton
         :variant="field.variant || 'input'"

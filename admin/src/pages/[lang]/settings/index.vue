@@ -7,7 +7,7 @@
       :more="more"
     />
 
-    <p v-if="error" class="admin-form__error">{{ error }}</p>
+    <p v-if="error" class="admin-form-error">{{ error }}</p>
 
     <div class="admin-settings-grid" :aria-busy="loading ? 'true' : undefined">
       <AdminPanel title="Profile">

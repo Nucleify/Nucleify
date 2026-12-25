@@ -10,7 +10,7 @@
       <NuxtLink :to="`/${lang}/collections/users`" class="admin-muted">← Users</NuxtLink>
     </div>
 
-    <p v-if="error" class="admin-form__error">{{ error }}</p>
+    <p v-if="error" class="admin-form-error">{{ error }}</p>
     <AdminFormSkeleton v-if="loading" :field-count="5" />
 
     <form v-else-if="user" class="admin-form" style="max-width: 32rem" @submit.prevent="onSave">

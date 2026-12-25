@@ -209,12 +209,12 @@ html.nuc-no-iris .nuc-frame {
     color: inherit;
     text-decoration: none;
     min-width: 0;
-  }
 
-  .nuc-brand-name {
-    font-size: 1rem;
-    font-weight: 600;
-    letter-spacing: -0.02em;
+    &-name {
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
   }
 
   .nuc-nav-actions {
@@ -334,47 +334,47 @@ html.nuc-no-iris .nuc-frame {
   @media (min-width: $md) {
     .nuc-nav {
       padding: 1rem var(--frame-pad);
-    }
 
-    .nuc-nav-actions {
-      display: none;
-    }
+      &-actions {
+        display: none;
+      }
 
-    .nuc-nav-login-mobile {
-      display: none;
-    }
+      &-login-mobile {
+        display: none;
+      }
 
-    .nuc-nav-links {
-      position: static;
-      top: auto;
-      right: auto;
-      left: auto;
-      z-index: auto;
-      display: flex;
-      flex-flow: row wrap;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 0.35rem 1.15rem;
-      margin-left: auto;
-      padding: 0;
-      border: 0;
-      border-radius: 0;
-      background: transparent;
-      box-shadow: none;
-
-      &.is-open {
+      &-links {
+        position: static;
+        top: auto;
+        right: auto;
+        left: auto;
+        z-index: auto;
         display: flex;
-      }
-
-      .nuc-nav-link {
+        flex-flow: row wrap;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 0.35rem 1.15rem;
+        margin-left: auto;
         padding: 0;
+        border: 0;
         border-radius: 0;
-      }
+        background: transparent;
+        box-shadow: none;
 
-      .nuc-nav-link-login {
-        margin-top: 0;
-        text-align: inherit;
-        justify-content: flex-start;
+        &.is-open {
+          display: flex;
+        }
+
+        .nuc-nav-link {
+          padding: 0;
+          border-radius: 0;
+        }
+
+        .nuc-nav-link-login {
+          margin-top: 0;
+          text-align: inherit;
+          justify-content: flex-start;
+        }
       }
     }
 

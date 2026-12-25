@@ -1,6 +1,6 @@
 <template>
-  <div v-if="error" class="nuc-frame__status">{{ error }}</div>
-  <p v-else-if="showPending && !embedded" class="nuc-frame__status">
+  <div v-if="error" class="nuc-frame-status">{{ error }}</div>
+  <p v-else-if="showPending && !embedded" class="nuc-frame-status">
     Loading preview…
   </p>
   <template v-else-if="!showPending || embedded">
@@ -29,7 +29,7 @@ const embedded = computed(() => String(route.query.embed || '') === '1')
 </script>
 
 <style scoped>
-.nuc-frame__status {
+.nuc-frame-status {
   min-height: 100%;
   margin: 0;
   padding: 1rem 1.5rem;

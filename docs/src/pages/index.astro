@@ -1,5 +1,5 @@
 ---
-import '../styles/docs.css'
+import '../styles/docs.scss'
 import DocsBrandMark from '../components/DocsBrandMark.astro'
 import DocsRoutePreload from '../components/DocsRoutePreload.astro'
 import DocsSoftNav from '../components/DocsSoftNav.astro'
@@ -96,13 +96,13 @@ const copyText = shellCommands.map((row) => row.cmd).join('\n')
     <DocsSoftNav />
     <DocsWebMcp />
     <header class="docs-header">
-      <div class="docs-header__inner">
+      <div class="docs-header-inner">
         <a class="docs-brand" href="/">
-          <DocsBrandMark class="docs-brand__logo" width={32} height={32} idSuffix="header" />
-          <span class="docs-brand__text">Nucleify Docs</span>
+          <DocsBrandMark class="docs-brand-logo" width={32} height={32} idSuffix="header" />
+          <span class="docs-brand-text">Nucleify Docs</span>
         </a>
         <div data-spa-chrome>
-          <nav class="docs-home__nav" aria-label="Quick links">
+          <nav class="docs-home-nav" aria-label="Quick links">
             <a href={startHref}>Docs</a>
             <a href={migrateFaqHref}>Migrate FAQ</a>
             <a href={installHref}>Install</a>
@@ -112,7 +112,7 @@ const copyText = shellCommands.map((row) => row.cmd).join('\n')
                 DOC_LANGUAGES.map((item) => (
                   <a
                     class:list={[
-                      'docs-lang-switch__link',
+                      'docs-lang-switch-link',
                       { 'is-active': item.code === DEFAULT_LANG },
                     ]}
                     href={docHref(
@@ -134,51 +134,51 @@ const copyText = shellCommands.map((row) => row.cmd).join('\n')
     </header>
 
     <div data-spa-page>
-      <main class="docs-home__main">
-        <section class="docs-home__panel">
-          <div class="docs-home__intro">
-            <p class="docs-home__eyebrow">Documentation</p>
-            <h1 class="docs-home__title">
-              <DocsBrandMark class="docs-home__mark" width={48} height={48} idSuffix="home-hero" />
+      <main class="docs-home-main">
+        <section class="docs-home-panel">
+          <div class="docs-home-intro">
+            <p class="docs-home-eyebrow">Documentation</p>
+            <h1 class="docs-home-title">
+              <DocsBrandMark class="docs-home-mark" width={48} height={48} idSuffix="home-hero" />
               <span>Nucleify</span>
             </h1>
-            <p class="docs-home__lede">
+            <p class="docs-home-lede">
               Yes - migrate any existing Next, Nuxt, Vue, or React app as-is.
               No *.nuc.tsx rewrite. No shared_modules gate. Then optionally join
               the nucleus.
             </p>
-            <div class="docs-home__actions">
-              <a class="docs-home__btn is-primary" href={migrateFaqHref}>Migrate FAQ</a>
-              <a class="docs-home__btn is-ghost" href={startHref}>Get started</a>
-              <a class="docs-home__btn is-ghost" href={installHref}>Install</a>
+            <div class="docs-home-actions">
+              <a class="docs-home-btn is-primary" href={migrateFaqHref}>Migrate FAQ</a>
+              <a class="docs-home-btn is-ghost" href={startHref}>Get started</a>
+              <a class="docs-home-btn is-ghost" href={installHref}>Install</a>
             </div>
           </div>
 
-          <div class="docs-home__shell" aria-label="Quick start">
-            <div class="docs-home__shell-bar">
-              <span class="docs-home__shell-label">Terminal</span>
+          <div class="docs-home-shell" aria-label="Quick start">
+            <div class="docs-home-shell-bar">
+              <span class="docs-home-shell-label">Terminal</span>
               <button
                 type="button"
-                class="docs-home__copy"
+                class="docs-home-copy"
                 data-copy={copyText}
                 aria-label="Copy commands"
               >
                 Copy
               </button>
             </div>
-            <ol class="docs-home__shell-list">
+            <ol class="docs-home-shell-list">
               {
                 shellCommands.map((row, i) => (
-                  <li class="docs-home__shell-row">
-                    <span class="docs-home__shell-step" aria-hidden="true">
+                  <li class="docs-home-shell-row">
+                    <span class="docs-home-shell-step" aria-hidden="true">
                       {i + 1}
                     </span>
-                    <div class="docs-home__shell-cmd">
+                    <div class="docs-home-shell-cmd">
                       <code>
-                        <span class="docs-home__shell-ps">$</span>
+                        <span class="docs-home-shell-ps">$</span>
                         {row.cmd}
                       </code>
-                      <span class="docs-home__shell-note">{row.note}</span>
+                      <span class="docs-home-shell-note">{row.note}</span>
                     </div>
                   </li>
                 ))
@@ -186,7 +186,7 @@ const copyText = shellCommands.map((row) => row.cmd).join('\n')
             </ol>
           </div>
 
-          <p class="docs-home__foot">
+          <p class="docs-home-foot">
             Vue · React · Nuxt · Next · Astro · Svelte · Solid
           </p>
         </section>
@@ -201,7 +201,7 @@ const copyText = shellCommands.map((row) => row.cmd).join('\n')
         if (!window.__nucDocsHomeCopy) {
           window.__nucDocsHomeCopy = true
           function bindCopy() {
-            document.querySelectorAll<HTMLButtonElement>('.docs-home__copy').forEach((btn) => {
+            document.querySelectorAll<HTMLButtonElement>('.docs-home-copy').forEach((btn) => {
               if (btn.dataset.bound === '1') return
               btn.dataset.bound = '1'
               btn.addEventListener('click', async () => {

@@ -8,7 +8,7 @@
       <div
         v-for="i in 3"
         :key="`role-${i}`"
-        class="roles-nav__item admin-roles-skeleton__nav-item"
+        class="roles-nav-item admin-roles-skeleton-nav-item"
       >
         <AdminSkeleton variant="text" :width="navName(i)" height="0.875rem" />
         <AdminSkeleton variant="text" :width="navSlug(i)" height="0.7rem" />
@@ -17,16 +17,16 @@
 
     <section class="roles-detail">
       <div class="admin-panel">
-        <div class="admin-roles-skeleton__meta">
-          <div class="admin-form__field">
+        <div class="admin-roles-skeleton-meta">
+          <div class="admin-form-field">
             <AdminSkeleton variant="label" width="4.5rem" />
             <AdminSkeleton variant="input" />
           </div>
-          <div class="admin-form__field">
+          <div class="admin-form-field">
             <AdminSkeleton variant="label" width="3rem" />
             <AdminSkeleton variant="input" />
           </div>
-          <div class="admin-form__field">
+          <div class="admin-form-field">
             <AdminSkeleton variant="label" width="5rem" />
             <AdminSkeleton variant="input" />
           </div>
@@ -46,7 +46,7 @@
           <tbody>
             <tr v-for="r in 5" :key="`rr-${r}`">
               <td><AdminSkeleton variant="text" :width="rowLabel(r)" /></td>
-              <td v-for="a in 3" :key="`rc-${r}-${a}`" class="admin-table__check">
+              <td v-for="a in 3" :key="`rc-${r}-${a}`" class="admin-table-check">
                 <AdminSkeleton variant="icon" width="1rem" height="1rem" />
               </td>
             </tr>
@@ -75,61 +75,73 @@ function rowLabel(i: number): string {
 </script>
 
 <style lang="scss">
-.roles-layout.admin-roles-skeleton {
-  display: grid;
-  grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr);
-  gap: 1rem;
-  align-items: start;
+.roles-layout {
+  &.admin-roles-skeleton {
+    display: grid;
+    grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr);
+    gap: 1rem;
+    align-items: start;
+  }
 }
 
-.admin-roles-skeleton .roles-nav {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
+.admin-roles-skeleton {
+  .roles {
+    &-nav {
+      & {
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
 
-.admin-roles-skeleton .roles-nav__item {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.15rem;
-  width: 100%;
-  padding: 0.75rem 0.85rem;
-  border: 0;
-  border-bottom: 1px solid var(--admin-border);
-  background: transparent;
-  pointer-events: none;
-  cursor: default;
-}
+      &-item {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.15rem;
+        width: 100%;
+        padding: 0.75rem 0.85rem;
+        border: 0;
+        border-bottom: 1px solid var(--admin-border);
+        background: transparent;
+        pointer-events: none;
+        cursor: default;
+      }
 
-.admin-roles-skeleton .roles-nav__item:last-child {
-  border-bottom: 0;
-}
+      &-item:last-child {
+        border-bottom: 0;
+      }
+    }
 
-.admin-roles-skeleton .roles-detail {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  min-width: 0;
-}
+    &-detail {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      min-width: 0;
+    }
+  }
 
-.admin-roles-skeleton__meta {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.75rem 1rem;
-}
+  &-meta {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem 1rem;
 
-.admin-roles-skeleton__meta .admin-form__field {
-  max-width: none;
+    .admin-form-field {
+      max-width: none;
+    }
+  }
 }
 
 @media (max-width: 900px) {
-  .roles-layout.admin-roles-skeleton {
-    grid-template-columns: 1fr;
+  .roles-layout {
+    &.admin-roles-skeleton {
+      grid-template-columns: 1fr;
+    }
   }
 
-  .admin-roles-skeleton__meta {
-    grid-template-columns: 1fr;
+  .admin-roles-skeleton {
+    &-meta {
+      grid-template-columns: 1fr;
+    }
   }
 }
 </style>

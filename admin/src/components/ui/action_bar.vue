@@ -1,9 +1,9 @@
 <template>
   <div class="admin-action-bar" :class="{ 'is-sticky': sticky }">
-    <div v-if="meta || $slots.meta" class="admin-action-bar__meta">
+    <div v-if="meta || $slots.meta" class="admin-action-bar-meta">
       <slot name="meta">{{ meta }}</slot>
     </div>
-    <div class="admin-action-bar__actions">
+    <div class="admin-action-bar-actions">
       <button
         v-for="action in secondary"
         :key="action.id"
@@ -61,35 +61,38 @@ withDefaults(
 </script>
 
 <style lang="scss">
-/* —— Action bar / overflow —— */
 .admin-action-bar {
+  /* —— Action bar / overflow —— */
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
   gap: var(--admin-space-2);
-}
-.admin-action-bar__meta {
-  margin-right: auto;
-  font-family: var(--admin-mono);
-  font-size: 0.75rem;
-  color: var(--admin-muted);
-}
-.admin-action-bar__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  align-items: center;
-}
-.admin-action-bar.is-sticky {
-  position: sticky;
-  top: 0;
-  z-index: 15;
-  min-height: var(--admin-sticky-h);
-  padding: var(--admin-space-2) 0;
-  margin: 0 0 var(--admin-space-4);
-  background: color-mix(in srgb, var(--admin-bg) 92%, transparent);
-  border-bottom: 1px solid var(--admin-border);
-  backdrop-filter: blur(8px);
+
+  &-meta {
+    margin-right: auto;
+    font-family: var(--admin-mono);
+    font-size: 0.75rem;
+    color: var(--admin-muted);
+  }
+
+  &-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+  }
+
+  &.is-sticky {
+    position: sticky;
+    top: 0;
+    z-index: 15;
+    min-height: var(--admin-sticky-h);
+    padding: var(--admin-space-2) 0;
+    margin: 0 0 var(--admin-space-4);
+    background: color-mix(in srgb, var(--admin-bg) 92%, transparent);
+    border-bottom: 1px solid var(--admin-border);
+    backdrop-filter: blur(8px);
+  }
 }
 </style>

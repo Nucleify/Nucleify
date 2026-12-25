@@ -9,14 +9,14 @@
       :key="panel.title"
       class="admin-panel"
     >
-      <header class="admin-panel__head">
+      <header class="admin-panel-head">
         <AdminSkeleton variant="text" :width="panel.titleWidth" height="1rem" />
       </header>
       <div class="admin-form" style="max-width: none">
         <div
           v-for="(field, fi) in panel.fields"
           :key="`${panel.title}-${fi}`"
-          class="admin-form__field"
+          class="admin-form-field"
         >
           <AdminSkeleton variant="label" :width="field.label" />
           <AdminSkeleton

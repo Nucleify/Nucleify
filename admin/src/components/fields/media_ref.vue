@@ -3,23 +3,23 @@
     <div class="admin-media-ref">
       <div
         v-if="previewSrc && previewFailed"
-        class="admin-media-ref__empty admin-media-ref__empty--error"
+        class="admin-media-ref-empty admin-media-ref-empty--error"
       >
         Couldn't load image
       </div>
-      <div v-else-if="previewSrc" class="admin-media-ref__frame">
+      <div v-else-if="previewSrc" class="admin-media-ref-frame">
         <img
           :src="previewSrc"
           :alt="previewAlt"
-          class="admin-media-ref__img"
+          class="admin-media-ref-img"
           @error="previewFailed = true"
         />
       </div>
-      <div v-else class="admin-media-ref__empty">
+      <div v-else class="admin-media-ref-empty">
         No image selected
       </div>
 
-      <div class="admin-actions admin-media-ref__actions">
+      <div class="admin-actions admin-media-ref-actions">
         <nui-button
           type="button"
           variant="outlined"
@@ -37,7 +37,7 @@
 
       <p
         v-if="metaLabel"
-        class="admin-muted admin-media-ref__meta"
+        class="admin-muted admin-media-ref-meta"
       >
         <span>{{ metaLabel }}</span>
         <a
@@ -198,38 +198,45 @@ watch(
   display: flex;
   flex-direction: column;
   gap: var(--admin-space-2);
-}
-.admin-media-ref__frame,
-.admin-media-ref__empty {
-  box-sizing: border-box;
-  width: min(100%, 18rem);
-  aspect-ratio: 1.91 / 1;
-  border: 1px solid var(--admin-border);
-  background: var(--admin-surface-2);
-}
-.admin-media-ref__frame {
-  overflow: hidden;
-}
-.admin-media-ref__empty {
-  display: grid;
-  place-items: center;
-  color: var(--admin-muted);
-  font-size: 0.75rem;
-}
-.admin-media-ref__empty--error {
-  color: var(--admin-danger, var(--admin-muted));
-}
-.admin-media-ref__img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.admin-media-ref__actions {
-  flex-wrap: wrap;
-}
-.admin-media-ref__meta {
-  margin: 0;
-  font-size: 0.75rem;
+
+  &-frame,
+  &-empty {
+    box-sizing: border-box;
+    width: min(100%, 18rem);
+    aspect-ratio: 1.91 / 1;
+    border: 1px solid var(--admin-border);
+    background: var(--admin-surface-2);
+  }
+
+  &-frame {
+    overflow: hidden;
+  }
+
+  &-empty {
+    display: grid;
+    place-items: center;
+    color: var(--admin-muted);
+    font-size: 0.75rem;
+
+    &--error {
+      color: var(--admin-danger, var(--admin-muted));
+    }
+  }
+
+  &-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &-actions {
+    flex-wrap: wrap;
+  }
+
+  &-meta {
+    margin: 0;
+    font-size: 0.75rem;
+  }
 }
 </style>

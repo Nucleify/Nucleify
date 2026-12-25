@@ -1,5 +1,5 @@
 ---
-import '../styles/docs.css'
+import '../styles/docs.scss'
 import 'highlight.js/styles/github-dark.min.css'
 import DocsBrandMark from '../components/DocsBrandMark.astro'
 import DocsRoutePreload from '../components/DocsRoutePreload.astro'
@@ -85,10 +85,10 @@ const tocLabel = docsOnThisPageLabel(lang)
     <DocsSoftNav />
     <DocsWebMcp />
     <header class="docs-header">
-      <div class="docs-header__inner">
+      <div class="docs-header-inner">
         <a class="docs-brand" href="/">
-          <DocsBrandMark class="docs-brand__logo" width={32} height={32} idSuffix="header" />
-          <span class="docs-brand__text">Nucleify Docs</span>
+          <DocsBrandMark class="docs-brand-logo" width={32} height={32} idSuffix="header" />
+          <span class="docs-brand-text">Nucleify Docs</span>
         </a>
         <div data-spa-chrome>
           <slot name="header-extra" />

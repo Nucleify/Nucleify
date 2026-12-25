@@ -230,8 +230,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nuc-surface-tab,
-  .nuc-surface-panel {
-    transition: none;
+  .nuc-surface {
+    &-tab,
+    &-panel {
+      transition: none;
+    }
   }
 }

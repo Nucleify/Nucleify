@@ -7,10 +7,10 @@
     dismissable-mask
     @hide="emit('close')"
   >
-    <div class="admin-media-picker__tabs" role="tablist">
+    <div class="admin-media-picker-tabs" role="tablist">
       <button
         type="button"
-        class="admin-media-picker__tab"
+        class="admin-media-picker-tab"
         role="tab"
         :aria-selected="tab === 'library'"
         :class="{ 'is-active': tab === 'library' }"
@@ -20,7 +20,7 @@
       </button>
       <button
         type="button"
-        class="admin-media-picker__tab"
+        class="admin-media-picker-tab"
         role="tab"
         :aria-selected="tab === 'upload'"
         :class="{ 'is-active': tab === 'upload' }"
@@ -37,7 +37,7 @@
         placeholder="Filename or alt"
         @update:model-value="query = $event"
       />
-      <p v-if="loadError" class="admin-form__error">{{ loadError }}</p>
+      <p v-if="loadError" class="admin-form-error">{{ loadError }}</p>
       <p v-else-if="!filtered.length" class="admin-muted" style="margin: 0.75rem 0 0">
         No media yet. Switch to Upload to add a file.
       </p>
@@ -50,7 +50,7 @@
           :class="{ 'is-selected': row.id === modelValue }"
           @click="emit('select', row.id)"
         >
-          <div class="admin-media-card__thumb">
+          <div class="admin-media-card-thumb">
             <img
               v-if="row.mime?.startsWith('image/') && thumb(row)"
               :src="thumb(row)"
@@ -58,14 +58,14 @@
             />
             <span v-else>{{ row.mime || 'file' }}</span>
           </div>
-          <p class="admin-media-card__name">{{ row.filename }}</p>
+          <p class="admin-media-card-name">{{ row.filename }}</p>
         </button>
       </div>
     </template>
 
-    <div v-else class="admin-media-picker__upload">
+    <div v-else class="admin-media-picker-upload">
       <label
-        class="admin-media-picker__dropzone"
+        class="admin-media-picker-dropzone"
         :class="{
           'is-dragover': dragOver,
           'has-preview': Boolean(previewUrl),
@@ -78,23 +78,23 @@
           ref="fileInput"
           type="file"
           accept="image/*,.png,.jpg,.jpeg,.webp,.gif,.svg"
-          class="admin-media-picker__file"
+          class="admin-media-picker-file"
           @change="onFileInput"
         />
         <img
           v-if="previewUrl"
           :src="previewUrl"
           :alt="pendingFile?.name || 'Preview'"
-          class="admin-media-picker__preview"
+          class="admin-media-picker-preview"
         />
-        <span v-else-if="pendingFile" class="admin-media-picker__filename">
+        <span v-else-if="pendingFile" class="admin-media-picker-filename">
           {{ pendingFile.name }}
         </span>
         <span v-else>Drop an image here, or click to browse</span>
       </label>
       <p
         v-if="pendingFile && previewUrl"
-        class="admin-muted admin-media-picker__filename-note"
+        class="admin-muted admin-media-picker-filename-note"
       >
         {{ pendingFile.name }}
       </p>
@@ -104,7 +104,7 @@
         placeholder="Optional"
         @update:model-value="alt = $event"
       />
-      <p v-if="uploadError" class="admin-form__error">{{ uploadError }}</p>
+      <p v-if="uploadError" class="admin-form-error">{{ uploadError }}</p>
     </div>
 
     <div slot="footer" class="admin-actions">
@@ -272,81 +272,95 @@ watch(
 </script>
 
 <style lang="scss">
-.admin-media-picker__dropzone {
-  display: grid;
-  place-items: center;
-  position: relative;
-  min-height: 7rem;
-  padding: 1.25rem;
-  border: 1px dashed var(--admin-border);
-  background: var(--admin-surface-2);
-  color: var(--admin-muted);
-  font-size: 0.8125rem;
-  text-align: center;
-  cursor: pointer;
-  overflow: hidden;
-}
-.admin-media-picker__dropzone.is-dragover {
-  border-color: var(--admin-text);
-  color: var(--admin-text);
-}
-.admin-media-picker__dropzone.has-preview {
-  min-height: 11rem;
-  padding: 0;
-  border-style: solid;
-}
-.admin-media-picker__preview {
-  display: block;
-  width: 100%;
-  height: 100%;
-  min-height: 11rem;
-  max-height: 16rem;
-  object-fit: contain;
-  pointer-events: none;
-}
-.admin-media-picker__filename,
-.admin-media-picker__filename-note {
-  margin: 0;
-  font-size: 0.75rem;
-  word-break: break-all;
-}
-.admin-media-picker__filename-note {
-  color: var(--admin-muted);
-}
-.admin-media-picker__tabs {
-  display: flex;
-  gap: 0.35rem;
-  margin: 0 0 0.85rem;
-}
-.admin-media-picker__tab {
-  box-sizing: border-box;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: var(--admin-control-h-sm);
-  padding: 0 0.75rem;
-  border: 1px solid var(--admin-border);
-  background: transparent;
-  color: var(--admin-muted);
-  font: inherit;
-  font-size: 0.75rem;
-  cursor: pointer;
-}
-.admin-media-picker__tab.is-active {
-  color: var(--admin-text);
-  border-color: var(--admin-text);
-  background: color-mix(in srgb, var(--admin-surface-2) 60%, var(--admin-text) 8%);
-}
-.admin-media-picker__upload {
-  display: flex;
-  flex-direction: column;
-  gap: var(--admin-space-3);
-}
-.admin-media-picker__file {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-  overflow: hidden;
+.admin-media-picker {
+  &-dropzone {
+    display: grid;
+    place-items: center;
+    position: relative;
+    min-height: 7rem;
+    padding: 1.25rem;
+    border: 1px dashed var(--admin-border);
+    background: var(--admin-surface-2);
+    color: var(--admin-muted);
+    font-size: 0.8125rem;
+    text-align: center;
+    cursor: pointer;
+    overflow: hidden;
+
+    &.is-dragover {
+      border-color: var(--admin-text);
+      color: var(--admin-text);
+    }
+
+    &.has-preview {
+      min-height: 11rem;
+      padding: 0;
+      border-style: solid;
+    }
+  }
+
+  &-preview {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 11rem;
+    max-height: 16rem;
+    object-fit: contain;
+    pointer-events: none;
+  }
+
+  &-filename {
+    &,
+    &-note {
+      margin: 0;
+      font-size: 0.75rem;
+      word-break: break-all;
+    }
+
+    &-note {
+      color: var(--admin-muted);
+    }
+  }
+
+  &-tabs {
+    display: flex;
+    gap: 0.35rem;
+    margin: 0 0 0.85rem;
+  }
+
+  &-tab {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: var(--admin-control-h-sm);
+    padding: 0 0.75rem;
+    border: 1px solid var(--admin-border);
+    background: transparent;
+    color: var(--admin-muted);
+    font: inherit;
+    font-size: 0.75rem;
+    cursor: pointer;
+
+    &.is-active {
+      color: var(--admin-text);
+      border-color: var(--admin-text);
+      background: color-mix(in srgb, var(--admin-surface-2) 60%, var(--admin-text) 8%);
+    }
+  }
+
+  &-upload {
+    display: flex;
+    flex-direction: column;
+    gap: var(--admin-space-3);
+  }
+
+  &-file {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    overflow: hidden;
+  }
 }
 </style>

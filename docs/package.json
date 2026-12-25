@@ -12,5 +12,8 @@
     "astro": "^7.5.3",
     "highlight.js": "^11.13.0",
     "marked": "^15.0.12"
+  },
+  "devDependencies": {
+    "sass": "1.89.0"
   }
 }

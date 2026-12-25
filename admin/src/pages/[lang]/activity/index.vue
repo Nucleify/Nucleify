@@ -18,7 +18,7 @@
         <span>{{ chip.label }}</span>
       </button>
     </div>
-    <p v-if="error" class="admin-form__error">{{ error }}</p>
+    <p v-if="error" class="admin-form-error">{{ error }}</p>
     <CollectionList
       :loading="loading"
       :columns="columns"

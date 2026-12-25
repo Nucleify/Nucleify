@@ -14,7 +14,7 @@ const { lang, category, slug } = Astro.props
 <div class="docs-lang-switch">
   {DOC_LANGUAGES.map((item) => (
     <a
-      class:list={['docs-lang-switch__link', { 'is-active': item.code === lang }]}
+      class:list={['docs-lang-switch-link', { 'is-active': item.code === lang }]}
       href={docHref(item.code, category, slug)}
       data-lang={item.code}
       hreflang={item.code}

@@ -1,9 +1,9 @@
 <template>
-  <div class="admin-form__field">
-    <label v-if="label" class="admin-form__label">{{ label }}</label>
-    <p v-if="description" class="admin-form__hint">{{ description }}</p>
+  <div class="admin-form-field">
+    <label v-if="label" class="admin-form-label">{{ label }}</label>
+    <p v-if="description" class="admin-form-hint">{{ description }}</p>
     <slot />
-    <p v-if="error" class="admin-form__error">{{ error }}</p>
+    <p v-if="error" class="admin-form-error">{{ error }}</p>
   </div>
 </template>
 
@@ -21,31 +21,35 @@ defineProps<{
   flex-direction: column;
   gap: 1.1rem;
   max-width: 28rem;
-}
-.admin-form__field {
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-  min-width: 0;
-}
-.admin-form__label {
-  display: block;
-  margin: 0;
-  font-family: var(--admin-mono);
-  font-size: 0.65rem;
-  line-height: 1.35;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--admin-muted);
-}
-.admin-form__hint {
-  margin: 0;
-  color: var(--admin-muted);
-  font-size: 0.75rem;
-}
-.admin-form__error {
-  margin: 0;
-  color: var(--admin-danger);
-  font-size: 0.8125rem;
+
+  &-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    min-width: 0;
+  }
+
+  &-label {
+    display: block;
+    margin: 0;
+    font-family: var(--admin-mono);
+    font-size: 0.65rem;
+    line-height: 1.35;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--admin-muted);
+  }
+
+  &-hint {
+    margin: 0;
+    color: var(--admin-muted);
+    font-size: 0.75rem;
+  }
+
+  &-error {
+    margin: 0;
+    color: var(--admin-danger);
+    font-size: 0.8125rem;
+  }
 }
 </style>
