@@ -75,6 +75,10 @@ export const appConfig = {
 					"html.nuc-iris-boot .nuc-frame:not(.nuc-ready){--frame-iris:0%}",
 					/* Hold whole section invisible until iris open is armed — no brand flash. */
 					"html.nuc-iris-boot .nuc-frame:not(.nuc-ready) .nuc-inner,html.nuc-iris-boot .nuc-frame:not(.nuc-ready) .nuc-shear,html.nuc-iris-boot .nuc-frame:not(.nuc-ready) .nuc-rail{opacity:0}",
+					/* Page iris off: SSR stamps nuc-no-iris — do not keep the closed-iris mask. */
+					".nuc-frame.nuc-no-iris{--frame-iris:165% !important}",
+					".nuc-frame.nuc-no-iris .nuc-inner,.nuc-frame.nuc-no-iris .nuc-shear,.nuc-frame.nuc-no-iris .nuc-rail{clip-path:none !important}",
+					".nuc-frame.nuc-no-iris.nuc-ready .nuc-inner,.nuc-frame.nuc-no-iris.nuc-ready .nuc-shear,.nuc-frame.nuc-no-iris.nuc-ready .nuc-rail{opacity:1}",
 					"html.nuc-iris-boot .nuc-frame.nuc-iris-live:not(.nuc-ready) .nuc-inner,html.nuc-iris-boot .nuc-frame.nuc-iris-live:not(.nuc-ready) .nuc-shear{opacity:1;clip-path:circle(var(--frame-iris) at var(--frame-iris-x) var(--frame-iris-y));transition:--frame-iris 1.05s cubic-bezier(.65,0,.35,1);will-change:clip-path}",
 					"@media(min-width:960px){html.nuc-iris-boot .nuc-frame.nuc-iris-live:not(.nuc-ready) .nuc-inner,html.nuc-iris-boot .nuc-frame.nuc-iris-live:not(.nuc-ready) .nuc-shear{transition:--frame-iris 1.7s cubic-bezier(.65,0,.35,1)}}",
 					".nuc-btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;box-sizing:border-box;min-height:2.625rem;padding:.5rem 1rem;border:1px solid var(--frame-accent,#3dba7a);border-radius:.375rem;background:var(--frame-accent,#3dba7a);color:var(--frame-on-accent,#04110c);font-size:.8125rem;font-weight:600;line-height:1.25;text-decoration:none}",

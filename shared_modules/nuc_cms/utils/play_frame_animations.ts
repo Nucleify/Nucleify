@@ -12,6 +12,7 @@ import {
   type Revertible,
   setIrisRadius,
   settleHeroBits,
+  settleNoIrisShell,
   setVar,
   track,
 } from './frame_motion'
@@ -82,16 +83,20 @@ export async function playFrameAnimations(
 
   const html = document.documentElement
   const hasEverBooted = html.dataset.nucBooted === '1'
-
-  if (
+  const irisOff =
     extras?.enableIris === false ||
     options.enableIris === false ||
     root.classList.contains('nuc-no-iris') ||
-    root.dataset.irisEnabled === 'false' ||
-    hasEverBooted
-  ) {
+    root.dataset.irisEnabled === 'false'
+
+  if (hasEverBooted || isQuietBoot()) {
     setIrisRadius(root, '165%')
     finishBoot()
+    if (isQuietBoot() && options.quietAddsStatic && ownsBoot()) {
+      root.classList.add('nuc-static')
+    } else {
+      settleNoIrisShell(root)
+    }
     markShellScrollReady(root)
     return () => {
       clearShellScrollReady(root)
@@ -101,28 +106,15 @@ export async function playFrameAnimations(
 
   // Keep iris closed + opacity 0 until anime + brand font are ready.
   // Arming `.nuc-booting` too early flashes full UI on slow Safari/Firefox.
-  if (!isQuietBoot() && !root.classList.contains('nuc-ready')) {
+  // Drop a stub `.nuc-ready` first (empty preview boot) so iris can re-arm.
+  root.classList.remove('nuc-booting', 'nuc-ready', 'nuc-static')
+  if (irisOff) {
+    html.classList.remove('nuc-iris-boot', 'nuc-iris-armed')
+    delete html.dataset.nucIrisArmed
+    setIrisRadius(root, '165%')
+  } else {
     html.classList.add('nuc-iris-boot')
     setIrisRadius(root, '0%')
-  } else if (html.classList.contains('nuc-iris-boot')) {
-    setIrisRadius(root, '0%')
-  }
-  root.classList.remove('nuc-booting', 'nuc-ready', 'nuc-static')
-
-  if (isQuietBoot()) {
-    root.classList.add('nuc-booting')
-    setIrisRadius(root, '165%')
-    if (options.mode === 'marketing') {
-      setVar(root, '--frame-iris-x', '18%')
-      setVar(root, '--frame-iris-y', '40%')
-    }
-    finishBoot()
-    if (options.quietAddsStatic && ownsBoot()) root.classList.add('nuc-static')
-    markShellScrollReady(root)
-    return () => {
-      clearShellScrollReady(root)
-      releaseBootClasses()
-    }
   }
 
   // Preload motion deps while section stays opacity 0.
@@ -134,6 +126,7 @@ export async function playFrameAnimations(
   if (!anime) {
     setIrisRadius(root, '165%')
     finishBoot()
+    settleNoIrisShell(root)
     markShellScrollReady(root)
     return () => {
       clearShellScrollReady(root)

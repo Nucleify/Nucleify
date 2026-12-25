@@ -63,8 +63,17 @@ html.nuc-no-iris .nuc-frame {
   .nuc-nav,
   .nuc-rail {
     clip-path: none !important;
-    opacity: 1 !important;
-    transition: none !important;
+  }
+
+  /* After boot, keep chrome painted if anime revert drops inline opacity. */
+  &.nuc-ready {
+    .nuc-inner,
+    .nuc-shear,
+    .nuc-nav,
+    .nuc-rail {
+      opacity: 1;
+      transition: none;
+    }
   }
 }
 

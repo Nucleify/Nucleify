@@ -244,7 +244,7 @@ const sidebarOpen = ref(true)
 const frameEl = ref<HTMLIFrameElement | null>(null)
 /** Iframe can receive live postMessage (document loaded). */
 const frameListening = ref(false)
-/** Preview finished iris/hero paint — safe to drop the cube overlay. */
+/** Preview content is in the iframe — drop the cube so iris/section motion can play. */
 const framePainted = ref(false)
 const viewport = ref<AdminViewport>('desktop')
 /** Cube loader while doc/preview boot — not the empty "Preview not ready" state. */
@@ -332,7 +332,6 @@ function scheduleLivePush() {
 }
 
 function onFrameLoad() {
-  // Listening only — do not drop the cube yet (iris would flash the grid).
   frameListening.value = true
   pushLiveUpdate()
 }

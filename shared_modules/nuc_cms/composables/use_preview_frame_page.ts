@@ -19,7 +19,6 @@ import type { PageSection } from '../cms/validate_layout'
 import {
   activeSlideIndex,
   freezeScrollerForReorder,
-  whenFrameReady,
 } from '../utils/frame_scroll'
 
 const VARIANT_BY_SLUG: Record<string, FrameVariant> = {
@@ -321,12 +320,22 @@ export function usePreviewFramePage() {
     window.parent?.postMessage(previewReadyMessage(), target)
   }
 
-  /** Tell the interactive creator to drop the cube after iris/hero paint. */
+  /** Drop the creator cube once the first panel exists — iris must stay visible. */
+  async function waitForPreviewContent(root: HTMLElement | null) {
+    if (!root) return
+    for (let i = 0; i < 90; i++) {
+      if (root.querySelector('.nuc-scroller .nuc-panel')) return
+      await new Promise<void>((resolve) => {
+        requestAnimationFrame(() => resolve())
+      })
+    }
+  }
+
   async function announceWhenPainted() {
     if (!import.meta.client || announcedPaint) return
     await nextTick()
     const root = document.querySelector('.nuc-frame') as HTMLElement | null
-    if (root) await whenFrameReady(root)
+    await waitForPreviewContent(root)
     if (announcedPaint) return
     announcedPaint = true
     postReady()

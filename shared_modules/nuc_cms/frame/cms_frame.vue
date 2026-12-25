@@ -49,10 +49,14 @@ import {
 import { resolvePageTemplate } from '../cms/page_templates'
 import { isAutomatedAudit } from '../utils/is_lab'
 import {
+  settleNoIrisShell,
   settleSlidePanel,
   settleVisibleShellPanels,
 } from '../utils/frame_motion'
-import { playSlideEntrance } from '../utils/frame_section_reveal'
+import {
+  markShellScrollReady,
+  playSlideEntrance,
+} from '../utils/frame_section_reveal'
 import {
   freezeScrollerForReorder,
   scrollToSlideIndex,
@@ -128,6 +132,9 @@ function markReady(root: HTMLElement): void {
   root.style.setProperty('--frame-iris', '165%')
   root.classList.remove('nuc-booting', 'nuc-iris-live')
   root.classList.add('nuc-ready')
+  const html = document.documentElement
+  html.classList.remove('nuc-iris-boot', 'nuc-iris-armed')
+  delete html.dataset.nucIrisArmed
   syncFrameModifiers(root)
 }
 
@@ -137,7 +144,11 @@ function stopMotion(): void {
   stopScrollGate = undefined
   stopObserver?.()
   stopObserver = undefined
-  stopAnimations?.()
+  try {
+    stopAnimations?.()
+  } catch {
+    // Keep boot going if animation cleanup throws.
+  }
   stopAnimations = undefined
 }
 
@@ -201,42 +212,24 @@ function bootMotion(): void {
   const generation = ++motionGate.generation
   stopMotion()
 
-  void nextTick().then(() => {
+  void nextTick().then(async () => {
     if (generation !== motionGate.generation || !rootEl.value) return
     const root = rootEl.value
     const sectionIds = railSections.value.map((section) => section.id)
     const knownIds = layoutSections.value.map((section) => section.id)
 
     if (!hasFrameEffects.value || knownIds.length === 0) {
+      // Preview mounts empty while the draft loads — keep iris armed.
+      if (knownIds.length === 0 && frame.value.pending) return
       markReady(root)
+      if (!isIrisEnabled.value || !hasFrameEffects.value) {
+        settleNoIrisShell(root)
+        markShellScrollReady(root)
+      }
       return
     }
 
     activeSection.value = sectionIds[0] ?? knownIds[0] ?? ''
-
-    if (!isIrisEnabled.value) {
-      markReady(root)
-      const html = document.documentElement
-      html.classList.remove('nuc-iris-boot', 'nuc-iris-armed')
-      delete html.dataset.nucIrisArmed
-      void Promise.all([
-        import('../utils/frame_section_reveal'),
-        import('../utils/frame_scroll'),
-      ]).then(([{ markShellScrollReady }, scroll]) => {
-        if (generation !== motionGate.generation) return
-        markShellScrollReady(root)
-        stopObserver = scroll.observeActiveSection(
-          root,
-          sectionIds,
-          (id) => {
-            activeSection.value = id
-          },
-          { initialId: activeSection.value }
-        )
-        stopScrollGate = scroll.bindSectionScrollGate(root)
-      })
-      return
-    }
 
     if (isAutomatedAudit()) {
       markReady(root)
@@ -253,6 +246,13 @@ function bootMotion(): void {
         )
       })
       return
+    }
+
+    // Preview sections are async — wait until the first panel is in the DOM.
+    for (let i = 0; i < 20; i++) {
+      if (root.querySelector('.nuc-scroller > .nuc-panel')) break
+      await new Promise<void>((r) => requestAnimationFrame(() => r()))
+      if (generation !== motionGate.generation || !rootEl.value) return
     }
 
     void Promise.all([
@@ -284,6 +284,8 @@ function bootMotion(): void {
       .catch(() => {
         if (generation !== motionGate.generation) return
         markReady(root)
+        settleNoIrisShell(root)
+        markShellScrollReady(root)
       })
 
     void import('../utils/frame_scroll').then((scroll) => {
@@ -323,6 +325,7 @@ watch(
       showRail.value,
       showShear.value,
       hasFrameEffects.value,
+      frame.value.pending ? '1' : '0',
     ].join('::'),
   (next, prev) => {
     if (!rootEl.value || next === prev) return
