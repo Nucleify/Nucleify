@@ -108,14 +108,16 @@ help:
 		"  $${G}make next$${R}                          $${D}# portable demo only$${R}"
 
 compiler:
-	pnpm compiler:check
-	pnpm compiler:build
+	@if [ -f compiler/package.json ]; then \
+		pnpm --dir compiler check -- --cwd="$$(pwd)"; \
+		pnpm --dir compiler build -- --cwd="$$(pwd)"; \
+	fi
 
 # Rebuild a gitignored demo at {framework}/demo, then start it.
 define rebuild_demo
 	rm -rf $(1)/demo
-	pnpm exec tsx compiler/src/cli.ts scaffold $(1)
-	pnpm exec tsx compiler/src/cli.ts build --app=$(1)
+	pnpm --dir compiler compiler -- scaffold $(1) --cwd="$$(pwd)"
+	pnpm --dir compiler compiler -- build --app=$(1) --cwd="$$(pwd)"
 	cd $(1)/demo && pnpm install --ignore-workspace --config.dangerouslyAllowAllBuilds=true && pnpm run --ignore-workspace $(2)
 endef
 

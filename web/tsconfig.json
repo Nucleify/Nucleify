@@ -46,7 +46,6 @@
 			"modules/*": ["../shared_modules/*"],
 			"portable/nui": ["../portable/nui/index.ts"],
 			"portable/nui/*": ["../portable/nui/*"],
-			"#nuc-compiler/runtime": ["../compiler/src/kernel/runtime/index.ts"],
 			"~/*": ["src/*"]
 		}
 	},

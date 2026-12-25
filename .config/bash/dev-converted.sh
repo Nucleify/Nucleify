@@ -46,9 +46,9 @@ rm -rf "$ROOT/${SHELL_DIR}/public/favicon.ico" 2>/dev/null || true
 
 (
   cd "$ROOT"
-  pnpm exec tsx compiler/src/cli.ts convert "$PRODUCT" --target="$TARGET"
+  pnpm --dir "$ROOT/compiler" compiler -- convert "$PRODUCT" --target="$TARGET" --cwd="$ROOT"
   if [[ "$PRODUCT" == "web" ]]; then
-    pnpm exec tsx compiler/src/cli.ts build --app="$TARGET"
+    pnpm --dir "$ROOT/compiler" compiler -- build --app="$TARGET" --cwd="$ROOT"
   fi
 )
 
