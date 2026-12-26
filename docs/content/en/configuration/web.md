@@ -49,7 +49,7 @@ web/src/
         └── [...slug].ts    # Nitro catch-all → gateway_dispatch
 ```
 
-UI primitives are Lit custom elements (`nui-*`) from `nucleify-ui` / `portable/nui/`. Landing composition lives under `web/src/pages/` - there is no `ad-*` component tree.
+UI primitives are Lit custom elements (`nui-*`) from `nucleify-ui` / `shared_modules/nuc_ui/`. Landing composition lives under `web/src/pages/` - there is no `ad-*` component tree.
 
 ---
 
@@ -61,7 +61,7 @@ Defined in `web/.config/nuxt/structure.ts`:
 |-------|-------------|
 | `nucleify` | `~/nucleify` (app barrel) |
 | `modules` | `../shared_modules` |
-| `portable/nui` | `../portable/nui` |
+| `nuc_ui` | `../shared_modules/nuc_ui` |
 | `nuc_client` | `~/nuc_client` |
 | `nuc_server` | `~/server/nuc_server` |
 | `#nuc-compiler/runtime` | `../compiler/runtime/index.ts` |
@@ -146,7 +146,7 @@ Prerender locale prefixes are controlled by `PRERENDER_LOCALES` in `.env`.
 ## UI system
 
 - **Lit web components** from `nucleify-ui` (`nui-button`, `nui-icon`, …)
-- **Design tokens** and registration in `portable/nui/`
+- **Design tokens** and registration in `shared_modules/nuc_ui/`
 - Registered via `nucleify-ui.client.ts` plugin
 - Portable authoring (`*.nuc.tsx`) maps `nui-*` across emit targets
 

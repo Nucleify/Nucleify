@@ -18,8 +18,9 @@ There is no root-level `modules/` folder. Apps import via relative paths or the 
 | `nuc_globals` | Media queries, image helpers, global styles, shared types | `media/`, `styles/`, `nuc_globals.ts` |
 | `nuc_languages` | i18n, locale messages, translations API | `plugins/nuc_translations.ts`, `supabase/api/handle.ts` |
 | `nuc_stores` | Pinia/Zustand helpers, cookie/localStorage/session utils | `pinia/`, `zustand/`, `cookie/` |
+| `nuc_ui` | Design tokens, fonts, Lit `nui-*` registration | `tokens.css`, `theme.ts`, `register.ts` |
 
-These six are listed in `shared_modules/index.ts` and `package.json` `exports`. Other folders under `shared_modules/` without a public barrel are not part of the supported API yet.
+Domain modules and `nuc_ui` are listed in `shared_modules/index.ts` and `package.json` `exports`. Other folders under `shared_modules/` without a public barrel are not part of the supported API yet.
 
 ---
 

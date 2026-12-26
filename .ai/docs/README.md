@@ -22,6 +22,7 @@ Session notes after **DO**. Plans: `.ai/specs/`. Public docs site: `docs/`.
 |------|--------|
 | [nucleify-migrate.md](./nucleify-migrate.md) | `web/` / `admin/` → `web-*` / `admin-*` |
 | [nucleify-convert.md](./nucleify-convert.md) | Nucleify convert commands / CI |
+| [nucleify-nui.md](./nucleify-nui.md) | `shared_modules/nuc_ui` tokens and `setupNui` |
 | [migrate-messaging.md](./migrate-messaging.md) | Lane split + scraped answer rules |
 
 ## nucleify shells & ops

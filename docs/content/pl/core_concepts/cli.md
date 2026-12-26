@@ -134,7 +134,7 @@ nuc emit convert <product> --target=<framework> \
 Ograniczenia:
 
 - Podaj **tylko jedno** z `--path` albo `--git` (nie oba).
-- Uruchamiaj z **roota monorepo Nucleify**, żeby aliasy `modules` / `portable` działały.
+- Uruchamiaj z **roota monorepo Nucleify**, żeby aliasy `modules` / `nuc_ui` działały.
 - Wygenerowany output traktuj jako emit - edytuj źródło produktu, potem convert ponownie.
 
 Przykłady:

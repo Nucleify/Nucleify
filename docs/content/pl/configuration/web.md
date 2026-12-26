@@ -49,7 +49,7 @@ web/src/
         └── [...slug].ts    # catch-all Nitro → gateway_dispatch
 ```
 
-Prymitywy UI to custom elements Lit (`nui-*`) z `nucleify-ui` / `portable/nui/`. Kompozycja landingu jest w `web/src/pages/` - nie ma drzewa komponentów `ad-*`.
+Prymitywy UI to custom elements Lit (`nui-*`) z `nucleify-ui` / `shared_modules/nuc_ui/`. Kompozycja landingu jest w `web/src/pages/` - nie ma drzewa komponentów `ad-*`.
 
 ---
 
@@ -61,7 +61,7 @@ Zdefiniowane w `web/.config/nuxt/structure.ts`:
 |-------|-------------------|
 | `nucleify` | `~/nucleify` (barrel aplikacji) |
 | `modules` | `../shared_modules` |
-| `portable/nui` | `../portable/nui` |
+| `nuc_ui` | `../shared_modules/nuc_ui` |
 | `nuc_client` | `~/nuc_client` |
 | `nuc_server` | `~/server/nuc_server` |
 | `#nuc-compiler/runtime` | `../compiler/runtime/index.ts` |
@@ -146,7 +146,7 @@ Prefiksy locale do prerenderowania kontroluje `PRERENDER_LOCALES` w `.env`.
 ## System UI
 
 - **Komponenty web Lit** z `nucleify-ui` (`nui-button`, `nui-icon`, …)
-- **Design tokeny** i rejestracja w `portable/nui/`
+- **Design tokeny** i rejestracja w `shared_modules/nuc_ui/`
 - Rejestrowane przez plugin `nucleify-ui.client.ts`
 - Autorstwo przenośne (`*.nuc.tsx`) mapuje `nui-*` na cele emisji
 

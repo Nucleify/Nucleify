@@ -2,9 +2,9 @@
 
 ## Layout
 
-- Tokens / reset: `admin/src/assets/admin.scss` (Nuxt `css[]`).
+- Tokens / reset: `admin/src/assets/admin.scss` (Nuxt `css[]`), with NUI tokens from `shared_modules/nuc_ui/tokens.css`.
 - Shared primitives (chips, table, toolbar, drawer, media cards, control buttons): `admin/src/components/ui/primitives.scss`, pulled in via `@use` from `admin.scss`.
-- Screen- or component-local rules live in the owning Vue SFC `<style lang="scss">` (unscoped when other routes reuse the same class names only if those classes are also listed in `primitives.scss`).
+- Each admin component lives in its own folder: `index.vue`, `_index.scss` for component styles, and `utils/<function>.ts` for each script function. The SFC loads styles with `@use './index'`. Shared state reaches extracted functions through a `ctx` object built in `index.vue`.
 
 ## Product convert shells (`admin_next` / `admin_solid` / …)
 
@@ -16,6 +16,7 @@ Nuxt’s `css[]` entry for `~/components/ui/primitives.scss` did not land in the
 
 ## Verify
 
-1. `make admin` → open a page creator with sections collapsed.
-2. Section toggles use dark `--admin-surface-2` chips (not browser-default light buttons).
-3. Pages / media list filter chips and bulk bar still look charcoal.
+1. `make admin` → open `/en/login` and a page creator with sections collapsed.
+2. Component folders keep the same Nuxt names (`LayoutEditor`, `FieldCheckbox`, `AdminRail`). `utils/` is ignored by the component scanner.
+3. Section toggles use dark `--admin-surface-2` chips (not browser-default light buttons).
+4. Pages / media list filter chips and bulk bar still look charcoal.

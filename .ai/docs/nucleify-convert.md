@@ -9,7 +9,7 @@ Product convert for **Nucleify** `web/` / `admin/` (no `--path`). CI: `web|admin
 | same for `admin` | `admin-*/` |
 | `make web TARGET=astro` | convert + install + dev |
 
-Fonts on convert hosts: Instrument Sans + JetBrains Mono via `<link>` (`portable/nui/fonts.ts`) — not CSS `@import` in a bundled sheet.
+Fonts on convert hosts: Instrument Sans + JetBrains Mono via `<link>` (`shared_modules/nuc_ui/fonts.ts`) — not CSS `@import` in a bundled sheet.
 
 Smoke-build is the bar. Portable emit (`*.nuc.tsx` → demos) is a separate optional path.
 

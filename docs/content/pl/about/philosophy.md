@@ -103,7 +103,7 @@ Wygenerowane hosty to nie druga baza kodu utrzymywana ręcznie. Napraw jądro, u
 
 ## Stanowisko systemu designu
 
-Prymitywy UI to **niezależne od frameworka komponenty Lit** (`nui-*` z `nucleify-ui`). Tokeny w `portable/nui/`. Każdy host owija te same custom elements - bez duplikatów przycisków per framework.
+Prymitywy UI to **niezależne od frameworka komponenty Lit** (`nui-*` z `nucleify-ui`). Tokeny w `shared_modules/nuc_ui/`. Każdy host owija te same custom elements - bez duplikatów przycisków per framework.
 
 ---
 

@@ -177,11 +177,11 @@ nuc emit convert web --target=astro
 
 Aplikacje produktu Svelte to Vite SPA z runami Svelte 5 (jeszcze nie SvelteKit SSR). Portable emit Svelte używa `$state` / `$derived` / `$props` i eventów DOM jak `onclick`. Konwersja Astro hostuje te same wyspy React pod stronami Astro (`client:load`).
 
-Hosty po konwersji ładują **Instrument Sans** i **JetBrains Mono** przez tagi `<link>` w `<head>` (`portable/nui/fonts.ts`). Nie ładuj tych rodzin przez CSS `@import` w zbundlowanym arkuszu - bundlery sklejają CSS, a `@import` w środku pliku jest ignorowany, więc typografia spada na systemowy mono.
+Hosty po konwersji ładują **Instrument Sans** i **JetBrains Mono** przez tagi `<link>` w `<head>` (`shared_modules/nuc_ui/fonts.ts`). Nie ładuj tych rodzin przez CSS `@import` w zbundlowanym arkuszu - bundlery sklejają CSS, a `@import` w środku pliku jest ignorowany, więc typografia spada na systemowy mono.
 
 ### Zewnętrzny folder lub URL git
 
-Wskaż ten sam profil `web|admin` na **istniejącą aplikację frameworkową** (wymagane `src/`) - Next, Nuxt, Vue, React albo inny wspierany stack **takim, jaki jest**, nie przepisany pod Nucleify. Uruchamiaj z **roota monorepo Nucleify**, żeby aliasy `modules` / `portable` działały:
+Wskaż ten sam profil `web|admin` na **istniejącą aplikację frameworkową** (wymagane `src/`) - Next, Nuxt, Vue, React albo inny wspierany stack **takim, jaki jest**, nie przepisany pod Nucleify. Uruchamiaj z **roota monorepo Nucleify**, żeby aliasy `modules` / `nuc_ui` działały:
 
 ```bash
 nuc emit convert web --target=next --path=/path/to/your-app --out=my-next --force

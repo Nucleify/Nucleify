@@ -103,7 +103,7 @@ Converted hosts are not a second hand-maintained codebase. Fix the nucleus, re-r
 
 ## Design system stance
 
-UI primitives are **framework-agnostic Lit components** (`nui-*` from `nucleify-ui`). Tokens live in `portable/nui/`. Every host wraps the same custom elements - no duplicate button implementations per framework.
+UI primitives are **framework-agnostic Lit components** (`nui-*` from `nucleify-ui`). Tokens live in `shared_modules/nuc_ui/`. Every host wraps the same custom elements - no duplicate button implementations per framework.
 
 ---
 

@@ -18,8 +18,9 @@ Nie ma katalogu `modules/` w root. Aplikacje importują przez ścieżki względn
 | `nuc_globals` | Media queries, helpery obrazów, globalne style, wspólne typy | `media/`, `styles/`, `nuc_globals.ts` |
 | `nuc_languages` | i18n, komunikaty locale, API tłumaczeń | `plugins/nuc_translations.ts`, `supabase/api/handle.ts` |
 | `nuc_stores` | Helpery Pinia/Zustand, utils cookie/localStorage/session | `pinia/`, `zustand/`, `cookie/` |
+| `nuc_ui` | Design tokeny, fonty, rejestracja Lit `nui-*` | `tokens.css`, `theme.ts`, `register.ts` |
 
-Te sześć jest w `shared_modules/index.ts` i w `exports` w `package.json`. Inne foldery pod `shared_modules/` bez publicznego barrela nie są jeszcze częścią wspieranego API.
+Moduły domenowe i `nuc_ui` są w `shared_modules/index.ts` i w `exports` w `package.json`. Inne foldery pod `shared_modules/` bez publicznego barrela nie są jeszcze częścią wspieranego API.
 
 ---
 

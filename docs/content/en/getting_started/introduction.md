@@ -27,7 +27,7 @@ Nucleify is a **pnpm workspace** that bundles everything for a modern product:
 
 Supporting directories:
 
-- `portable/nui/` - design tokens and Lit `nui-*` registration
+- `shared_modules/nuc_ui/` - design tokens and Lit `nui-*` registration
 - `overrides/` - per-package file overrides (`overrides/{web,admin,docs,shared_modules}/`)
 - `supabase/` - DB config, migrations, edge functions
 - `.config/` - Biome, Vitest, bash scripts, Make shim (`.config/bin/make`)
@@ -134,7 +134,7 @@ Module handlers register in `shared_modules/nuc_api/supabase/api/gateway_dispatc
 
 ## Design system
 
-UI primitives are **Lit web components** from `nucleify-ui` (`nui-button`, `nui-icon`, …). Design tokens and registration live in `portable/nui/`. Every host consumes the same custom elements; the compiler maps `nui-*` tags in `*.nuc.tsx` across emit targets (Vue, React, Solid, Svelte, and related hosts).
+UI primitives are **Lit web components** from `nucleify-ui` (`nui-button`, `nui-icon`, …). Design tokens and registration live in `shared_modules/nuc_ui/`. Every host consumes the same custom elements; the compiler maps `nui-*` tags in `*.nuc.tsx` across emit targets (Vue, React, Solid, Svelte, and related hosts).
 
 ---
 
@@ -156,8 +156,7 @@ nucleify/
 ├── admin/                  # @nucleify/admin - Nuxt 4 admin
 ├── docs/                   # @nucleify/docs - Astro 5 docs
 ├── compiler/               # @nucleify/compiler - IR + product convert
-├── shared_modules/         # six exported nuc_* modules
-├── portable/nui/           # design tokens, Lit nui-* registration
+├── shared_modules/         # nuc_* modules, including nuc_ui
 ├── overrides/              # overrides/{web,admin,docs,shared_modules}/
 ├── supabase/
 ├── .config/                # tooling + bin/make shim for --target= / -t=

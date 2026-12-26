@@ -12,8 +12,7 @@ nucleify/
 ├── admin/             # @nucleify/admin - Nuxt admin
 ├── docs/              # @nucleify/docs - Astro docs
 ├── compiler/          # @nucleify/compiler - product convert + optional portable emit
-├── shared_modules/    # six exported nuc_* feature modules
-├── portable/nui/      # design tokens
+├── shared_modules/    # nuc_* feature modules, including nuc_ui
 ├── overrides/         # per-package file overrides
 ├── supabase/          # merged DB config
 └── .config/           # shared tooling

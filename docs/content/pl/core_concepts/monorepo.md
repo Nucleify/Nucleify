@@ -14,8 +14,7 @@ nucleify/
 ├── admin/                  # @nucleify/admin - panel admin Nuxt 4
 ├── docs/                   # @nucleify/docs - dokumentacja Astro 5
 ├── compiler/               # @nucleify/compiler - convert produktu + opcjonalny emit przenośny
-├── shared_modules/         # @nucleify/shared-modules - sześć eksportowanych modułów nuc_*
-├── portable/nui/           # design tokeny, rejestracja Lit nui-*
+├── shared_modules/         # @nucleify/shared-modules - moduły nuc_*, w tym nuc_ui
 ├── overrides/              # overrides/{web,admin,docs,shared_modules}/
 ├── supabase/               # konfiguracja DB, migracje, edge functions
 ├── .config/                # Biome, Vitest, skrypty bash, helpery CI
@@ -122,14 +121,15 @@ Sześć eksportowanych modułów funkcjonalnych (nie submoduły git):
 | Globalne i media | `shared_modules/nuc_globals/` |
 | i18n i tłumaczenia | `shared_modules/nuc_languages/` |
 | Storage i helpery stanu | `shared_modules/nuc_stores/` |
+| Tokeny NUI i rejestracja | `shared_modules/nuc_ui/` |
 
 Barrel export: `shared_modules/index.ts` + `exports` w package. Każdy moduł jest samodzielny z opcjonalnym `supabase/`, `utils/`, `types/` i `vitests/`. Auth żyje w `nuc_api`.
 
 ---
 
-## `portable/nui/`
+## `shared_modules/nuc_ui/`
 
-Design tokeny i rejestracja custom elements Lit dla `nucleify-ui` (tagi `nui-*`). Referencjonowany przez Nuxt przez alias `portable/nui` w `web/.config/nuxt/structure.ts`.
+Design tokeny i rejestracja custom elements Lit dla `nucleify-ui` (tagi `nui-*`). Referencjonowany przez Nuxt przez alias `nuc_ui` w `web/.config/nuxt/structure.ts`. Hosty importują `setupNui` z `@shared_modules`.
 
 ---
 
@@ -172,7 +172,7 @@ Współdzielone narzędzia monorepo:
 ```txt
 web / admin / docs
          ↓ importuje
-    shared_modules / portable / compiler/runtime
+    shared_modules / compiler/runtime
          ↓
     supabase (przez handlery API)
 ```
