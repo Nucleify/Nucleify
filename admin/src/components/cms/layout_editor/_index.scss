@@ -1,0 +1,296 @@
+.admin-layout-editor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--admin-space-3);
+  container-type: inline-size;
+
+  &-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--admin-space-3);
+
+    &.is-dragging {
+      cursor: grabbing;
+      user-select: none;
+    }
+  }
+
+  &-row {
+    display: grid;
+    grid-template-columns: var(--admin-control-h) minmax(0, 1fr);
+    gap: var(--admin-space-3);
+    align-items: start;
+    padding: var(--admin-space-2) var(--admin-space-3);
+    border: 1px solid var(--admin-border);
+    background: var(--admin-surface);
+
+    &.is-collapsed {
+      align-items: center;
+    }
+
+    &.is-draggable {
+      cursor: grab;
+      touch-action: none;
+    }
+  }
+
+  &-list {
+    &.is-dragging .admin-layout-editor-row.is-draggable {
+      cursor: grabbing;
+    }
+  }
+
+  &-row {
+    &--ghost {
+      box-sizing: border-box;
+      box-shadow: 0 12px 28px rgb(0 0 0 / 45%);
+      opacity: 0.96;
+      cursor: grabbing;
+    }
+  }
+
+  &-placeholder {
+    box-sizing: border-box;
+    border: 1px dashed color-mix(in srgb, var(--admin-border) 55%, var(--admin-text) 45%);
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 5px,
+      color-mix(in srgb, var(--admin-border) 55%, transparent) 5px,
+      color-mix(in srgb, var(--admin-border) 55%, transparent) 10px
+      );
+  }
+
+  &-shift {
+    /* FLIP reorder while dragging — no enter/leave flash on mount or placeholder swap. */
+
+    &-move {
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    &-enter-active,
+    &-leave-active {
+      transition: none;
+    }
+  }
+
+  &-handle {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: stretch;
+    width: var(--admin-control-h);
+    height: var(--admin-control-h);
+    gap: 0;
+    border: 1px solid var(--admin-border);
+    background: var(--admin-surface-2);
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+
+    &:active {
+      cursor: grabbing;
+    }
+  }
+
+  &-move {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex: 1 1 0;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-bottom: 1px solid var(--admin-border);
+    background: transparent;
+    color: var(--admin-muted);
+    font: inherit;
+    font-size: 0.7rem;
+    line-height: 1;
+    cursor: pointer;
+
+    &:last-child {
+      border-bottom: 0;
+    }
+
+    &:hover:not(:disabled) {
+      color: var(--admin-text);
+      background: color-mix(in srgb, var(--admin-surface-2) 50%, var(--admin-text) 8%);
+    }
+
+    &:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+  }
+
+  &-body {
+    min-width: 0;
+  }
+
+  &-meta {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--admin-space-2);
+    min-height: var(--admin-control-h);
+    margin-bottom: var(--admin-space-3);
+
+    &-main {
+      display: flex;
+      flex: 1 1 auto;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: var(--admin-space-2);
+      min-width: 0;
+    }
+  }
+
+  &-toggle {
+    display: flex;
+    flex: 1 1 auto;
+    gap: 0.45rem;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    justify-content: flex-start;
+    padding-inline: 0.4rem 0.75rem;
+
+    &-icon {
+      display: inline-flex;
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: center;
+      width: 1em;
+      height: 1em;
+      color: var(--admin-muted);
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    &-label {
+      flex: 0 1 auto;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+
+  &-type {
+    flex-shrink: 0;
+    margin-left: auto;
+    font-family: var(--admin-mono);
+    font-size: 0.7rem;
+    line-height: 1;
+    color: var(--admin-muted);
+    white-space: nowrap;
+  }
+
+  &-actions {
+    flex-shrink: 0;
+  }
+
+  &-meta {
+    .admin-overflow {
+      & {
+        flex-shrink: 0;
+      }
+
+      &-trigger {
+        width: var(--admin-control-h);
+        height: var(--admin-control-h);
+      }
+    }
+  }
+
+  &-toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    gap: var(--admin-space-2);
+    margin-bottom: var(--admin-space-1);
+
+    &-secondary,
+    &-primary {
+      display: grid;
+      align-items: stretch;
+      gap: var(--admin-space-2);
+      min-width: 0;
+    }
+
+    &-secondary {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    &-primary {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    &.has-clipboard &-primary {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    nui-button {
+      display: block;
+      width: 100%;
+      min-width: 0;
+    }
+
+    @container (min-width: 30rem) {
+      & {
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+      }
+
+      &-secondary {
+        width: max-content;
+        grid-template-columns: max-content max-content;
+      }
+
+      &-primary,
+      &.has-clipboard &-primary {
+        grid-auto-flow: column;
+        grid-auto-columns: max-content;
+        grid-template-columns: none;
+        justify-content: end;
+      }
+    }
+  }
+
+  &-row {
+    &.is-collapsed .admin-layout-editor-body-fields {
+      display: none;
+    }
+
+    &.is-collapsed .admin-layout-editor-meta {
+      margin-bottom: 0;
+    }
+  }
+
+  &-tabs {
+    display: flex;
+    gap: 0.35rem;
+    margin-bottom: 0.75rem;
+  }
+
+  &-tab {
+    padding: 0.3rem 0.55rem;
+    border: 1px solid var(--admin-border);
+    background: transparent;
+    color: var(--admin-muted);
+    font: inherit;
+    font-size: 0.75rem;
+    cursor: pointer;
+
+    &.is-active {
+      color: var(--admin-text);
+      border-color: var(--admin-text);
+    }
+  }
+}

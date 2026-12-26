@@ -1,0 +1,34 @@
+.admin-viewport-toggle {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.65rem;
+
+  &-label {
+    color: var(--admin-muted);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  &-btns {
+    display: inline-flex;
+    gap: 0.25rem;
+  }
+
+  &-btn {
+    border: 1px solid var(--admin-border);
+    background: transparent;
+    color: var(--admin-muted);
+    padding: 0.28rem 0.55rem;
+    font: inherit;
+    font-size: 0.75rem;
+    cursor: pointer;
+
+    &.is-active {
+      border-color: var(--admin-text);
+      color: var(--admin-text);
+      background: var(--admin-surface);
+    }
+  }
+}

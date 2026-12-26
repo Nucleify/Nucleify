@@ -1,0 +1,13 @@
+.admin-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin: 0;
+  padding: 1rem;
+  border: 1px solid var(--admin-border);
+  background: var(--admin-surface-2);
+
+  legend {
+    padding: 0 0.35rem;
+  }
+}

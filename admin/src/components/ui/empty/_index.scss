@@ -1,0 +1,16 @@
+.admin-empty {
+  padding: 2rem 1rem;
+  text-align: center;
+  color: var(--admin-muted);
+
+  &--rich {
+    padding: 2.5rem 1.25rem;
+  }
+
+  &-title {
+    margin: 0 0 0.35rem;
+    color: var(--admin-text);
+    font-size: 1rem;
+    font-weight: 600;
+  }
+}

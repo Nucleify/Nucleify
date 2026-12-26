@@ -1,0 +1,15 @@
+.admin-media {
+  &-card {
+    &-name .admin-skeleton,
+    &-meta .admin-skeleton {
+      display: inline-block;
+      vertical-align: middle;
+    }
+  }
+
+  &-skeleton-actions {
+    display: flex;
+    justify-content: flex-end;
+    min-height: var(--admin-icon-btn);
+  }
+}

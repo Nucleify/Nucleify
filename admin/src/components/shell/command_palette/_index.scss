@@ -1,0 +1,125 @@
+.admin-cmdk {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: start center;
+  padding: 12vh 1rem 1rem;
+
+  &-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+  }
+
+  &-panel {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 32rem);
+    background: var(--admin-surface);
+    border: 1px solid var(--admin-border);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
+  }
+
+  &-input {
+    width: 100%;
+    padding: 0.9rem 1rem;
+    border: 0;
+    border-bottom: 1px solid var(--admin-border);
+    background: transparent;
+    color: var(--admin-text);
+    font: inherit;
+    font-size: 1rem;
+    outline: none;
+  }
+
+  &-list {
+    max-height: 20rem;
+    overflow: auto;
+    padding: 0.35rem 0;
+  }
+
+  &-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 0.65rem 1rem;
+    border: 0;
+    background: transparent;
+    color: var(--admin-text);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+
+    &:hover,
+    &.is-active {
+      background: var(--admin-surface-2);
+    }
+  }
+
+  &-icon {
+    flex-shrink: 0;
+    display: inline-flex;
+    width: 1rem;
+    height: 1rem;
+    color: var(--admin-muted);
+    opacity: 0.9;
+
+    svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+  }
+
+  &-item {
+    &.is-active .admin-cmdk-icon,
+    &:hover .admin-cmdk-icon {
+      color: var(--admin-text);
+      opacity: 1;
+    }
+
+    &.is-term .admin-cmdk-icon {
+      color: var(--admin-accent, #6ea8fe);
+    }
+  }
+
+  &-body {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+
+  &-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &-sub {
+    font-size: 0.72rem;
+  }
+
+  &-badge {
+    flex-shrink: 0;
+    padding: 0.12rem 0.4rem;
+    border: 1px solid var(--admin-border);
+    font-family: var(--admin-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--admin-muted);
+
+    &--term {
+      border-color: color-mix(in srgb, var(--admin-accent, #6ea8fe) 45%, var(--admin-border));
+      color: var(--admin-accent, #6ea8fe);
+    }
+
+    &--navigate {
+      border-style: dashed;
+    }
+  }
+}

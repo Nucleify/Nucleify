@@ -1,5 +1,5 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import type { AdminRailGroup } from '../components/shell/rail.vue'
+import type { AdminRailGroup } from '../components/shell/rail/index.vue'
 import { apiGet } from './use_api'
 import { useAuth } from './use_auth'
 

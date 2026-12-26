@@ -1,0 +1,125 @@
+.admin-dashboard-search {
+  position: relative;
+  margin-bottom: 1rem;
+
+  &-label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-family: var(--admin-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  &-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.75rem;
+    align-items: center;
+  }
+
+  &-hint {
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
+
+  &-menu {
+    position: absolute;
+    z-index: 30;
+    top: calc(100% + 0.35rem);
+    left: 0;
+    right: 0;
+    max-height: 18rem;
+    overflow: auto;
+    padding: 0.35rem;
+    background: var(--admin-surface-2);
+    border: 1px solid var(--admin-border);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+  }
+
+  &-empty {
+    margin: 0;
+    padding: 0.65rem 0.75rem;
+    font-size: 0.85rem;
+  }
+
+  &-item {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    width: 100%;
+    padding: 0.55rem 0.7rem;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+
+    &.is-active,
+    &:hover {
+      background: color-mix(in srgb, var(--admin-text) 8%, transparent);
+    }
+  }
+
+  &-icon {
+    flex-shrink: 0;
+    display: inline-flex;
+    width: 1rem;
+    height: 1rem;
+    color: var(--admin-muted);
+    opacity: 0.9;
+
+    svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+  }
+
+  &-item {
+    &.is-term .admin-dashboard-search-icon {
+      color: var(--admin-accent, #6ea8fe);
+    }
+  }
+
+  &-body {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  &-title {
+    font-size: 0.9rem;
+    font-weight: 560;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &-meta {
+    font-size: 0.72rem;
+  }
+
+  &-badge {
+    flex-shrink: 0;
+    padding: 0.1rem 0.35rem;
+    border: 1px solid var(--admin-border);
+    font-family: var(--admin-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--admin-muted);
+
+    &--term {
+      border-color: color-mix(in srgb, var(--admin-accent, #6ea8fe) 45%, var(--admin-border));
+      color: var(--admin-accent, #6ea8fe);
+    }
+
+    &--navigate {
+      border-style: dashed;
+    }
+  }
+}

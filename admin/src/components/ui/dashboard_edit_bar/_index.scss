@@ -1,0 +1,77 @@
+.admin-dashboard-edit-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  padding: 0.65rem 0.85rem;
+  background: var(--admin-surface);
+  border: 1px solid var(--admin-border);
+
+  &-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  &-add {
+    position: relative;
+  }
+
+  &-menu {
+    position: absolute;
+    top: calc(100% + 0.35rem);
+    left: 0;
+    z-index: 20;
+    min-width: 12rem;
+    padding: 0.35rem;
+    background: var(--admin-surface-2);
+    border: 1px solid var(--admin-border);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+
+    &-item {
+      display: block;
+      width: 100%;
+      padding: 0.45rem 0.65rem;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+
+      &:hover {
+        background: color-mix(in srgb, var(--admin-text) 8%, transparent);
+      }
+    }
+  }
+
+  &-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-left: auto;
+  }
+
+  &-preset {
+    padding: 0.35rem 0.7rem;
+    border: 1px solid var(--admin-border);
+    background: transparent;
+    color: var(--admin-muted);
+    font: inherit;
+    font-size: 0.8rem;
+    cursor: pointer;
+
+    &.is-active,
+    &:hover {
+      color: var(--admin-text);
+      border-color: color-mix(in srgb, var(--admin-text) 35%, var(--admin-border));
+      background: color-mix(in srgb, var(--admin-text) 6%, transparent);
+    }
+  }
+
+  &-danger {
+    --nui-button-color: #f87171;
+  }
+}

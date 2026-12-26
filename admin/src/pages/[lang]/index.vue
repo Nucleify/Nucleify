@@ -496,7 +496,7 @@
 import type { AdminAction } from '@admin'
 import { adminApiGet, adminApiSend } from '@admin'
 import { useAdminToast } from '@admin'
-import type { DashboardFeedRow } from '../../components/ui/dashboard_feed.vue'
+import type { DashboardFeedRow } from '../../components/ui/dashboard_feed/index.vue'
 import { useDashboardLayout } from '../../composables/use_dashboard_layout'
 import {
   DASHBOARD_PRESETS,

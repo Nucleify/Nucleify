@@ -1,0 +1,28 @@
+.admin-document-skeleton {
+  &-main-form {
+    max-width: none;
+    margin-bottom: 1.25rem;
+  }
+
+  &-side-form {
+    max-width: none;
+    gap: 0.85rem;
+  }
+
+  &-check {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: var(--admin-control-h-sm);
+  }
+
+  .admin-layout-editor {
+    &-meta {
+      min-height: var(--admin-control-h);
+    }
+
+    &-handle {
+      pointer-events: none;
+    }
+  }
+}

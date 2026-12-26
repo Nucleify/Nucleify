@@ -87,7 +87,7 @@
 </template>
 
 <script setup lang="ts">
-import { setupNui } from '@portable'
+import { setupNui } from 'nuc_ui'
 import { getSupabaseClient } from '@shared_modules'
 
 import type { AdminAction } from '@admin'

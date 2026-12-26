@@ -1,0 +1,13 @@
+.admin-dashboard-skeleton {
+  &-stat {
+    pointer-events: none;
+    cursor: default;
+  }
+
+  &-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    margin-top: 0.25rem;
+  }
+}

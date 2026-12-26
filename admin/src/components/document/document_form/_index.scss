@@ -1,0 +1,22 @@
+.admin-document {
+  @media (max-width: 900px) {
+    &-grid {
+      grid-template-columns: 1fr;
+    }
+
+    &-sidebar {
+      position: static;
+    }
+  }
+
+  &-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 16rem;
+    gap: 1.25rem;
+    align-items: start;
+  }
+
+  &-main {
+    min-width: 0;
+  }
+}
