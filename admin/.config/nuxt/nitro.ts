@@ -11,7 +11,6 @@ export const nitroConfig = {
       '@web': resolve(root, 'web/src'),
       '@admin': resolve(adminSrc, 'index.server.ts'),
       '@shared_modules': resolve(root, 'shared_modules/index.ts'),
-      '@portable': resolve(root, 'portable'),
       nuc_api: resolve(root, 'shared_modules/nuc_api/supabase/api/server.ts'),
       nuc_admin: resolve(root, 'shared_modules/nuc_admin'),
       nuc_cms: resolve(root, 'shared_modules/nuc_cms'),

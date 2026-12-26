@@ -149,7 +149,7 @@ else
 	@echo "--target=$(TARGET) is not implemented for web."
 	@echo "Supported: nuxt (default) | next | solid | svelte | astro"
 	@echo "Emit-only demos (not product): make solid | make svelte | make astro"
-	@echo "See portable/README.md"
+	@echo "See compiler/README.md"
 	@exit 1
 endif
 

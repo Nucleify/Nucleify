@@ -10,13 +10,11 @@ ROOT = Path(__file__).resolve().parents[2]
 WEB_SRC = ROOT / "web" / "src"
 ADMIN_SRC = ROOT / "admin" / "src"
 SHARED = ROOT / "shared_modules"
-PORTABLE = ROOT / "portable"
 
 PACKAGE_ROOTS = {
     "@web": WEB_SRC,
     "@admin": ADMIN_SRC,
     "@shared_modules": SHARED,
-    "@portable": PORTABLE,
 }
 
 # Full import/export-from statement (single or multi-line).
@@ -54,14 +52,6 @@ def resolve_to_alias(file: Path, spec: str) -> tuple[str, Path] | None:
         else:
             base, alias = ADMIN_SRC, "@admin"
         return alias, (base / spec[2:]).resolve()
-
-    if spec.startswith("portable/") or spec == "portable":
-        target = (
-            (PORTABLE / spec[len("portable/") :]).resolve()
-            if spec.startswith("portable/")
-            else PORTABLE
-        )
-        return "@portable", target
 
     if spec.startswith("modules/") or spec == "modules":
         target = (
@@ -158,9 +148,8 @@ def should_rewrite_spec(spec: str) -> bool:
         or spec.startswith("../")
         or spec.startswith("~/")
         or "shared_modules/" in spec
-        or spec.startswith("portable/")
         or spec.startswith("modules/")
-        or spec in ("portable", "modules")
+        or spec == "modules"
     )
 
 

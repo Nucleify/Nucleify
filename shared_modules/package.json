@@ -21,6 +21,8 @@
     "./nuc_languages": "./nuc_languages/index.ts",
     "./nuc_languages/*": "./nuc_languages/*",
     "./nuc_stores": "./nuc_stores/index.ts",
-    "./nuc_stores/*": "./nuc_stores/*"
+    "./nuc_stores/*": "./nuc_stores/*",
+    "./nuc_ui": "./nuc_ui/index.ts",
+    "./nuc_ui/*": "./nuc_ui/*"
   }
 }

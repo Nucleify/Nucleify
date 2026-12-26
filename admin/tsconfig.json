@@ -21,8 +21,6 @@
         "../shared_modules/index.ts"
       ],
       "@shared_modules/*": ["../shared_modules/*"],
-      "@portable": ["../portable/index.ts"],
-      "@portable/*": ["../portable/*"],
       "nucleify": ["../shared_modules/index.ts"],
       "nuc_api": ["../shared_modules/nuc_api/supabase/api/server.ts"],
       "nuc_admin": ["../shared_modules/nuc_admin/index.ts"],
@@ -34,10 +32,8 @@
       "nuc_languages": ["../shared_modules/nuc_languages/index.ts"],
       "nuc_languages/*": ["../shared_modules/nuc_languages/*"],
       "nuc_server": ["src/server/nuc_server.ts"],
-      "modules": ["../shared_modules"],
-      "modules/*": ["../shared_modules/*"],
-      "portable/nui": ["../portable/nui/index.ts"],
-      "portable/nui/*": ["../portable/nui/*"],
+      "nuc_ui": ["../shared_modules/nuc_ui/index.ts"],
+      "nuc_ui/*": ["../shared_modules/nuc_ui/*"],
       "~/*": ["src/*"]
     }
   },
@@ -47,8 +43,7 @@
     "./**/*.tsx",
     "./**/*.vue",
     "../shared_modules/**/*.ts",
-    "../shared_modules/**/*.vue",
-    "../portable/**/*.ts"
+    "../shared_modules/**/*.vue"
   ],
   "exclude": [
     "../node_modules",

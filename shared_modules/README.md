@@ -12,5 +12,6 @@ Currently absorbed (not git submodules):
 - `nuc_globals`
 - `nuc_languages`
 - `nuc_stores`
+- `nuc_ui`
 
 Apps import from here directly (or via the `modules` alias → this package). There is no app-local `modules/` copy.

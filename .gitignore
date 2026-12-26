@@ -57,7 +57,7 @@ pentest/logs/**
 **/*.ir.json
 
 # Generated simple emit demos at monorepo root only (recreated by `make vue|react|nuxt|next|solid|svelte|astro`)
-# Use anchored paths so compiler/templates/* and portable/fixtures/emit/* stay tracked.
+# Use anchored paths so compiler/templates/* stay tracked.
 /vue/
 /react/
 /nuxt/

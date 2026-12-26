@@ -1,9 +1,9 @@
-# portable/nui
+# nuc_ui
 
 Shared **nucleify-ui** wiring for product shells and compiler demos.
 
 - **No** Nucleify-authored components here - only tokens, fonts, and `nui-*` registration.
-- Compiler authoring / goldens live in `compiler/tests/fixtures/`, not under `portable/`.
+- Compiler authoring / goldens live in `compiler/tests/fixtures/`, not under this module.
 
 ## Contents
 
@@ -18,16 +18,16 @@ Shared **nucleify-ui** wiring for product shells and compiler demos.
 
 ## Usage
 
-**Sass** (add `portable/` to includePaths):
+**Sass** (add `shared_modules/nuc_ui/` to includePaths):
 
 ```scss
-@import 'nui/tokens';
+@import 'tokens';
 ```
 
 **JS/TS** (Nuxt plugin / Next provider / Vite entry):
 
 ```ts
-import { setupNui } from 'portable/nui'
+import { setupNui } from '@shared_modules'
 
 setupNui({ palette: 'next', mode: 'dark' })
 ```

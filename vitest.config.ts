@@ -27,8 +27,8 @@ const webProject = await defineVitestProject({
       '@web': path.join(webPkg, 'src'),
       '@admin': path.join(monorepo, 'admin/src'),
       '@shared_modules': path.join(monorepo, 'shared_modules'),
-      '@portable': path.join(monorepo, 'portable'),
       nucleify: path.join(monorepo, 'shared_modules/index.ts'),
+      nuc_ui: path.join(monorepo, 'shared_modules/nuc_ui'),
       nuc_api: path.join(
         monorepo,
         'shared_modules/nuc_api/supabase/api/server.ts',

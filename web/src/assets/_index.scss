@@ -3,7 +3,7 @@
 @import '../../../shared_modules/nuc_globals/media/variables';
 @import '../../../shared_modules/nuc_globals/styles/variables';
 @import '../../../shared_modules/nuc_globals/styles/mixins';
-@import '../../../portable/nui/tokens';
+@import '../../../shared_modules/nuc_ui/tokens';
 
 @property --rainbow-hue {
   syntax: '<angle>';

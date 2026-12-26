@@ -45,7 +45,10 @@ function isPendingShadow(root: ShadowRoot | null): boolean {
   return css.includes('visibility: hidden') && css.length < 120
 }
 
-function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T | undefined> {
+function withTimeout<T>(
+  promise: Promise<T>,
+  ms: number
+): Promise<T | undefined> {
   return new Promise((resolve) => {
     const timer = setTimeout(() => resolve(undefined), ms)
     promise.then(
@@ -61,7 +64,10 @@ function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T | undefined>
   })
 }
 
-async function waitForStyledShadow(el: LitHost, deadlineMs = 1500): Promise<void> {
+async function waitForStyledShadow(
+  el: LitHost,
+  deadlineMs = 1500
+): Promise<void> {
   if (el.updateComplete) {
     await withTimeout(Promise.resolve(el.updateComplete), deadlineMs)
   }
@@ -100,7 +106,10 @@ async function warmNuiShadowStyles(): Promise<void> {
   })
 
   try {
-    await withTimeout(Promise.all(hosts.map((el) => waitForStyledShadow(el))), 2000)
+    await withTimeout(
+      Promise.all(hosts.map((el) => waitForStyledShadow(el))),
+      2000
+    )
   } finally {
     park.remove()
   }

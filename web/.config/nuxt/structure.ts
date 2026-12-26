@@ -8,10 +8,9 @@ export const structureConfig = {
 		"@web": resolve(webSrc, "index.ts"),
 		"@admin": resolve(root, "admin/src"),
 		"@shared_modules": resolve(root, "shared_modules"),
-		"@portable": resolve(root, "portable"),
 		nucleify: resolve(root, "shared_modules/index.ts"),
 		modules: resolve(root, "shared_modules"),
-		"portable/nui": resolve(root, "portable/nui"),
+		nuc_ui: resolve(root, "shared_modules/nuc_ui"),
 		nuc_client: resolve(
 			root,
 			"shared_modules/nuc_api/supabase/client.ts",

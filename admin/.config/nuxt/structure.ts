@@ -10,7 +10,7 @@ export const structureConfig = {
   css: [
     'nucleify-ui/styles/variables.css',
     'nucleify-ui/styles/global.css',
-    resolve(root, 'portable/nui/tokens.css'),
+    resolve(root, 'shared_modules/nuc_ui/tokens.css'),
     // primitives.scss is @use'd from admin.scss (Nuxt css[] missed ~/components/…).
     '~/assets/admin.scss',
   ],
@@ -23,35 +23,39 @@ export const structureConfig = {
     {
       path: '~/components',
       pathPrefix: false,
+      ignore: ['**/utils/**'],
     },
     {
       path: '~/components/fields',
       prefix: 'Field',
       pathPrefix: false,
+      ignore: ['**/utils/**'],
     },
     {
       path: '~/components/media',
       prefix: 'Media',
       pathPrefix: false,
+      ignore: ['**/utils/**'],
     },
     {
       path: '~/components/shell',
       prefix: 'Admin',
       pathPrefix: false,
+      ignore: ['**/utils/**'],
     },
     {
       path: '~/components/ui',
       prefix: 'Admin',
       pathPrefix: false,
+      ignore: ['**/utils/**'],
     },
   ],
   alias: {
     '@web': resolve(root, 'web/src'),
     '@admin': adminSrc,
     '@shared_modules': resolve(root, 'shared_modules'),
-    '@portable': resolve(root, 'portable'),
-    'portable/nui': resolve(root, 'portable/nui'),
     modules: resolve(root, 'shared_modules'),
+    nuc_ui: resolve(root, 'shared_modules/nuc_ui'),
     'modules/*': resolve(root, 'shared_modules/*'),
     nuc_api: resolve(root, 'shared_modules/nuc_api/supabase/api/server.ts'),
     nuc_admin: resolve(root, 'shared_modules/nuc_admin'),

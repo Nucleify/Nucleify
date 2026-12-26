@@ -20,4 +20,4 @@ make web --target=astro     # → web_astro/
 pnpm --filter @nucleify/web nuxt
 ```
 
-Optional portable UI demos (not this app): `make vue` / `react` / `nuxt` / `next` / `solid` / `svelte` / `astro` - see `portable/README.md`. Product convert does **not** require `*.nuc.tsx`.
+Optional portable UI demos (not this app): `make vue` / `react` / `nuxt` / `next` / `solid` / `svelte` / `astro` - see `compiler/README.md`. Product convert does **not** require `*.nuc.tsx`.

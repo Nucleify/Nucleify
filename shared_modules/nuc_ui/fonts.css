@@ -5,6 +5,6 @@
  * concatenate CSS, so a mid-file @import is invalid and browsers ignore it -
  * brand then falls back to ui-monospace and looks different per host.
  *
- * Hosts load the stylesheet via <link> (see portable/nui/fonts.ts /
+ * Hosts load the stylesheet via <link> (see nuc_ui/fonts.ts /
  * convert layout heads). Weights match web/.config/nuxt/fonts-icon.ts.
  */

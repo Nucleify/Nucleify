@@ -14,7 +14,9 @@
       "nuc_colors": ["./nuc_colors/index.ts"],
       "nuc_colors/*": ["./nuc_colors/*"],
       "nuc_languages": ["./nuc_languages/index.ts"],
-      "nuc_languages/*": ["./nuc_languages/*"]
+      "nuc_languages/*": ["./nuc_languages/*"],
+      "nuc_ui": ["./nuc_ui/index.ts"],
+      "nuc_ui/*": ["./nuc_ui/*"]
     }
   },
   "include": ["**/*.ts", "**/*.tsx"]

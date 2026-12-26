@@ -1,6 +1,6 @@
-import { applyTheme, type Palette, type ThemeMode } from 'nucleify-ui/theme'
-
 import { ensureNuiRegistered } from './register'
+
+import { applyTheme, type Palette, type ThemeMode } from 'nucleify-ui/theme'
 import './styles'
 
 export type { Palette, ThemeMode }
@@ -14,14 +14,19 @@ export type SetupNuiOptions = {
   loadFonts?: boolean
 }
 
-const SHELL_CLASSES = new Set(['nuc-nuxt', 'nuc-next', 'nuc-svelte', 'nuc-solid'])
+const SHELL_CLASSES = new Set([
+  'nuc-nuxt',
+  'nuc-next',
+  'nuc-svelte',
+  'nuc-solid',
+])
 
 /** Stable order: shell then `p-dark` - matches Next root layout (avoids hydration mismatch). */
 function applyShellClasses(
   el: Element,
   shell: string,
   syncDark: boolean,
-  dark: boolean,
+  dark: boolean
 ): void {
   if (syncDark) {
     if (dark) el.classList.add('p-dark')
@@ -32,7 +37,6 @@ function applyShellClasses(
   }
   el.classList.add(shell)
 }
-
 
 /**
  * Apply shell class + nucleify-ui palette/mode.
@@ -67,5 +71,7 @@ export function setupNui(opts: SetupNuiOptions): Promise<void> {
 
 export function resolveThemeMode(): ThemeMode {
   if (typeof document === 'undefined') return 'dark'
-  return document.documentElement.classList.contains('p-dark') ? 'dark' : 'light'
+  return document.documentElement.classList.contains('p-dark')
+    ? 'dark'
+    : 'light'
 }
