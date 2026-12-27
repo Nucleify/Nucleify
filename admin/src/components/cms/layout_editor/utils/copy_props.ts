@@ -1,4 +1,4 @@
-import type { Ctx } from './context'
+import type { Ctx } from '../types'
 
 export function copyProps(ctx: Ctx, index: number) {
   const row = ctx.sections.value[index]

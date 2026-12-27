@@ -1,4 +1,4 @@
-import type { Ctx } from './context'
+import type { Ctx } from '../types'
 
 export function confirmAddLink(ctx: Ctx) {
   const label = ctx.draftLabel.value.trim()

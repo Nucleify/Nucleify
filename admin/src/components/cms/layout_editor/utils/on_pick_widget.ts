@@ -1,4 +1,4 @@
-import type { Ctx } from './context'
+import type { Ctx } from '../types'
 
 export function onPickWidget(ctx: Ctx, type: string) {
   ctx.addSection(type)

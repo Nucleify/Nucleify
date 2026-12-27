@@ -1,4 +1,4 @@
-import type { Ctx } from './context'
+import type { Ctx } from '../types'
 
 export function cell(ctx: Ctx, row: Record<string, unknown>, key: string): string {
   const value = row[key]

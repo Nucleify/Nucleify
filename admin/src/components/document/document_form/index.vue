@@ -21,33 +21,14 @@
 </template>
 
 <script setup lang="ts">
-import type { FieldConfig } from '@shared_modules'
-import type { DocumentFormModel } from '@admin'
-import { FIELD_PLACEHOLDERS_KEY } from '../../cms/field_placeholders'
-import { defaultCanonicalUrl } from '../../../utils/web_origin'
+import { provideFieldPlaceholders } from './provide_field_placeholders'
+import type { DocumentFormEmit, DocumentFormProps } from './types'
 
-const props = defineProps<{
-  fields: FieldConfig[]
-  modelValue: DocumentFormModel
-  collection?: string
-}>()
+const props = defineProps<DocumentFormProps>()
 
-provide(
-  FIELD_PLACEHOLDERS_KEY,
-  computed(() => ({
-    canonical: defaultCanonicalUrl(
-      props.collection || 'pages',
-      props.modelValue.locale,
-      props.modelValue.slug
-    ),
-  }))
-)
+provideFieldPlaceholders(props)
 
-const emit = defineEmits<{
-  'update:modelValue': [value: DocumentFormModel]
-}>()
+const emit = defineEmits<DocumentFormEmit>()
 </script>
 
-<style lang="scss">
-@use './index';
-</style>
+<style lang="scss" src="./_index.scss" />

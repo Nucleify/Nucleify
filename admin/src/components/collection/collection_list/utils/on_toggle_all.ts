@@ -1,4 +1,4 @@
-import type { Ctx } from './context'
+import type { Ctx } from '../types'
 
 export function onToggleAll(ctx: Ctx, event: Event) {
   const checked = ctx.checkboxChecked(event)

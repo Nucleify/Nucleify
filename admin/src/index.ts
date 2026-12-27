@@ -14,7 +14,7 @@ export type {
   AdminRailItem,
   RailGroup,
   RailItem,
-} from './components/shell/rail/index.vue'
+} from './components/shell/rail/types'
 export * from './composables/use_api'
 export * from './composables/use_auth'
 export * from './composables/use_crm'

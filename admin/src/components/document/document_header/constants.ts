@@ -1,0 +1,15 @@
+export const DOCUMENT_HEADER_DEFAULTS = {
+  meta: '',
+  status: '',
+  dirty: false,
+  savedAt: '',
+  crumbs: () => [],
+  draftLabel: 'Save draft',
+  publishLabel: 'Publish',
+  previewDisabled: false,
+  draftDisabled: false,
+  publishDisabled: false,
+  unpublishDisabled: false,
+  showUnpublish: false,
+  more: () => [],
+}

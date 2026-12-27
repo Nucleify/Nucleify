@@ -1,4 +1,4 @@
-import type { Ctx } from './context'
+import type { Ctx } from '../types'
 
 export function onRowPointerDown(ctx: Ctx, index: number, event: PointerEvent) {
   if (event.button !== 0) return

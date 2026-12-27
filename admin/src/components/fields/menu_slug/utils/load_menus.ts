@@ -1,6 +1,6 @@
 import { adminApiGet } from '../../../../composables/use_api'
-import type { FieldSelectOption } from '../../select/index.vue'
-import type { Ctx } from './context'
+import type { FieldSelectOption } from '../../select/types'
+import type { Ctx } from '../types'
 
 export async function loadMenus(ctx: Ctx) {
   try {

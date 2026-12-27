@@ -1,4 +1,4 @@
-import type { Ctx } from './context'
+import type { Ctx } from '../types'
 
 export function pick(ctx: Ctx, type: string) {
   const next = [type, ...ctx.recentTypes.value.filter((t: string) => t !== type)].slice(

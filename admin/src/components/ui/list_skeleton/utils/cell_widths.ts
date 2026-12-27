@@ -1,4 +1,4 @@
-import type { Ctx } from './context'
+import type { Ctx } from '../types'
 
 export function cellWidths(ctx: Ctx, rowIndex: number): string[] {
   const preset = ctx.CELL_PRESETS[(rowIndex - 1) % ctx.CELL_PRESETS.length]!

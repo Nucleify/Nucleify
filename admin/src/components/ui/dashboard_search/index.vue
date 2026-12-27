@@ -65,97 +65,24 @@
 </template>
 
 <script setup lang="ts">
-import { onInput as onInputUtil, schedule as scheduleUtil, withMeta as withMetaUtil, runSearch as runSearchUtil, go as goUtil, onKeydown as onKeydownUtil, onDocClick as onDocClickUtil } from './utils'
-import { adminApiGet, nuiValueFromEvent } from '@admin'
+import type { DashboardSearchProps } from './types'
+import { useDashboardSearch } from './utils'
 
-import {
-  mapApiSearchRow,
-  matchNavDestinations,
-  mergeSearchHits,
-  visibleApiMatch,
-  type AdminSearchApiRow,
-  type AdminSearchHit,
-} from '../../../utils/admin_search'
+export type { SearchHit } from './types'
 
-export type SearchHit = AdminSearchHit & { meta: string }
+const props = defineProps<DashboardSearchProps>()
 
-const props = defineProps<{ lang: string }>()
-
-const rootEl = ref<HTMLElement | null>(null)
-
-const query = ref('')
-
-const results = ref<SearchHit[]>([])
-
-const searching = ref(false)
-
-const open = ref(false)
-
-const active = ref(0)
-
-let timer: ReturnType<typeof setTimeout> | null = null
-
-let req = 0
-
-const ctx: Record<string, any> = {
-  props,
+const {
   rootEl,
   query,
   results,
   searching,
   open,
   active,
-  get timer() { return timer },
-  set timer(value) { timer = value },
-  get req() { return req },
-  set req(value) { req = value },
   onInput,
-  schedule,
-  withMeta,
-  runSearch,
   go,
   onKeydown,
-  onDocClick,
-}
-
-function onInput(event: Event) {
-  return onInputUtil(ctx, event)
-}
-
-function schedule() {
-  return scheduleUtil(ctx)
-}
-
-function withMeta(hit: AdminSearchHit) {
-  return withMetaUtil(ctx, hit)
-}
-
-async function runSearch() {
-  return runSearchUtil(ctx)
-}
-
-function go(to: string) {
-  return goUtil(ctx, to)
-}
-
-function onKeydown(event: KeyboardEvent) {
-  return onKeydownUtil(ctx, event)
-}
-
-function onDocClick(event: MouseEvent) {
-  return onDocClickUtil(ctx, event)
-}
-
-onMounted(() => {
-  document.addEventListener('click', onDocClick)
-})
-
-onBeforeUnmount(() => {
-  document.removeEventListener('click', onDocClick)
-  if (timer) clearTimeout(timer)
-})
+} = useDashboardSearch(props)
 </script>
 
-<style lang="scss">
-@use './index';
-</style>
+<style lang="scss" src="./_index.scss" />

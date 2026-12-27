@@ -1,5 +1,5 @@
 import { nuiValueFromEvent } from '@admin'
-import type { Ctx } from './context'
+import type { Ctx } from '../types'
 
 export function onInput(ctx: Ctx, event: Event) {
   const next = nuiValueFromEvent(event)

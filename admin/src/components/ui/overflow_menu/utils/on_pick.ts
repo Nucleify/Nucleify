@@ -1,5 +1,5 @@
-import type { AdminAction } from '../../../../types/admin_actions'
-import type { Ctx } from './context'
+import type { AdminAction } from '../../../../types/actions'
+import type { Ctx } from '../types'
 
 export async function onPick(ctx: Ctx, action: AdminAction) {
   if (action.disabled) return

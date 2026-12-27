@@ -51,16 +51,11 @@
 </template>
 
 <script setup lang="ts">
-import { skelWidth as skelWidthUtil } from './utils'
-export type DashboardFeedRow = {
-  id: string
-  title: string
-  to: string
-  subtitle?: string
-  badge?: string
-  badgeStatus?: string
-  time?: string
-}
+import { DASHBOARD_FEED_DEFAULTS } from './constants'
+import type { DashboardFeedRow } from './types'
+import { useDashboardFeed } from './utils'
+
+export type { DashboardFeedRow } from './types'
 
 withDefaults(
   defineProps<{
@@ -75,28 +70,10 @@ withDefaults(
     actionTo?: string
     skeletonLines?: number
   }>(),
-  {
-    loading: false,
-    rows: () => [],
-    emptyTitle: 'Nothing here yet.',
-    emptyDescription: '',
-    emptyTo: '',
-    emptyActionLabel: '',
-    actionLabel: '',
-    actionTo: '',
-    skeletonLines: 4,
-  }
+  DASHBOARD_FEED_DEFAULTS
 )
 
-const ctx: Record<string, any> = {
-  skelWidth,
-}
-
-function skelWidth(i: number) {
-  return skelWidthUtil(ctx, i)
-}
+const { skelWidth } = useDashboardFeed()
 </script>
 
-<style lang="scss">
-@use './index';
-</style>
+<style lang="scss" src="./_index.scss" />

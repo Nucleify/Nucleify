@@ -1,0 +1,22 @@
+.crm-overview-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1rem;
+}
+
+.crm-overview-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.8125rem;
+
+  &-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+}
+
+a.crm-stat:hover {
+  border-color: var(--admin-muted);
+}

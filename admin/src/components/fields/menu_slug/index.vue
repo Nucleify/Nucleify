@@ -11,10 +11,8 @@
 </template>
 
 <script setup lang="ts">
-import { loadMenus as loadMenusUtil } from './utils'
-import { adminApiGet } from '../../../composables/use_api'
-
-import type { FieldSelectOption } from '../select/index.vue'
+import type { FieldMenuSlugEmit } from './types'
+import { useFieldMenuSlug } from './utils'
 
 const props = withDefaults(
   defineProps<{
@@ -34,44 +32,7 @@ const props = withDefaults(
   }
 )
 
-const emit = defineEmits<{
-  'update:modelValue': [value: string]
-}>()
+const emit = defineEmits<FieldMenuSlugEmit>()
 
-const loaded = ref<FieldSelectOption[]>([])
-
-const options = computed((): FieldSelectOption[] => {
-  const rows = [...loaded.value]
-  const current = String(props.modelValue || '').trim()
-  if (current && !rows.some((row) => row.value === current)) {
-    rows.unshift({ label: `${current} (missing)`, value: current })
-  }
-  if (!rows.some((row) => row.value === '')) {
-    rows.unshift({ label: '— None —', value: '' })
-  }
-  return rows
-})
-
-const ctx: Record<string, any> = {
-  props,
-  emit,
-  loaded,
-  options,
-  loadMenus,
-}
-
-async function loadMenus() {
-  return loadMenusUtil(ctx)
-}
-
-onMounted(() => {
-  void loadMenus()
-})
-
-watch(
-  () => props.locale,
-  () => {
-    void loadMenus()
-  }
-)
+const { options } = useFieldMenuSlug(props, emit)
 </script>

@@ -1,4 +1,4 @@
-import type { Ctx } from './context'
+import type { Ctx } from '../types'
 
 export function confirmRemove(ctx: Ctx) {
   if (ctx.removeIndex.value === null) return

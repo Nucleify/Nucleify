@@ -1,0 +1,12 @@
+.crm-settings-kpi {
+  display: grid;
+  grid-template-columns: 2fr 2fr 1fr 1fr auto;
+  gap: 0.6rem;
+  align-items: end;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--admin-border);
+
+  @media (max-width: 900px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

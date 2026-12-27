@@ -1,4 +1,4 @@
-import type { Ctx } from './context'
+import type { Ctx } from '../types'
 
 export function onConfirm(ctx: Ctx) {
   ctx.closingViaConfirm = true

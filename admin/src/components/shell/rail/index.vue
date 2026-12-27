@@ -72,74 +72,22 @@
 </template>
 
 <script setup lang="ts">
-import { iconSvg as iconSvgUtil, toggleGroup as toggleGroupUtil, isActive as isActiveUtil } from './utils'
-import { adminNavIconSvg } from '../../../utils/admin_nav_icons'
+import type { RailEmit, RailProps } from './types'
+import { useRail } from './utils'
 
-export type RailItem = {
-  label: string
-  to: string
-  badge?: string | number
-  /** Highlight only on this exact path, not on nested routes. */
-  exact?: boolean
-}
+export type {
+  AdminRailGroup,
+  AdminRailItem,
+  RailGroup,
+  RailItem,
+} from './types'
 
-export type RailGroup = { label: string; items: RailItem[] }
+const props = defineProps<RailProps>()
 
-export type AdminRailItem = RailItem
+const emit = defineEmits<RailEmit>()
 
-export type AdminRailGroup = RailGroup
-
-const props = defineProps<{
-  lang: string
-  email: string
-  groups: RailGroup[]
-}>()
-
-const emit = defineEmits<{
-  'sign-out': []
-}>()
-
-const route = useRoute()
-
-const dashboardTo = computed(() => `/${props.lang}`)
-
-const groupCollapsed = ref<Record<string, boolean>>({})
-
-const ctx: Record<string, any> = {
-  props,
-  emit,
-  route,
-  dashboardTo,
-  groupCollapsed,
-  iconSvg,
-  toggleGroup,
-  isActive,
-}
-
-function iconSvg(label: string) {
-  return iconSvgUtil(ctx, label)
-}
-
-function toggleGroup(label: string) {
-  return toggleGroupUtil(ctx, label)
-}
-
-function isActive(to: string, exact = false) {
-  return isActiveUtil(ctx, to, exact)
-}
-
-onMounted(() => {
-  if (!import.meta.client) return
-  try {
-    groupCollapsed.value = JSON.parse(
-      localStorage.getItem('admin-rail-groups') || '{}'
-    ) as Record<string, boolean>
-  } catch {
-    groupCollapsed.value = {}
-  }
-})
+const { dashboardTo, groupCollapsed, iconSvg, toggleGroup, isActive } =
+  useRail(props, emit)
 </script>
 
-<style lang="scss">
-@use './index';
-</style>
+<style lang="scss" src="./_index.scss" />

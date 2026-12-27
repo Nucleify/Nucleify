@@ -1,5 +1,5 @@
 import type { FooterLink } from '@shared_modules'
-import type { Ctx } from './context'
+import type { Ctx } from '../types'
 
 export function setLinkField(
   ctx: Ctx,

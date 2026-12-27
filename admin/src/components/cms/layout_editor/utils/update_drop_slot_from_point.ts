@@ -1,4 +1,4 @@
-import type { Ctx } from './context'
+import type { Ctx } from '../types'
 
 export function updateDropSlotFromPoint(ctx: Ctx, clientY: number) {
   const root = ctx.listRoot() as HTMLElement | null

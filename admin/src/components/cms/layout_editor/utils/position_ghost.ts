@@ -1,4 +1,4 @@
-import type { Ctx } from './context'
+import type { Ctx } from '../types'
 
 export function positionGhost(ctx: Ctx, clientX: number, clientY: number) {
   if (!ctx.dragGhostEl) return

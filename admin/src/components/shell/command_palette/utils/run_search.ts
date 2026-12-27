@@ -1,7 +1,7 @@
 import { matchNavDestinations, visibleApiMatch, mapApiSearchRow, mergeSearchHits } from '../../../../utils/admin_search'
 import type { AdminSearchApiRow, AdminSearchHit } from '../../../../utils/admin_search'
 import { adminApiGet } from '../../../../composables/use_api'
-import type { Ctx } from './context'
+import type { Ctx } from '../types'
 
 export async function runSearch(ctx: Ctx, value: string) {
   const q = value.trim()

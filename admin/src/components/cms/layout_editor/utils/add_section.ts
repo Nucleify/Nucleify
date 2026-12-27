@@ -1,5 +1,5 @@
 import { defaultPropsForType, getPostBlock } from '@shared_modules'
-import type { Ctx } from './context'
+import type { Ctx } from '../types'
 
 export function addSection(ctx: Ctx, type: string) {
   const id = `sec_${Date.now().toString(36)}`

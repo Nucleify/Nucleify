@@ -11,10 +11,10 @@
 </template>
 
 <script setup lang="ts">
-import { onChange as onChangeUtil } from './utils'
-import { nuiValueFromEvent } from '@admin'
+import type { FieldSelectEmit, FieldSelectOption } from './types'
+import { useFieldSelect } from './utils'
 
-export type FieldSelectOption = { label: string; value: string }
+export type { FieldSelectOption } from './types'
 
 withDefaults(
   defineProps<{
@@ -33,16 +33,7 @@ withDefaults(
   }
 )
 
-const emit = defineEmits<{
-  'update:modelValue': [value: string]
-}>()
+const emit = defineEmits<FieldSelectEmit>()
 
-const ctx: Record<string, any> = {
-  emit,
-  onChange,
-}
-
-function onChange(event: Event) {
-  return onChangeUtil(ctx, event)
-}
+const { onChange } = useFieldSelect(emit)
 </script>

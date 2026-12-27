@@ -1,6 +1,6 @@
 import { adminApiSend } from '../../../../composables/use_api'
-import type { MediaRow } from '../index.vue'
-import type { Ctx } from './context'
+import type { MediaRow } from '../types'
+import type { Ctx } from '../types'
 
 export async function upload(ctx: Ctx) {
   if (!ctx.pendingFile.value) {

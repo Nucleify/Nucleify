@@ -1,6 +1,6 @@
 import type { AdminAction } from '../../../../types/actions'
-import type { Section } from '../index.vue'
-import type { Ctx } from './context'
+import type { Section } from '../types'
+import type { Ctx } from '../types'
 
 export function sectionActions(ctx: Ctx, section: Section, index: number): AdminAction[] {
   return [

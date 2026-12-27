@@ -1,4 +1,4 @@
-import type { Ctx } from './context'
+import type { Ctx } from '../types'
 
 export function setStatus(ctx: Ctx, value: string) {
   if (ctx.status.value === value) return

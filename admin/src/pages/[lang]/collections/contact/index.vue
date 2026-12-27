@@ -3,9 +3,7 @@
 </template>
 
 <script setup lang="ts">
-const route = useRoute()
+import { useLangRedirect } from '../../../../composables/use_lang_redirect'
 
-await navigateTo(`/${String(route.params.lang || 'en')}/crm/contact`, {
-  replace: true,
-})
+await useLangRedirect('/crm/contact', { replace: true })
 </script>

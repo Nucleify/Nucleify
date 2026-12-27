@@ -30,8 +30,10 @@
 </template>
 
 <script setup lang="ts">
-import { emitRows as emitRowsUtil, addRow as addRowUtil, removeAt as removeAtUtil, updateRow as updateRowUtil } from './utils'
 import type { FieldConfig } from '@shared_modules'
+import { FIELD_ARRAY_DEFAULTS } from './constants'
+import type { FieldArrayEmit } from './types'
+import { useFieldArray } from './utils'
 
 const props = withDefaults(
   defineProps<{
@@ -41,49 +43,12 @@ const props = withDefaults(
     modelValue?: Record<string, unknown>[]
     fields: FieldConfig[]
   }>(),
-  {
-    label: '',
-    description: '',
-    error: '',
-    modelValue: () => [],
-  }
+  FIELD_ARRAY_DEFAULTS
 )
 
-const emit = defineEmits<{
-  'update:modelValue': [value: Record<string, unknown>[]]
-}>()
+const emit = defineEmits<FieldArrayEmit>()
 
-const rows = computed(() =>
-  Array.isArray(props.modelValue) ? props.modelValue : []
-)
-
-const ctx: Record<string, any> = {
-  props,
-  emit,
-  rows,
-  emitRows,
-  addRow,
-  removeAt,
-  updateRow,
-}
-
-function emitRows(next: Record<string, unknown>[]) {
-  return emitRowsUtil(ctx, next)
-}
-
-function addRow() {
-  return addRowUtil(ctx)
-}
-
-function removeAt(index: number) {
-  return removeAtUtil(ctx, index)
-}
-
-function updateRow(index: number, value: Record<string, unknown>) {
-  return updateRowUtil(ctx, index, value)
-}
+const { rows, addRow, removeAt, updateRow } = useFieldArray(props, emit)
 </script>
 
-<style lang="scss">
-@use './index';
-</style>
+<style lang="scss" src="./_index.scss" />

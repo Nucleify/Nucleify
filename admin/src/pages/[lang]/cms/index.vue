@@ -3,10 +3,9 @@
 </template>
 
 <script setup lang="ts">
-const route = useRoute()
-const lang = computed(() => String(route.params.lang || 'en'))
+import { useLangRedirect } from '../../../composables/use_lang_redirect'
 
-await navigateTo(`/${lang.value}/collections/pages`, {
+await useLangRedirect('/collections/pages', {
   redirectCode: 302,
   replace: true,
 })

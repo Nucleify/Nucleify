@@ -1,5 +1,5 @@
 import type { FooterLink, FooterSeparatorId } from '@shared_modules'
-import type { Ctx } from './context'
+import type { Ctx } from '../types'
 
 export function patchActive(ctx: Ctx, next: {
   brand?: string

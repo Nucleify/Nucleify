@@ -4,15 +4,15 @@ export {
   formatRowsResponseTimestamps,
   formatTimestamptzUtcSqlStyle,
   RESPONSE_TIMESTAMPTZ_FIELDS,
-} from './api/format_timestamptz_response'
+} from './format_timestamptz_response'
 export {
   type GatewayListScope,
   gatewayBearerJwt,
   gatewayUserFromJwt,
   resolveGatewayListScope,
-} from './api/gateway_auth'
+} from './gateway_auth'
 export {
   _resetSupabaseClientCache,
   handleApiGatewayEvent,
   resolveSupabaseClient,
-} from './api/gateway_dispatch_event'
+} from './gateway_dispatch_event'

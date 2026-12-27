@@ -1,4 +1,4 @@
-import type { Ctx } from './context'
+import type { Ctx } from '../types'
 
 export function move(ctx: Ctx, delta: number) {
   if (!ctx.hits.value.length) return

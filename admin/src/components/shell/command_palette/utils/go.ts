@@ -1,6 +1,6 @@
 import type { AdminSearchHit } from '../../../../utils/admin_search'
 import { navigateTo } from '#imports'
-import type { Ctx } from './context'
+import type { Ctx } from '../types'
 
 export async function go(ctx: Ctx, hit: AdminSearchHit) {
   ctx.emit('close')

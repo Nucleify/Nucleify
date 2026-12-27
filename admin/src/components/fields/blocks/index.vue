@@ -10,6 +10,8 @@
 </template>
 
 <script setup lang="ts">
+import { FIELD_BLOCKS_DEFAULTS } from './constants'
+
 withDefaults(
   defineProps<{
     label?: string
@@ -25,14 +27,7 @@ withDefaults(
     /** @deprecated labels come from widget registry */
     typeLabels?: Record<string, string>
   }>(),
-  {
-    label: '',
-    description: '',
-    error: '',
-    modelValue: () => [],
-    allowedTypes: () => [],
-    typeLabels: () => ({}),
-  }
+  FIELD_BLOCKS_DEFAULTS
 )
 
 const emit = defineEmits<{
@@ -47,6 +42,4 @@ const emit = defineEmits<{
 }>()
 </script>
 
-<style lang="scss">
-@use './index';
-</style>
+<style lang="scss" src="./_index.scss" />

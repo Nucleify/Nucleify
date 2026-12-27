@@ -1,4 +1,4 @@
-import type { Ctx } from './context'
+import type { Ctx } from '../types'
 
 export function scheduleLivePush(ctx: Ctx) {
   if (ctx.pushTimer) clearTimeout(ctx.pushTimer)

@@ -19,34 +19,42 @@ export const structureConfig = {
       isCustomElement: (tag: string) => tag.startsWith('nui-'),
     },
   },
+  imports: {
+    dirs: ['composables/*/index.ts', 'utils/*/index.ts'],
+  },
   components: [
     {
       path: '~/components',
       pathPrefix: false,
+      extensions: ['vue'],
       ignore: ['**/utils/**'],
     },
     {
       path: '~/components/fields',
       prefix: 'Field',
       pathPrefix: false,
+      extensions: ['vue'],
       ignore: ['**/utils/**'],
     },
     {
       path: '~/components/media',
       prefix: 'Media',
       pathPrefix: false,
+      extensions: ['vue'],
       ignore: ['**/utils/**'],
     },
     {
       path: '~/components/shell',
       prefix: 'Admin',
       pathPrefix: false,
+      extensions: ['vue'],
       ignore: ['**/utils/**'],
     },
     {
       path: '~/components/ui',
       prefix: 'Admin',
       pathPrefix: false,
+      extensions: ['vue'],
       ignore: ['**/utils/**'],
     },
   ],

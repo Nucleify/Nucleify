@@ -1,4 +1,4 @@
-import type { Ctx } from './context'
+import type { Ctx } from '../types'
 
 export function readAsBase64(ctx: Ctx, file: File): Promise<string> {
   return new Promise((resolve, reject) => {

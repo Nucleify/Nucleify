@@ -18,7 +18,8 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { FORM_SKELETON_DEFAULTS } from './constants'
+import { useFormSkeleton } from './use_form_skeleton'
 
 const props = withDefaults(
   defineProps<{
@@ -27,25 +28,8 @@ const props = withDefaults(
     submit?: boolean
     submitWidth?: string
   }>(),
-  {
-    fieldCount: 5,
-    maxWidth: '32rem',
-    submit: true,
-    submitWidth: '4.5rem',
-  }
+  FORM_SKELETON_DEFAULTS
 )
 
-const LABEL_PRESETS = ['5.5rem', '3.5rem', '3.25rem', '3rem', '4rem', '6rem']
-
-const fields = computed(() =>
-  Array.from({ length: props.fieldCount }, (_, i) => {
-    const isTall = i === props.fieldCount - 2 && props.fieldCount > 3
-    return {
-      label: LABEL_PRESETS[i % LABEL_PRESETS.length]!,
-      variant: 'input' as const,
-      height: isTall ? '4.5rem' : undefined,
-      width: undefined as string | undefined,
-    }
-  })
-)
+const { fields } = useFormSkeleton(props)
 </script>

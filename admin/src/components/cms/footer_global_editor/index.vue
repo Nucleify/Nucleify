@@ -196,85 +196,20 @@
 </template>
 
 <script setup lang="ts">
-import { emitNormalized as emitNormalizedUtil, setMenuSlug as setMenuSlugUtil, patchActive as patchActiveUtil, setBrand as setBrandUtil, setSeparator as setSeparatorUtil, setLinkField as setLinkFieldUtil, onLinkInput as onLinkInputUtil, isValidFooterHref as isValidFooterHrefUtil, openAddLink as openAddLinkUtil, closeAddLink as closeAddLinkUtil, confirmAddLink as confirmAddLinkUtil, removeLink as removeLinkUtil } from './utils'
-import { FOOTER_SEPARATOR_DOT, FOOTER_SEPARATOR_OPTIONS, FOOTER_TEMPLATE_HOME, FOOTER_TEMPLATE_OPTIONS, isFooterSeparatorId, type FooterLink, type FooterSeparatorId, type FooterTemplateId, type FooterTemplatesMap, normalizeFooterGlobalData } from '@shared_modules'
+import { FOOTER_TEMPLATE_OPTIONS } from '@shared_modules'
+import type { FooterGlobalEditorEmit, FooterGlobalEditorProps } from './types'
+import { useFooterGlobalEditor } from './utils'
 
-import { useAdminToast } from '../../../composables/use_toast'
+const props = defineProps<FooterGlobalEditorProps>()
 
-import type { AdminViewport } from '../../ui/viewport'
+const emit = defineEmits<FooterGlobalEditorEmit>()
 
-const toast = useAdminToast()
-
-const props = defineProps<{
-  modelValue: Record<string, unknown>
-  locale?: string
-}>()
-
-const emit = defineEmits<{
-  'update:modelValue': [value: Record<string, unknown>]
-}>()
-
-const year = new Date().getFullYear()
-
-const activeId = ref<FooterTemplateId>(FOOTER_TEMPLATE_HOME)
-
-const viewport = ref<AdminViewport>('desktop')
-
-const locale = computed(() => props.locale || 'en')
-
-const separatorSelectOptions = FOOTER_SEPARATOR_OPTIONS.map((row) => ({
-  label: row.label,
-  value: row.value,
-}))
-
-const normalized = computed(() =>
-  normalizeFooterGlobalData(props.modelValue, locale.value)
-)
-
-const templates = computed(
-  () => normalized.value.templates as FooterTemplatesMap
-)
-
-const menuSlug = computed(() => String(normalized.value.menuSlug || ''))
-
-const activeOption = computed(() =>
-  FOOTER_TEMPLATE_OPTIONS.find((opt) => opt.value === activeId.value)
-)
-
-const activeBrand = computed(
-  () => templates.value[activeId.value]?.brand || ''
-)
-
-const activeLinks = computed(
-  (): FooterLink[] => templates.value[activeId.value]?.links || []
-)
-
-const activeSeparator = computed(
-  (): FooterSeparatorId =>
-    templates.value[activeId.value]?.separator || FOOTER_SEPARATOR_DOT
-)
-
-const addOpen = ref(false)
-
-const draftLabel = ref('')
-
-const draftHref = ref('')
-
-const canSubmitDraft = computed(() => {
-  return Boolean(draftLabel.value.trim() && draftHref.value.trim())
-})
-
-const ctx: Record<string, any> = {
-  toast,
-  props,
-  emit,
+const {
   year,
   activeId,
   viewport,
   locale,
   separatorSelectOptions,
-  normalized,
-  templates,
   menuSlug,
   activeOption,
   activeBrand,
@@ -284,83 +219,15 @@ const ctx: Record<string, any> = {
   draftLabel,
   draftHref,
   canSubmitDraft,
-  emitNormalized,
   setMenuSlug,
-  patchActive,
   setBrand,
   setSeparator,
-  setLinkField,
   onLinkInput,
-  isValidFooterHref,
   openAddLink,
   closeAddLink,
   confirmAddLink,
   removeLink,
-}
-
-function emitNormalized(patch: Record<string, unknown>) {
-  return emitNormalizedUtil(ctx, patch)
-}
-
-function setMenuSlug(value: string) {
-  return setMenuSlugUtil(ctx, value)
-}
-
-function patchActive(next: {
-  brand?: string
-  links?: FooterLink[]
-  separator?: FooterSeparatorId
-}) {
-  return patchActiveUtil(ctx, next)
-}
-
-function setBrand(value: string) {
-  return setBrandUtil(ctx, value)
-}
-
-function setSeparator(value: string) {
-  return setSeparatorUtil(ctx, value)
-}
-
-function setLinkField(index: number, key: 'label' | 'href', value: string) {
-  return setLinkFieldUtil(ctx, index, key, value)
-}
-
-function onLinkInput(index: number, key: 'label' | 'href', event: Event) {
-  return onLinkInputUtil(ctx, index, key, event)
-}
-
-function isValidFooterHref(href: string) {
-  return isValidFooterHrefUtil(ctx, href)
-}
-
-function openAddLink() {
-  return openAddLinkUtil(ctx)
-}
-
-function closeAddLink() {
-  return closeAddLinkUtil(ctx)
-}
-
-function confirmAddLink() {
-  return confirmAddLinkUtil(ctx)
-}
-
-function removeLink(index: number) {
-  return removeLinkUtil(ctx, index)
-}
-
-onMounted(() => {
-  const next = normalizeFooterGlobalData(props.modelValue, locale.value)
-  if (next.menuSlug === 'footer') {
-    next.menuSlug = ''
-  }
-  if (JSON.stringify(next) !== JSON.stringify(props.modelValue)) {
-    emit('update:modelValue', next)
-  }
-})
+} = useFooterGlobalEditor(props, emit)
 </script>
 
-<style lang="scss">
-@use './index';
-</style>
+<style lang="scss" src="./_index.scss" />

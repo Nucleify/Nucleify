@@ -1,4 +1,4 @@
-import type { Ctx } from './context'
+import type { Ctx } from '../types'
 
 export function checkboxChecked(ctx: Ctx, event: Event): boolean {
   const detail = (event as CustomEvent<{ checked?: boolean }>).detail

@@ -1,4 +1,4 @@
-import type { Ctx } from './context'
+import type { Ctx } from '../types'
 
 export function onRowPointerMove(ctx: Ctx, event: PointerEvent) {
   if (ctx.dragPointerId !== event.pointerId) return

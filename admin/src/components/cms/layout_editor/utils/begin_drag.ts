@@ -1,4 +1,4 @@
-import type { Ctx } from './context'
+import type { Ctx } from '../types'
 
 export function beginDrag(ctx: Ctx, index: number, row: HTMLElement, clientX: number, clientY: number) {
   ctx.dragArmed = true

@@ -1,4 +1,4 @@
-import type { Ctx } from './context'
+import type { Ctx } from '../types'
 
 export function goActive(ctx: Ctx) {
   const hit = ctx.hits.value[ctx.active.value]

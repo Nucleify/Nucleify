@@ -1,0 +1,5 @@
+export { mapApiSearchRow } from './map_api_search_row'
+export { matchNavDestinations } from './match_nav_destinations'
+export { mergeSearchHits } from './merge_search_hits'
+export type { AdminSearchApiRow, AdminSearchHit, AdminSearchKind } from './types'
+export { visibleApiMatch } from './visible_api_match'

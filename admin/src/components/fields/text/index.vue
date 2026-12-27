@@ -16,8 +16,9 @@
 </template>
 
 <script setup lang="ts">
-import { onInput as onInputUtil, syncDenseHeight as syncDenseHeightUtil } from './utils'
-import { nuiHostValue, nuiValueFromEvent } from '@admin'
+import { FIELD_TEXT_DEFAULTS } from './constants'
+import type { FieldTextEmit } from './types'
+import { useFieldText } from './utils'
 
 const props = withDefaults(
   defineProps<{
@@ -36,75 +37,12 @@ const props = withDefaults(
     /** Match admin control height token inside nui shadow input. */
     dense?: boolean
   }>(),
-  {
-    label: '',
-    description: '',
-    error: '',
-    type: 'text',
-    placeholder: '',
-    autocomplete: undefined,
-    autoComplete: undefined,
-    modelValue: undefined,
-    value: undefined,
-    disabled: false,
-    size: '',
-    dense: false,
-  }
+  FIELD_TEXT_DEFAULTS
 )
 
-const emit = defineEmits<{
-  'update:modelValue': [value: string]
-}>()
+const emit = defineEmits<FieldTextEmit>()
 
-const host = ref<{ value?: unknown } | null>(null)
+const { host, displayValue, exposed, onInput } = useFieldText(props, emit)
 
-const displayValue = computed(
-  () => props.modelValue ?? props.value ?? ''
-)
-
-defineExpose({
-  get value() {
-    return nuiHostValue(host.value) || displayValue.value
-  },
-  set value(next: string) {
-    if (host.value && typeof host.value === 'object') {
-      ;(host.value as { value: string }).value = next
-    }
-    emit('update:modelValue', next)
-  },
-})
-
-const ctx: Record<string, any> = {
-  props,
-  emit,
-  host,
-  displayValue,
-  onInput,
-  syncDenseHeight,
-}
-
-function onInput(event: Event) {
-  return onInputUtil(ctx, event)
-}
-
-async function syncDenseHeight() {
-  return syncDenseHeightUtil(ctx)
-}
-
-watch(displayValue, (next) => {
-  if (host.value && typeof host.value === 'object' && host.value.value !== next) {
-    ;(host.value as { value: string }).value = next
-  }
-})
-
-onMounted(() => {
-  void syncDenseHeight()
-})
-
-watch(
-  () => props.dense,
-  () => {
-    void syncDenseHeight()
-  }
-)
+defineExpose(exposed)
 </script>

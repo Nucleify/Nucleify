@@ -25,35 +25,16 @@
 
 <script setup lang="ts">
 import { formatCrmUsd } from 'nuc_crm'
+import { CRM_BREAKDOWN_BARS_DEFAULTS } from './constants'
+import type { CrmBreakdownBarsProps } from './types'
+import { useCrmBreakdownBars } from './use_crm_breakdown_bars'
 
-export interface CrmBreakdownBarItem {
-  key: string
-  label: string
-  count: number
-  sharePct?: number
-  color?: string
-  valueUsd?: number
-}
+export type { CrmBreakdownBarItem } from './types'
 
 const props = withDefaults(
-  defineProps<{
-    items: CrmBreakdownBarItem[]
-    showShare?: boolean
-    showValue?: boolean
-    emptyLabel?: string
-  }>(),
-  {
-    showShare: true,
-    showValue: false,
-    emptyLabel: 'No data yet.',
-  }
+  defineProps<CrmBreakdownBarsProps>(),
+  CRM_BREAKDOWN_BARS_DEFAULTS
 )
 
-const max = computed(() =>
-  Math.max(1, ...props.items.map((item) => item.count))
-)
-
-function barWidth(count: number) {
-  return Math.round((count / max.value) * 100)
-}
+const { barWidth } = useCrmBreakdownBars(props)
 </script>

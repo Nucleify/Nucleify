@@ -1,5 +1,5 @@
 import { previewUpdateMessage } from '@shared_modules'
-import type { Ctx } from './context'
+import type { Ctx } from '../types'
 
 export function pushLiveUpdate(ctx: Ctx) {
   const win = ctx.frameEl.value?.contentWindow

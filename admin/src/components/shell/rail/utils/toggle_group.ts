@@ -1,4 +1,4 @@
-import type { Ctx } from './context'
+import type { Ctx } from '../types'
 
 export function toggleGroup(ctx: Ctx, label: string) {
   ctx.groupCollapsed.value = {

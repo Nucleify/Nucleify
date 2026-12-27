@@ -1,4 +1,4 @@
-import type { Ctx } from './context'
+import type { Ctx } from '../types'
 
 export function collapseAll(ctx: Ctx) {
   const next: Record<string, boolean> = {}

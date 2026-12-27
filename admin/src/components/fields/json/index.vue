@@ -10,8 +10,8 @@
 </template>
 
 <script setup lang="ts">
-import { onInput as onInputUtil } from './utils'
-import { nuiValueFromEvent } from '@admin'
+import type { FieldJsonEmit } from './types'
+import { useFieldJson } from './utils'
 
 const props = withDefaults(
   defineProps<{
@@ -30,36 +30,7 @@ const props = withDefaults(
   }
 )
 
-const emit = defineEmits<{
-  'update:modelValue': [value: unknown]
-}>()
+const emit = defineEmits<FieldJsonEmit>()
 
-const localError = ref('')
-
-const text = ref('')
-
-const ctx: Record<string, any> = {
-  props,
-  emit,
-  localError,
-  text,
-  onInput,
-}
-
-function onInput(event: Event) {
-  return onInputUtil(ctx, event)
-}
-
-watch(
-  () => props.modelValue,
-  (value) => {
-    try {
-      text.value = value === undefined ? '' : JSON.stringify(value, null, 2)
-      localError.value = ''
-    } catch {
-      text.value = ''
-    }
-  },
-  { immediate: true, deep: true }
-)
+const { localError, text, onInput } = useFieldJson(props, emit)
 </script>

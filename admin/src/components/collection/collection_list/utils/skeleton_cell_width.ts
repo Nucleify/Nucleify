@@ -1,4 +1,4 @@
-import type { Ctx } from './context'
+import type { Ctx } from '../types'
 
 export function skeletonCellWidth(ctx: Ctx, row: number, col: number): string {
   const preset = ctx.SKELETON_CELL[(row - 1) % ctx.SKELETON_CELL.length]!

@@ -55,54 +55,14 @@
 </template>
 
 <script setup lang="ts">
-import { titleFor as titleForUtil, onAdd as onAddUtil } from './utils'
-import { DASHBOARD_WIDGET_META, type DashboardPresetId, type DashboardWidget, type DashboardWidgetId } from '../../../utils/dashboard_layout'
+import type { DashboardEditBarEmit, DashboardEditBarProps } from './types'
+import { useDashboardEditBar } from './utils'
 
-const props = defineProps<{
-  hidden: DashboardWidget[]
-  activePreset: DashboardPresetId | null
-}>()
+const props = defineProps<DashboardEditBarProps>()
 
-const emit = defineEmits<{
-  reset: []
-  done: []
-  preset: [id: DashboardPresetId]
-  add: [id: DashboardWidgetId]
-}>()
+const emit = defineEmits<DashboardEditBarEmit>()
 
-const addOpen = ref(false)
-
-const presets = [
-  { id: 'default' as const, label: 'Default' },
-  { id: 'compact' as const, label: 'Compact' },
-  { id: 'analytics' as const, label: 'Analytics heavy' },
-]
-
-const ctx: Record<string, any> = {
-  props,
-  emit,
-  addOpen,
-  presets,
-  titleFor,
-  onAdd,
-}
-
-function titleFor(id: DashboardWidgetId) {
-  return titleForUtil(ctx, id)
-}
-
-function onAdd(id: DashboardWidgetId) {
-  return onAddUtil(ctx, id)
-}
-
-watch(
-  () => props.hidden.length,
-  (n) => {
-    if (!n) addOpen.value = false
-  }
-)
+const { addOpen, presets, titleFor, onAdd } = useDashboardEditBar(props, emit)
 </script>
 
-<style lang="scss">
-@use './index';
-</style>
+<style lang="scss" src="./_index.scss" />

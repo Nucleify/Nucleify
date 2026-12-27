@@ -1,4 +1,4 @@
-import type { Ctx } from './context'
+import type { Ctx } from '../types'
 
 export function listRoot(ctx: Ctx): HTMLElement | null {
   const el = ctx.listEl.value

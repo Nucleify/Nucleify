@@ -27,97 +27,19 @@
 </template>
 
 <script setup lang="ts">
-import type { AdminAction } from '../../../types/actions'
+import { DOCUMENT_HEADER_DEFAULTS } from './constants'
+import type { DocumentHeaderEmit, DocumentHeaderProps } from './types'
+import { useDocumentHeader } from './use_document_header'
 
 const props = withDefaults(
-  defineProps<{
-    title: string
-    meta?: string
-    status?: string
-    dirty?: boolean
-    savedAt?: string
-    crumbs?: { label: string; to?: string }[]
-    draftLabel?: string
-    publishLabel?: string
-    previewDisabled?: boolean
-    draftDisabled?: boolean
-    publishDisabled?: boolean
-    unpublishDisabled?: boolean
-    showUnpublish?: boolean
-    more?: AdminAction[]
-  }>(),
-  {
-    meta: '',
-    status: '',
-    dirty: false,
-    savedAt: '',
-    crumbs: () => [],
-    draftLabel: 'Save draft',
-    publishLabel: 'Publish',
-    previewDisabled: false,
-    draftDisabled: false,
-    publishDisabled: false,
-    unpublishDisabled: false,
-    showUnpublish: false,
-    more: () => [],
-  }
+  defineProps<DocumentHeaderProps>(),
+  DOCUMENT_HEADER_DEFAULTS
 )
 
-const emit = defineEmits<{
-  preview: []
-  'save-draft': []
-  publish: []
-  unpublish: []
-}>()
+const emit = defineEmits<DocumentHeaderEmit>()
 
-const savedMeta = computed(() => {
-  if (props.dirty) return 'Unsaved changes'
-  if (props.savedAt) return `Saved ${props.savedAt}`
-  return ''
-})
-
-const secondaryActions = computed((): AdminAction[] => {
-  const actions: AdminAction[] = [
-    {
-      id: 'preview',
-      label: 'Preview',
-      variant: 'outlined',
-      disabled: props.previewDisabled,
-      onClick: () => emit('preview'),
-    },
-    {
-      id: 'draft',
-      label: props.draftLabel,
-      variant: 'outlined',
-      disabled: props.draftDisabled,
-      onClick: () => emit('save-draft'),
-    },
-  ]
-  if (props.showUnpublish) {
-    actions.push({
-      id: 'unpublish',
-      label: 'Unpublish',
-      variant: 'outlined',
-      disabled: props.unpublishDisabled,
-      onClick: () => emit('unpublish'),
-    })
-  }
-  return actions
-})
-
-const primaryActions = computed((): AdminAction[] => [
-  {
-    id: 'publish',
-    label: props.publishLabel,
-    variant: 'filled',
-    disabled: props.publishDisabled,
-    onClick: () => emit('publish'),
-  },
-])
-
-const moreActions = computed(() => props.more)
+const { savedMeta, secondaryActions, primaryActions, moreActions } =
+  useDocumentHeader(props, emit)
 </script>
 
-<style lang="scss">
-@use './index';
-</style>
+<style lang="scss" src="./_index.scss" />

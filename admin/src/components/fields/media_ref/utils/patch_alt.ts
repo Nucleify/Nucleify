@@ -1,6 +1,6 @@
 import { isMediaId } from '../../../../utils/media_url'
 import { apiSend } from '../../../../composables/use_api'
-import type { Ctx } from './context'
+import type { Ctx } from '../types'
 
 export async function patchAlt(ctx: Ctx, alt: string) {
   if (!ctx.props.modelValue || !isMediaId(ctx.props.modelValue)) return
