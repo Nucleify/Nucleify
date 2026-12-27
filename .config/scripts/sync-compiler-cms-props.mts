@@ -1,6 +1,6 @@
 /**
- * Sync section.compiler_demo (+ pillars outcome/cta tweaks) in marketing_props
- * from content/home.ts. Run after editing home compiler snippets.
+ * Sync section.compiler_demo (+ pillars outcome/cta tweaks) in marketing_props/constants/section_defaults.ts
+ * from content/home/constants.ts. Run after editing home compiler snippets.
  */
 import fs from 'node:fs'
 import path from 'node:path'
@@ -16,7 +16,7 @@ import {
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const target = path.join(
   root,
-  'shared_modules/nuc_cms/cms/defaults/marketing_props.ts'
+  'shared_modules/nuc_cms/cms/defaults/marketing_props/constants/section_defaults.ts'
 )
 
 let text = fs.readFileSync(target, 'utf8')

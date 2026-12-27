@@ -26,29 +26,13 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
-
-import {
-  cmsHomeModules,
-  useCmsAttrs,
-  useHomeCmsCopy,
-  useSectionDomId,
-} from '../../cms/use_section_props'
-import { scrollFrameTo } from '../../utils/frame_scroll'
 import NucModuleBoard from '@shared_modules/nuc_cms/parts/module_board/index.vue'
+
+import { useStartSection } from './use_start_section'
 
 defineOptions({ inheritAttrs: false })
 
-const cms = useCmsAttrs()
-const domId = useSectionDomId('start')
-const copy = useHomeCmsCopy()
-const modules = computed(() => cmsHomeModules(cms))
-
-function onCta(): void {
-  scrollFrameTo('contact')
-}
+const { domId, copy, modules, onCta } = useStartSection()
 </script>
 
-<style lang="scss" scoped>
-@import 'index';
-</style>
+<style lang="scss" scoped src="./_index.scss" />

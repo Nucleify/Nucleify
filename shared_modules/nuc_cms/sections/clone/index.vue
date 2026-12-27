@@ -70,65 +70,22 @@
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, ref } from 'vue'
-
-import { cloneReveal } from './motion'
-import { useFrameSectionReveal } from '../../composables/use_frame_section_reveal'
-import { useHomeCmsCopy, useSectionDomId } from '../../cms/use_section_props'
+import { packageManagers } from './constants'
+import { useCloneSection } from './use_clone_section'
 
 defineOptions({ inheritAttrs: false })
 
-const domId = useSectionDomId('clone')
-
-const packageManagers = [
-  {
-    id: 'npm',
-    label: 'npm',
-    steps: ['npm install -g @nucleify/cli', 'nuc emit'],
-  },
-  {
-    id: 'pnpm',
-    label: 'pnpm',
-    steps: ['pnpm add -g @nucleify/cli', 'nuc emit'],
-  },
-  {
-    id: 'yarn',
-    label: 'yarn',
-    steps: ['yarn global add @nucleify/cli', 'nuc emit'],
-  },
-  {
-    id: 'npx',
-    label: 'npx',
-    steps: ['npx @nucleify/cli@latest emit'],
-  },
-] as const
-
-const rootEl = ref<HTMLElement | null>(null)
-useFrameSectionReveal(rootEl, cloneReveal)
-
-const copy = useHomeCmsCopy()
-const activePm = ref(0)
-const termKey = ref(0)
-const termEnter = ref(false)
-const active = computed(
-  () => packageManagers[activePm.value] ?? packageManagers[0]!
-)
-
-function selectPm(index: number): void {
-  if (index === activePm.value) return
-  activePm.value = index
-  termKey.value += 1
-  termEnter.value = false
-  void nextTick(() => {
-    termEnter.value = true
-  })
-}
-
-function goCli(): void {
-  window.location.assign(copy.value.cliHref || 'https://cli.nucleify.io')
-}
+const {
+  domId,
+  rootEl,
+  copy,
+  activePm,
+  termKey,
+  termEnter,
+  active,
+  selectPm,
+  goCli,
+} = useCloneSection()
 </script>
 
-<style lang="scss" scoped>
-@import 'index';
-</style>
+<style lang="scss" scoped src="./_index.scss" />

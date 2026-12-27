@@ -1,5 +1,5 @@
 /**
- * Regenerate the CMS pages SQL seeder from `marketing_props.ts` (DB defaults).
+ * Regenerate the CMS pages SQL seeder from `marketing_props/` (DB defaults).
  * Run: pnpm exec vite-node --config vitest.config.ts .config/scripts/gen-cms-defaults.mts
  *
  * Copy / demo data lives in shared CMS defaults + seeders — not in web page constants.
@@ -21,7 +21,7 @@ import {
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 
-/** Keep in sync with `DEFAULT_HOME_SECTIONS` in `cms/default_pages.ts`. */
+/** Keep in sync with `DEFAULT_HOME_SECTIONS` in `cms/default_pages/constants.ts`. */
 const HOME_META = [
   { id: 'home-hero', type: 'section.hero', order: 0 },
   { id: 'home-compiler', type: 'section.compiler_demo', order: 1 },

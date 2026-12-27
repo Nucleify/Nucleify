@@ -75,48 +75,21 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
-
-import {
-  cmsHomePillars,
-  useCmsAttrs,
-  useHomeCmsCopy,
-  useSectionDomId,
-} from '../../cms/use_section_props'
-import { coalesceArray } from '../../cms/merge_props'
-import {
-  NUC_HOME_SHELLS,
-  nucHomeShellArcs,
-} from '../../cms/defaults/content/home'
-import { pillarsReveal } from './motion'
-import { scrollFrameTo } from '../../utils/frame_scroll'
-import { useFrameSectionReveal } from '../../composables/use_frame_section_reveal'
+import { usePillarsSection } from './utils/use_pillars_section'
 
 defineOptions({ inheritAttrs: false })
 
-const rootEl = ref<HTMLElement | null>(null)
-useFrameSectionReveal(rootEl, pillarsReveal)
-
-const cms = useCmsAttrs()
-const domId = useSectionDomId('architecture')
-const copy = useHomeCmsCopy()
-const pillars = computed(() => cmsHomePillars(cms))
-const shells = coalesceArray(
-  cms.shells,
-  NUC_HOME_SHELLS
-) as typeof NUC_HOME_SHELLS
-const shellCount = shells.length
-const arcs = nucHomeShellArcs()
-const shareLabel = computed(
-  () =>
-    `Seven shells from one nucleus: ${shells.map((s) => s.label).join(', ')}`
-)
-
-function onCta(): void {
-  scrollFrameTo('stack')
-}
+const {
+  rootEl,
+  domId,
+  copy,
+  pillars,
+  shells,
+  shellCount,
+  arcs,
+  shareLabel,
+  onCta,
+} = usePillarsSection()
 </script>
 
-<style lang="scss" scoped>
-@import 'index';
-</style>
+<style lang="scss" scoped src="./_index.scss" />

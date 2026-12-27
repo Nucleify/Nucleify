@@ -144,43 +144,15 @@
 </template>
 
 <script setup lang="ts">
-import { useRoute } from 'nuxt/app'
-import { computed, ref } from 'vue'
-
-import { closeReveal } from './motion'
-import { coalesceArray } from '../../cms/merge_props'
-import { NUC_HOME_CONTACT_TYPES } from '../../cms/defaults/content/home'
-import {
-  useCmsAttrs,
-  useHomeCmsCopy,
-  useSectionDomId,
-} from '../../cms/use_section_props'
-import { useContactFormPanel } from '../../composables/use_contact_form_panel'
-import { useFrameSectionReveal } from '../../composables/use_frame_section_reveal'
+import { useCloseSection } from './utils/use_close_section'
 
 defineOptions({ inheritAttrs: false })
 
-const rootEl = ref<HTMLElement | null>(null)
-useFrameSectionReveal(rootEl, closeReveal)
-
-const cms = useCmsAttrs()
-const domId = useSectionDomId('start')
-const copy = useHomeCmsCopy()
-const route = useRoute()
-const lang = computed(() => (route.params.lang as string) || 'en')
-
-const contactTypes = coalesceArray(
-  cms.contactTypes,
-  NUC_HOME_CONTACT_TYPES
-) as { label: string; value: string }[]
-const typeOptions = contactTypes.map((opt) => ({
-  label: opt.label,
-  value: opt.value,
-}))
-const defaultWebsiteType =
-  contactTypes[0]?.value ?? NUC_HOME_CONTACT_TYPES[0].value
-
 let {
+  rootEl,
+  domId,
+  copy,
+  typeOptions,
   formOpen,
   formKey,
   selectOpen,
@@ -197,12 +169,7 @@ let {
   onTypeChange,
   onNoteInput,
   onSubmit,
-} = useContactFormPanel({
-  defaultWebsiteType: () => defaultWebsiteType,
-  lang,
-})
+} = useCloseSection()
 </script>
 
-<style lang="scss" scoped>
-@import 'index';
-</style>
+<style lang="scss" scoped src="./_index.scss" />

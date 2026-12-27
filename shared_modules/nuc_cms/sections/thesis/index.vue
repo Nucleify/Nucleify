@@ -67,50 +67,21 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
-
-import { coalesceArray } from '../../cms/merge_props'
-import {
-  NUC_INVESTOR_SHELLS,
-  NUC_INVESTOR_THESIS,
-  nucInvestorShellArcs,
-} from '../../cms/defaults/content/investor'
-import { scrollFrameTo } from '../../utils/frame_scroll'
-import { thesisReveal } from './motion'
-import {
-  useCmsAttrs,
-  useInvestorCmsCopy,
-  useSectionDomId,
-} from '../../cms/use_section_props'
-import { useFrameSectionReveal } from '../../composables/use_frame_section_reveal'
+import { useThesisSection } from './use_thesis_section'
 
 defineOptions({ inheritAttrs: false })
 
-const rootEl = ref<HTMLElement | null>(null)
-useFrameSectionReveal(rootEl, thesisReveal)
-
-const cms = useCmsAttrs()
-const domId = useSectionDomId('thesis')
-const copy = useInvestorCmsCopy()
-const thesis = coalesceArray(
-  cms.items,
-  NUC_INVESTOR_THESIS
-) as typeof NUC_INVESTOR_THESIS
-const shells = coalesceArray(
-  cms.shells,
-  NUC_INVESTOR_SHELLS
-) as typeof NUC_INVESTOR_SHELLS
-const shellCount = shells.length
-const arcs = nucInvestorShellArcs()
-const shareLabel = `Seven shells from one nucleus: ${shells
-  .map((s) => s.label)
-  .join(', ')}`
-
-function go(): void {
-  scrollFrameTo('savings')
-}
+const {
+  rootEl,
+  domId,
+  copy,
+  thesis,
+  shells,
+  shellCount,
+  arcs,
+  shareLabel,
+  go,
+} = useThesisSection()
 </script>
 
-<style lang="scss" scoped>
-@import 'index';
-</style>
+<style lang="scss" scoped src="./_index.scss" />
