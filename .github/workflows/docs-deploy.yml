@@ -1,7 +1,7 @@
 name: 📚 Docs Deploy
 
 # Builds @nucleify/docs in CI and uploads dist to Vercel.
-# Vercel Git builds for this project are ignored (empty monorepo root deploy → 404).
+# The Vercel project has no Git integration (a monorepo root deploy 404s), so this is the only deploy path.
 
 on:
   push:
