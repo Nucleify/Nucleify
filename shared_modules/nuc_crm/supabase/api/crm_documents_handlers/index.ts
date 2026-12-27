@@ -1,0 +1,6 @@
+export { handleCrmDocumentCreate } from './handle_crm_document_create'
+export { handleCrmDocumentDelete } from './handle_crm_document_delete'
+export { handleCrmDocumentPatch } from './handle_crm_document_patch'
+export { handleCrmDocumentPreview } from './handle_crm_document_preview'
+export { handleCrmDocumentsList } from './handle_crm_documents_list'
+export { handleCrmDocumentsReset } from './handle_crm_documents_reset'
