@@ -40,6 +40,7 @@ Session notes after **DO**. Plans: `.ai/specs/`. Public docs site: `docs/`.
 | [nucleify-home-copy.md](./nucleify-home-copy.md) | Home CMS copy |
 | [nucleify-investor-copy.md](./nucleify-investor-copy.md) | Investor CMS copy |
 | [nucleify-company-copy.md](./nucleify-company-copy.md) | migrations-company copy |
+| [nucleify-admin-crm.md](./nucleify-admin-crm.md) | Admin CRM — pipeline, documents, settings, contact inbox |
 
 ## Other
 

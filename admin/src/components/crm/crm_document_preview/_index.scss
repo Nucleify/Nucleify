@@ -1,0 +1,34 @@
+.crm-document-preview {
+  display: grid;
+  grid-template-columns: 16rem minmax(0, 1fr);
+  gap: 1rem;
+  width: min(72rem, 88vw);
+  height: min(44rem, 72vh);
+
+  &-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    overflow-y: auto;
+  }
+
+  &-frame {
+    border: 1px solid var(--admin-border);
+    background: #fff;
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+  }
+
+  @media (max-width: 760px) {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+
+    &-frame {
+      height: 60vh;
+    }
+  }
+}

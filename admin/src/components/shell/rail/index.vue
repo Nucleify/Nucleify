@@ -39,8 +39,8 @@
             :key="item.to"
             :to="item.to"
             class="admin-rail-link"
-            :class="{ 'is-active': isActive(item.to) }"
-            :aria-current="isActive(item.to) ? 'page' : undefined"
+            :class="{ 'is-active': isActive(item.to, item.exact) }"
+            :aria-current="isActive(item.to, item.exact) ? 'page' : undefined"
           >
             <span
               class="admin-rail-link-icon"
@@ -79,6 +79,8 @@ export type RailItem = {
   label: string
   to: string
   badge?: string | number
+  /** Highlight only on this exact path, not on nested routes. */
+  exact?: boolean
 }
 
 export type RailGroup = { label: string; items: RailItem[] }

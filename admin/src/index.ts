@@ -17,6 +17,7 @@ export type {
 } from './components/shell/rail/index.vue'
 export * from './composables/use_api'
 export * from './composables/use_auth'
+export * from './composables/use_crm'
 export * from './composables/use_document_form'
 export * from './composables/use_file_preview'
 export * from './composables/use_global_form'

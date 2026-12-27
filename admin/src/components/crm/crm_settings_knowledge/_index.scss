@@ -1,0 +1,67 @@
+.crm-knowledge {
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 18rem) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+
+  @media (max-width: 1100px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  &-folders,
+  &-articles {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    button {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      width: 100%;
+      padding: 0.45rem 0.6rem;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+
+      &:hover {
+        background: var(--admin-hover, rgb(127 127 127 / 10%));
+      }
+    }
+  }
+
+  &-folders button {
+    flex-direction: row;
+    justify-content: space-between;
+
+    &.is-active {
+      background: var(--admin-hover, rgb(127 127 127 / 14%));
+      font-weight: 600;
+    }
+  }
+
+  &-articles {
+    max-height: 32rem;
+    margin-top: 0.6rem;
+    overflow-y: auto;
+
+    li.is-active button {
+      background: var(--admin-hover, rgb(127 127 127 / 14%));
+    }
+  }
+
+  &-add {
+    display: flex;
+    gap: 0.4rem;
+    margin-top: 0.6rem;
+  }
+
+  &-save {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+  }
+}

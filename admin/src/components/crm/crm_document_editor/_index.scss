@@ -1,0 +1,14 @@
+.crm-document-editor {
+  min-width: min(48rem, 86vw);
+
+  nui-textarea {
+    font-family: var(--admin-mono);
+  }
+
+  &-file {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-size: 0.8125rem;
+  }
+}
