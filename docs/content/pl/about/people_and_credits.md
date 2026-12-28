@@ -79,7 +79,6 @@ Nucleify stoi na projektach open source:
 | Idea | Źródło |
 |------|--------|
 | Feature-Sliced Design | [feature-sliced.design](https://feature-sliced.design) - układ modułów domena-first |
-| Atomic Design | [Brad Frost](https://atomicdesign.bradfrost.com) - hierarchia SCSS w `nuc_colors` |
 | Portable UI / IR | `@nucleify/compiler` - `*.nuc.tsx` → Vue + React + Solid + Svelte |
 
 ---

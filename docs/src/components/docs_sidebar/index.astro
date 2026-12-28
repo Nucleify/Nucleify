@@ -1,0 +1,37 @@
+---
+import { DOC_CATEGORIES } from '../../lib/constants/docs'
+import { docHref } from '../../lib/doc_paths'
+import { resolveLocalized } from '../../lib/utils/resolve_localized'
+import type { DocsSidebarProps } from './types'
+
+type Props = DocsSidebarProps
+
+const { lang, category, slug } = Astro.props
+---
+
+<nav class="docs-nav">
+  {
+    DOC_CATEGORIES.map((cat) => (
+      <section class="docs-nav-section">
+        <h2 class="docs-nav-heading">{resolveLocalized(cat.name, lang)}</h2>
+        <ul class="docs-nav-list">
+          {cat.pages.map((page) => {
+            const href = docHref(lang, cat.slug, page.slug)
+            const isActive = cat.slug === category && page.slug === slug
+            return (
+              <li>
+                <a
+                  class:list={['docs-nav-link', { 'is-active': isActive }]}
+                  href={href}
+                  aria-current={isActive ? 'page' : undefined}
+                >
+                  {resolveLocalized(page.title, lang)}
+                </a>
+              </li>
+            )
+          })}
+        </ul>
+      </section>
+    ))
+  }
+</nav>

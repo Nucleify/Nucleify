@@ -1,0 +1,16 @@
+---
+/**
+ * Server-rendered preload hints for every docs route.
+ * Browser HTTP cache warms before SoftNav JS; first paint stays full HTML (SSG/SSR).
+ */
+import { buildDocsRoutePreload } from './build_docs_route_preload'
+
+const { hrefs, speculation } = buildDocsRoutePreload()
+---
+
+{
+  hrefs.map((href) => (
+    <link rel="prefetch" href={href} as="document" />
+  ))
+}
+<script is:inline type="speculationrules" set:html={speculation} />

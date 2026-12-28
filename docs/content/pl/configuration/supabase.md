@@ -21,7 +21,6 @@ Rejestr bramki:
 ```typescript
 // shared_modules/nuc_api/supabase/api/gateway_dispatch.ts
 export const supabaseApiGatewayHandlers = [
-  handleColorsApi,
   handleLanguagesApi,
 ] as const
 ```
@@ -62,7 +61,7 @@ shared_modules/nuc_example/supabase/
 
 Przykłady w monorepo:
 
-- `nuc_colors/supabase/migrations/`, `seeders/`, `factories/`
+- `nuc_cms/supabase/migrations/`, `seeders/`
 - `nuc_languages/supabase/migrations/`
 
 ---
@@ -143,7 +142,7 @@ Testuj polityki zarówno na kliencie anon, jak i authenticated przed shipem.
 Funkcje edge modułu żyją pod `shared_modules/nuc_*/supabase/functions/`. Przykład:
 
 ```txt
-shared_modules/nuc_colors/supabase/functions/user-colors/index.ts
+shared_modules/nuc_languages/supabase/functions/languages/index.ts
 ```
 
 `SUPABASE_EDGE_BASE` w `.env` domyślnie wskazuje na `{SUPABASE_URL}/functions/v1`.

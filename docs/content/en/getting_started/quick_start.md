@@ -74,7 +74,7 @@ import { apiRequest } from 'modules/nuc_api/utils/api_request'
 Four modules register automatically at app startup in `web/src/plugins/modules.ts`:
 
 - `nuc_globals`
-- `nuc_colors`
+- `nuc_cms`
 - `nuc_dark_mode`
 - `nuc_languages`
 

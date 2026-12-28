@@ -30,7 +30,7 @@ overrides/
 ├── docs/
 │   └── src/…
 └── shared_modules/
-    └── nuc_colors/…
+    └── nuc_languages/…
 ```
 
 Each subdirectory has a `README.md` with examples for that package.
@@ -60,11 +60,11 @@ Use when auth flow differs per deployment but the rest of the app stays the same
 ### Override a module API handler
 
 ```txt
-Original:  shared_modules/nuc_colors/supabase/api/handle.ts
-Override:  overrides/shared_modules/nuc_colors/supabase/api/handle.ts
+Original:  shared_modules/nuc_languages/supabase/api/handle.ts
+Override:  overrides/shared_modules/nuc_languages/supabase/api/handle.ts
 ```
 
-Use when backend behavior must diverge without forking the entire `nuc_colors` module.
+Use when backend behavior must diverge without forking the entire `nuc_languages` module.
 
 ### Override docs layout
 

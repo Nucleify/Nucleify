@@ -61,21 +61,21 @@ Testy są w `compiler/tests/` (w tym goldeny emit/import dla Vue, React, Solid i
 | `shared_modules/nuc_*/vitests/` | `*.test.ts` | shared |
 | `compiler/tests/` | fixtures + unit | compiler |
 
-Trzymaj testy modułu wewnątrz modułu (`shared_modules/nuc_colors/vitests/`). Nie kładź testów shared modules pod `web/vitests/`, chyba że wymagają runtime Nuxt.
+Trzymaj testy modułu wewnątrz modułu (`shared_modules/nuc_api/vitests/`). Nie kładź testów shared modules pod `web/vitests/`, chyba że wymagają runtime Nuxt.
 
 ---
 
 ## Pisanie testów modułu
 
-Przykład pod `shared_modules/nuc_colors/vitests/`:
+Przykład pod `shared_modules/nuc_api/vitests/`:
 
 ```typescript
 import { describe, expect, it } from 'vitest'
-import { darkenColor } from '../../utils/darken_color'
+import { humanizeSupabaseError } from '../utils/humanize_supabase_error'
 
-describe('darkenColor', () => {
-  it('darkens a hex color', () => {
-    expect(darkenColor('#ffffff', 0.1)).toMatch(/^#[0-9a-f]{6}$/i)
+describe('humanizeSupabaseError', () => {
+  it('humanizes a Supabase error', () => {
+    expect(humanizeSupabaseError('JWT expired')).toBe('Your session has expired. Please sign in again.')
   })
 })
 ```

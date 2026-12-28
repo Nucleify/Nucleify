@@ -21,7 +21,6 @@ Gateway registry:
 ```typescript
 // shared_modules/nuc_api/supabase/api/gateway_dispatch.ts
 export const supabaseApiGatewayHandlers = [
-  handleColorsApi,
   handleLanguagesApi,
 ] as const
 ```
@@ -62,7 +61,7 @@ shared_modules/nuc_example/supabase/
 
 Examples in the monorepo:
 
-- `nuc_colors/supabase/migrations/`, `seeders/`, `factories/`
+- `nuc_cms/supabase/migrations/`, `seeders/`
 - `nuc_languages/supabase/migrations/`
 
 ---
@@ -143,7 +142,7 @@ Test policies against both anon and authenticated clients before shipping.
 Module edge functions live under `shared_modules/nuc_*/supabase/functions/`. Example:
 
 ```txt
-shared_modules/nuc_colors/supabase/functions/user-colors/index.ts
+shared_modules/nuc_languages/supabase/functions/languages/index.ts
 ```
 
 `SUPABASE_EDGE_BASE` in `.env` points to `{SUPABASE_URL}/functions/v1` by default.

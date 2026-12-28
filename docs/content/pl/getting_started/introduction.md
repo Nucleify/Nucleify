@@ -106,7 +106,6 @@ Sześć eksportowanych modułów funkcjonalnych w `shared_modules/`:
 | Moduł | Domena |
 |-------|--------|
 | `nuc_api` | Klient API, dispatch bramki, formularze auth, żądania encji |
-| `nuc_colors` | System motywów/kolorów, zmienne SCSS |
 | `nuc_dark_mode` | Preferencja trybu ciemnego |
 | `nuc_globals` | Media queries, style globalne, współdzielone typy |
 | `nuc_languages` | i18n, komunikaty locale, API tłumaczeń |

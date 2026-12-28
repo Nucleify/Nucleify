@@ -1,0 +1,27 @@
+---
+import styles from './_index.scss?inline'
+import webMcpScript from './web_mcp.inline.js?raw'
+---
+<form
+  class="docs-webmcp-search"
+  action="/.well-known/search"
+  method="get"
+  toolname="search_nucleify_docs"
+  tooldescription="Search Nucleify documentation pages and migration guides."
+  aria-label="Search Nucleify documentation"
+>
+  <label for="nuc-docs-webmcp-q">Search Nucleify documentation</label>
+  <input
+    id="nuc-docs-webmcp-q"
+    type="search"
+    name="q"
+    required
+    placeholder="Search documentation"
+    toolparamdescription="Search query for Nucleify documentation (e.g. migrate Next.js, nuc emit, compiler)"
+  />
+  <button type="submit">Search</button>
+</form>
+
+<style is:inline set:html={styles} />
+
+<script is:inline set:html={webMcpScript} />

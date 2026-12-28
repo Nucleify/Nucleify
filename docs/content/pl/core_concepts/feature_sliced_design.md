@@ -18,7 +18,7 @@ src/                                    shared_modules/
 │   ├── colors.ts                       │   ├── supabase/api/gateway_dispatch.ts
 │   └── languages.ts                    │   ├── utils/api_request.ts
 ├── types/                              │   └── vitests/
-│   ├── colors.ts                       ├── nuc_colors/
+│   ├── colors.ts                       ├── nuc_cms/
 │   └── languages.ts                    │   ├── supabase/api/handle.ts
 ├── styles/                             │   ├── styles/
 │   └── colors.scss                     │   └── vitests/
@@ -46,7 +46,6 @@ Sześć eksportowanych modułów mapuje się na cross-cutting domeny produktu:
 | Moduł | Slice |
 |-------|-------|
 | `nuc_api` | Klient HTTP, gateway, formularze auth, stan encji |
-| `nuc_colors` | Theming, tokeny SCSS, API kolorów |
 | `nuc_dark_mode` | Preferencja wyglądu |
 | `nuc_globals` | Breakpointy, wspólne typy, globalny SCSS |
 | `nuc_languages` | Locale, fetch tłumaczeń, plugin i18n |
@@ -98,7 +97,7 @@ Moduły komunikują się przez **zdefiniowane publiczne eksporty**, nie przez g�
 import { apiRequest } from 'modules/nuc_api/utils/api_request'
 
 // ❌ Sięgnij w prywatny helper innego modułu
-import { internalHelper } from 'modules/nuc_colors/supabase/api/colors_helpers'
+import { internalHelper } from 'modules/nuc_cms/supabase/api/cms_helpers'
 ```
 
 Dispatch gateway w `nuc_api` to punkt orkiestracji HTTP - moduły rejestrują handlery, ale routing między domenami dzieje się w gateway, nie przez cross-importy w `utils/`.
@@ -121,12 +120,12 @@ Trzymaj store, routery, kontenery i18n i wywołania API **poza** opcjonalnymi `*
 
 ## Porównanie z Atomic Design
 
-Nucleify używa **Atomic Design** w SCSS (`atoms/`, `molecules/`, `organisms/` pod `nuc_colors/styles/components/`) dla hierarchii wizualnej. FSD i Atomic Design rozwiązują różne problemy:
+**Atomic Design** (`atoms/`, `molecules/`, `organisms/`) porządkuje hierarchię wizualną. FSD i Atomic Design rozwiązują różne problemy:
 
 - **FSD** - gdzie w repo żyje kod funkcji
 - **Atomic Design** - jak komponenty UI się zagnieżdżają wizualnie
 
-Współistnieją: partial organismu `nuc_colors` nadal jest częścią slice `nuc_colors`.
+Współistnieją: komponent-organizm `nuc_cms` nadal jest częścią slice `nuc_cms`.
 
 ---
 

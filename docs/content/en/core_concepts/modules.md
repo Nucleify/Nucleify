@@ -13,7 +13,6 @@ There is no root-level `modules/` folder. Apps import via relative paths or the 
 | Module | Domain | Key paths |
 |--------|--------|-----------|
 | `nuc_api` | API client, gateway dispatch, auth forms, entity requests, toasts | `supabase/api/gateway_dispatch.ts`, `utils/api_request.ts` |
-| `nuc_colors` | Theme/color system, SCSS variables, color utilities | `styles/`, `supabase/api/handle.ts` |
 | `nuc_dark_mode` | Dark mode preference (load, persist, apply) | `utils/use_dark_mode.ts`, `nuc_dark_mode.ts` |
 | `nuc_globals` | Media queries, image helpers, global styles, shared types | `media/`, `styles/`, `nuc_globals.ts` |
 | `nuc_languages` | i18n, locale messages, translations API | `plugins/nuc_translations.ts`, `supabase/api/handle.ts` |
@@ -60,7 +59,7 @@ shared_modules/nuc_example/
 `web/src/plugins/modules.ts` registers four modules at app startup:
 
 ```typescript
-import { registerNucColors } from '../../../shared_modules/nuc_colors/nuc_colors'
+import { registerNucCms } from '../../../shared_modules/nuc_cms/nuc_cms'
 import { registerNucDarkMode } from '../../../shared_modules/nuc_dark_mode/nuc_dark_mode'
 import { registerNucGlobals } from '../../../shared_modules/nuc_globals/nuc_globals'
 import { registerNucLanguages } from '../../../shared_modules/nuc_languages/nuc_languages'
@@ -70,8 +69,8 @@ export default defineNuxtPlugin({
   enforce: 'pre',
   setup(nuxtApp) {
     registerNucGlobals(nuxtApp.vueApp)
-    registerNucColors(nuxtApp.vueApp)
     registerNucDarkMode(nuxtApp.vueApp)
+    registerNucCms(nuxtApp.vueApp)
     registerNucLanguages(nuxtApp)
   },
 })
@@ -115,7 +114,6 @@ Module handlers export an async `handle*Api(ctx)` function. Register it in the g
 ```typescript
 // shared_modules/nuc_api/supabase/api/gateway_dispatch.ts
 export const supabaseApiGatewayHandlers = [
-  handleColorsApi,
   handleLanguagesApi,
 ] as const
 ```

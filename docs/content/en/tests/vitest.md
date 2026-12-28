@@ -61,21 +61,21 @@ Tests live in `compiler/tests/` (including emit/import goldens for Vue, React, S
 | `shared_modules/nuc_*/vitests/` | `*.test.ts` | shared |
 | `compiler/tests/` | fixtures + unit | compiler |
 
-Co-locate module tests inside the module (`shared_modules/nuc_colors/vitests/`). Do not put shared module tests under `web/vitests/` unless they require Nuxt runtime.
+Co-locate module tests inside the module (`shared_modules/nuc_api/vitests/`). Do not put shared module tests under `web/vitests/` unless they require Nuxt runtime.
 
 ---
 
 ## Writing module tests
 
-Example under `shared_modules/nuc_colors/vitests/`:
+Example under `shared_modules/nuc_api/vitests/`:
 
 ```typescript
 import { describe, expect, it } from 'vitest'
-import { darkenColor } from '../../utils/darken_color'
+import { humanizeSupabaseError } from '../utils/humanize_supabase_error'
 
-describe('darkenColor', () => {
-  it('darkens a hex color', () => {
-    expect(darkenColor('#ffffff', 0.1)).toMatch(/^#[0-9a-f]{6}$/i)
+describe('humanizeSupabaseError', () => {
+  it('humanizes a Supabase error', () => {
+    expect(humanizeSupabaseError('JWT expired')).toBe('Your session has expired. Please sign in again.')
   })
 })
 ```

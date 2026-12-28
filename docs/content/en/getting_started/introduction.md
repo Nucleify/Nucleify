@@ -106,7 +106,6 @@ Six exported feature modules live in `shared_modules/`:
 | Module | Domain |
 |--------|--------|
 | `nuc_api` | API client, gateway dispatch, auth forms, entity requests |
-| `nuc_colors` | Theme/color system, SCSS variables |
 | `nuc_dark_mode` | Dark mode preference |
 | `nuc_globals` | Media queries, global styles, shared types |
 | `nuc_languages` | i18n, locale messages, translations API |

@@ -116,7 +116,7 @@ Sześć eksportowanych modułów funkcjonalnych (nie submoduły git):
 | Moduł | Ścieżka |
 |-------|---------|
 | Klient API i bramka | `shared_modules/nuc_api/` |
-| Kolory i motyw | `shared_modules/nuc_colors/` |
+| Kolory i motyw | `shared_modules/nuc_ui/` |
 | Tryb ciemny | `shared_modules/nuc_dark_mode/` |
 | Globalne i media | `shared_modules/nuc_globals/` |
 | i18n i tłumaczenia | `shared_modules/nuc_languages/` |

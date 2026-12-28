@@ -18,7 +18,7 @@ src/                                    shared_modules/
 │   ├── colors.ts                       │   ├── supabase/api/gateway_dispatch.ts
 │   └── languages.ts                    │   ├── utils/api_request.ts
 ├── types/                              │   └── vitests/
-│   ├── colors.ts                       ├── nuc_colors/
+│   ├── colors.ts                       ├── nuc_cms/
 │   └── languages.ts                    │   ├── supabase/api/handle.ts
 ├── styles/                             │   ├── styles/
 │   └── colors.scss                     │   └── vitests/
@@ -46,7 +46,6 @@ The six exported modules map to cross-cutting product domains:
 | Module | Slice |
 |--------|-------|
 | `nuc_api` | HTTP client, gateway, auth forms, entity state |
-| `nuc_colors` | Theming, SCSS tokens, color API |
 | `nuc_dark_mode` | Appearance preference |
 | `nuc_globals` | Breakpoints, shared types, global SCSS |
 | `nuc_languages` | Locales, translation fetch, i18n plugin |
@@ -98,7 +97,7 @@ Modules communicate through **defined public exports**, not deep imports into an
 import { apiRequest } from 'modules/nuc_api/utils/api_request'
 
 // ❌ Reach into another module's private handler
-import { internalHelper } from 'modules/nuc_colors/supabase/api/colors_helpers'
+import { internalHelper } from 'modules/nuc_cms/supabase/api/cms_helpers'
 ```
 
 Gateway dispatch in `nuc_api` is the orchestration point for HTTP - individual modules register handlers, but routing between domains happens at the gateway, not via cross-imports in `utils/`.
@@ -121,12 +120,12 @@ Keep stores, routers, i18n containers, and API calls **out of** optional `*.nuc.
 
 ## Comparison with Atomic Design
 
-Nucleify uses **Atomic Design** inside SCSS (`atoms/`, `molecules/`, `organisms/` under `nuc_colors/styles/components/`) for visual hierarchy. FSD and Atomic Design solve different problems:
+**Atomic Design** (`atoms/`, `molecules/`, `organisms/`) organizes visual hierarchy. FSD and Atomic Design solve different problems:
 
 - **FSD** - where feature code lives in the repo
 - **Atomic Design** - how UI components nest visually
 
-They coexist: a `nuc_colors` organism partial is still part of the `nuc_colors` slice.
+They coexist: a `nuc_cms` organism component is still part of the `nuc_cms` slice.
 
 ---
 

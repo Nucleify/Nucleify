@@ -116,7 +116,7 @@ Six exported feature modules (not git submodules):
 | Module | Path |
 |--------|------|
 | API client & gateway | `shared_modules/nuc_api/` |
-| Colors & theme | `shared_modules/nuc_colors/` |
+| Colors & theme | `shared_modules/nuc_ui/` |
 | Dark mode | `shared_modules/nuc_dark_mode/` |
 | Globals & media | `shared_modules/nuc_globals/` |
 | i18n & translations | `shared_modules/nuc_languages/` |

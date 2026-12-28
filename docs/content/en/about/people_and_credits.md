@@ -79,7 +79,6 @@ Nucleify is built on top of open source projects:
 | Idea | Source |
 |------|--------|
 | Feature-Sliced Design | [feature-sliced.design](https://feature-sliced.design) - domain-first module layout |
-| Atomic Design | [Brad Frost](https://atomicdesign.bradfrost.com) - SCSS component hierarchy in `nuc_colors` |
 | Portable UI / IR compilers | Nucleify's own `@nucleify/compiler` - `*.nuc.tsx` → Vue + React + Solid + Svelte |
 
 ---

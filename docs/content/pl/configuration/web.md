@@ -76,7 +76,7 @@ Moduły współdzielone rejestrują się jako pluginy Vue w `web/src/plugins/mod
 
 ```typescript
 import { defineNuxtPlugin } from 'nuxt/app'
-import { registerNucColors } from '../../../shared_modules/nuc_colors/nuc_colors'
+import { registerNucCms } from '../../../shared_modules/nuc_cms/nuc_cms'
 import { registerNucDarkMode } from '../../../shared_modules/nuc_dark_mode/nuc_dark_mode'
 import { registerNucGlobals } from '../../../shared_modules/nuc_globals/nuc_globals'
 import { registerNucLanguages } from '../../../shared_modules/nuc_languages/nuc_languages'
@@ -86,8 +86,8 @@ export default defineNuxtPlugin({
   enforce: 'pre',
   setup(nuxtApp) {
     registerNucGlobals(nuxtApp.vueApp)
-    registerNucColors(nuxtApp.vueApp)
     registerNucDarkMode(nuxtApp.vueApp)
+    registerNucCms(nuxtApp.vueApp)
     registerNucLanguages(nuxtApp)
   },
 })

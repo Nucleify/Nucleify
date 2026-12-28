@@ -30,7 +30,7 @@ overrides/
 ├── docs/
 │   └── src/…
 └── shared_modules/
-    └── nuc_colors/…
+    └── nuc_languages/…
 ```
 
 Każdy podkatalog ma `README.md` z przykładami dla pakietu.
@@ -60,11 +60,11 @@ Gdy flow auth różni się per wdrożenie, reszta app zostaje ta sama.
 ### Nadpisanie handlera API modułu
 
 ```txt
-Oryginał:  shared_modules/nuc_colors/supabase/api/handle.ts
-Override:  overrides/shared_modules/nuc_colors/supabase/api/handle.ts
+Oryginał:  shared_modules/nuc_languages/supabase/api/handle.ts
+Override:  overrides/shared_modules/nuc_languages/supabase/api/handle.ts
 ```
 
-Gdy backend musi się różnić bez forkowania całego modułu `nuc_colors`.
+Gdy backend musi się różnić bez forkowania całego modułu `nuc_languages`.
 
 ### Nadpisanie layoutu docs
 
