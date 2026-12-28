@@ -13,7 +13,7 @@ export const structureConfig = {
 		nuc_ui: resolve(root, "shared_modules/nuc_ui"),
 		nuc_client: resolve(
 			root,
-			"shared_modules/nuc_api/supabase/client.ts",
+			"shared_modules/nuc_api/supabase/client/index.ts",
 		),
 		nuc_admin: resolve(root, "shared_modules/nuc_admin"),
 		nuc_cms: resolve(root, "shared_modules/nuc_cms"),
@@ -29,6 +29,7 @@ export const structureConfig = {
 			"../shared_modules/**/*.nuc.tsx",
 			"../shared_modules/**/*.tsx",
 			"../shared_modules/**/*.react.ts",
+			"../shared_modules/**/*.react/**",
 			"../shared_modules/**/index.react.ts",
 			"../shared_modules/index.react.ts",
 			"../shared_modules/**/vitests/**",

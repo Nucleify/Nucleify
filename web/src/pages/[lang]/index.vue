@@ -3,10 +3,7 @@
 </template>
 
 <script setup lang="ts">
-const route = useRoute()
-const lang = String(route.params.lang || 'en')
+import { redirectLangHome } from '~/composables/redirect_lang_home'
 
-if (['en', 'pl', 'vn'].includes(lang)) {
-  await navigateTo(`/${lang}/home`, { redirectCode: 302 })
-}
+await redirectLangHome()
 </script>

@@ -39,7 +39,7 @@ const webProject = await defineVitestProject({
       nuc_languages: path.join(monorepo, 'shared_modules/nuc_languages'),
       nuc_client: path.join(
         monorepo,
-        'shared_modules/nuc_api/supabase/client.ts',
+        'shared_modules/nuc_api/supabase/client/index.ts',
       ),
       nuc_server: path.join(webPkg, 'src/server/nuc_server.ts'),
     },

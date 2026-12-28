@@ -6,9 +6,9 @@ import {
   fetchUrlsForLocale,
   resolveSiteOrigin,
   SITEMAP_HEADERS,
-} from '../utils/sitemap'
+} from '../sitemap'
 
-export * from '../utils/sitemap'
+export * from '../sitemap'
 
 /**
  * Dynamic XML sitemap route for search engines and crawlers.

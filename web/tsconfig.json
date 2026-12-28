@@ -38,7 +38,7 @@
 			"nuc_crm/*": ["../shared_modules/nuc_crm/*"],
 			"nuc_languages": ["../shared_modules/nuc_languages/index.ts"],
 			"nuc_languages/*": ["../shared_modules/nuc_languages/*"],
-			"nuc_client": ["../shared_modules/nuc_api/supabase/client.ts"],
+			"nuc_client": ["../shared_modules/nuc_api/supabase/client/index.ts"],
 			"nuc_server": ["src/server/nuc_server.ts"],
 			"nuc_ui": ["../shared_modules/nuc_ui/index.ts"],
 			"nuc_ui/*": ["../shared_modules/nuc_ui/*"],

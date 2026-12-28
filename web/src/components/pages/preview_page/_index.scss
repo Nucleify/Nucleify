@@ -1,0 +1,20 @@
+.nuc-frame-status {
+  min-height: 100%;
+  margin: 0;
+  padding: 1rem 1.5rem;
+  background: var(--frame-bg, #03050c);
+  color: var(--frame-muted, #8a8a8a);
+  font-family: ui-monospace, monospace;
+  font-size: 0.85rem;
+}
+
+.nuc-preview-banner {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  margin: 0;
+  padding: 0.5rem 1rem;
+  background: #111;
+  color: #fbbf24;
+  font-size: 0.85rem;
+}

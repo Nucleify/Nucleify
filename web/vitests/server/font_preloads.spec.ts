@@ -5,7 +5,7 @@ import {
   type HtmlRenderContext,
   injectFontPreloads,
   parseFontPreloadTags,
-} from '../../src/server/utils/font_preloads'
+} from '../../src/server/font_preloads'
 
 describe('font_preloads server util', () => {
   it('returns empty array when raw placeholder is unreplaced', () => {

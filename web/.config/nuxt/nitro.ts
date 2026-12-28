@@ -62,7 +62,7 @@ export const nitroConfig = {
 			nuc_languages: resolve(root, "../shared_modules/nuc_languages"),
 			nuc_client: resolve(
 				root,
-				"../shared_modules/nuc_api/supabase/client.ts",
+				"../shared_modules/nuc_api/supabase/client/index.ts",
 			),
 			nuc_server: resolve(root, "src/server/nuc_server.ts"),
 		},
