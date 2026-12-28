@@ -7,7 +7,6 @@ Thin shared surface used by `web/`, `admin/`, `docs/` (and convert hosts).
 Currently absorbed (not git submodules):
 
 - `nuc_api`
-- `nuc_colors`
 - `nuc_dark_mode`
 - `nuc_globals`
 - `nuc_languages`

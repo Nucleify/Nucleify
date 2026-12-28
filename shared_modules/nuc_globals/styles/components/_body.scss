@@ -3,7 +3,7 @@ html {
 }
 
 body {
-  background: $bg-dark-color;
+  background: var(--nuc-bg-dark-color);
   margin: 0;
 
   &:has(

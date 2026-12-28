@@ -1,4 +1,4 @@
-const DARK_CLASS = 'p-dark'
+import { DARK_CLASS } from '../constants'
 
 export function applyDarkMode(value: boolean): void {
   if (typeof window === 'undefined') return

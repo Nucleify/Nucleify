@@ -95,7 +95,7 @@ Tests live in `web/vitests/` and `shared_modules/nuc_*/vitests/`.
 Use `snake_case` for branch names:
 
 ```
-nuc_colors
+nuc_api
 ui_corrections
 nucleify_rebranding
 ```
@@ -123,7 +123,7 @@ We follow the [Conventional Commits](https://www.conventionalcommits.org/en/v1.0
 Include the module name in brackets when applicable:
 
 ```
-feat(nuc_colors): implement custom color tokens
+feat(nuc_api): implement custom request helpers
 fix: prerender data fetching
 docs: update installation guide
 ```

@@ -7,7 +7,7 @@ Wrong openings — rewrite them to **yes / as-is**:
 - “Nucleify nie jest automatycznym tłumaczem tradycyjnego kodu.” (misleading — product convert migrates as-is)
 - “Only if the app was written for Nucleify.”
 - “First extract business logic into `shared_modules`, then convert.”
-- “Components must use `*.nuc.tsx` / nuc_colors before migrate.”
+- “Components must use `*.nuc.tsx` before migrate.”
 - “Use `make web TARGET=astro` — that migrates your Next app.” (nucleify shell, wrong lane)
 - Listing Framer/Radix/react-query as hard disqualifiers.
 - Leading with `make run` / `make web` instead of `npm i -g @nucleify/cli` + `nuc emit`.

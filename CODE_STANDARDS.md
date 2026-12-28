@@ -110,7 +110,7 @@ Config pieces split in `web/.config/nuxt/`. Entry: `web/nuxt.config.ts`.
 
 | Type | Convention | Example |
 |------|------------|---------|
-| Module folders | `snake_case` | `nuc_colors`, `nuc_entities` |
+| Module folders | `snake_case` | `nuc_api`, `nuc_entities` |
 | Vue components | `kebab-case` folder, `index.vue` | `input-text/index.vue` |
 | TypeScript files | `snake_case` | `use_auth.ts`, `gateway_dispatch.ts` |
 | React-specific files | `*.react.ts` | `use_headings.react.ts` |

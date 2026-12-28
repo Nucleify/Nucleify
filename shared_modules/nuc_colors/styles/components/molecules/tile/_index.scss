@@ -1,8 +1,0 @@
-@import 'mixins';
-
-.ad-tile[nui-type] {
-  @include entity-tile-styles(
-    var(--tile-item) !important,
-    var(--tile-highlight) !important
-  );
-}

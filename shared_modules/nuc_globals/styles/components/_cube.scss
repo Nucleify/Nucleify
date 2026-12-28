@@ -5,21 +5,21 @@
   height: min-content;
   width: min-content;
   padding: 10px;
-  background: $content-background;
+  background: var(--nuc-content-background);
   font-size: 1.25em !important;
-  border: 1px solid $p-card-border !important;
+  border: 1px solid var(--nuc-p-card-border) !important;
   border: none;
   border-radius: 8px;
-  color: $primary-white-text-color;
+  color: var(--nuc-primary-white-text-color);
   transition: all 300ms;
   cursor: pointer;
   box-shadow: 0 0 4px transparent !important;
 
   &[data-p-active='true'],
   &:hover {
-    color: $primary-color;
+    color: var(--nuc-primary-color);
     border-color: transparent !important;
-    box-shadow: 0 0 4px $primary-color !important;
+    box-shadow: 0 0 4px var(--nuc-primary-color) !important;
   }
 
   @media (min-width: 768px) {
@@ -46,7 +46,7 @@
 %shiny {
   &.cube {
     animation: shiny-cube 10s linear infinite;
-    box-shadow: 0 0 4px $main-color-user !important;
+    box-shadow: 0 0 4px var(--main-c-u) !important;
     border-color: transparent !important;
   }
 }
