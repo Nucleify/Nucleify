@@ -438,7 +438,7 @@ export async function handleAdminDashboard(
       id: 'inbox',
       label: 'New contact',
       count: contactNewCount,
-      href: 'collections/contact',
+      href: 'crm/contact',
     },
     {
       id: 'comments',

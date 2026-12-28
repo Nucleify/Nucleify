@@ -27,6 +27,8 @@
       "nuc_admin/*": ["../shared_modules/nuc_admin/*"],
       "nuc_cms": ["../shared_modules/nuc_cms/index.ts"],
       "nuc_cms/*": ["../shared_modules/nuc_cms/*"],
+      "nuc_crm": ["../shared_modules/nuc_crm/index.ts"],
+      "nuc_crm/*": ["../shared_modules/nuc_crm/*"],
       "nuc_colors": ["../shared_modules/nuc_colors/index.ts"],
       "nuc_colors/*": ["../shared_modules/nuc_colors/*"],
       "nuc_languages": ["../shared_modules/nuc_languages/index.ts"],

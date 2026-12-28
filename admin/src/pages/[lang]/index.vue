@@ -238,10 +238,10 @@
           :rows="inboxRows"
           empty-title="Inbox is empty."
           empty-description="New contact form submissions land here."
-          :empty-to="`/${lang}/collections/contact`"
+          :empty-to="`/${lang}/crm/contact`"
           empty-action-label="Open inbox"
           action-label="Open inbox"
-          :action-to="`/${lang}/collections/contact`"
+          :action-to="`/${lang}/crm/contact`"
         />
 
         <AdminDashboardFeed
@@ -697,7 +697,7 @@ const shortcutLinks = computed(() => {
     { to: `${base}/collections/pages/new`, label: 'New page', hint: 'Create' },
     { to: `${base}/collections/posts/new`, label: 'New post', hint: 'Create' },
     { to: `${base}/collections/media`, label: 'Media library', hint: 'Browse' },
-    { to: `${base}/collections/contact`, label: 'Contact inbox', hint: 'Review' },
+    { to: `${base}/crm/contact`, label: 'Contact inbox', hint: 'Review' },
     { to: `${base}/collections/comments`, label: 'Comments', hint: 'Moderate' },
     { to: `${base}/activity`, label: 'Activity log', hint: 'Audit' },
     { to: `${base}/roles`, label: 'Roles', hint: 'Access' },
@@ -764,7 +764,7 @@ const statCardDefs = computed(() => {
       label: 'Inbox',
       value: s.contactNew,
       hint: 'New contact',
-      to: `${base}/collections/contact`,
+      to: `${base}/crm/contact`,
       tone: STAT_TONES.inbox!,
       pulse: s.contactNew > 0,
     },
@@ -860,7 +860,7 @@ const inboxRows = computed((): DashboardFeedRow[] =>
   data.value.contactNew.map((row) => ({
     id: row.id,
     title: row.name || row.email || 'Contact',
-    to: `/${lang.value}/collections/contact`,
+    to: `/${lang.value}/crm/contact`,
     subtitle: [row.email, row.type || 'message'].filter(Boolean).join(' · '),
     badge: 'new',
     badgeStatus: 'new',
@@ -1068,7 +1068,7 @@ const more = computed((): AdminAction[] => [
   {
     id: 'contact',
     label: 'Contact inbox',
-    onClick: () => navigateTo(`/${lang.value}/collections/contact`),
+    onClick: () => navigateTo(`/${lang.value}/crm/contact`),
   },
   {
     id: 'activity',

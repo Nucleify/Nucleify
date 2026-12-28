@@ -14,13 +14,14 @@ const SHORTCUTS: Record<string, string> = {
   m: '/collections/media',
   d: '',
   s: '/settings',
+  c: '/crm',
+  k: '/crm/kanban',
 }
 
 const COLLECTION_LABELS: Record<string, string> = {
   pages: 'Pages',
   media: 'Media',
   menus: 'Menus',
-  contact: 'Contact',
   redirects: 'Redirects',
   users: 'Users',
 }
@@ -34,7 +35,7 @@ export function useShell() {
   const railCollapsed = ref(false)
   const railOpen = ref(false)
   const cmdkOpen = ref(false)
-  const badges = ref({ drafts: 0, comments: 0, contact: 0 })
+  const badges = ref({ drafts: 0, comments: 0, contact: 0, crmActionable: 0 })
 
   let gPending = false
   let gTimer: ReturnType<typeof setTimeout> | null = null
@@ -72,11 +73,12 @@ export function useShell() {
       window.addEventListener('keydown', onKeydown)
     }
 
-    const [dashRes, commRes] = await Promise.allSettled([
+    const [dashRes, commRes, crmRes] = await Promise.allSettled([
       apiGet<{ drafts?: unknown[]; contactNew?: unknown[] }>(
         '/api/admin/dashboard'
       ),
       apiGet<unknown[]>('/api/admin/comments?status=pending'),
+      apiGet<{ counts?: { actionable?: number } }>('/api/admin/crm/summary'),
     ])
 
     if (dashRes.status === 'fulfilled' && dashRes.value) {
@@ -85,6 +87,9 @@ export function useShell() {
     }
     if (commRes.status === 'fulfilled' && commRes.value) {
       badges.value.comments = commRes.value.length ?? 0
+    }
+    if (crmRes.status === 'fulfilled' && crmRes.value) {
+      badges.value.crmActionable = crmRes.value.counts?.actionable ?? 0
     }
   })
 
@@ -118,14 +123,28 @@ export function useShell() {
           { label: 'Media', to: `${base}/collections/media` },
           { label: 'Menus', to: `${base}/collections/menus` },
           { label: 'Redirects', to: `${base}/collections/redirects` },
-          {
-            label: 'Contact',
-            to: `${base}/collections/contact`,
-            badge: badges.value.contact || undefined,
-          },
           { label: 'Activity', to: `${base}/activity` },
           { label: 'Users', to: `${base}/collections/users` },
           { label: 'Roles', to: `${base}/roles` },
+        ],
+      },
+      {
+        label: 'CRM',
+        items: [
+          { label: 'Overview', to: `${base}/crm`, exact: true },
+          {
+            label: 'Kanban',
+            to: `${base}/crm/kanban`,
+            badge: badges.value.crmActionable || undefined,
+          },
+          { label: 'Funnel report', to: `${base}/crm/funnel` },
+          { label: 'Documents', to: `${base}/crm/documents` },
+          { label: 'Settings', to: `${base}/crm/settings` },
+          {
+            label: 'Contact',
+            to: `${base}/crm/contact`,
+            badge: badges.value.contact || undefined,
+          },
         ],
       },
       {
@@ -158,6 +177,7 @@ export function useShell() {
       const item = group.items.find((n) => n.to === path)
       if (item) return item.label
     }
+    if (path.startsWith(`${base}/crm/`)) return 'CRM'
     if (path.includes('/collections/pages/')) return 'Page'
     if (path.includes('/collections/posts/')) return 'Post'
     if (path.includes('/collections/users/') || path.includes('/users/'))
@@ -175,7 +195,13 @@ export function useShell() {
     const base = `/${lang.value}`
     const parts: AdminBreadcrumb[] = [{ label: 'Admin', to: base }]
 
-    if (
+    if (path === `${base}/crm` || path.startsWith(`${base}/crm/`)) {
+      parts.push({ label: 'CRM', to: `${base}/crm` })
+      const item = navGroups.value
+        .find((group) => group.label === 'CRM')
+        ?.items.find((n) => n.to === path && n.to !== `${base}/crm`)
+      if (item) parts.push({ label: item.label, to: item.to })
+    } else if (
       path.includes('/collections/posts') ||
       path.includes('/collections/comments')
     ) {

@@ -1,0 +1,70 @@
+.crm-lead-drawer {
+  width: min(100%, 40rem);
+
+  .admin-drawer-body {
+    padding-top: 0;
+  }
+
+  &-title {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+
+    h2 {
+      margin: 0;
+      font-size: 1rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    span {
+      font-size: 0.75rem;
+    }
+  }
+
+  &-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+  }
+
+  &-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+
+  &-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    > li {
+      padding-left: 0.75rem;
+      border-left: 2px solid var(--admin-border);
+    }
+
+    &-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.25rem 0.75rem;
+      font-size: 0.8125rem;
+
+      .admin-muted {
+        font-size: 0.7rem;
+      }
+    }
+
+    &-text {
+      margin: 0.2rem 0 0;
+      font-size: 0.8125rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+  }
+}

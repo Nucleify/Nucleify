@@ -34,6 +34,20 @@ export const ADMIN_NAV_ICONS: Record<string, string> = {
     '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 8.5 8.5 2.5H13.5V7.5L7.5 13.5z"/><circle cx="11" cy="5" r="1"/></svg>',
   Navigate:
     '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h8.5M8.5 4.5 12 8l-3.5 3.5"/></svg>',
+  Overview:
+    '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 13.5h11"/><path d="M4.5 11V8M8 11V4.5M11.5 11V6.5"/></svg>',
+  'CRM overview':
+    '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 13.5h11"/><path d="M4.5 11V8M8 11V4.5M11.5 11V6.5"/></svg>',
+  Kanban:
+    '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="2.5" width="3" height="11"/><rect x="6.5" y="2.5" width="3" height="7"/><rect x="10.5" y="2.5" width="3" height="9"/></svg>',
+  'Funnel report':
+    '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 3h11L9.5 8v4.5l-3 1.5V8z"/></svg>',
+  Documents:
+    '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 2.5h5L13 5.5v8H5z"/><path d="M3 4.5v9.5h8"/><path d="M7 8h4M7 10.5h4"/></svg>',
+  Settings:
+    '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 4.5h6M12 4.5h1M3 11.5h1M7 11.5h6"/><circle cx="10.5" cy="4.5" r="1.5"/><circle cx="5.5" cy="11.5" r="1.5"/></svg>',
+  'CRM settings':
+    '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 4.5h6M12 4.5h1M3 11.5h1M7 11.5h6"/><circle cx="10.5" cy="4.5" r="1.5"/><circle cx="5.5" cy="11.5" r="1.5"/></svg>',
 }
 
 export const ADMIN_NAV_FALLBACK_ICON =

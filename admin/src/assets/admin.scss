@@ -1,5 +1,6 @@
 /* Nucleify admin: tokens, reset, nui density, shared utilities. */
 @use '../components/ui/primitives.scss';
+@use '../components/crm/crm';
 
 :root {
   --admin-bg: #0a0a0a;

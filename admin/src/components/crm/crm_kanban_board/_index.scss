@@ -1,0 +1,116 @@
+.crm-kanban {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(15rem, 1fr);
+  gap: 0.75rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+
+  &-column {
+    display: flex;
+    flex-direction: column;
+    min-height: 24rem;
+    background: var(--admin-surface);
+    border: 1px solid var(--admin-border);
+
+    &.is-drop-target {
+      border-color: var(--admin-text);
+    }
+
+    &-head {
+      position: sticky;
+      top: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--admin-border);
+      font-size: 0.8125rem;
+    }
+
+    &-title {
+      font-weight: 600;
+    }
+
+    &-value {
+      margin-left: auto;
+      font-family: var(--admin-mono);
+      font-size: 0.7rem;
+      color: var(--admin-muted);
+    }
+  }
+
+  &-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    flex-shrink: 0;
+  }
+
+  &-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.6rem;
+    max-height: calc(100vh - 16rem);
+    overflow-y: auto;
+  }
+
+  &-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 0.65rem 0.7rem;
+    background: var(--admin-surface-2);
+    border: 1px solid var(--admin-border);
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible {
+      border-color: var(--admin-muted);
+      outline: none;
+    }
+
+    &.is-dragging {
+      opacity: 0.4;
+    }
+
+    &-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    &-name {
+      font-size: 0.8125rem;
+      line-height: 1.3;
+      word-break: break-word;
+    }
+
+    &-sub {
+      font-size: 0.75rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    &-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+    }
+
+    &-foot {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--admin-mono);
+      font-size: 0.65rem;
+    }
+  }
+
+  &-empty {
+    margin: 0.5rem 0;
+    font-size: 0.75rem;
+    text-align: center;
+  }
+}

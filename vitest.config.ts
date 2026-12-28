@@ -35,6 +35,7 @@ const webProject = await defineVitestProject({
       ),
       nuc_admin: path.join(monorepo, 'shared_modules/nuc_admin'),
       nuc_cms: path.join(monorepo, 'shared_modules/nuc_cms'),
+      nuc_crm: path.join(monorepo, 'shared_modules/nuc_crm'),
       nuc_colors: path.join(monorepo, 'shared_modules/nuc_colors'),
       nuc_languages: path.join(monorepo, 'shared_modules/nuc_languages'),
       nuc_client: path.join(
@@ -88,6 +89,7 @@ export default defineConfig({
             ),
             nuc_admin: path.join(sharedPkg, 'nuc_admin'),
             nuc_cms: path.join(sharedPkg, 'nuc_cms'),
+            nuc_crm: path.join(sharedPkg, 'nuc_crm'),
             nuc_colors: path.join(sharedPkg, 'nuc_colors'),
             nuc_languages: path.join(sharedPkg, 'nuc_languages'),
             nuc_server: path.join(webPkg, 'src/server/nuc_server.ts'),

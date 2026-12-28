@@ -5,6 +5,7 @@ import { handleCmsAdminApi } from 'nuc_cms/supabase/api/handle'
 import { handlePublicCmsApi } from 'nuc_cms/supabase/api/public_cms_handlers'
 import { handlePublicPagesApi } from 'nuc_cms/supabase/api/public_pages_handlers'
 import { handleColorsApi } from 'nuc_colors/supabase/api/handle'
+import { handleCrmApi } from 'nuc_crm/supabase/api/handle'
 import { handleLanguagesApi } from 'nuc_languages/supabase/api/handle'
 
 import type { ApiContext, ApiHandlerResult, Json } from '../../types/context'
@@ -12,6 +13,7 @@ import type { ApiContext, ApiHandlerResult, Json } from '../../types/context'
 export const supabaseApiGatewayHandlers = [
   handlePublicCmsApi,
   handlePublicPagesApi,
+  handleCrmApi,
   handleCmsAdminApi,
   handleAdminApi,
   handleColorsApi,

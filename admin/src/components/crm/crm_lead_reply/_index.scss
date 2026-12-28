@@ -1,0 +1,29 @@
+.crm-lead-reply {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+
+  &-snippets {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.75rem;
+
+    .admin-filter-chip {
+      height: var(--admin-control-h-sm);
+      min-height: var(--admin-control-h-sm);
+      padding: 0 0.6rem;
+      font-size: 0.75rem;
+    }
+  }
+
+  &-locale {
+    flex: 1 1 9rem;
+  }
+
+  &-mailto {
+    font-size: 0.75rem;
+    text-decoration: underline;
+  }
+}

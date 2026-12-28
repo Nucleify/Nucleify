@@ -1,5 +1,10 @@
 import { createClient } from '@supabase/supabase-js'
 
+import {
+  contactSubmissionToLead,
+  createCrmLead,
+} from 'nuc_crm/supabase/api/crm_lead_store'
+
 const WEBSITE_TYPES = new Set(['landing', 'business', 'blog', 'help'])
 const WEBSITE_TYPE_LABELS: Record<string, string> = {
   landing: 'Open source / eval',
@@ -195,15 +200,36 @@ export async function handleContactFormSubmission(
         },
       }
     }
+    let submissionId: string | null = null
     if (mirrorCmsInbox) {
-      await supabase.from('cms_contact_submissions').insert({
-        name: '',
-        email,
-        type: websiteType,
-        message,
-        status: 'new',
-        meta: { source: 'contact-form' },
-      })
+      const { data: mirrored } = await supabase
+        .from('cms_contact_submissions')
+        .insert({
+          name: '',
+          email,
+          type: websiteType,
+          message,
+          status: 'new',
+          meta: { source: 'contact-form' },
+        })
+        .select('id')
+        .maybeSingle()
+      submissionId = mirrored?.id ? String(mirrored.id) : null
+    }
+    // A CRM failure must never fail the visitor's submission.
+    try {
+      await createCrmLead(
+        supabase,
+        contactSubmissionToLead({
+          id: submissionId,
+          email,
+          type: websiteType,
+          message,
+        }),
+        'contact-form'
+      )
+    } catch {
+      // ignored: lead can still be created from the contact inbox
     }
   }
 
