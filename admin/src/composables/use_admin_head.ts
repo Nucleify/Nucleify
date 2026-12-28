@@ -2,8 +2,8 @@ import { useHead } from '#imports'
 
 export function useAdminHead() {
   useHead({
-    htmlAttrs: { class: 'nuc-nuxt p-dark' },
-    bodyAttrs: { class: 'nuc-nuxt p-dark' },
+    htmlAttrs: { class: 'p-dark' },
+    bodyAttrs: { class: 'p-dark' },
     titleTemplate: (title) =>
       title ? `${title} · Nucleify Admin` : 'Nucleify Admin',
     link: [

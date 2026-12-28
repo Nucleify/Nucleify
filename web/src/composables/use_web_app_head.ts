@@ -36,9 +36,9 @@ export function useWebAppHead(): void {
   }
 
   useHead({
-    htmlAttrs: { class: 'nuc-nuxt p-dark' },
+    htmlAttrs: { class: 'p-dark' },
     bodyAttrs: {
-      class: 'nuc-nuxt p-dark nui-rainbow',
+      class: 'p-dark nui-rainbow',
       ...{ 'reduced-motion': 'ignore' },
     },
     link: [

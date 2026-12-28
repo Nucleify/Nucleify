@@ -10,7 +10,7 @@ Shared **nucleify-ui** wiring for product shells and compiler demos.
 | File | Role |
 |------|------|
 | `fonts.css` / `fonts.ts` | Font contract - load via `<link>` (`NUC_GOOGLE_FONTS_HREF`), never CSS `@import` in a bundle |
-| `tokens.css` / `tokens.scss` | `.nuc-nuxt` / `.nuc-next` → `--nui-*` |
+| `tokens.css` / `tokens.scss` | Global `--nui-*` tokens |
 | `styles.ts` | Fonts + nucleify-ui CSS (SSR-safe) |
 | `register.ts` | Client-only `ensureNuiRegistered()` for Lit elements |
 | `theme.ts` | `setupNui({ palette, mode })` |
