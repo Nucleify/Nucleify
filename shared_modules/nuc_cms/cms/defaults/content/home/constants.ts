@@ -283,19 +283,19 @@ export const NUC_HOME_MODULES: NucHomeModule[] = [
       {
         id: 'sdk',
         title: 'Typed client',
-        path: 'shared_modules/nuc_api/utils/api_request.ts',
+        path: 'shared_modules/nuc_api/utils/api_request/',
         detail: 'One helper.\nTyped end to end.',
       },
       {
         id: 'data',
         title: 'Supabase gateway',
-        path: 'shared_modules/nuc_api/supabase/api/gateway_dispatch.ts',
+        path: 'shared_modules/nuc_api/supabase/api/gateway_dispatch/',
         detail: 'Nitro hands off to nuc_*.\nNo second backend.',
       },
       {
         id: 'ui',
         title: 'Feedback',
-        path: 'shared_modules/nuc_api/utils/use_toast.ts',
+        path: 'shared_modules/nuc_api/utils/use_toast/',
         detail: 'Toasts ride with the API.\nAuth UI included.',
       },
     ],
@@ -380,26 +380,26 @@ export const NUC_HOME_MODULES: NucHomeModule[] = [
   },
   {
     id: 'dark',
-    name: 'nuc_dark_mode',
+    name: 'nuc_ui/dark_mode',
     icon: 'mdi:weather-night',
     note: 'Load. Remember. Apply.',
     lanes: [
       {
         id: 'sdk',
         title: 'useDarkMode',
-        path: 'shared_modules/nuc_dark_mode/utils/use_dark_mode.ts',
+        path: 'shared_modules/nuc_ui/dark_mode/utils/use_dark_mode.ts',
         detail: 'Composable and hook.\nOne preference.',
       },
       {
         id: 'data',
         title: 'SSR lock',
-        path: 'shared_modules/nuc_dark_mode/plugins/dark_mode.server.ts',
+        path: 'shared_modules/nuc_ui/dark_mode/plugins/dark_mode.server.ts',
         detail: 'Locked before paint.\nNo theme flash.',
       },
       {
         id: 'ui',
         title: 'Apply',
-        path: 'shared_modules/nuc_dark_mode/utils/apply_dark_mode.ts',
+        path: 'shared_modules/nuc_ui/dark_mode/utils/apply_dark_mode.ts',
         detail: 'Class plus tokens.\nUI follows along.',
       },
     ],
