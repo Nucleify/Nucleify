@@ -1,7 +1,5 @@
 import type { App } from 'vue'
 
-import type { NucGlobalsOptions } from './types'
-
 import {
   contributorsImgUrl,
   imgUrl,
@@ -10,9 +8,10 @@ import {
   storysetImgUrl,
   storysetServicesImgUrl,
   technologiesImgUrl,
-} from '../constants/prefixes'
-import { isDesktop } from '../media/utils/is_desktop'
-import { isMobile } from '../media/utils/is_mobile'
+} from './constants/prefixes'
+import { isDesktop } from './media/utils/is_desktop'
+import { isMobile } from './media/utils/is_mobile'
+import type { NucGlobalsOptions } from './types/options'
 
 export function registerNucGlobals(
   app: App,
