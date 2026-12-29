@@ -1,5 +1,5 @@
 import { nextTick } from 'vue'
-import type { Ctx } from './context'
+import type { Ctx } from '../types'
 
 export async function syncDenseHeight(ctx: Ctx) {
   if (!ctx.props.dense || !import.meta.client) return

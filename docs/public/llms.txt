@@ -36,7 +36,7 @@ The shell prompts for source framework, target framework, input path/git URL, an
 - [Compiler](https://docs.nucleify.io/en/docs/core-concepts/compiler): Deterministic AST migration pipeline for whole-app conversion plus optional portable UI emission.
 - [CLI](https://docs.nucleify.io/en/docs/core-concepts/cli): Full reference for `@nucleify/cli` (`nuc emit`) interactive shell and command-line flags.
 - [Playground](https://docs.nucleify.io/en/docs/core-concepts/playground): Browser sandbox for experimenting with optional portable UI components (distinct from whole-app product migration).
-- [Modules](https://docs.nucleify.io/en/docs/core-concepts/modules): Six exported domain feature modules from `@nucleify/shared-modules` (`nuc_*` packages).
+- [Modules](https://docs.nucleify.io/en/docs/core-concepts/modules): Eight exported domain feature modules from `@nucleify/shared-modules` (`nuc_*` packages).
 - [Feature-Sliced Design](https://docs.nucleify.io/en/docs/core-concepts/feature-sliced-design): Domain-driven FSD architecture used across `shared_modules/nuc_*` packages.
 - [Overriding](https://docs.nucleify.io/en/docs/core-concepts/overriding): Build-time file override system letting you customize any file in `web/`, `admin/`, `docs/`, or `shared_modules/` without modifying upstream originals.
 
@@ -46,7 +46,7 @@ The shell prompts for source framework, target framework, input path/git URL, an
 - [Supabase](https://docs.nucleify.io/en/docs/configuration/supabase): PostgreSQL, Auth, Storage, Edge Functions, and module-owned schemas and seeders.
 
 ### Tests
-- [Vitest](https://docs.nucleify.io/en/docs/tests/vitest): Unit and integration testing setup with Vitest across monorepo projects (`web`, `admin`, `shared_modules`).
+- [Vitest](https://docs.nucleify.io/en/docs/tests/vitest): Unit and integration testing setup with Vitest across monorepo projects (`web`, `shared`).
 
 ### About
 - [Philosophy](https://docs.nucleify.io/en/docs/about/philosophy): "Build once. Move to any framework — without rewriting the product."
@@ -67,7 +67,7 @@ The shell prompts for source framework, target framework, input path/git URL, an
 - [Kompilator](https://docs.nucleify.io/pl/docs/core-concepts/compiler): Deterministyczny potok transformacji AST do migracji całych aplikacji oraz opcjonalnego przenośnego UI.
 - [CLI](https://docs.nucleify.io/pl/docs/core-concepts/cli): Dokumentacja narzędzia `@nucleify/cli` (`nuc emit`), interaktywnego shella i flag CLI.
 - [Playground](https://docs.nucleify.io/pl/docs/core-concepts/playground): Przeglądarkowy sandbox dla opcjonalnych komponentów przenośnych (nie jest wymagany do migracji produktu).
-- [Moduły](https://docs.nucleify.io/pl/docs/core-concepts/modules): Sześć eksportowanych modułów domenowych z `@nucleify/shared-modules` (`nuc_*`).
+- [Moduły](https://docs.nucleify.io/pl/docs/core-concepts/modules): Osiem eksportowanych modułów domenowych z `@nucleify/shared-modules` (`nuc_*`).
 - [Feature-Sliced Design](https://docs.nucleify.io/pl/docs/core-concepts/feature-sliced-design): Organizacja kodu według domen biznesowych w pakietach `shared_modules/nuc_*`.
 - [Nadpisywanie](https://docs.nucleify.io/pl/docs/core-concepts/overriding): System nadpisywania plików w `web/`, `admin/`, `docs/` i `shared_modules/` bez modyfikacji oryginałów.
 

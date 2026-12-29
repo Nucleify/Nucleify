@@ -42,25 +42,12 @@
 </template>
 
 <script setup lang="ts">
-import { formatTime as formatTimeUtil } from './utils'
-defineProps<{
-  open: boolean
-  revisions: { id: string; note: string; created_at: string }[]
-  saving?: boolean
-}>()
+import type { RevisionsDrawerEmit, RevisionsDrawerProps } from './types'
+import { useRevisionsDrawer } from './utils'
 
-const emit = defineEmits<{
-  close: []
-  save: []
-  restore: [id: string]
-}>()
+defineProps<RevisionsDrawerProps>()
 
-const ctx: Record<string, any> = {
-  emit,
-  formatTime,
-}
+const emit = defineEmits<RevisionsDrawerEmit>()
 
-function formatTime(value: string) {
-  return formatTimeUtil(ctx, value)
-}
+const { formatTime } = useRevisionsDrawer(emit)
 </script>

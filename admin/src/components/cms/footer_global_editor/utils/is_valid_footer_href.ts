@@ -1,4 +1,4 @@
-import type { Ctx } from './context'
+import type { Ctx } from '../types'
 
 export function isValidFooterHref(ctx: Ctx, href: string) {
   if (href.startsWith('/')) return true

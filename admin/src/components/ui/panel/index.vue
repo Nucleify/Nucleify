@@ -23,6 +23,4 @@ withDefaults(
 )
 </script>
 
-<style lang="scss">
-@use './index';
-</style>
+<style lang="scss" src="./_index.scss" />

@@ -1,4 +1,4 @@
-import type { Ctx } from './context'
+import type { Ctx } from '../types'
 
 export function setProps(ctx: Ctx, index: number, value: Record<string, unknown>) {
   const list = [...ctx.sections.value]

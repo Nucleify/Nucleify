@@ -1,5 +1,5 @@
 import type { FieldConfig } from '@shared_modules'
-import type { Ctx } from './context'
+import type { Ctx } from '../types'
 
 export function fieldKey(ctx: Ctx, field: FieldConfig): string {
   if ('name' in field && field.name) return field.name

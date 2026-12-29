@@ -69,8 +69,8 @@
 </template>
 
 <script setup lang="ts">
-import { cellWidths as cellWidthsUtil } from './utils'
-import { computed } from 'vue'
+import { LIST_SKELETON_DEFAULTS } from './constants'
+import { useListSkeleton } from './utils'
 
 const props = withDefaults(
   defineProps<{
@@ -86,60 +86,11 @@ const props = withDefaults(
     rowActions?: boolean
     pagination?: boolean
   }>(),
-  {
-    searchable: true,
-    chipCount: 0,
-    options: false,
-    columns: 5,
-    rows: 8,
-    selectable: false,
-    rowActions: true,
-    pagination: false,
-  }
+  LIST_SKELETON_DEFAULTS
 )
 
-const CHIP_PRESETS = ['4.25rem', '3.75rem', '5rem', '5.5rem', '4rem', '4.5rem']
-
-const chipWidths = computed(() =>
-  Array.from({ length: props.chipCount }, (_, i) => CHIP_PRESETS[i % CHIP_PRESETS.length]!)
-)
-
-const HEADER_PRESETS = ['4rem', '3.25rem', '3.5rem', '3.75rem', '4.5rem', '2.75rem']
-
-const headerWidths = computed(() =>
-  Array.from(
-    { length: props.columns },
-    (_, i) => HEADER_PRESETS[i % HEADER_PRESETS.length]!
-  )
-)
-
-const CELL_PRESETS = [
-  ['38%', '22%', '16%', '18%', '28%', '20%'],
-  ['52%', '30%', '14%', '22%', '24%', '18%'],
-  ['44%', '26%', '18%', '20%', '32%', '22%'],
-  ['60%', '18%', '12%', '16%', '26%', '14%'],
-]
-
-const showToolbar = computed(
-  () => props.searchable || props.chipCount > 0 || props.options
-)
-
-const ctx: Record<string, any> = {
-  props,
-  CHIP_PRESETS,
-  chipWidths,
-  HEADER_PRESETS,
-  headerWidths,
-  CELL_PRESETS,
-  showToolbar,
-  cellWidths,
-}
-
-function cellWidths(rowIndex: number) {
-  return cellWidthsUtil(ctx, rowIndex)
-}
+const { chipWidths, headerWidths, showToolbar, cellWidths } =
+  useListSkeleton(props)
 </script>
 
-<style lang="scss">
-@use './index';
-</style>
+<style lang="scss" src="./_index.scss" />

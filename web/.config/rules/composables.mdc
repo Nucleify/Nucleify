@@ -5,8 +5,9 @@ alwaysApply: false
 ---
 # Composables - web
 
-Auto-imported from `web/src/composables/**` (Nuxt auto-import).
+`web/.config/nuxt/structure.ts` sets `imports.dirs` to `[]`, so Nuxt does **not** auto-import `web/src/composables/**`. Import app composables explicitly:
 
-Runtime helpers: `useConfig()`, `apiUrl()`, `appUrl()`, `appEnv()` (if present).
+- `web/src/composables/use_web_app_head.ts`
+- `web/src/composables/redirect_lang_home.ts`
 
-Shared request helpers live in `shared_modules/nuc_*/utils/api.ts` - import directly or re-export via `nucleify` alias.
+Shared request helpers: import from `@shared_modules` or `nuc_client`. Do not use the `nucleify` alias in new code.

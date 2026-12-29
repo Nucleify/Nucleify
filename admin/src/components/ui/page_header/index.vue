@@ -22,7 +22,8 @@
 </template>
 
 <script setup lang="ts">
-import type { AdminAction } from '../../../types/admin_actions'
+import type { AdminAction } from '../../../types/actions'
+import { PAGE_HEADER_DEFAULTS } from './constants'
 
 withDefaults(
   defineProps<{
@@ -33,16 +34,8 @@ withDefaults(
     secondary?: AdminAction[]
     more?: AdminAction[]
   }>(),
-  {
-    description: '',
-    crumbs: () => [],
-    primary: () => [],
-    secondary: () => [],
-    more: () => [],
-  }
+  PAGE_HEADER_DEFAULTS
 )
 </script>
 
-<style lang="scss">
-@use './index';
-</style>
+<style lang="scss" src="./_index.scss" />

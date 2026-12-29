@@ -11,11 +11,7 @@ import {
 } from './constants/prefixes'
 import { isDesktop } from './media/utils/is_desktop'
 import { isMobile } from './media/utils/is_mobile'
-
-export type NucGlobalsOptions = {
-  /** Prepend to image URL constants (empty in production). */
-  assetPrefix?: string
-}
+import type { NucGlobalsOptions } from './types/options'
 
 export function registerNucGlobals(
   app: App,

@@ -41,52 +41,11 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
-
-import { coalesceArray } from '../../cms/merge_props'
-import { NUC_INVESTOR_SAVINGS } from '../../cms/defaults/content/investor'
-import { savingsReveal } from './motion'
-import { scrollFrameTo } from '../../utils/frame_scroll'
-import {
-  useCmsAttrs,
-  useInvestorCmsCopy,
-  useSectionDomId,
-} from '../../cms/use_section_props'
-import { useFrameSectionReveal } from '../../composables/use_frame_section_reveal'
+import { useSavingsSection } from './use_savings_section'
 
 defineOptions({ inheritAttrs: false })
 
-const rootEl = ref<HTMLElement | null>(null)
-useFrameSectionReveal(rootEl, savingsReveal)
-
-const cms = useCmsAttrs()
-const domId = useSectionDomId('savings')
-const copy = useInvestorCmsCopy()
-const support = computed(() =>
-  typeof cms.savingsSupport === 'string'
-    ? cms.savingsSupport
-    : copy.value.savingsSupport
-)
-const rail = coalesceArray(
-  cms.items,
-  NUC_INVESTOR_SAVINGS
-) as (typeof NUC_INVESTOR_SAVINGS)[number][]
-
-const FACT_ICONS: Record<string, string> = {
-  shells: 'mdi:layers-triple',
-  runtime: 'mdi:file-code-outline',
-  data: 'mdi:database-outline',
-}
-
-function iconFor(id: string): string {
-  return FACT_ICONS[id] ?? 'mdi:circle-outline'
-}
-
-function go(): void {
-  scrollFrameTo('wedge')
-}
+const { rootEl, domId, copy, support, rail, iconFor, go } = useSavingsSection()
 </script>
 
-<style lang="scss" scoped>
-@import 'index';
-</style>
+<style lang="scss" scoped src="./_index.scss" />

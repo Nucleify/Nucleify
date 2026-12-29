@@ -99,63 +99,29 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
-
-import {
-  coalesceArray,
-  coalesceStringFields,
-  DEFAULT_SHOW_CUBE,
-  DEFAULT_SHOW_GLANCE,
-  homePlayHref,
-  NUC_INVESTOR_GLANCE,
-  scrollFrameTo,
-  type NucHomeModuleLaneId,
-  useBreakpointPanel,
-  useCmsAttrs,
-  useHoloCubeFocus,
-  useInvestorCmsCopy,
-  useSectionDomId,
-} from '@shared_modules'
 import NucHomeHoloCube from '@shared_modules/nuc_cms/parts/holo_cube/index.vue'
+
+import { useIntroSection } from './use_intro_section'
 
 defineOptions({ inheritAttrs: false })
 
-const cms = useCmsAttrs()
-const domId = useSectionDomId('intro')
-const copy = useInvestorCmsCopy()
-const brandChars = computed(() => [...(copy.value.brand || 'Nucleify')])
-const glance = computed(() =>
-  coalesceStringFields(cms.glance, { ...NUC_INVESTOR_GLANCE })
-)
-const playHref = computed(() => copy.value.playgroundHref || homePlayHref())
-
-const faces = coalesceArray(cms.cubeFaces, [
-  { id: 'ui', label: 'Product' },
-  { id: 'sdk', label: 'Nucleus' },
-  { id: 'data', label: 'Capital' },
-]) as { id: NucHomeModuleLaneId; label: string }[]
-
-const { showAnyCube, showAnyGlance, showAnyPanel, panelClasses } =
-  useBreakpointPanel(
-    () => cms.showCube,
-    () => cms.showGlance,
-    DEFAULT_SHOW_CUBE,
-    DEFAULT_SHOW_GLANCE
-  )
-
-const { focusId, hovering, onFocus } = useHoloCubeFocus({
-  pauseOnFocus: false,
-})
-
-function onContact(): void {
-  scrollFrameTo('ask')
-}
-
-function onThesis(): void {
-  scrollFrameTo('thesis')
-}
+const {
+  domId,
+  copy,
+  brandChars,
+  glance,
+  playHref,
+  faces,
+  showAnyCube,
+  showAnyGlance,
+  showAnyPanel,
+  panelClasses,
+  focusId,
+  hovering,
+  onFocus,
+  onContact,
+  onThesis,
+} = useIntroSection()
 </script>
 
-<style lang="scss" scoped>
-@import 'index';
-</style>
+<style lang="scss" scoped src="./_index.scss" />

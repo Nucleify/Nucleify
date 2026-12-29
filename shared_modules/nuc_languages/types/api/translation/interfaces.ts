@@ -1,10 +1,7 @@
 import type {
-  DeleteEntityRequestType,
-  EditEntityRequestType,
-  GetAllEntitiesRequestType,
-  StoreEntityRequestType,
-} from '../../../../nuc_api/types/entity/functions'
-import type { EntityResultsType } from '../../../../nuc_api/types/entity/variables'
+  EntityRequests,
+  EntityResultsType,
+} from '../../../../nuc_api/types/entity'
 import type { LoadingRefType } from '../../../../nuc_globals/loading/types/loading/variables'
 import type { NucTranslationObjectInterface } from '../../object/translation/interfaces'
 import type {
@@ -14,13 +11,15 @@ import type {
   TranslationPageQuery,
 } from './core/interfaces'
 
+type TranslationRequests = EntityRequests<NucTranslationObjectInterface>
+
 export interface NucTranslationRequestsInterface {
   results: EntityResultsType<NucTranslationObjectInterface>
   loading: LoadingRefType
-  getAllTranslations: GetAllEntitiesRequestType<NucTranslationObjectInterface>
-  storeTranslation: StoreEntityRequestType<NucTranslationObjectInterface>
-  editTranslation: EditEntityRequestType<NucTranslationObjectInterface>
-  deleteTranslation: DeleteEntityRequestType
+  getAllTranslations: TranslationRequests['getAll']
+  storeTranslation: TranslationRequests['store']
+  editTranslation: TranslationRequests['edit']
+  deleteTranslation: TranslationRequests['remove']
   getTranslationCategories: (locale: string) => Promise<CategoryItem[]>
   getTranslationsPage: (
     query: TranslationPageQuery

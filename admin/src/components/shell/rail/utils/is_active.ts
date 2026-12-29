@@ -1,4 +1,4 @@
-import type { Ctx } from './context'
+import type { Ctx } from '../types'
 
 export function isActive(ctx: Ctx, to: string, exact = false): boolean {
   const path = ctx.route.path.replace(/\/$/, '') || '/'

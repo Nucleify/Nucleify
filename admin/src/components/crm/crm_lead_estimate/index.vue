@@ -59,141 +59,23 @@
 </template>
 
 <script setup lang="ts">
-import { adminApiGet, adminApiSend, formatCrmDate, useAdminToast } from '@admin'
+import { formatCrmDate } from '@admin'
+import { CRM_QUOTE_RANGES, type CrmLeadSize } from 'nuc_crm'
 import {
-  CRM_FRAMEWORKS,
-  CRM_QUOTE_RANGES,
-  CRM_SIZES,
-  type CrmLeadSize,
-  getCrmDocumentLocale,
-  leadLocale,
-  type NucCrmDocumentInterface,
-  type NucCrmLeadInterface,
-} from 'nuc_crm'
+  CRM_ESTIMATE_FRAMEWORK_OPTIONS as frameworkOptions,
+  CRM_ESTIMATE_SIZE_OPTIONS as sizeOptions,
+} from './constants'
+import type { CrmLeadEstimateEmit, CrmLeadEstimateProps } from './types'
+import { useCrmLeadEstimate } from './use_crm_lead_estimate'
 
-const props = defineProps<{
-  lead: NucCrmLeadInterface
-  canWrite: boolean
-  canSend: boolean
-}>()
+const props = defineProps<CrmLeadEstimateProps>()
 
-const emit = defineEmits<{ changed: [] }>()
+const emit = defineEmits<CrmLeadEstimateEmit>()
 
-const toast = useAdminToast()
-const busy = ref<'' | 'generate' | 'send'>('')
-const documents = ref<NucCrmDocumentInterface[]>([])
-
-const form = reactive({
-  source: '',
-  target: '',
-  size: 'M',
-  price: '',
-  scope: '',
-  routes: '',
-  extras: '',
-  budget: '',
-  documentId: '',
-})
-
-watch(
-  () => props.lead.id,
-  () => {
-    const answers = props.lead.answers ?? {}
-    form.source = answers.source ?? ''
-    form.target = answers.target ?? ''
-    form.size = props.lead.size ?? 'M'
-    form.price = ''
-    form.scope = answers.surfaces ?? ''
-    form.routes = answers.routes ?? ''
-    form.extras = ''
-    form.budget = answers.budget ?? ''
-    pickDefaultTemplate()
-  },
-  { immediate: true }
+const { busy, form, templateOptions, submit, openStored } = useCrmLeadEstimate(
+  props,
+  emit
 )
-
-const frameworkOptions = [
-  { label: '—', value: '' },
-  ...CRM_FRAMEWORKS.map((name) => ({ label: name, value: name })),
-]
-const sizeOptions = CRM_SIZES.map((size) => ({
-  label: `${size} · ${CRM_QUOTE_RANGES[size].price}`,
-  value: size,
-}))
-const templateOptions = computed(() => [
-  { label: 'Built-in summary', value: '' },
-  ...documents.value
-    .filter((doc) => doc.kind === 'html')
-    .map((doc) => ({ label: doc.title, value: doc.id })),
-])
-
-function pickDefaultTemplate() {
-  const locale = leadLocale(props.lead)
-  const match = documents.value.find(
-    (doc) =>
-      doc.kind === 'html' &&
-      doc.placeholders.includes('price') &&
-      getCrmDocumentLocale(doc) === locale
-  )
-  form.documentId = match?.id ?? ''
-}
-
-onMounted(async () => {
-  try {
-    documents.value =
-      (await adminApiGet<NucCrmDocumentInterface[]>(
-        '/api/admin/crm/documents'
-      )) ?? []
-    pickDefaultTemplate()
-  } catch {
-    documents.value = []
-  }
-})
-
-async function submit(mode: 'generate' | 'send') {
-  if (!form.source || !form.target) {
-    toast.error('Choose source and target frameworks.')
-    return
-  }
-  busy.value = mode
-  try {
-    const result = await adminApiSend<{
-      quoteRef: string
-      sent: boolean
-      error?: string | null
-    }>(`/api/admin/crm/leads/${props.lead.id}/estimate`, 'POST', {
-      ...form,
-      mode,
-    })
-    if (mode === 'send' && !result?.sent) {
-      toast.error(result?.error || 'Estimate generated but not sent.')
-    } else {
-      toast.success(
-        mode === 'send'
-          ? `Estimate ${result?.quoteRef} sent.`
-          : `Estimate ${result?.quoteRef} generated.`
-      )
-    }
-    emit('changed')
-  } catch (e) {
-    toast.error(e, "Couldn't generate the estimate. Try again.")
-  } finally {
-    busy.value = ''
-  }
-}
-
-async function openStored() {
-  try {
-    const result = await adminApiGet<{ url: string }>(
-      `/api/admin/crm/leads/${props.lead.id}/estimate`
-    )
-    if (result?.url) window.open(result.url, '_blank', 'noopener')
-  } catch (e) {
-    toast.error(e, "Couldn't open the estimate.")
-  }
-}
 </script>
 
-<style lang="scss">
-@use './index';
-</style>
+<style lang="scss" src="./_index.scss" />

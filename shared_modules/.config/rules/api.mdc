@@ -10,20 +10,20 @@ Backend logic in `shared_modules/nuc_*/supabase/`. Gateway dispatches to handler
 
 ## Gateway
 
-- Entry: `web/src/server/api/[...slug].ts` → `dispatchSupabaseApiGateway`
-- Registry: `shared_modules/nuc_api/supabase/api/gateway_dispatch.ts`
+- Entry: `web/src/server/api/[...slug].ts` and `admin/src/server/api/[...slug].ts` → `dispatchSupabaseApiGateway`
+- Registry: `shared_modules/nuc_api/supabase/api/gateway_dispatch/`
 
 ## handle.ts pattern
 
 ```typescript
-import { apiMethodNotAllowed, apiNotHandled, withGatewayUser } from 'nuc_api'
+import { dispatchWith, useApiStatus, withGatewayUser } from 'nuc_api'
 import type { ApiContext, ApiHandlerResult } from 'nuc_api'
 
 export async function handleExampleApi(ctx: ApiContext): Promise<ApiHandlerResult> {
-  if (ctx.segments[0] !== 'example') return apiNotHandled()
+  if (ctx.segments[0] !== 'example') return useApiStatus()
   return withGatewayUser(ctx, async (gatewayCtx, userId) => {
-    const result = await dispatchAuthRoutes(exampleRoutes, gatewayCtx, userId)
-    return result ?? apiMethodNotAllowed()
+    const result = await dispatchWith(exampleRoutes, gatewayCtx, userId)
+    return result ?? useApiStatus(405)
   })
 }
 ```

@@ -10,7 +10,7 @@ Execute **only** the steps named by the invoking skill, **in that order**. Then 
 
 Work in **this conversation**. Do not spawn another workflow skill.
 
-Follow `.cursor/rules/` and package rules under `web|admin|docs|compiler|shared_modules/.config/rules/`.
+Follow `.cursor/rules/` and package rules under `web|admin|docs|shared_modules/.config/rules/`. Compiler rules live in `compiler/.cursor/rules/` (mirrored in `compiler/.agent/rules/`).
 
 ## Paths
 
@@ -37,7 +37,7 @@ Never write agent notes into `docs/markdown/`, `docs/pdf/`, or the Astro content
 3. **Always** update agent documentation before this step ends:
    - Write or extend files under `.ai/docs/` (what changed, why, how to verify).
    - Create new files when a domain or area is new; edit existing ones when they would be stale.
-   - Prefer lane prefixes: `nucleify-*` (monorepo `web/` / `admin/` / `web-*` shells), `your-product-*` (external migrate). Avoid dumping “how it works” slice notes.
+   - Prefer lane prefixes: `nucleify-*` (monorepo `web/` / `admin/` / `web_next/` shells), `your-product-*` (external migrate). Keep notes factual.
 4. After code edits run from repo root:
 
 ```sh

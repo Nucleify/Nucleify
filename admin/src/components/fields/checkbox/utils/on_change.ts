@@ -1,4 +1,4 @@
-import type { Ctx } from './context'
+import type { Ctx } from '../types'
 
 export function onChange(ctx: Ctx, event: Event) {
   const detail = (event as CustomEvent<{ checked?: boolean }>).detail

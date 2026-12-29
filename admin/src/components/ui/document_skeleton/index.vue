@@ -113,7 +113,8 @@
 </template>
 
 <script setup lang="ts">
-import { sectionLabel as sectionLabelUtil, sectionType as sectionTypeUtil, mainLabel as mainLabelUtil, sideLabel as sideLabelUtil, checkLabel as checkLabelUtil } from './utils'
+import { useDocumentSkeleton } from './utils'
+
 withDefaults(
   defineProps<{
     /** Show layout-editor section rows (pages). */
@@ -132,35 +133,8 @@ withDefaults(
   }
 )
 
-const ctx: Record<string, any> = {
-  sectionLabel,
-  sectionType,
-  mainLabel,
-  sideLabel,
-  checkLabel,
-}
-
-function sectionLabel(i: number) {
-  return sectionLabelUtil(ctx, i)
-}
-
-function sectionType(i: number) {
-  return sectionTypeUtil(ctx, i)
-}
-
-function mainLabel(i: number) {
-  return mainLabelUtil(ctx, i)
-}
-
-function sideLabel(i: number) {
-  return sideLabelUtil(ctx, i)
-}
-
-function checkLabel(i: number) {
-  return checkLabelUtil(ctx, i)
-}
+const { sectionLabel, sectionType, mainLabel, sideLabel, checkLabel } =
+  useDocumentSkeleton()
 </script>
 
-<style lang="scss">
-@use './index';
-</style>
+<style lang="scss" src="./_index.scss" />

@@ -1,0 +1,17 @@
+---
+/**
+ * Client soft router on top of SSR/SSG HTML.
+ * DocsRoutePreload (in <head>) warms the browser cache; this layer keeps an
+ * in-memory copy and swaps [data-spa-chrome] + [data-spa-page] without unload.
+ */
+import { buildPreloadHrefs } from './utils/build_preload_hrefs'
+
+const preloadHrefs = buildPreloadHrefs()
+---
+
+<script id="nuc-docs-preload" type="application/json" set:html={JSON.stringify(preloadHrefs)}></script>
+<script>
+  import { initDocsSoftNav } from './utils/init_docs_soft_nav'
+
+  initDocsSoftNav()
+</script>

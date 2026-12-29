@@ -10,7 +10,7 @@ The people and projects that make Nucleify possible.
 
 | Name | Role | GitHub |
 |------|------|--------|
-| Szymon Wieczorek | Architecture, compiler, modules, full-stack development | [@szymcode](https://github.com/szymcode) |
+| Szymon Radomski | Architecture, compiler, modules, full-stack development | [@SzymCode](https://github.com/SzymCode) |
 
 ---
 
@@ -21,16 +21,17 @@ Thank you to everyone who has contributed to Nucleify! (Human contributors only 
 | Name | GitHub |
 |------|--------|
 | Katarzyna Śmierzchalska | [@KatarzynaS97](https://github.com/KatarzynaS97) |
-| Kamil D. | [@K4mD4m](https://github.com/K4mD4m) |
+| Damian Kamyszek | [@K4mD4m](https://github.com/K4mD4m) |
 | Marcin Fuks | [@J0jeQ](https://github.com/J0jeQ) |
 | Jakub Malik | [@JakubMalik](https://github.com/JakubMalik) |
 | Kacper Bujak | [@kbujak09](https://github.com/kbujak09) |
 | – | [@karol199393](https://github.com/karol199393) |
-| – | [@domizalewska](https://github.com/domizalewska) |
-| Kamil Błoski | [@kbloski](https://github.com/kbloski) |
+| Dominika Zalewska | [@domizalewska](https://github.com/domizalewska) |
+| Kamil Błoński | [@kbloski](https://github.com/kbloski) |
 | – | [@Kacper658](https://github.com/Kacper658) |
 | Mateusz Szymański | [@dezmerek](https://github.com/dezmerek) |
-| – | [@pysifoo](https://github.com/pysifoo) |
+| – | [@pysifu](https://github.com/pysifu) |
+| Mścibor Srebrny | [@Mmesek](https://github.com/Mmesek) |
 
 All contributors are listed on our [GitHub Contributors](https://github.com/Nucleify/Nucleify/graphs/contributors) page.
 
@@ -79,7 +80,6 @@ Nucleify is built on top of open source projects:
 | Idea | Source |
 |------|--------|
 | Feature-Sliced Design | [feature-sliced.design](https://feature-sliced.design) - domain-first module layout |
-| Atomic Design | [Brad Frost](https://atomicdesign.bradfrost.com) - SCSS component hierarchy in `nuc_colors` |
 | Portable UI / IR compilers | Nucleify's own `@nucleify/compiler` - `*.nuc.tsx` → Vue + React + Solid + Svelte |
 
 ---
@@ -107,4 +107,4 @@ Start with [Coding Standards](/en/docs/about/coding-standards) and [Code of Cond
 
 ## License
 
-Nucleify is open source software licensed under the [MIT License](https://opensource.org/licenses/MIT).
+Nucleify is open source software licensed under the [BSD 3-Clause License](https://opensource.org/license/bsd-3-clause). See `LICENSE.md`.

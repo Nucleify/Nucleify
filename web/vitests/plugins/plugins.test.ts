@@ -3,7 +3,6 @@ import { describe, expect, it } from 'vitest'
 
 const pluginFiles = [
   '../../src/plugins/modules.ts',
-  '../../../shared_modules/nuc_colors/plugins/colors.server.ts',
   '../../../shared_modules/nuc_languages/plugins/nuc_translations.ts',
 ].map((relativePath) => path.resolve(__dirname, relativePath))
 

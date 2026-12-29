@@ -13,8 +13,6 @@
       "nuc_cms/*": ["./nuc_cms/*"],
       "nuc_crm": ["./nuc_crm/index.ts"],
       "nuc_crm/*": ["./nuc_crm/*"],
-      "nuc_colors": ["./nuc_colors/index.ts"],
-      "nuc_colors/*": ["./nuc_colors/*"],
       "nuc_languages": ["./nuc_languages/index.ts"],
       "nuc_languages/*": ["./nuc_languages/*"],
       "nuc_ui": ["./nuc_ui/index.ts"],

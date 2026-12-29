@@ -1,4 +1,4 @@
-import type { Ctx } from './context'
+import type { Ctx } from '../types'
 
 export function onToggleOne(ctx: Ctx, id: string, event: Event) {
   const checked = ctx.checkboxChecked(event)

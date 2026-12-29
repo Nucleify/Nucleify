@@ -10,7 +10,9 @@
 </template>
 
 <script setup lang="ts">
-import { onChange as onChangeUtil } from './utils'
+import type { FieldCheckboxEmit } from './types'
+import { useFieldCheckbox } from './utils'
+
 withDefaults(
   defineProps<{
     label: string
@@ -22,20 +24,9 @@ withDefaults(
   }
 )
 
-const emit = defineEmits<{
-  'update:checked': [checked: boolean]
-}>()
+const emit = defineEmits<FieldCheckboxEmit>()
 
-const ctx: Record<string, any> = {
-  emit,
-  onChange,
-}
-
-function onChange(event: Event) {
-  return onChangeUtil(ctx, event)
-}
+const { onChange } = useFieldCheckbox(emit)
 </script>
 
-<style lang="scss">
-@use './index';
-</style>
+<style lang="scss" src="./_index.scss" />

@@ -14,15 +14,17 @@ Import from package barrels only (no `../`, `~/`, or `modules/` in app code):
 
 | Alias | Resolves to |
 |-------|-------------|
-| `@web` | `web/src` (`web/src/index.ts`) |
+| `@web` | Nuxt client / tsconfig: `web/src/index.ts`. Nitro: `web/src/index.server.ts` |
 | `@admin` | `admin/src` |
 | `@shared_modules` | `shared_modules` |
 
 ```ts
-import { usePublicPage } from '@web'
 import { HOME_PAGE_SEO } from '@shared_modules'
 import { setupNui } from 'nuc_ui'
+import { usePublicPage } from 'nuc_cms'
 ```
+
+`usePublicPage` lives in `nuc_cms`, not `@web`.
 
 Legacy aliases (`nucleify`, `modules`, `~/`) may still resolve for tooling; do not use them in new code.
 

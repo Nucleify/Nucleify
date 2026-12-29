@@ -1,4 +1,4 @@
-import type { Ctx } from './context'
+import type { Ctx } from '../types'
 
 export function stringValue(ctx: Ctx, name: string): string {
   const v = ctx.props.modelValue[name]

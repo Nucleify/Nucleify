@@ -59,11 +59,10 @@ export const nitroConfig = {
 			nuc_admin: resolve(root, "../shared_modules/nuc_admin"),
 			nuc_cms: resolve(root, "../shared_modules/nuc_cms"),
 			nuc_crm: resolve(root, "../shared_modules/nuc_crm"),
-			nuc_colors: resolve(root, "../shared_modules/nuc_colors"),
 			nuc_languages: resolve(root, "../shared_modules/nuc_languages"),
 			nuc_client: resolve(
 				root,
-				"../shared_modules/nuc_api/supabase/client.ts",
+				"../shared_modules/nuc_api/supabase/client/index.ts",
 			),
 			nuc_server: resolve(root, "src/server/nuc_server.ts"),
 		},

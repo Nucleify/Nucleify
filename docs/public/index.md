@@ -30,7 +30,7 @@ nuc emit
 - [Compiler](https://docs.nucleify.io/en/docs/core-concepts/compiler) — Deterministic AST transformation pipeline and optional portable UI
 - [CLI](https://docs.nucleify.io/en/docs/core-concepts/cli) — `@nucleify/cli` (`nuc emit`) reference and flags
 - [Playground](https://docs.nucleify.io/en/docs/core-concepts/playground) — Browser sandbox for optional portable components
-- [Modules](https://docs.nucleify.io/en/docs/core-concepts/modules) — Six exported `@nucleify/shared-modules` domain packages
+- [Modules](https://docs.nucleify.io/en/docs/core-concepts/modules) — Eight exported `@nucleify/shared-modules` domain packages
 - [Feature-Sliced Design](https://docs.nucleify.io/en/docs/core-concepts/feature-sliced-design) — Domain-driven FSD organization in `shared_modules/nuc_*`
 - [Overriding](https://docs.nucleify.io/en/docs/core-concepts/overriding) — Build-time file override mechanism across the monorepo
 
@@ -61,7 +61,7 @@ nuc emit
 - [Kompilator](https://docs.nucleify.io/pl/docs/core-concepts/compiler) — Deterministyczny kompilator AST do migracji frameworków
 - [CLI](https://docs.nucleify.io/pl/docs/core-concepts/cli) — Narzędzie `nuc emit` i dostępne flagi
 - [Playground](https://docs.nucleify.io/pl/docs/core-concepts/playground) — Sandbox przeglądarkowy dla opcjonalnych komponentów przenośnych
-- [Moduły](https://docs.nucleify.io/pl/docs/core-concepts/modules) — Sześć modułów domenowych `@nucleify/shared-modules`
+- [Moduły](https://docs.nucleify.io/pl/docs/core-concepts/modules) — Osiem modułów domenowych `@nucleify/shared-modules`
 - [Feature-Sliced Design](https://docs.nucleify.io/pl/docs/core-concepts/feature-sliced-design) — Architektura FSD w `shared_modules/nuc_*`
 - [Nadpisywanie](https://docs.nucleify.io/pl/docs/core-concepts/overriding) — Nadpisywanie plików w czasie buildu bez edycji oryginałów
 

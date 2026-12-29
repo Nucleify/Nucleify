@@ -1,5 +1,5 @@
 import type { FieldConfig } from '@shared_modules'
-import type { Ctx } from './context'
+import type { Ctx } from '../types'
 
 export function checkboxValue(ctx: Ctx, field: FieldConfig): boolean {
   if (!('name' in field) || !field.name) return false

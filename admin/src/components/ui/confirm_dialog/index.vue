@@ -25,7 +25,9 @@
 </template>
 
 <script setup lang="ts">
-import { onConfirm as onConfirmUtil, onHide as onHideUtil } from './utils'
+import type { ConfirmDialogEmit } from './types'
+import { useConfirmDialog } from './utils'
+
 withDefaults(
   defineProps<{
     open?: boolean
@@ -43,26 +45,7 @@ withDefaults(
   }
 )
 
-const emit = defineEmits<{
-  confirm: []
-  cancel: []
-}>()
+const emit = defineEmits<ConfirmDialogEmit>()
 
-let closingViaConfirm = false
-
-const ctx: Record<string, any> = {
-  emit,
-  get closingViaConfirm() { return closingViaConfirm },
-  set closingViaConfirm(value) { closingViaConfirm = value },
-  onConfirm,
-  onHide,
-}
-
-function onConfirm() {
-  return onConfirmUtil(ctx)
-}
-
-function onHide() {
-  return onHideUtil(ctx)
-}
+const { onConfirm, onHide } = useConfirmDialog(emit)
 </script>

@@ -15,11 +15,11 @@ Projekty warstwowe rozpraszają jedną funkcję po wielu folderach:
 
 src/                                    shared_modules/
 ├── api/                                ├── nuc_api/
-│   ├── colors.ts                       │   ├── supabase/api/gateway_dispatch.ts
-│   └── languages.ts                    │   ├── utils/api_request.ts
+│   ├── colors.ts                       │   ├── supabase/api/gateway_dispatch/
+│   └── languages.ts                    │   ├── utils/api_request/
 ├── types/                              │   └── vitests/
-│   ├── colors.ts                       ├── nuc_colors/
-│   └── languages.ts                    │   ├── supabase/api/handle.ts
+│   ├── colors.ts                       ├── nuc_cms/
+│   └── languages.ts                    │   ├── supabase/api/handle/
 ├── styles/                             │   ├── styles/
 │   └── colors.scss                     │   └── vitests/
 └── tests/                              └── nuc_languages/
@@ -41,16 +41,18 @@ FSD naprawia to, czyniąc **moduł jednostką zmiany**.
 
 ### Moduły współdzielone = slice domeny
 
-Sześć eksportowanych modułów mapuje się na cross-cutting domeny produktu:
+Osiem eksportowanych modułów mapuje się na cross-cutting domeny produktu:
 
 | Moduł | Slice |
 |-------|-------|
-| `nuc_api` | Klient HTTP, gateway, formularze auth, stan encji |
-| `nuc_colors` | Theming, tokeny SCSS, API kolorów |
-| `nuc_dark_mode` | Preferencja wyglądu |
+| `nuc_admin` | Użytkownicy, role, API dashboardu |
+| `nuc_api` | Klient HTTP, gateway, stan encji |
+| `nuc_cms` | Dokumenty, sekcje marketingowe, widgety |
+| `nuc_crm` | Leady, dokumenty, skrzynka kontaktu |
 | `nuc_globals` | Breakpointy, wspólne typy, globalny SCSS |
 | `nuc_languages` | Locale, fetch tłumaczeń, plugin i18n |
 | `nuc_stores` | Abstrakcje persystencji klienta |
+| `nuc_ui` | Tokeny, rejestracja Lit, tryb ciemny |
 
 Każdy slice jest importowany przez `web/` i `admin/` bez duplikacji.
 
@@ -60,8 +62,8 @@ Aplikacje produktowe to cienkie powłoki kompozycyjne:
 
 ```txt
 web/src/
-├── pages/[lang]/           # routing + wrappery i18n
-├── pages/home/             # kompozycja landing (sekcje)
+├── pages/[lang]/           # routing + wrappery i18n ([slug], preview)
+├── components/pages/       # FramePage i preview
 ├── composables/            # tylko specyficzne dla app
 ├── plugins/                # podpięcie modułów do Nuxt
 └── server/api/             # jedno wejście gateway
@@ -95,10 +97,10 @@ Moduły komunikują się przez **zdefiniowane publiczne eksporty**, nie przez g�
 
 ```typescript
 // ✅ Publiczny barrel
-import { apiRequest } from 'modules/nuc_api/utils/api_request'
+import { apiRequest } from '@shared_modules'
 
 // ❌ Sięgnij w prywatny helper innego modułu
-import { internalHelper } from 'modules/nuc_colors/supabase/api/colors_helpers'
+import { internalHelper } from '@shared_modules/nuc_cms/supabase/api/cms_helpers'
 ```
 
 Dispatch gateway w `nuc_api` to punkt orkiestracji HTTP - moduły rejestrują handlery, ale routing między domenami dzieje się w gateway, nie przez cross-importy w `utils/`.
@@ -112,7 +114,7 @@ Konwersja produktu migruje istniejącą aplikację **bez** `*.nuc.tsx`. Autorstw
 | Warstwa | Lokalizacja | Powiązanie z frameworkiem |
 |---------|-------------|---------------------------|
 | Źródło aplikacji (convert) | `web/` / zewnętrzne drzewo | Istniejący framework - convert do Next / Solid / Svelte / Astro |
-| Logika domeny | `shared_modules/nuc_*/utils/` | Composables Vue + hooki `.react.ts` |
+| Logika domeny | `shared_modules/nuc_*/utils/` | Composables Vue |
 | Opcjonalne portable UI | `*.nuc.tsx` | Brak - emit Vue + React + Solid + Svelte (+ Astro) |
 
 Trzymaj store, routery, kontenery i18n i wywołania API **poza** opcjonalnymi `*.nuc.tsx`. Komponenty portable dostają dane przez props i emitują eventy - slice domeny łączy dane w utils aplikacji lub modułu.
@@ -121,12 +123,12 @@ Trzymaj store, routery, kontenery i18n i wywołania API **poza** opcjonalnymi `*
 
 ## Porównanie z Atomic Design
 
-Nucleify używa **Atomic Design** w SCSS (`atoms/`, `molecules/`, `organisms/` pod `nuc_colors/styles/components/`) dla hierarchii wizualnej. FSD i Atomic Design rozwiązują różne problemy:
+**Atomic Design** (`atoms/`, `molecules/`, `organisms/`) porządkuje hierarchię wizualną. FSD i Atomic Design rozwiązują różne problemy:
 
 - **FSD** - gdzie w repo żyje kod funkcji
 - **Atomic Design** - jak komponenty UI się zagnieżdżają wizualnie
 
-Współistnieją: partial organismu `nuc_colors` nadal jest częścią slice `nuc_colors`.
+Współistnieją: komponent-organizm `nuc_cms` nadal jest częścią slice `nuc_cms`.
 
 ---
 
@@ -134,7 +136,7 @@ Współistnieją: partial organismu `nuc_colors` nadal jest częścią slice `nu
 
 1. **Zidentyfikuj domenę** - nowy slice czy rozszerzenie istniejącego `nuc_*`?
 2. **Co-lokuj** - handler API, typy, utils, migracje, testy w jednym folderze modułu
-3. **Eksportuj publicznie** - `index.ts` / `index.react.ts`
+3. **Eksportuj publicznie** - `index.ts`
 4. **Podłącz app** - rejestracja pluginu, handler gateway, kompozycja strony
 5. **Unikaj kopii w app** - jeśli dwie app tego potrzebują, należy do `shared_modules/`
 

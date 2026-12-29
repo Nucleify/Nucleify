@@ -1,25 +1,7 @@
 import { defineNuxtPlugin } from 'nuxt/app'
 
-interface WebMcpTool {
-  name: string
-  description: string
-  inputSchema: Record<string, unknown>
-  execute: (input: Record<string, unknown>) => Promise<string>
-}
-
-interface ModelContextLike {
-  registerTool?: (tool: WebMcpTool) => void
-}
-
-const SUPPORTED_FRAMEWORKS = [
-  'Vue',
-  'React',
-  'Nuxt',
-  'Next',
-  'Astro',
-  'Svelte',
-  'Solid',
-] as const
+import { SUPPORTED_FRAMEWORKS } from '../constants/supported_frameworks'
+import type { ModelContextLike } from '../types/webmcp'
 
 export default defineNuxtPlugin(() => {
   const doc = document as Document & { modelContext?: ModelContextLike }

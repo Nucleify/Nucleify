@@ -170,216 +170,31 @@
 </template>
 
 <script setup lang="ts">
-import { notifyFrameResize as notifyFrameResizeUtil, pushLiveUpdate as pushLiveUpdateUtil, scheduleLivePush as scheduleLivePushUtil, onFrameLoad as onFrameLoadUtil, onMessage as onMessageUtil } from './utils'
-import { isPreviewReadyMessage, previewUpdateMessage, type NucHomeModuleLaneId, type PreviewLivePayload } from '@shared_modules'
-
 import NucHoloCube from '@shared_modules/nuc_cms/parts/holo_cube/index.vue'
-
-import type { AdminViewport } from '../../ui/viewport'
-
-const bootFaces: Array<{ id: NucHomeModuleLaneId; label: string }> = [
-  { id: 'ui', label: 'UI' },
-  { id: 'sdk', label: 'SDK' },
-  { id: 'data', label: 'Data' },
-]
+import {
+  BOOT_FACES as bootFaces,
+  INTERACTIVE_CREATOR_DEFAULTS,
+} from './constants'
+import type { InteractiveCreatorEmit, InteractiveCreatorProps } from './types'
+import { useInteractiveCreator } from './utils'
 
 const props = withDefaults(
-  defineProps<{
-    previewUrl?: string
-    frameKey?: string | number
-    refreshing?: boolean
-    /** Full sidebar gate — spinner only until doc/fields are ready. */
-    loading?: boolean
-    title?: string
-    draftLabel?: string
-    publishLabel?: string
-    draftDisabled?: boolean
-    publishDisabled?: boolean
-    unpublishDisabled?: boolean
-    showUnpublish?: boolean
-    livePayload?: PreviewLivePayload | null
-    targetOrigin?: string
-    status?: string
-    dirty?: boolean
-    hasDraft?: boolean
-  }>(),
-  {
-    previewUrl: '',
-    frameKey: 0,
-    refreshing: false,
-    loading: false,
-    title: '',
-    draftLabel: 'Save draft',
-    publishLabel: 'Publish',
-    draftDisabled: false,
-    publishDisabled: false,
-    unpublishDisabled: false,
-    showUnpublish: false,
-    livePayload: null,
-    targetOrigin: '',
-    status: '',
-    dirty: false,
-    hasDraft: false,
-  }
+  defineProps<InteractiveCreatorProps>(),
+  INTERACTIVE_CREATOR_DEFAULTS
 )
 
-const statusBadge = computed(() => {
-  if (props.dirty) return { label: 'Unsaved changes', live: false }
-  if (props.status === 'published' && props.hasDraft) {
-    return { label: 'Draft saved — publish to go live', live: false }
-  }
-  if (props.status === 'published') return { label: 'Published', live: true }
-  if (props.status === 'scheduled') {
-    return { label: 'Scheduled — not live yet', live: false }
-  }
-  return { label: 'Draft preview — not published', live: false }
-})
+const emit = defineEmits<InteractiveCreatorEmit>()
 
-const emit = defineEmits<{
-  refresh: []
-  exit: []
-  'save-draft': []
-  publish: []
-  unpublish: []
-}>()
-
-const sidebarOpen = ref(true)
-
-const frameEl = ref<HTMLIFrameElement | null>(null)
-
-/** Iframe can receive live postMessage (document loaded). */
-const frameListening = ref(false)
-
-/** Preview content is in the iframe — drop the cube so iris/section motion can play. */
-const framePainted = ref(false)
-
-const viewport = ref<AdminViewport>('desktop')
-
-/** Cube loader while doc/preview boot — not the empty "Preview not ready" state. */
-const showBoot = computed(() => {
-  if (props.loading || props.refreshing) return true
-  if (props.previewUrl && !framePainted.value) return true
-  return false
-})
-
-/** Lock sidebar fields/buttons until preview paint (and during doc/refresh). */
-const sidebarLocked = computed(() => {
-  if (props.loading || props.refreshing) return true
-  if (props.previewUrl && !framePainted.value) return true
-  return false
-})
-
-/** Only after boot settled and preview URL is still missing. */
-const showEmpty = computed(
-  () => !props.loading && !props.refreshing && !props.previewUrl
-)
-
-let pushTimer: ReturnType<typeof setTimeout> | null = null
-
-let resizeTimer: ReturnType<typeof setTimeout> | null = null
-
-const resolvedOrigin = computed(() => {
-  if (props.targetOrigin) return props.targetOrigin.replace(/\/$/, '')
-  try {
-    return props.previewUrl ? new URL(props.previewUrl).origin : '*'
-  } catch {
-    return '*'
-  }
-})
-
-const ctx: Record<string, any> = {
-  bootFaces,
-  props,
+const {
   statusBadge,
-  emit,
   sidebarOpen,
   frameEl,
-  frameListening,
-  framePainted,
   viewport,
   showBoot,
   sidebarLocked,
   showEmpty,
-  get pushTimer() { return pushTimer },
-  set pushTimer(value) { pushTimer = value },
-  get resizeTimer() { return resizeTimer },
-  set resizeTimer(value) { resizeTimer = value },
-  resolvedOrigin,
-  notifyFrameResize,
-  pushLiveUpdate,
-  scheduleLivePush,
   onFrameLoad,
-  onMessage,
-}
-
-function notifyFrameResize() {
-  return notifyFrameResizeUtil(ctx)
-}
-
-function pushLiveUpdate() {
-  return pushLiveUpdateUtil(ctx)
-}
-
-function scheduleLivePush() {
-  return scheduleLivePushUtil(ctx)
-}
-
-function onFrameLoad() {
-  return onFrameLoadUtil(ctx)
-}
-
-function onMessage(event: MessageEvent) {
-  return onMessageUtil(ctx, event)
-}
-
-watch(viewport, async () => {
-  await nextTick()
-  notifyFrameResize()
-})
-
-watch(sidebarOpen, async () => {
-  await nextTick()
-  notifyFrameResize()
-})
-
-watch(
-  () => props.previewUrl,
-  (url) => {
-    frameListening.value = false
-    framePainted.value = false
-    if (url && !sidebarOpen.value) sidebarOpen.value = true
-  }
-)
-
-watch(
-  () => props.frameKey,
-  () => {
-    frameListening.value = false
-    framePainted.value = false
-  }
-)
-
-watch(
-  () => props.livePayload,
-  () => {
-    scheduleLivePush()
-  },
-  { deep: true }
-)
-
-onMounted(() => {
-  document.documentElement.classList.add('admin-creator-active')
-  window.addEventListener('message', onMessage)
-})
-
-onBeforeUnmount(() => {
-  document.documentElement.classList.remove('admin-creator-active')
-  window.removeEventListener('message', onMessage)
-  if (pushTimer) clearTimeout(pushTimer)
-  if (resizeTimer) clearTimeout(resizeTimer)
-})
+} = useInteractiveCreator(props, emit)
 </script>
 
-<style lang="scss">
-@use './index';
-</style>
+<style lang="scss" src="./_index.scss" />

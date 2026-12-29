@@ -76,54 +76,20 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
-
-import { coalesceArray } from '../../cms/merge_props'
-import { NUC_INVESTOR_SURFACE } from '../../cms/defaults/content/investor'
-import { rovingTabKeydown } from '../../utils/roving_tab_keydown'
-import { surfaceReveal } from './motion'
-import {
-  useCmsAttrs,
-  useInvestorCmsCopy,
-  useSectionDomId,
-} from '../../cms/use_section_props'
-import { useFrameSectionReveal } from '../../composables/use_frame_section_reveal'
+import { useSurfaceSection } from './use_surface_section'
 
 defineOptions({ inheritAttrs: false })
 
-const rootEl = ref<HTMLElement | null>(null)
-useFrameSectionReveal(rootEl, surfaceReveal)
-
-const cms = useCmsAttrs()
-const domId = useSectionDomId('surface')
-const copy = useInvestorCmsCopy()
-const surface = coalesceArray(
-  cms.items,
-  NUC_INVESTOR_SURFACE
-) as (typeof NUC_INVESTOR_SURFACE)[number][]
-const activeId = ref(surface[0]!.id)
-
-const activeIndex = computed(() =>
-  Math.max(
-    0,
-    surface.findIndex((item) => item.id === activeId.value)
-  )
-)
-
-const active = computed(
-  () => surface.find((item) => item.id === activeId.value) ?? surface[0]!
-)
-
-function onTabKey(event: KeyboardEvent): void {
-  rovingTabKeydown(event, surface.length, (next) => {
-    const item = surface[next]
-    if (!item) return
-    activeId.value = item.id
-    document.getElementById(`nuc-surface-tab-${item.id}`)?.focus()
-  })
-}
+const {
+  rootEl,
+  domId,
+  copy,
+  surface,
+  activeId,
+  activeIndex,
+  active,
+  onTabKey,
+} = useSurfaceSection()
 </script>
 
-<style lang="scss" scoped>
-@import 'index';
-</style>
+<style lang="scss" scoped src="./_index.scss" />

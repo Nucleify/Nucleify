@@ -1,4 +1,4 @@
-import type { Ctx } from './context'
+import type { Ctx } from '../types'
 
 /** Default collapsed — avoid expanded→collapsed jump on first paint / refresh. */
 export function isCollapsed(ctx: Ctx, id: string) {

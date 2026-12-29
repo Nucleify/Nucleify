@@ -63,27 +63,9 @@
 </template>
 
 <script setup lang="ts">
-import { navName as navNameUtil, navSlug as navSlugUtil, rowLabel as rowLabelUtil } from './utils'
+import { useRolesSkeleton } from './utils'
 
-const ctx: Record<string, any> = {
-  navName,
-  navSlug,
-  rowLabel,
-}
-
-function navName(i: number) {
-  return navNameUtil(ctx, i)
-}
-
-function navSlug(i: number) {
-  return navSlugUtil(ctx, i)
-}
-
-function rowLabel(i: number) {
-  return rowLabelUtil(ctx, i)
-}
+const { navName, navSlug, rowLabel } = useRolesSkeleton()
 </script>
 
-<style lang="scss">
-@use './index';
-</style>
+<style lang="scss" src="./_index.scss" />

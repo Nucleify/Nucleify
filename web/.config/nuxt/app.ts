@@ -1,16 +1,14 @@
 export const appConfig = {
 	head: {
-		htmlAttrs: { class: "nuc-nuxt p-dark" },
+		htmlAttrs: { class: "p-dark" },
 		bodyAttrs: {
-			class: "nuc-nuxt p-dark nui-rainbow",
+			class: "p-dark nui-rainbow",
 			"reduced-motion": "ignore",
 		},
 		title:
 			"Nucleify - Migrate any existing app as-is · Vue, React, Nuxt, Next, Astro, Svelte & Solid",
 		titleTemplate: "%s",
 		meta: [
-			{ charset: "utf-8" },
-			{ name: "viewport", content: "width=device-width, initial-scale=1" },
 			{
 				name: "description",
 				content:

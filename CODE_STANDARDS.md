@@ -30,7 +30,7 @@ nucleify/
 ├── shared_modules/     ← shared nuc_* packages
 ├── overrides/          ← per-package override layers
 ├── .config/            ← monorepo-level bash scripts and CI helpers
-├── .cursor/            ← Cursor agents and shared rules
+├── .cursor/            ← Cursor skills and synced rules
 └── supabase/           ← Supabase config and merged SQL
 ```
 
@@ -40,11 +40,11 @@ nucleify/
 
 | Package | Name | Tech | Dev command |
 |---------|------|------|-------------|
-| `web/` | `@nucleify/web` | Nuxt 3 | `pnpm nuxt` |
-| `admin/` | `@nucleify/admin` | Nuxt 3 | `pnpm admin` |
+| `web/` | `@nucleify/web` | Nuxt 4 | `pnpm dev` |
+| `admin/` | `@nucleify/admin` | Nuxt 4 | `pnpm admin` |
 | `docs/` | `@nucleify/docs` | Astro | `pnpm docs` |
-| `compiler/` | `@nucleify/compiler` | TypeScript | - |
-| `shared_modules/` | `@nucleify/shared_modules` | TypeScript / Vue | - |
+| `compiler/` | `@nucleify/compiler` | TypeScript | `make compiler` |
+| `shared_modules/` | `@nucleify/shared-modules` | TypeScript / Vue | - |
 
 Each package has its own `package.json`, `.config/`, and optional `.config/rules/`.
 
@@ -62,7 +62,7 @@ shared_modules/nuc_example/
 ├── _index.scss             ← Global module styles (optional)
 ├── supabase/
 │   ├── api/
-│   │   ├── handle.ts           ← Gateway entry
+│   │   ├── handle.ts           ← Gateway entry (or handle/)
 │   │   ├── example_handlers.ts ← Route table + handlers
 │   │   └── example_helpers.ts  ← Domain helpers
 │   ├── migrations/
@@ -72,7 +72,6 @@ shared_modules/nuc_example/
 ├── types/
 ├── utils/
 │   └── api.ts              ← Request composables
-├── pages/                  ← Full page components (NucExamplePage)
 ├── components/             ← Reusable UI components
 ├── styles/                 ← Optional shared SCSS
 └── vitests/                ← Vitest unit tests
@@ -87,17 +86,18 @@ Frontend-only modules omit `supabase/`. API-only modules omit UI folders.
 ```
 web/src/
 ├── pages/
-│   ├── [lang]/         ← Thin i18n route wrappers
-│   └── home/           ← Landing sections
+│   ├── index.vue
+│   ├── [lang]/index.vue
+│   ├── [lang]/[slug].vue          ← CMS FramePage
+│   └── [lang]/preview/[slug].vue
+├── components/pages/              ← FramePage, preview
 ├── plugins/
-│   ├── nucleify-ui.client.ts
-│   └── modules.ts      ← registerNuc* calls
-├── composables/        ← Auto-imported Vue composables
-├── server/api/         ← Nitro catch-all → nuc_api gateway
-├── assets/             ← SCSS entry (_index.scss)
-├── layouts/
-├── middleware/
-└── nucleify.ts         ← Re-exports from shared_modules
+│   ├── nucleify_ui.client.ts
+│   └── modules.ts                 ← registerNuc* calls
+├── composables/
+├── server/api/                    ← Nitro catch-all → nuc_api gateway
+├── assets/                        ← SCSS entry
+└── layouts/
 ```
 
 Config pieces split in `web/.config/nuxt/`. Entry: `web/nuxt.config.ts`.
@@ -110,10 +110,9 @@ Config pieces split in `web/.config/nuxt/`. Entry: `web/nuxt.config.ts`.
 
 | Type | Convention | Example |
 |------|------------|---------|
-| Module folders | `snake_case` | `nuc_colors`, `nuc_entities` |
-| Vue components | `kebab-case` folder, `index.vue` | `input-text/index.vue` |
+| Module folders | `snake_case` | `nuc_api`, `nuc_cms` |
+| Vue components | `snake_case` folder, `index.vue` | `frame_page/index.vue` |
 | TypeScript files | `snake_case` | `use_auth.ts`, `gateway_dispatch.ts` |
-| React-specific files | `*.react.ts` | `use_headings.react.ts` |
 | Type definitions | `PascalCase` names | `NucColorObjectInterface` |
 | Constants | `SCREAMING_SNAKE_CASE` | `API_BASE_URL` |
 | Entry points | `index.ts` / `index.vue` | barrel or component root |
@@ -122,7 +121,7 @@ Config pieces split in `web/.config/nuxt/`. Entry: `web/nuxt.config.ts`.
 
 ## Component Architecture
 
-UI comes from **`nucleify-ui`** Lit web components (`nui-*`). Feature screens in `shared_modules/nuc_*/pages/` are thin wrappers around those custom elements.
+UI comes from **`nucleify-ui`** Lit web components (`nui-*`). Marketing pages in `web/src/pages/` render `<FramePage />` from the published CMS layout.
 
 ### Component file structure
 
@@ -169,7 +168,7 @@ UI comes from **`nucleify-ui`** Lit web components (`nui-*`). Feature screens in
 
 ### Frontend (Vitest)
 
-- Config: `web/.config/vitest.config.ts`; entry: `web/vitest.config.ts`
+- Config: root `vitest.config.ts` (projects `web` and `shared`); compiler tests use `compiler/vitest.config.ts`
 - Tests in `shared_modules/nuc_*/vitests/` or `web/vitests/`
 - Filename: `*.test.ts`
 - `vi.clearAllMocks()` in `beforeEach`
@@ -187,15 +186,15 @@ pnpm test:watch   # vitest watch
 - Each module must be **self-contained** - no imports from app packages (`web`, `admin`, `docs`)
 - Do not import `from 'nucleify'` inside modules (circular barrel)
 - Backend logic: `supabase/api/`, `supabase/migrations/`, `supabase/seeders/`
-- Frontend: `constants/`, `types/`, `utils/`, `pages/`, `components/`
-- Register in: `shared_modules/index.ts`, `web/src/plugins/modules.ts`, and the API gateway
+- Frontend: `constants/`, `types/`, `utils/`, `components/`
+- Register in: `package.json` `exports`, `web/src/plugins/modules.ts`, and the API gateway
 - Use `config.json` for module metadata
 
 ---
 
 ## Why These Standards
 
-- Aligns with Nuxt 3, Astro, and Supabase patterns
+- Aligns with Nuxt 4, Astro, and Supabase patterns
 - Enables horizontal scaling via isolated `nuc_*` modules
 - Clear separation: shared logic in `shared_modules/`, app shell in `web/`/`admin/`/`docs/`
 - UI via `nucleify-ui` (`nui-*`) - no framework-specific coupling
@@ -223,11 +222,8 @@ shared_modules/nuc_example/
 │   └── index.ts
 ├── utils/
 │   └── api.ts
-├── pages/
-│   └── NucExamplePage/
-│       └── index.vue
 ├── components/
-│   └── ExampleCard/
+│   └── example_card/
 │       └── index.vue
 └── vitests/
     └── example.test.ts

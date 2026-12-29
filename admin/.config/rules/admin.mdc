@@ -11,11 +11,12 @@ Separate Nuxt app for admin UI. Source under `admin/src/`.
 ## Conventions
 
 - Vue SFCs: always `<template>` first, then `<script setup lang="ts">`, then `<style>`
-- Shared code: import from `shared_modules/nuc_*/…`
+- Shared code: import from `@shared_modules` or `nuc_*`
+- HTTP: `apiRequest` + `resolveApiHandleData`. Toasts: `flashToast`. Do not add admin `apiSend` / `useToast` wrappers.
 - Admin-only UI: keep in `admin/src/` - do not put in `web/` or `shared_modules/`
 - Overrides: `overrides/admin/`
 - Rules: `admin/.config/rules/`
-- Agents: `web/.cursor/agents/`
+- Feature work: `/pipeline` in this chat (skills under `.cursor/skills/`)
 
 ## Structure
 
@@ -23,8 +24,10 @@ Separate Nuxt app for admin UI. Source under `admin/src/`.
 admin/
 ├── src/
 │   ├── pages/[lang]/
-│   ├── plugins/
+│   ├── plugins/        # nucleify_ui.client.ts, supabase_config.ts
 │   └── …
-├── .config/          # Nuxt config, rules
+├── .config/            # Nuxt config, rules
 └── package.json
 ```
+
+Admin auto-imports `composables/*/index.ts` and `utils/*/index.ts` (`admin/.config/nuxt/structure.ts`).

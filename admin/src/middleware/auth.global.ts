@@ -1,5 +1,5 @@
 export default defineNuxtRouteMiddleware(async (to) => {
-  const auth = useAdminAuth()
+  const auth = useAuth()
   const lang = auth.langFromPath(to.path)
   const isLogin = to.path === `/${lang}/login` || to.path.endsWith('/login')
 

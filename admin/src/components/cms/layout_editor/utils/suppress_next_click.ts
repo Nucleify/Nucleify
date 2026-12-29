@@ -1,4 +1,4 @@
-import type { Ctx } from './context'
+import type { Ctx } from '../types'
 
 export function suppressNextClick(ctx: Ctx) {
   const suppress = (event: MouseEvent) => {

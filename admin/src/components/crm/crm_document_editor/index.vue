@@ -46,115 +46,15 @@
 </template>
 
 <script setup lang="ts">
-import { adminApiSend, useAdminToast } from '@admin'
-import {
-  type CrmDocumentKind,
-  extractPlaceholders,
-  type NucCrmDocumentInterface,
-} from 'nuc_crm'
+import type { CrmDocumentEditorEmit, CrmDocumentEditorProps } from './types'
+import { useCrmDocumentEditor } from './use_crm_document_editor'
 
-const props = defineProps<{
-  open: boolean
-  kind: CrmDocumentKind
-  document: NucCrmDocumentInterface | null
-}>()
+const props = defineProps<CrmDocumentEditorProps>()
 
-const emit = defineEmits<{
-  close: []
-  saved: [document: NucCrmDocumentInterface]
-}>()
+const emit = defineEmits<CrmDocumentEditorEmit>()
 
-const toast = useAdminToast()
-const saving = ref(false)
-const error = ref('')
-const file = ref<File | null>(null)
-const form = reactive({ title: '', description: '', html: '' })
-
-const placeholders = computed(() => extractPlaceholders(form.html))
-
-watch(
-  () => props.open,
-  (open) => {
-    if (!open) return
-    form.title = props.document?.title ?? ''
-    form.description = props.document?.description ?? ''
-    form.html = props.document?.html_template ?? ''
-    file.value = null
-    error.value = ''
-  }
-)
-
-function onFile(event: Event) {
-  file.value = (event.target as HTMLInputElement).files?.[0] ?? null
-}
-
-function readBase64(source: File): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader()
-    reader.onload = () => resolve(String(reader.result ?? ''))
-    reader.onerror = () => reject(reader.error)
-    reader.readAsDataURL(source)
-  })
-}
-
-async function save() {
-  if (saving.value) return
-  if (!form.title.trim()) {
-    error.value = 'Title is required.'
-    return
-  }
-  saving.value = true
-  error.value = ''
-  try {
-    let saved: NucCrmDocumentInterface
-    if (props.document) {
-      saved = await adminApiSend<NucCrmDocumentInterface>(
-        `/api/admin/crm/documents/${props.document.id}`,
-        'PATCH',
-        {
-          title: form.title,
-          description: form.description,
-          ...(props.document.kind === 'html' ? { htmlTemplate: form.html } : {}),
-        }
-      )
-    } else if (props.kind === 'html') {
-      saved = await adminApiSend<NucCrmDocumentInterface>(
-        '/api/admin/crm/documents',
-        'POST',
-        {
-          kind: 'html',
-          title: form.title,
-          description: form.description,
-          htmlTemplate: form.html,
-        }
-      )
-    } else {
-      if (!file.value) {
-        error.value = 'Choose a PDF file.'
-        return
-      }
-      saved = await adminApiSend<NucCrmDocumentInterface>(
-        '/api/admin/crm/documents',
-        'POST',
-        {
-          kind: 'pdf',
-          title: form.title,
-          description: form.description,
-          fileName: file.value.name,
-          fileBase64: await readBase64(file.value),
-        }
-      )
-    }
-    toast.success('Document saved.')
-    emit('saved', saved)
-  } catch (e) {
-    error.value = e instanceof Error ? e.message : 'Could not save document.'
-  } finally {
-    saving.value = false
-  }
-}
+const { saving, error, file, form, placeholders, onFile, save } =
+  useCrmDocumentEditor(props, emit)
 </script>
 
-<style lang="scss">
-@use './index';
-</style>
+<style lang="scss" src="./_index.scss" />

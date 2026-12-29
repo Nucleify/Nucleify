@@ -127,80 +127,16 @@
 </template>
 
 <script setup lang="ts">
-import { thumb as thumbUtil, readAsBase64 as readAsBase64Util, onFileInput as onFileInputUtil, onDrop as onDropUtil, loadLibrary as loadLibraryUtil, upload as uploadUtil } from './utils'
-import { adminApiGet, adminApiSend } from '../../../composables/use_api'
+import type { MediaPickerModalEmit, MediaPickerModalProps } from './types'
+import { useMediaPickerModal } from './utils'
 
-import { useFilePreview } from '../../../composables/use_file_preview'
+export type { MediaRow } from './types'
 
-import { useAdminToast } from '../../../composables/use_toast'
+const props = defineProps<MediaPickerModalProps>()
 
-import { mediaPublicUrl } from '../../../utils/media_url'
+const emit = defineEmits<MediaPickerModalEmit>()
 
-export type MediaRow = {
-  id: string
-  filename: string
-  alt?: string
-  mime?: string
-  storage_path?: string
-  public_url?: string
-}
-
-const props = defineProps<{
-  open: boolean
-  modelValue?: string
-}>()
-
-const emit = defineEmits<{
-  close: []
-  select: [id: string]
-}>()
-
-const toast = useAdminToast()
-
-const config = useRuntimeConfig()
-
-const supabaseUrl = computed(() =>
-  String((config.public as { supabaseUrl?: string }).supabaseUrl || '')
-)
-
-const rows = ref<MediaRow[]>([])
-
-const query = ref('')
-
-const tab = ref<'library' | 'upload'>('library')
-
-const loadError = ref('')
-
-const uploadError = ref('')
-
-const uploading = ref(false)
-
-const { pendingFile, previewUrl, setPending, clearPreview } = useFilePreview()
-
-const alt = ref('')
-
-const dragOver = ref(false)
-
-const fileInput = ref<HTMLInputElement | null>(null)
-
-const filtered = computed(() => {
-  const q = query.value.trim().toLowerCase()
-  if (!q) return rows.value
-  return rows.value.filter(
-    (r) =>
-      r.filename.toLowerCase().includes(q) ||
-      String(r.alt || '')
-        .toLowerCase()
-        .includes(q)
-  )
-})
-
-const ctx: Record<string, any> = {
-  props,
-  emit,
-  toast,
-  config,
-  supabaseUrl,
+const {
   rows,
   query,
   tab,
@@ -209,61 +145,15 @@ const ctx: Record<string, any> = {
   uploading,
   pendingFile,
   previewUrl,
-  setPending,
-  clearPreview,
   alt,
   dragOver,
   fileInput,
   filtered,
   thumb,
-  readAsBase64,
   onFileInput,
   onDrop,
-  loadLibrary,
   upload,
-}
-
-function thumb(row: MediaRow) {
-  return thumbUtil(ctx, row)
-}
-
-function readAsBase64(file: File) {
-  return readAsBase64Util(ctx, file)
-}
-
-function onFileInput(event: Event) {
-  return onFileInputUtil(ctx, event)
-}
-
-function onDrop(event: DragEvent) {
-  return onDropUtil(ctx, event)
-}
-
-async function loadLibrary() {
-  return loadLibraryUtil(ctx)
-}
-
-async function upload() {
-  return uploadUtil(ctx)
-}
-
-watch(
-  () => props.open,
-  async (open) => {
-    if (!open) {
-      clearPreview()
-      return
-    }
-    tab.value = 'library'
-    query.value = ''
-    uploadError.value = ''
-    setPending(null)
-    alt.value = ''
-    await loadLibrary()
-  }
-)
+} = useMediaPickerModal(props, emit)
 </script>
 
-<style lang="scss">
-@use './index';
-</style>
+<style lang="scss" src="./_index.scss" />

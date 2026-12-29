@@ -1,4 +1,4 @@
-import type { Ctx } from './context'
+import type { Ctx } from '../types'
 
 export function onDocClick(ctx: Ctx, event: MouseEvent) {
   if (!ctx.open.value || !ctx.root.value) return

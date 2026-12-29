@@ -17,36 +17,7 @@
 </template>
 
 <script setup lang="ts">
-import { useRoute } from 'nuxt/app'
-import { computed, ref, watchEffect } from 'vue'
+import { useBlogIndex } from './utils/use_blog_index'
 
-const route = useRoute()
-const lang = computed(() => String(route.params.lang || 'en'))
-
-type PostRow = {
-  id: string
-  slug: string
-  title: string
-  excerpt?: string
-}
-
-const posts = ref<PostRow[]>([])
-const pending = ref(true)
-
-watchEffect(async () => {
-  pending.value = true
-  try {
-    const body = await $fetch<{ data?: { posts?: PostRow[] } }>(
-      '/api/public/posts',
-      { query: { locale: lang.value } }
-    )
-    posts.value = body?.data?.posts ?? []
-  } catch {
-    posts.value = []
-  } finally {
-    pending.value = false
-  }
-})
-
-useHead({ title: 'Blog' })
+const { lang, posts, pending } = useBlogIndex()
 </script>

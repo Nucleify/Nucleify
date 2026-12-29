@@ -49,8 +49,9 @@
 </template>
 
 <script setup lang="ts">
-import { onDragStart as onDragStartUtil } from './utils'
 import type { DashboardSpan } from '../../../utils/dashboard_layout'
+import type { DashboardWidgetFrameEmit } from './types'
+import { useDashboardWidgetFrame } from './utils'
 
 defineProps<{
   title: string
@@ -60,25 +61,9 @@ defineProps<{
   dragging?: boolean
 }>()
 
-const emit = defineEmits<{
-  move: [dir: -1 | 1]
-  'toggle-span': []
-  'toggle-hidden': []
-  dragstart: []
-  drop: []
-  dragend: []
-}>()
+const emit = defineEmits<DashboardWidgetFrameEmit>()
 
-const ctx: Record<string, any> = {
-  emit,
-  onDragStart,
-}
-
-function onDragStart(event: DragEvent) {
-  return onDragStartUtil(ctx, event)
-}
+const { onDragStart } = useDashboardWidgetFrame(emit)
 </script>
 
-<style lang="scss">
-@use './index';
-</style>
+<style lang="scss" src="./_index.scss" />

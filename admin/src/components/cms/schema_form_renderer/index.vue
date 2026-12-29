@@ -36,7 +36,7 @@
         </div>
         <SchemaFormRenderer
           v-if="field.tabs[activeTab]"
-          :fields="field.tabs[activeTab].fields"
+          :fields="field.tabs[activeTab]!.fields"
           :model-value="modelValue"
           position="all"
           @update:model-value="emit('update:modelValue', $event)"
@@ -142,55 +142,22 @@
 </template>
 
 <script setup lang="ts">
-import { matchesCondition as matchesConditionUtil, fieldKey as fieldKeyUtil, stringValue as stringValueUtil, numberValue as numberValueUtil, checkboxValue as checkboxValueUtil, groupValue as groupValueUtil, blocksValue as blocksValueUtil, arrayValue as arrayValueUtil, setField as setFieldUtil, setGroup as setGroupUtil } from './utils'
-import type { FieldConfig } from '@shared_modules'
-
-import { listWidgets } from '@shared_modules'
-
-import { FIELD_PLACEHOLDERS_KEY } from '../field_placeholders'
+import { SCHEMA_FORM_RENDERER_DEFAULTS } from './constants'
+import type { SchemaFormRendererEmit, SchemaFormRendererProps } from './types'
+import { useSchemaFormRenderer } from './utils'
 
 const props = withDefaults(
-  defineProps<{
-    fields: FieldConfig[]
-    modelValue: Record<string, unknown>
-    position?: 'main' | 'sidebar' | 'all'
-  }>(),
-  {
-    position: 'all',
-  }
+  defineProps<SchemaFormRendererProps>(),
+  SCHEMA_FORM_RENDERER_DEFAULTS
 )
 
-const emit = defineEmits<{
-  'update:modelValue': [value: Record<string, unknown>]
-}>()
+const emit = defineEmits<SchemaFormRendererEmit>()
 
-const activeTab = ref(0)
-
-const fieldPlaceholders = inject(FIELD_PLACEHOLDERS_KEY, null)
-
-const widgetTypes = listWidgets().map((w) => w.type)
-
-const visibleFields = computed(() =>
-  props.fields.filter((field) => {
-    if (field.admin?.disabled || field.admin?.hidden) return false
-    if (!matchesCondition(field)) return false
-    if (props.position === 'all') return true
-    const pos = field.admin?.position ?? 'main'
-    if (field.type === 'tabs' || field.type === 'row') {
-      return props.position === 'main'
-    }
-    return pos === props.position
-  })
-)
-
-const ctx: Record<string, any> = {
-  props,
-  emit,
+const {
   activeTab,
   fieldPlaceholders,
   widgetTypes,
   visibleFields,
-  matchesCondition,
   fieldKey,
   stringValue,
   numberValue,
@@ -200,49 +167,7 @@ const ctx: Record<string, any> = {
   arrayValue,
   setField,
   setGroup,
-}
-
-function matchesCondition(field: FieldConfig) {
-  return matchesConditionUtil(ctx, field)
-}
-
-function fieldKey(field: FieldConfig) {
-  return fieldKeyUtil(ctx, field)
-}
-
-function stringValue(name: string) {
-  return stringValueUtil(ctx, name)
-}
-
-function numberValue(name: string) {
-  return numberValueUtil(ctx, name)
-}
-
-function checkboxValue(field: FieldConfig) {
-  return checkboxValueUtil(ctx, field)
-}
-
-function groupValue(name: string) {
-  return groupValueUtil(ctx, name)
-}
-
-function blocksValue(name: string) {
-  return blocksValueUtil(ctx, name)
-}
-
-function arrayValue(name: string) {
-  return arrayValueUtil(ctx, name)
-}
-
-function setField(name: string, value: unknown) {
-  return setFieldUtil(ctx, name, value)
-}
-
-function setGroup(name: string, value: Record<string, unknown>) {
-  return setGroupUtil(ctx, name, value)
-}
+} = useSchemaFormRenderer(props, emit)
 </script>
 
-<style lang="scss">
-@use './index';
-</style>
+<style lang="scss" src="./_index.scss" />

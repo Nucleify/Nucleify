@@ -61,47 +61,15 @@
 </template>
 
 <script setup lang="ts">
-import type { AdminAction } from '../../../types/actions'
+import { TOPBAR_DEFAULTS } from './constants'
+import type { TopbarEmit, TopbarProps } from './types'
+import { useTopbar } from './use_topbar'
 
-const props = withDefaults(
-  defineProps<{
-    title: string
-    crumbs?: { label: string; to?: string }[]
-    accountTo?: string
-    email?: string
-  }>(),
-  {
-    crumbs: () => [],
-    accountTo: '',
-    email: '',
-  }
-)
+const props = withDefaults(defineProps<TopbarProps>(), TOPBAR_DEFAULTS)
 
-const emit = defineEmits<{
-  'toggle-rail': []
-  'open-search': []
-  'sign-out': []
-}>()
+const emit = defineEmits<TopbarEmit>()
 
-const userActions = computed((): AdminAction[] => {
-  const actions: AdminAction[] = []
-  if (props.accountTo) {
-    actions.push({
-      id: 'account',
-      label: 'Account settings',
-      onClick: () => navigateTo(props.accountTo),
-    })
-  }
-  actions.push({
-    id: 'sign-out',
-    label: 'Sign out',
-    danger: true,
-    onClick: () => emit('sign-out'),
-  })
-  return actions
-})
+const { userActions } = useTopbar(props, emit)
 </script>
 
-<style lang="scss">
-@use './index';
-</style>
+<style lang="scss" src="./_index.scss" />

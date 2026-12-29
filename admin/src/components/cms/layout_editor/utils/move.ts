@@ -1,4 +1,4 @@
-import type { Ctx } from './context'
+import type { Ctx } from '../types'
 
 export function move(ctx: Ctx, index: number, delta: number) {
   const target = index + delta

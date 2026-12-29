@@ -17,8 +17,9 @@ web/src/
 ├── server/           # Nitro gateway, redirects, Workers glue
 └── assets/           # SCSS entry (imports from shared_modules)
 ```
-# Aliases: `nucleify` → shared_modules/index.ts, `nuc_client` → nuc_api client
-# Blog pages: pages:extend → nuc_cms/pages/blog
+
+Aliases: `@shared_modules` → `shared_modules`; `nuc_client` → `nuc_api` client. Legacy `nucleify` still resolves for tooling; do not use it in new code.
+Blog pages: `pages:extend` → `nuc_cms/pages/blog`.
 
 ## Conventions
 
@@ -29,4 +30,4 @@ web/src/
 
 ## Portable UI (`*.nuc.tsx`)
 
-Author portable presentational UI in `*.nuc.tsx` (not Vue/React APIs). The compiler emits sibling `.vue` / `.tsx` (+ `.css`). Do not hand-edit emit as source of truth - use `pnpm compiler -- import` after emit edits. Bundlers ignore `*.nuc.tsx`; see `compiler/PORTABLE.md` and `compiler/README.md`.
+Author portable presentational UI in `*.nuc.tsx` (not Vue/React APIs). The compiler emits sibling `.vue` / React or Solid `.tsx` / `.svelte` / `.astro` (+ `.css`). Do not hand-edit emit as source of truth - use `pnpm --dir compiler compiler -- import` after emit edits. Bundlers ignore `*.nuc.tsx`; see `compiler/PORTABLE.md` and `compiler/README.md`.

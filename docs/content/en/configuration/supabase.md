@@ -2,7 +2,7 @@
 
 Nucleify uses [Supabase](https://supabase.com) for PostgreSQL, Auth, Storage, and Edge Functions. Database schema and seed data are **owned by feature modules** in `shared_modules/nuc_*/supabase/` and merged at the monorepo level under `supabase/`.
 
-Server access from Nuxt goes through the Nitro API gateway - not direct service-role calls from the browser. The same applies to generated hosts (Next, Solid, Svelte): they share the same Supabase instance and module model.
+Server access from Nuxt goes through the Nitro API gateway - not direct service-role calls from the browser. The same applies to generated hosts (Next, Solid, Svelte, Astro): they share the same Supabase instance and module model.
 
 ---
 
@@ -12,16 +12,20 @@ Server access from Nuxt goes through the Nitro API gateway - not direct service-
 Browser
   → /api/*  (web/src/server/api/[...slug].ts)
   → dispatchSupabaseApiGateway()
-  → nuc_*/supabase/api/handle.ts
+  → nuc_*/supabase/api/handle.ts or handle/
   → Supabase (PostgreSQL, Auth, Edge Functions)
 ```
 
 Gateway registry:
 
 ```typescript
-// shared_modules/nuc_api/supabase/api/gateway_dispatch.ts
+// shared_modules/nuc_api/supabase/api/gateway_dispatch/constants.ts
 export const supabaseApiGatewayHandlers = [
-  handleColorsApi,
+  handlePublicCmsApi,
+  handlePublicPagesApi,
+  handleCrmApi,
+  handleCmsAdminApi,
+  handleAdminApi,
   handleLanguagesApi,
 ] as const
 ```
@@ -62,7 +66,7 @@ shared_modules/nuc_example/supabase/
 
 Examples in the monorepo:
 
-- `nuc_colors/supabase/migrations/`, `seeders/`, `factories/`
+- `nuc_cms/supabase/migrations/`, `seeders/`
 - `nuc_languages/supabase/migrations/`
 
 ---
@@ -94,17 +98,17 @@ Implementation:
 ### Gateway entry (`handle.ts`)
 
 ```typescript
-import { apiNotHandled, apiMethodNotAllowed } from 'nuc_api'
+import { useApiStatus } from 'nuc_api'
 import type { ApiContext, ApiHandlerResult } from 'nuc_server'
 
 export async function handleExampleApi(ctx: ApiContext): Promise<ApiHandlerResult> {
-  if (ctx.segments[0] !== 'example') return apiNotHandled()
+  if (ctx.segments[0] !== 'example') return useApiStatus()
   // dispatch to route table …
-  return apiMethodNotAllowed()
+  return useApiStatus(405)
 }
 ```
 
-Return `apiNotHandled()` when the path prefix does not match - the gateway tries the next handler.
+Return `useApiStatus()` when the path prefix does not match - the gateway tries the next handler.
 
 ### Auth-aware routes
 
@@ -120,10 +124,10 @@ return withGatewayUser(ctx, async (gatewayCtx, userId) => {
 
 ### Client requests
 
-Use `nuc_api` request utilities from the frontend:
+Use `@shared_modules` request helpers from the frontend:
 
 ```typescript
-import { apiRequest } from 'modules/nuc_api/utils/api_request'
+import { apiRequest } from '@shared_modules'
 ```
 
 Never embed the service role key in client code.
@@ -143,7 +147,7 @@ Test policies against both anon and authenticated clients before shipping.
 Module edge functions live under `shared_modules/nuc_*/supabase/functions/`. Example:
 
 ```txt
-shared_modules/nuc_colors/supabase/functions/user-colors/index.ts
+shared_modules/nuc_languages/supabase/functions/languages/index.ts
 ```
 
 `SUPABASE_EDGE_BASE` in `.env` points to `{SUPABASE_URL}/functions/v1` by default.
@@ -170,7 +174,7 @@ make web
 
 ```bash
 curl http://localhost:8888/api
-curl http://localhost:8888/api/colors/…   # module-specific routes
+curl http://localhost:8888/api/test   # module-specific routes
 ```
 
 ---

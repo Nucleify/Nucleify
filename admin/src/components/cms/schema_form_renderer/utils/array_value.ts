@@ -1,4 +1,4 @@
-import type { Ctx } from './context'
+import type { Ctx } from '../types'
 
 export function arrayValue(ctx: Ctx, name: string): Record<string, unknown>[] {
   const v = ctx.props.modelValue[name]

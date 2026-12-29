@@ -113,7 +113,7 @@ The monorepo enforces quality on pre-commit (pre-push is a no-op):
 
 - Bash suite, Biome, TypeScript (web), Stylelint
 - Nuxt production build
-- Vitest (web + shared) and compiler tests / emit check
+- Vitest (web + shared). Compiler tests and emit check run separately (`pnpm --dir compiler test`, `make compiler`).
 
 ---
 
@@ -123,7 +123,7 @@ The monorepo enforces quality on pre-commit (pre-push is a no-op):
 - Not a component-only emit layer - product convert moves whole apps with shared modules
 - Not a low-code builder - you write real TypeScript
 - Not a hosted SaaS - you own Supabase and deployment
-- Not “mystery modules” - six exported `nuc_*` packages power the product today
+- Not “mystery modules” - eight exported `nuc_*` packages power the product today
 
 ---
 

@@ -20,11 +20,17 @@ web/
     ├── vite.ts             # Vite plugins, SCSS, build options
     ├── route-rules.ts      # SWR, prerender, caching per route
     ├── performance.ts      # fonts, image optimization
+    ├── fonts-icon.ts       # Google Fonts + icon config
+    ├── schema-org.ts       # schema.org
+    ├── site.ts             # site URL / identity
+    ├── experimental.ts     # Nuxt experimental flags
+    ├── features.ts         # Nuxt features
+    ├── ignore-nuc-tsx.ts   # ignore portable sources
     ├── dev.ts              # dev-only settings
-    └── hooks.ts            # Nuxt lifecycle hooks
+    └── hooks.ts            # Nuxt lifecycle hooks (`pages:extend` for blog)
 ```
 
-`admin/` follows the same pattern with its own `.config/nuxt/` directory.
+`admin/.config/nuxt/` is a smaller split: `load-env.ts`, `structure.ts`, `runtime.ts`, `nitro.ts`, `vite.ts`, `route-rules.ts`, `dev.ts`, `hooks.ts`. Admin has no i18n modules/locales files and no `modules.ts` plugin.
 
 ---
 
@@ -35,21 +41,25 @@ Both apps use `srcDir: 'src'` (not a `nuxt/` folder):
 ```txt
 web/src/
 ├── pages/
-│   ├── [lang]/             # thin i18n route wrappers
-│   └── home/               # landing sections
+│   ├── index.vue
+│   ├── [lang]/index.vue
+│   ├── [lang]/[slug].vue          # CMS FramePage
+│   └── [lang]/preview/[slug].vue
+├── components/pages/              # FramePage, preview
 ├── plugins/
-│   ├── modules.ts          # registerNuc* for shared modules
-│   └── nucleify-ui.client.ts
-├── composables/            # auto-imported
+│   ├── modules.ts                 # registerNuc* for shared modules
+│   └── nucleify_ui.client.ts
+├── composables/
 ├── layouts/
-├── assets/styles/          # SCSS entry (imports shared_modules styles)
-├── nucleify.ts             # re-exports shared surface + app helpers
+├── assets/                        # SCSS entry (imports shared_modules styles)
 └── server/
     └── api/
-        └── [...slug].ts    # Nitro catch-all → gateway_dispatch
+        └── [...slug].ts           # Nitro catch-all → gateway_dispatch
 ```
 
-UI primitives are Lit custom elements (`nui-*`) from `nucleify-ui` / `shared_modules/nuc_ui/`. Landing composition lives under `web/src/pages/` - there is no `ad-*` component tree.
+Blog routes (`/[lang]/blog`, `/[lang]/blog/[slug]`) are registered in `web/.config/nuxt/hooks.ts` from `shared_modules/nuc_cms/pages/blog`. Admin plugins are `admin/src/plugins/nucleify_ui.client.ts` and `admin/src/plugins/supabase_config.ts`. Admin also has `admin/src/server/api/contact-form.post.ts`.
+
+UI primitives are Lit custom elements (`nui-*`) from `nucleify-ui` / `shared_modules/nuc_ui/`. Marketing pages render `<FramePage />` from the CMS layout - there is no `ad-*` component tree.
 
 ---
 
@@ -59,14 +69,18 @@ Defined in `web/.config/nuxt/structure.ts`:
 
 | Alias | Resolves to |
 |-------|-------------|
-| `nucleify` | `~/nucleify` (app barrel) |
-| `modules` | `../shared_modules` |
-| `nuc_ui` | `../shared_modules/nuc_ui` |
-| `nuc_client` | `~/nuc_client` |
-| `nuc_server` | `~/server/nuc_server` |
-| `#nuc-compiler/runtime` | `../compiler/runtime/index.ts` |
+| `@web` | Nuxt client: `web/src/index.ts`. Nitro: `web/src/index.server.ts` |
+| `@admin` | `admin/src` |
+| `@shared_modules` | `shared_modules/` |
+| `modules` | `shared_modules/` |
+| `nucleify` | `shared_modules/index.ts` |
+| `nuc_ui` | `shared_modules/nuc_ui` |
+| `nuc_client` | `shared_modules/nuc_api/supabase/client/index.ts` |
+| `nuc_server` | `web/src/server/nuc_server.ts` |
+| `nuc_api` | Nitro only → `shared_modules/nuc_api/supabase/api/server.ts` |
+| `nuc_admin` / `nuc_cms` / `nuc_crm` / `nuc_languages` | matching `shared_modules/nuc_*` |
 
-Import shared modules by package name (e.g. `import { apiRequest } from 'nuc_api'`) - the `modules` alias makes this work.
+Browser code imports client helpers from `@shared_modules` (or `nuc_client`). Server / Nitro imports `nuc_api` for gateway dispatch. Admin client structure also maps `nuc_api` to the server barrel, so admin browser code still imports `@shared_modules`. `#nuc-compiler/runtime` is a compiler tsconfig path, not a Nuxt alias.
 
 ---
 
@@ -75,20 +89,26 @@ Import shared modules by package name (e.g. `import { apiRequest } from 'nuc_api
 Shared modules register as Vue plugins in `web/src/plugins/modules.ts`:
 
 ```typescript
-import { defineNuxtPlugin } from 'nuxt/app'
-import { registerNucColors } from '../../../shared_modules/nuc_colors/nuc_colors'
-import { registerNucDarkMode } from '../../../shared_modules/nuc_dark_mode/nuc_dark_mode'
-import { registerNucGlobals } from '../../../shared_modules/nuc_globals/nuc_globals'
-import { registerNucLanguages } from '../../../shared_modules/nuc_languages/nuc_languages'
+import { defineNuxtPlugin, useRuntimeConfig } from 'nuxt/app'
+
+import { registerNucDarkMode, registerNucGlobals } from '@shared_modules'
+import { registerNucCms } from '@shared_modules/nuc_cms/nuc_cms'
+import { registerNucLanguages } from '@shared_modules/nuc_languages/nuc_languages'
 
 export default defineNuxtPlugin({
   name: 'modules-registration',
   enforce: 'pre',
   setup(nuxtApp) {
-    registerNucGlobals(nuxtApp.vueApp)
-    registerNucColors(nuxtApp.vueApp)
+    const config = useRuntimeConfig()
+    const assetPrefix =
+      String(config.public.appEnv || '') === 'production'
+        ? ''
+        : String(config.public.appUrl || '')
+
+    registerNucGlobals(nuxtApp.vueApp, { assetPrefix })
     registerNucDarkMode(nuxtApp.vueApp)
     registerNucLanguages(nuxtApp)
+    registerNucCms(nuxtApp.vueApp)
   },
 })
 ```
@@ -107,10 +127,14 @@ export default defineNuxtPlugin({
 - `authEmailResendKey`
 - `authEmailFrom`
 - `contactFormRecipient`
+- `knowledgeApiToken`
+- `allowedOrigins`
 
 **Public** (client + server):
 
-- `appUrl`, `apiUrl`, `supabaseUrl`, `supabaseKey`, `supabaseEdgeBase`, `appEnv`
+- `appUrl`, `adminOrigin`, `apiUrl`, `supabaseUrl`, `supabaseKey`, `supabaseEdgeBase`, `appEnv`
+
+Admin `runtime.ts` uses `appUrl` for the admin origin and `webOrigin` instead of `adminOrigin`. It does not expose `supabaseEdgeBase`.
 
 ```typescript
 const config = useRuntimeConfig()
@@ -128,7 +152,7 @@ All server API traffic flows through one Nitro catch-all:
 ```
 web/src/server/api/[...slug].ts
   → dispatchSupabaseApiGateway()
-  → shared_modules/nuc_*/supabase/api/handle.ts
+  → shared_modules/nuc_*/supabase/api/handle.ts or handle/
 ```
 
 Client code calls `/api/...` - never Supabase directly from the browser for privileged operations.
@@ -147,7 +171,7 @@ Prerender locale prefixes are controlled by `PRERENDER_LOCALES` in `.env`.
 
 - **Lit web components** from `nucleify-ui` (`nui-button`, `nui-icon`, …)
 - **Design tokens** and registration in `shared_modules/nuc_ui/`
-- Registered via `nucleify-ui.client.ts` plugin
+- Registered via `nucleify_ui.client.ts` plugin
 - Portable authoring (`*.nuc.tsx`) maps `nui-*` across emit targets
 
 ---

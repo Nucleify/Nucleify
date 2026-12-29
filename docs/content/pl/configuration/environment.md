@@ -32,7 +32,8 @@ Nigdy nie commituj `.env`. Szablony są w `web/.config/`:
 | `NUXT_PUBLIC_ADMIN_URL` | `http://localhost:8888` | URL aplikacji admin |
 | `WEB_PORT` | `7777` | Lokalny port Nuxt dla `web/` |
 | `ADMIN_PORT` | `8888` | Lokalny port Nuxt dla `admin/` |
-| `NUC_API_ORIGIN` | `http://localhost:8888` | Shelle landingu proxy `/api/*` na ten origin (admin) |
+| `NUC_API_ORIGIN` | `http://127.0.0.1:8888` | Shelle landingu proxy `/api/*` na ten origin (admin) |
+| `NUC_WEB_API_ORIGIN` | `http://127.0.0.1:7777` | Skonwertowane shelle admina wołają tu API weba |
 
 ---
 
@@ -44,6 +45,7 @@ Nigdy nie commituj `.env`. Szablony są w `web/.config/`:
 | `SUPABASE_KEY` | Klient | Klucz anon/public - bezpieczny w przeglądarce przez runtime config |
 | `SUPABASE_SERVICE_ROLE_KEY` | Serwer | Service role - **nigdy** nie eksponuj klientowi |
 | `SUPABASE_EDGE_BASE` | Opcjonalnie | Bazowy URL Edge Functions (domyślnie z `SUPABASE_URL`) |
+| `SUPABASE_DB_PASSWORD` | Apply linked | Hasło bazy dla `pnpm supabase:*:apply:linked` |
 
 Bramka Nitro w `web/src/server/api/[...slug].ts` czyta `SUPABASE_URL` i `SUPABASE_SERVICE_ROLE_KEY` z runtime config Nitro. Brak wartości → HTTP 503 dla tras modułów; smoke `/api` i `/api/test` nadal odpowiadają.
 
@@ -52,12 +54,18 @@ Mapowanie runtime (`web/.config/nuxt/runtime.ts`):
 ```typescript
 export const runtimeConfig = {
   supabaseServiceRoleKey: process.env.SUPABASE_SERVICE_ROLE_KEY || '',
+  authEmailResendKey: process.env.AUTH_EMAIL_RESEND_KEY || '',
+  authEmailFrom: process.env.AUTH_EMAIL_FROM || 'business@nucleify.io',
+  contactFormRecipient: process.env.CONTACT_FORM_EMAIL || 'business@nucleify.io',
+  knowledgeApiToken: process.env.NUXT_KNOWLEDGE_API_TOKEN || '',
+  allowedOrigins: process.env.NUC_ALLOWED_ORIGINS || '',
   public: {
+    appUrl: process.env.NUXT_PUBLIC_APP_URL || 'https://dev.nucleify.io',
+    adminOrigin: process.env.NUXT_PUBLIC_ADMIN_URL || 'https://admin.nucleify.io',
+    apiUrl: process.env.NUXT_PUBLIC_API_URL || '/api',
+    supabaseEdgeBase: process.env.SUPABASE_EDGE_BASE || `${process.env.SUPABASE_URL || ''}/functions/v1`,
     supabaseUrl: process.env.SUPABASE_URL || '',
     supabaseKey: process.env.SUPABASE_KEY || '',
-    supabaseEdgeBase: process.env.SUPABASE_EDGE_BASE || `${process.env.SUPABASE_URL || ''}/functions/v1`,
-    appUrl: process.env.NUXT_PUBLIC_APP_URL || 'https://nucleify.io',
-    apiUrl: process.env.NUXT_PUBLIC_API_URL || '/api',
     appEnv: process.env.APP_ENV || 'production',
   },
 }
@@ -71,6 +79,7 @@ export const runtimeConfig = {
 |---------|----------|------|
 | `SSR` | `true` | Server-side rendering |
 | `NITRO_PRESET` | `cloudflare` | Preset wdrożenia Nitro |
+| `PRERENDER` | `false` | Wyłącza prerender (`web/.config/.env.ci.example` ustawia to w CI) |
 | `PRERENDER_ROUTES` | `/home,/investor,/404` | Trasy statyczne, przecinkami (docs na docs.nucleify.io) |
 | `PRERENDER_CRAWL_LINKS` | `true` | Podążaj za linkami przy prerender |
 | `PRERENDER_IGNORE` | `/settings` | Trasy do pominięcia |
@@ -88,6 +97,10 @@ export const runtimeConfig = {
 | `NUC_ALLOWED_ORIGINS` | | Allowlista CORS |
 | `NUC_ALLOWED_ORIGINS_PATTERNS` | | Wzorce allowlisty CORS |
 | `NUC_CONVERT_DOCUMENTS_URL` | | Zewnętrzna usługa konwersji dokumentów |
+| `AUTH_EMAIL_RESEND_KEY` | Contact/CRM na produkcji | Klucz Resend, wpiekany w build Workerów |
+| `AUTH_EMAIL_FROM` | `business@nucleify.io` | Adres From dla maili contact i CRM |
+| `CONTACT_FORM_EMAIL` | `business@nucleify.io` | Odbiorca formularza / reply-to CRM |
+| `NUXT_KNOWLEDGE_API_TOKEN` | Opcjonalnie | Bearer dla `GET /api/crm-knowledge` |
 
 ---
 
@@ -102,14 +115,14 @@ Przykładowe `.env` zawiera placeholdery Calendly i Google Calendar OAuth. Uzupe
 
 ---
 
-## Shelle produktu (Next / Solid / Svelte)
+## Shelle produktu (Next / Solid / Svelte / Astro)
 
 Wygenerowane shelle Next czytają zmienne Supabase w obu konwencjach nazewnictwa, gdzie to wspierane:
 
 - `NEXT_PUBLIC_SUPABASE_URL` lub `SUPABASE_URL`
 - `SUPABASE_SERVICE_ROLE_KEY` (tylko serwer)
 
-Shelle produktu Solid i Svelte (`web_solid/`, `web_svelte/`, …) używają tych samych nazw `SUPABASE_*` z roota przez Vite `import.meta.env`. Trzymaj jedno root `.env` - Nuxt i wszystkie ścieżki codegen konwersji rozwiązują je z root monorepo.
+Shelle produktu Solid, Svelte i Astro (`web_solid/`, `web_svelte/`, `web_astro/`, …) używają tych samych nazw `SUPABASE_*` z roota przez Vite `import.meta.env`. Trzymaj jedno root `.env` - Nuxt i wszystkie ścieżki codegen konwersji rozwiązują je z root monorepo.
 
 ---
 

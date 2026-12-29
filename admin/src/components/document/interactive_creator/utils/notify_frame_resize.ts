@@ -1,4 +1,4 @@
-import type { Ctx } from './context'
+import type { Ctx } from '../types'
 
 /** Notify the iframe of a soft resize without remounting (keeps motion state). */
 export function notifyFrameResize(ctx: Ctx) {

@@ -1,0 +1,17 @@
+export type Ctx = {
+  // Component state shared with extracted functions.
+  [key: string]: any
+}
+
+export type MediaRow = {
+  id: string
+  filename: string
+  alt?: string
+  mime?: string
+  storage_path?: string
+  public_url?: string
+}
+
+export type FieldMediaRefEmit = {
+  (event: 'update:modelValue', value: string): void
+}

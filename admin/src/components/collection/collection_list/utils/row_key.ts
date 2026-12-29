@@ -1,4 +1,4 @@
-import type { Ctx } from './context'
+import type { Ctx } from '../types'
 
 export function rowKey(ctx: Ctx, row: Record<string, unknown>): string {
   const key = ctx.props.rowIdKey || 'id'

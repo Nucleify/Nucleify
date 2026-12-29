@@ -1,10 +1,11 @@
-# <img src="https://nucleify.io/img/holo-cube.svg" width="22" height="22" alt="" /> &nbsp; nuc_api
+# nuc_api
 
-Module that contains API functions.
+Client helpers, gateway dispatch, entity requests, toasts, and Supabase access.
 
-<br>
+- Browser hosts import client helpers from `@shared_modules` or `nuc_client` → `shared_modules/nuc_api/supabase/client/index.ts`. The `nuc_api` client barrel is `shared_modules/nuc_api/index.ts`.
+- Server / Nitro import `nuc_api` → `shared_modules/nuc_api/supabase/api/server.ts`.
+- Gateway handlers return `useApiStatus()`. Object inputs use `kind`: `ok`, `error`, `body`, `deleted`, `supabase`, `scope`. `useApiStatus()` skips; `useApiStatus(405)` is method not allowed.
+- Authenticated route tables use `dispatchWith`. Auth errors go through `fromGatewayError`.
+- `dispatchSupabaseApiGateway` walks `supabaseApiGatewayHandlers` in `supabase/api/gateway_dispatch/`.
 
-<h2> &nbsp; <img src="https://nucleify.io/img/technologies/github.svg" width="25"> &nbsp; Contributors </h2> <br>
-
-<a href="https://github.com/SzymCode" target="_blank"><img src="https://nucleify.io/img/contributors/szymcode.svg" width="30" height="30" /></a>
-<a href="https://github.com/kbujak09" target="_blank"><img src="https://nucleify.io/img/contributors/kbujak09.svg" width="30" height="30" /></a>
+Client code calls `/api/...`. Privileged work stays on the server.

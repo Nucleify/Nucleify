@@ -1,4 +1,4 @@
-import type { Ctx } from './context'
+import type { Ctx } from '../types'
 
 export function onKeydown(ctx: Ctx, event: KeyboardEvent) {
   if (!ctx.open.value || !ctx.results.value.length) return

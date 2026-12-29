@@ -38,32 +38,11 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
-
-import { coalesceArray } from '../../cms/merge_props'
-import { NUC_INVESTOR_WEDGE } from '../../cms/defaults/content/investor'
-import {
-  useCmsAttrs,
-  useInvestorCmsCopy,
-  useSectionDomId,
-} from '../../cms/use_section_props'
-import { useFrameSectionReveal } from '../../composables/use_frame_section_reveal'
-import { wedgeReveal } from './motion'
+import { useWedgeSection } from './use_wedge_section'
 
 defineOptions({ inheritAttrs: false })
 
-const rootEl = ref<HTMLElement | null>(null)
-useFrameSectionReveal(rootEl, wedgeReveal)
-
-const cms = useCmsAttrs()
-const domId = useSectionDomId('wedge')
-const copy = useInvestorCmsCopy()
-const wedge = coalesceArray(
-  cms.items,
-  NUC_INVESTOR_WEDGE
-) as typeof NUC_INVESTOR_WEDGE
+const { rootEl, domId, copy, wedge } = useWedgeSection()
 </script>
 
-<style lang="scss" scoped>
-@import 'index';
-</style>
+<style lang="scss" scoped src="./_index.scss" />

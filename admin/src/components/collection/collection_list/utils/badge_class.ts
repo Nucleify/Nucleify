@@ -1,4 +1,4 @@
-import type { Ctx } from './context'
+import type { Ctx } from '../types'
 
 export function badgeClass(ctx: Ctx, row: Record<string, unknown>, key: string): string {
   const value = String(row[key] ?? '').toLowerCase()

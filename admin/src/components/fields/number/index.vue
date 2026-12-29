@@ -11,8 +11,8 @@
 </template>
 
 <script setup lang="ts">
-import { onInput as onInputUtil } from './utils'
-import { nuiValueFromEvent } from '@admin'
+import type { FieldNumberEmit } from './types'
+import { useFieldNumber } from './utils'
 
 withDefaults(
   defineProps<{
@@ -31,16 +31,7 @@ withDefaults(
   }
 )
 
-const emit = defineEmits<{
-  'update:modelValue': [value: number | null]
-}>()
+const emit = defineEmits<FieldNumberEmit>()
 
-const ctx: Record<string, any> = {
-  emit,
-  onInput,
-}
-
-function onInput(event: Event) {
-  return onInputUtil(ctx, event)
-}
+const { onInput } = useFieldNumber(emit)
 </script>

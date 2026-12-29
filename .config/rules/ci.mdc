@@ -17,7 +17,7 @@ alwaysApply: false
 5. `pnpm build` - Nuxt production build (`health_check` build job)
 6. `pnpm tests` - Vitest
 
-Compiler unit / convert / emit checks live in the private `nucleify-compiler` repo (and optional local `pnpm compiler:*` when the submodule is checked out). They are not part of public CI or pre-commit.
+Compiler unit / convert / emit checks live in the `compiler/` submodule (`compiler/.github/workflows/ci.yaml`: unit matrix including Astro; convert `web|admin` × `next|solid|svelte|astro`). Optional local: `pnpm --dir compiler test` / `pnpm --dir compiler check` when the submodule is checked out. Public CI does not check out the compiler submodule.
 
 ## Pre-push
 
@@ -27,8 +27,12 @@ Compiler unit / convert / emit checks live in the private `nucleify-compiler` re
 
 ### `health_check.yml` (all branches)
 
-Node 22, pnpm. Parallel jobs after setup: biome, typeslint, stylelint, build, test.
+Node 22, pnpm. Parallel jobs after setup: biome, typeslint, stylelint, build, test. No submodule checkout.
 
 ### `bash.yml`
 
 Runs `bash .config/bash/tests/run.sh` on push (no submodule checkout).
+
+### `docs-deploy.yml`
+
+Builds `@nucleify/docs` and uploads `docs/dist` (pushes to `prod`; preview on docs PRs).

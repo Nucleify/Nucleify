@@ -20,11 +20,17 @@ web/
     ├── vite.ts             # pluginy Vite, SCSS, opcje build
     ├── route-rules.ts      # SWR, prerender, cache per trasa
     ├── performance.ts      # fonty, optymalizacja obrazów
+    ├── fonts-icon.ts       # Google Fonts + ikony
+    ├── schema-org.ts       # schema.org
+    ├── site.ts             # URL / tożsamość witryny
+    ├── experimental.ts     # flagi experimental Nuxt
+    ├── features.ts         # features Nuxt
+    ├── ignore-nuc-tsx.ts   # ignoruje źródła przenośne
     ├── dev.ts              # ustawienia tylko dla dev
-    └── hooks.ts            # hooki cyklu życia Nuxt
+    └── hooks.ts            # hooki cyklu życia Nuxt (`pages:extend` dla bloga)
 ```
 
-`admin/` podąża za tym samym wzorcem z własnym katalogiem `.config/nuxt/`.
+`admin/.config/nuxt/` to mniejszy zestaw: `load-env.ts`, `structure.ts`, `runtime.ts`, `nitro.ts`, `vite.ts`, `route-rules.ts`, `dev.ts`, `hooks.ts`. Admin nie ma plików i18n modules/locales ani pluginu `modules.ts`.
 
 ---
 
@@ -35,21 +41,25 @@ Obie aplikacje używają `srcDir: 'src'` (nie folderu `nuxt/`):
 ```txt
 web/src/
 ├── pages/
-│   ├── [lang]/             # cienkie wrappery tras i18n
-│   └── home/               # sekcje landingowe
+│   ├── index.vue
+│   ├── [lang]/index.vue
+│   ├── [lang]/[slug].vue          # CMS FramePage
+│   └── [lang]/preview/[slug].vue
+├── components/pages/              # FramePage, preview
 ├── plugins/
-│   ├── modules.ts          # registerNuc* dla modułów współdzielonych
-│   └── nucleify-ui.client.ts
-├── composables/            # auto-importowane
+│   ├── modules.ts                 # registerNuc* dla modułów współdzielonych
+│   └── nucleify_ui.client.ts
+├── composables/
 ├── layouts/
-├── assets/styles/          # wpis SCSS (importuje style shared_modules)
-├── nucleify.ts             # re-eksportuje powierzchnię współdzieloną + helpery app
+├── assets/                        # wpis SCSS (importuje style shared_modules)
 └── server/
     └── api/
-        └── [...slug].ts    # catch-all Nitro → gateway_dispatch
+        └── [...slug].ts           # catch-all Nitro → gateway_dispatch
 ```
 
-Prymitywy UI to custom elements Lit (`nui-*`) z `nucleify-ui` / `shared_modules/nuc_ui/`. Kompozycja landingu jest w `web/src/pages/` - nie ma drzewa komponentów `ad-*`.
+Trasy bloga (`/[lang]/blog`, `/[lang]/blog/[slug]`) rejestruje `web/.config/nuxt/hooks.ts` z `shared_modules/nuc_cms/pages/blog`. Pluginy admina: `admin/src/plugins/nucleify_ui.client.ts` i `admin/src/plugins/supabase_config.ts`. Admin ma też `admin/src/server/api/contact-form.post.ts`.
+
+Prymitywy UI to custom elements Lit (`nui-*`) z `nucleify-ui` / `shared_modules/nuc_ui/`. Strony marketingowe renderują `<FramePage />` z layoutu CMS - nie ma drzewa komponentów `ad-*`.
 
 ---
 
@@ -59,14 +69,18 @@ Zdefiniowane w `web/.config/nuxt/structure.ts`:
 
 | Alias | Rozwiązuje się do |
 |-------|-------------------|
-| `nucleify` | `~/nucleify` (barrel aplikacji) |
-| `modules` | `../shared_modules` |
-| `nuc_ui` | `../shared_modules/nuc_ui` |
-| `nuc_client` | `~/nuc_client` |
-| `nuc_server` | `~/server/nuc_server` |
-| `#nuc-compiler/runtime` | `../compiler/runtime/index.ts` |
+| `@web` | klient Nuxt: `web/src/index.ts`. Nitro: `web/src/index.server.ts` |
+| `@admin` | `admin/src` |
+| `@shared_modules` | `shared_modules/` |
+| `modules` | `shared_modules/` |
+| `nucleify` | `shared_modules/index.ts` |
+| `nuc_ui` | `shared_modules/nuc_ui` |
+| `nuc_client` | `shared_modules/nuc_api/supabase/client/index.ts` |
+| `nuc_server` | `web/src/server/nuc_server.ts` |
+| `nuc_api` | tylko Nitro → `shared_modules/nuc_api/supabase/api/server.ts` |
+| `nuc_admin` / `nuc_cms` / `nuc_crm` / `nuc_languages` | odpowiedni `shared_modules/nuc_*` |
 
-Importuj moduły współdzielone po nazwie pakietu (np. `import { apiRequest } from 'nuc_api'`) - alias `modules` to umożliwia.
+Kod przeglądarki importuje helpery klienta z `@shared_modules` (albo `nuc_client`). Serwer / Nitro importuje `nuc_api` do dispatchu bramki. Struktura klienta admina też mapuje `nuc_api` na barrel serwera, więc kod przeglądarki admina nadal importuje `@shared_modules`. `#nuc-compiler/runtime` to ścieżka tsconfig kompilatora, nie alias Nuxt.
 
 ---
 
@@ -75,20 +89,26 @@ Importuj moduły współdzielone po nazwie pakietu (np. `import { apiRequest } f
 Moduły współdzielone rejestrują się jako pluginy Vue w `web/src/plugins/modules.ts`:
 
 ```typescript
-import { defineNuxtPlugin } from 'nuxt/app'
-import { registerNucColors } from '../../../shared_modules/nuc_colors/nuc_colors'
-import { registerNucDarkMode } from '../../../shared_modules/nuc_dark_mode/nuc_dark_mode'
-import { registerNucGlobals } from '../../../shared_modules/nuc_globals/nuc_globals'
-import { registerNucLanguages } from '../../../shared_modules/nuc_languages/nuc_languages'
+import { defineNuxtPlugin, useRuntimeConfig } from 'nuxt/app'
+
+import { registerNucDarkMode, registerNucGlobals } from '@shared_modules'
+import { registerNucCms } from '@shared_modules/nuc_cms/nuc_cms'
+import { registerNucLanguages } from '@shared_modules/nuc_languages/nuc_languages'
 
 export default defineNuxtPlugin({
   name: 'modules-registration',
   enforce: 'pre',
   setup(nuxtApp) {
-    registerNucGlobals(nuxtApp.vueApp)
-    registerNucColors(nuxtApp.vueApp)
+    const config = useRuntimeConfig()
+    const assetPrefix =
+      String(config.public.appEnv || '') === 'production'
+        ? ''
+        : String(config.public.appUrl || '')
+
+    registerNucGlobals(nuxtApp.vueApp, { assetPrefix })
     registerNucDarkMode(nuxtApp.vueApp)
     registerNucLanguages(nuxtApp)
+    registerNucCms(nuxtApp.vueApp)
   },
 })
 ```
@@ -107,10 +127,14 @@ export default defineNuxtPlugin({
 - `authEmailResendKey`
 - `authEmailFrom`
 - `contactFormRecipient`
+- `knowledgeApiToken`
+- `allowedOrigins`
 
 **Publiczne** (klient + serwer):
 
-- `appUrl`, `apiUrl`, `supabaseUrl`, `supabaseKey`, `supabaseEdgeBase`, `appEnv`
+- `appUrl`, `adminOrigin`, `apiUrl`, `supabaseUrl`, `supabaseKey`, `supabaseEdgeBase`, `appEnv`
+
+`admin/.config/nuxt/runtime.ts` ustawia `appUrl` na origin admina i `webOrigin` zamiast `adminOrigin`. Nie eksponuje `supabaseEdgeBase`.
 
 ```typescript
 const config = useRuntimeConfig()
@@ -128,7 +152,7 @@ Cały ruch API serwera przechodzi przez jeden catch-all Nitro:
 ```
 web/src/server/api/[...slug].ts
   → dispatchSupabaseApiGateway()
-  → shared_modules/nuc_*/supabase/api/handle.ts
+  → shared_modules/nuc_*/supabase/api/handle.ts albo handle/
 ```
 
 Kod klienta wywołuje `/api/...` - nigdy Supabase bezpośrednio z przeglądarki dla operacji uprzywilejowanych.
@@ -147,7 +171,7 @@ Prefiksy locale do prerenderowania kontroluje `PRERENDER_LOCALES` w `.env`.
 
 - **Komponenty web Lit** z `nucleify-ui` (`nui-button`, `nui-icon`, …)
 - **Design tokeny** i rejestracja w `shared_modules/nuc_ui/`
-- Rejestrowane przez plugin `nucleify-ui.client.ts`
+- Rejestrowane przez plugin `nucleify_ui.client.ts`
 - Autorstwo przenośne (`*.nuc.tsx`) mapuje `nui-*` na cele emisji
 
 ---

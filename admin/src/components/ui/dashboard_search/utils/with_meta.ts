@@ -1,6 +1,6 @@
 import type { AdminSearchHit } from '../../../../utils/admin_search'
-import type { SearchHit } from '../index.vue'
-import type { Ctx } from './context'
+import type { SearchHit } from '../types'
+import type { Ctx } from '../types'
 
 export function withMeta(ctx: Ctx, hit: AdminSearchHit): SearchHit {
   const bits =

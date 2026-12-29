@@ -7,13 +7,14 @@ Shared **nucleify-ui** wiring for product shells and compiler demos.
 
 ## Contents
 
-| File | Role |
+| Path | Role |
 |------|------|
-| `fonts.css` / `fonts.ts` | Font contract - load via `<link>` (`NUC_GOOGLE_FONTS_HREF`), never CSS `@import` in a bundle |
-| `tokens.css` / `tokens.scss` | `.nuc-nuxt` / `.nuc-next` → `--nui-*` |
+| `fonts.css` / `fonts/` | Font contract - load via `<link>` (`NUC_GOOGLE_FONTS_HREF`), never CSS `@import` in a bundle |
+| `tokens.css` / `tokens.scss` | Global `--nui-*` tokens |
 | `styles.ts` | Fonts + nucleify-ui CSS (SSR-safe) |
-| `register.ts` | Client-only `ensureNuiRegistered()` for Lit elements |
-| `theme.ts` | `setupNui({ palette, mode })` |
+| `register/` | Client-only `ensureNuiRegistered()` for Lit elements |
+| `theme/` | `setupNui({ palette, mode })` |
+| `dark_mode/` | Dark mode preference (load, persist, apply) |
 | `index.ts` | Public entry |
 
 ## Usage
@@ -32,4 +33,4 @@ import { setupNui } from '@shared_modules'
 setupNui({ palette: 'next', mode: 'dark' })
 ```
 
-Consumers: `web/`, `admin/`, `compiler/templates/*`, `convert` → `web_next/` / `web_solid/` / `web_svelte/` (and `admin-*`).
+Consumers: `web/`, `admin/`, `compiler/templates/*`, convert → `web_next/` / `web_solid/` / `web_svelte/` / `web_astro/` (and `admin_*`).

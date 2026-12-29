@@ -60,10 +60,8 @@ nui-dialog {
   --font-size-xs: 0.875rem;
 }
 
-.nuc-nuxt,
-.nuc-next,
-.nuc-svelte,
-.nuc-solid {
+:root,
+:root body {
   --border-radius-sm: 0;
   --border-radius-md: 0;
   --border-radius-lg: 0;
@@ -81,18 +79,8 @@ nui-dialog {
 }
 
 /* Beat nucleify-ui global.css (`height:100%; overflow:hidden`) — admin uses document scroll. */
-html.nuc-nuxt,
-html.nuc-nuxt body,
-body.nuc-nuxt,
-html.nuc-next,
-html.nuc-next body,
-body.nuc-next,
-html.nuc-svelte,
-html.nuc-svelte body,
-body.nuc-svelte,
-html.nuc-solid,
-html.nuc-solid body,
-body.nuc-solid {
+html:root,
+html:root body {
   height: auto;
   min-height: 100%;
   overflow-x: hidden;

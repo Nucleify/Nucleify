@@ -1,0 +1,24 @@
+.admin {
+  &-media-upload {
+    display: flex;
+    flex-direction: column;
+    gap: var(--admin-space-3);
+  }
+
+  &-dropzone {
+    display: flex;
+    flex-direction: column;
+    gap: var(--admin-space-3);
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+    border-style: dashed;
+
+    &.is-dragover {
+      border-color: var(--admin-text);
+    }
+
+    input[type='file'] {
+      margin: 0;
+    }
+  }
+}

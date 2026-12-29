@@ -1,5 +1,5 @@
-import type { Section } from '../index.vue'
-import type { Ctx } from './context'
+import type { Section } from '../types'
+import type { Ctx } from '../types'
 
 export function railLabel(ctx: Ctx, section: Section): string {
   const rail = section.props?.railLabel

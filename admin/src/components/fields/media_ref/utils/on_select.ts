@@ -1,4 +1,4 @@
-import type { Ctx } from './context'
+import type { Ctx } from '../types'
 
 export function onSelect(ctx: Ctx, id: string) {
   ctx.emit('update:modelValue', id)

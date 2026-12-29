@@ -1,0 +1,21 @@
+---
+/**
+ * Brand mark as a static asset so MPA navigations reuse the cached image.
+ */
+import { resolveDocsBrandMark } from './resolve_docs_brand_mark'
+import type { DocsBrandMarkProps } from './types'
+
+type Props = DocsBrandMarkProps
+
+const { className, width, height } = resolveDocsBrandMark(Astro.props)
+---
+
+<img
+  class={className}
+  src="/img/logo-transparent.webp"
+  width={width}
+  height={height}
+  alt=""
+  aria-hidden="true"
+  decoding="async"
+/>

@@ -6,6 +6,6 @@
 
 .disabled-item {
   opacity: 0.5;
-  color: $secondary-text-color;
+  color: var(--nuc-secondary-text-color);
   pointer-events: none;
 }

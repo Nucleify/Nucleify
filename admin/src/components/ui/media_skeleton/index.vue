@@ -39,8 +39,7 @@
 </template>
 
 <script setup lang="ts">
-import { nameWidth as nameWidthUtil } from './utils'
-import { computed } from 'vue'
+import { useMediaSkeleton } from './utils'
 
 withDefaults(
   defineProps<{
@@ -54,23 +53,7 @@ withDefaults(
   }
 )
 
-const FOLDER_PRESETS = ['3rem', '5.5rem', '4.25rem', '6rem']
-
-const folderWidths = computed(() =>
-  Array.from({ length: 4 }, (_, i) => FOLDER_PRESETS[i % FOLDER_PRESETS.length]!)
-)
-
-const ctx: Record<string, any> = {
-  FOLDER_PRESETS,
-  folderWidths,
-  nameWidth,
-}
-
-function nameWidth(i: number) {
-  return nameWidthUtil(ctx, i)
-}
+const { folderWidths, nameWidth } = useMediaSkeleton()
 </script>
 
-<style lang="scss">
-@use './index';
-</style>
+<style lang="scss" src="./_index.scss" />

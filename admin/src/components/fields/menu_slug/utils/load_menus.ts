@@ -1,13 +1,16 @@
-import { adminApiGet } from '../../../../composables/use_api'
-import type { FieldSelectOption } from '../../select/index.vue'
-import type { Ctx } from './context'
+import type { FieldSelectOption } from '../../select/types'
+import type { Ctx } from '../types'
+
+import { apiRequest, resolveApiHandleData } from '@shared_modules'
 
 export async function loadMenus(ctx: Ctx) {
   try {
     const rows =
-      (await adminApiGet<
+      (resolveApiHandleData<
         { slug?: string; label?: string; locale?: string }[]
-      >('/api/admin/menus')) ?? []
+      >(await apiRequest<
+        { slug?: string; label?: string; locale?: string }[]
+      >('/api/admin/menus'))) ?? []
     const loc = String(ctx.props.locale || 'en').trim() || 'en'
     const preferred = rows.filter((row) => String(row.locale || 'en') === loc)
     const source = preferred.length ? preferred : rows

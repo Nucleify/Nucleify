@@ -48,17 +48,9 @@
 </template>
 
 <script setup lang="ts">
-import { lineWidth as lineWidthUtil } from './utils'
+import { useDashboardSkeleton } from './utils'
 
-const ctx: Record<string, any> = {
-  lineWidth,
-}
-
-function lineWidth(i: number) {
-  return lineWidthUtil(ctx, i)
-}
+const { lineWidth } = useDashboardSkeleton()
 </script>
 
-<style lang="scss">
-@use './index';
-</style>
+<style lang="scss" src="./_index.scss" />

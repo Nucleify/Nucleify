@@ -12,8 +12,9 @@
 </template>
 
 <script setup lang="ts">
-import { onInput as onInputUtil } from './utils'
-import { nuiHostValue, nuiValueFromEvent } from '@admin'
+import { FIELD_TEXTAREA_DEFAULTS } from './constants'
+import type { FieldTextareaEmit } from './types'
+import { useFieldTextarea } from './utils'
 
 const props = withDefaults(
   defineProps<{
@@ -26,54 +27,12 @@ const props = withDefaults(
     /** @deprecated use modelValue */
     value?: string
   }>(),
-  {
-    label: '',
-    description: '',
-    error: '',
-    rows: 6,
-    placeholder: '',
-    modelValue: undefined,
-    value: undefined,
-  }
+  FIELD_TEXTAREA_DEFAULTS
 )
 
-const emit = defineEmits<{
-  'update:modelValue': [value: string]
-}>()
+const emit = defineEmits<FieldTextareaEmit>()
 
-const host = ref<{ value?: unknown } | null>(null)
+const { host, displayValue, exposed, onInput } = useFieldTextarea(props, emit)
 
-const displayValue = computed(
-  () => props.modelValue ?? props.value ?? ''
-)
-
-defineExpose({
-  get value() {
-    return nuiHostValue(host.value) || displayValue.value
-  },
-  set value(next: string) {
-    if (host.value && typeof host.value === 'object') {
-      ;(host.value as { value: string }).value = next
-    }
-    emit('update:modelValue', next)
-  },
-})
-
-const ctx: Record<string, any> = {
-  props,
-  emit,
-  host,
-  displayValue,
-  onInput,
-}
-
-function onInput(event: Event) {
-  return onInputUtil(ctx, event)
-}
-
-watch(displayValue, (next) => {
-  if (host.value && typeof host.value === 'object' && host.value.value !== next) {
-    ;(host.value as { value: string }).value = next
-  }
-})
+defineExpose(exposed)
 </script>

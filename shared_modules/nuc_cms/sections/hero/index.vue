@@ -81,40 +81,25 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
-
-import {
-  cmsHomeModules,
-  DEFAULT_SHOW_CUBE_HOME,
-  DEFAULT_SHOW_GLANCE_HOME,
-  homeCliHref,
-  homePlayHref,
-  useBreakpointPanel,
-  useCmsAttrs,
-  useHomeCmsCopy,
-  useSectionDomId,
-} from '@shared_modules'
 import NucHomeModuleBoard from '@shared_modules/nuc_cms/parts/module_board/index.vue'
+
+import { useHeroSection } from './utils/use_hero_section'
 
 defineOptions({ inheritAttrs: false })
 
-const cms = useCmsAttrs()
-const domId = useSectionDomId('intro')
-const copy = useHomeCmsCopy()
-const modules = computed(() => cmsHomeModules(cms))
-const brandChars = computed(() => [...(copy.value.brand || 'Nucleify')])
-const playHref = computed(() => copy.value.playgroundHref || homePlayHref())
-const cliHref = computed(() => copy.value.cliHref || homeCliHref())
-
-const { showCube, showGlance, showAnyPanel, panelClasses, layoutClasses } =
-  useBreakpointPanel(
-    () => cms.showCube,
-    () => cms.showGlance,
-    DEFAULT_SHOW_CUBE_HOME,
-    DEFAULT_SHOW_GLANCE_HOME
-  )
+const {
+  domId,
+  copy,
+  modules,
+  brandChars,
+  playHref,
+  cliHref,
+  showCube,
+  showGlance,
+  showAnyPanel,
+  panelClasses,
+  layoutClasses,
+} = useHeroSection()
 </script>
 
-<style lang="scss" scoped>
-@import 'index';
-</style>
+<style lang="scss" scoped src="./_index.scss" />

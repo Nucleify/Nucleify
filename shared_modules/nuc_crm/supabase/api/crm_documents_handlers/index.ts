@@ -1,0 +1,6 @@
+export * from './handle_crm_document_create'
+export * from './handle_crm_document_delete'
+export * from './handle_crm_document_patch'
+export * from './handle_crm_document_preview'
+export * from './handle_crm_documents_list'
+export * from './handle_crm_documents_reset'

@@ -227,9 +227,8 @@
 </template>
 
 <script setup lang="ts">
-import { useId } from 'vue'
-
 import type { NucHomeModuleLaneId } from '../../cms/defaults/content/home'
+import { useHoloCubeUid } from './use_holo_cube_uid'
 
 defineProps<{
   focus: NucHomeModuleLaneId
@@ -242,9 +241,7 @@ defineEmits<{
   focus: [id: NucHomeModuleLaneId]
 }>()
 
-const uid = `h${useId().replace(/[^a-zA-Z0-9]/g, '')}`
+const uid = useHoloCubeUid()
 </script>
 
-<style lang="scss" scoped>
-@import 'index';
-</style>
+<style lang="scss" scoped src="./_index.scss" />

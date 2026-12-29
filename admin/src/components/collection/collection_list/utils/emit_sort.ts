@@ -1,4 +1,4 @@
-import type { Ctx } from './context'
+import type { Ctx } from '../types'
 
 export function emitSort(ctx: Ctx, key: string) {
   if (ctx.sortKey.value === key) {

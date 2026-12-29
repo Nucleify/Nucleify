@@ -3,7 +3,7 @@
 </template>
 
 <script setup lang="ts">
-import type { AdminAction } from '../../../types/admin_actions'
+import type { AdminAction } from '../../../types/actions'
 
 defineProps<{
   actions: AdminAction[]

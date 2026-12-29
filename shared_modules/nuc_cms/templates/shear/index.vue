@@ -5,6 +5,4 @@
   </div>
 </template>
 
-<style lang="scss">
-@import 'index';
-</style>
+<style lang="scss" src="./_index.scss" />

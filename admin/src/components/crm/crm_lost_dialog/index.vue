@@ -31,29 +31,13 @@
 </template>
 
 <script setup lang="ts">
-import { CRM_LOST_REASONS, type CrmLostReason } from 'nuc_crm'
+import { CRM_LOST_REASON_OPTIONS as reasonOptions } from './constants'
+import type { CrmLostDialogEmit, CrmLostDialogProps } from './types'
+import { useCrmLostDialog } from './use_crm_lost_dialog'
 
-const props = defineProps<{ open: boolean }>()
+const props = defineProps<CrmLostDialogProps>()
 
-const emit = defineEmits<{
-  confirm: [reason: CrmLostReason]
-  cancel: []
-}>()
+const emit = defineEmits<CrmLostDialogEmit>()
 
-const reason = ref<string>('no_reply')
-const reasonOptions = CRM_LOST_REASONS.map((r) => ({
-  label: r.label,
-  value: r.value,
-}))
-
-watch(
-  () => props.open,
-  (open) => {
-    if (open) reason.value = 'no_reply'
-  }
-)
-
-function onConfirm() {
-  emit('confirm', reason.value as CrmLostReason)
-}
+const { reason, onConfirm } = useCrmLostDialog(props, emit)
 </script>

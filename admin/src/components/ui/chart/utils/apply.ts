@@ -1,4 +1,4 @@
-import type { Ctx } from './context'
+import type { Ctx } from '../types'
 
 export function apply(ctx: Ctx) {
   const el = ctx.host.value as

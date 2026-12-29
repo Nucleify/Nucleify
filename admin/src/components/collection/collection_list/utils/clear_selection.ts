@@ -1,4 +1,4 @@
-import type { Ctx } from './context'
+import type { Ctx } from '../types'
 
 export function clearSelection(ctx: Ctx) {
   if (!ctx.selectedIds.value.length) return

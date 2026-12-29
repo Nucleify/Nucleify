@@ -1,0 +1,34 @@
+---
+import type { DocsTocProps } from './types'
+import { buildDocsToc } from './utils/build_docs_toc'
+
+type Props = DocsTocProps
+
+const { onThisPage, flatHeadings } = buildDocsToc(Astro.props)
+---
+
+{flatHeadings.length > 0 ? (
+  <div class="docs-toc">
+    <p class="docs-toc-title">{onThisPage}</p>
+    <ul class="docs-toc-list">
+      {flatHeadings.map((item) => (
+        <li
+          class:list={[
+            item.depth > 0 && 'docs-toc-item--nested',
+          ]}
+          style={item.depth > 0 ? `--toc-depth: ${item.depth}` : undefined}
+        >
+          <a class="docs-toc-link" href={`#${item.id}`} data-heading-id={item.id}>
+            <span class="docs-toc-label" set:html={item.html ?? item.text} />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+) : null}
+
+<script>
+  import { initDocsToc } from './utils/init_docs_toc'
+
+  initDocsToc()
+</script>

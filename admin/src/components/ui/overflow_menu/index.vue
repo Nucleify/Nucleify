@@ -79,8 +79,8 @@
 </template>
 
 <script setup lang="ts">
-import { onDocClick as onDocClickUtil, onPick as onPickUtil } from './utils'
-import type { AdminAction } from '../../../types/admin_actions'
+import type { AdminAction } from '../../../types/actions'
+import { useOverflowMenu } from './utils'
 
 const props = withDefaults(
   defineProps<{
@@ -100,38 +100,7 @@ const props = withDefaults(
   }
 )
 
-const defaultText = computed(() => {
-  if (props.icon === 'options') return 'Options'
-  if (props.icon === 'more') return 'More'
-  return props.label
-})
-
-const open = ref(false)
-
-const root = ref<HTMLElement | null>(null)
-
-const ctx: Record<string, any> = {
-  props,
-  defaultText,
-  open,
-  root,
-  onDocClick,
-  onPick,
-}
-
-function onDocClick(event: MouseEvent) {
-  return onDocClickUtil(ctx, event)
-}
-
-async function onPick(action: AdminAction) {
-  return onPickUtil(ctx, action)
-}
-
-onMounted(() => document.addEventListener('click', onDocClick, true))
-
-onBeforeUnmount(() => document.removeEventListener('click', onDocClick, true))
+const { defaultText, open, root, onPick } = useOverflowMenu(props)
 </script>
 
-<style lang="scss">
-@use './index';
-</style>
+<style lang="scss" src="./_index.scss" />

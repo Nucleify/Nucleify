@@ -65,89 +65,15 @@
 </template>
 
 <script setup lang="ts">
-import { runSearch as runSearchUtil, move as moveUtil, goActive as goActiveUtil, go as goUtil } from './utils'
-import { adminApiGet } from '../../../composables/use_api'
+import type { CommandPaletteEmit, CommandPaletteProps } from './types'
+import { useCommandPalette } from './utils'
 
-import {
-  mapApiSearchRow,
-  matchNavDestinations,
-  mergeSearchHits,
-  visibleApiMatch,
-  type AdminSearchApiRow,
-  type AdminSearchHit,
-} from '../../../utils/admin_search'
+const props = defineProps<CommandPaletteProps>()
 
-const props = defineProps<{
-  open: boolean
-  lang: string
-}>()
+const emit = defineEmits<CommandPaletteEmit>()
 
-const emit = defineEmits<{
-  close: []
-}>()
-
-const query = ref('')
-
-const hits = ref<AdminSearchHit[]>([])
-
-const loading = ref(false)
-
-const active = ref(0)
-
-const inputEl = ref<HTMLInputElement | null>(null)
-
-let timer: ReturnType<typeof setTimeout> | null = null
-
-const ctx: Record<string, any> = {
-  props,
-  emit,
-  query,
-  hits,
-  loading,
-  active,
-  inputEl,
-  get timer() { return timer },
-  set timer(value) { timer = value },
-  runSearch,
-  move,
-  goActive,
-  go,
-}
-
-async function runSearch(value: string) {
-  return runSearchUtil(ctx, value)
-}
-
-function move(delta: number) {
-  return moveUtil(ctx, delta)
-}
-
-function goActive() {
-  return goActiveUtil(ctx)
-}
-
-async function go(hit: AdminSearchHit) {
-  return goUtil(ctx, hit)
-}
-
-watch(
-  () => props.open,
-  async (open) => {
-    if (!open) return
-    query.value = ''
-    hits.value = []
-    active.value = 0
-    await nextTick()
-    inputEl.value?.focus()
-  }
-)
-
-watch(query, (value) => {
-  if (timer) clearTimeout(timer)
-  timer = setTimeout(() => void runSearch(value), 220)
-})
+const { query, hits, loading, active, inputEl, move, goActive, go } =
+  useCommandPalette(props, emit)
 </script>
 
-<style lang="scss">
-@use './index';
-</style>
+<style lang="scss" src="./_index.scss" />

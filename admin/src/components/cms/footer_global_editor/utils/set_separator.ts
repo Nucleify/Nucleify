@@ -1,5 +1,5 @@
 import { isFooterSeparatorId } from '@shared_modules'
-import type { Ctx } from './context'
+import type { Ctx } from '../types'
 
 export function setSeparator(ctx: Ctx, value: string) {
   if (!isFooterSeparatorId(value)) return

@@ -38,7 +38,8 @@
 </template>
 
 <script setup lang="ts">
-import type { AdminAction } from '../../../types/admin_actions'
+import type { AdminAction } from '../../../types/actions'
+import { ACTION_BAR_DEFAULTS } from './constants'
 
 withDefaults(
   defineProps<{
@@ -49,17 +50,8 @@ withDefaults(
     sticky?: boolean
     disabled?: boolean
   }>(),
-  {
-    primary: () => [],
-    secondary: () => [],
-    more: () => [],
-    meta: '',
-    sticky: false,
-    disabled: false,
-  }
+  ACTION_BAR_DEFAULTS
 )
 </script>
 
-<style lang="scss">
-@use './index';
-</style>
+<style lang="scss" src="./_index.scss" />

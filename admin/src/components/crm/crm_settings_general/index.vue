@@ -50,66 +50,16 @@
 </template>
 
 <script setup lang="ts">
-import { adminApiSend, useAdminToast } from '@admin'
 import {
-  CRM_OVERVIEW_PERIODS,
-  type CrmOverviewPeriod,
-  type NucCrmSettingsInterface,
-} from 'nuc_crm'
+  CRM_DRAFT_LOCALE_OPTIONS as localeOptions,
+  CRM_PERIOD_OPTIONS as periodOptions,
+} from './constants'
+import type { CrmSettingsGeneralEmit, CrmSettingsGeneralProps } from './types'
+import { useCrmSettingsGeneral } from './use_crm_settings_general'
 
-const props = defineProps<{
-  settings: NucCrmSettingsInterface
-  canEdit: boolean
-}>()
+const props = defineProps<CrmSettingsGeneralProps>()
 
-const emit = defineEmits<{ saved: [settings: NucCrmSettingsInterface] }>()
+const emit = defineEmits<CrmSettingsGeneralEmit>()
 
-const toast = useAdminToast()
-const saving = ref(false)
-const sla = reactive({ ...props.settings.sla })
-const preferences = reactive<{ chartPeriod: string; draftLocale: string }>({
-  ...props.settings.preferences,
-})
-
-watch(
-  () => props.settings,
-  (next) => {
-    Object.assign(sla, next.sla)
-    Object.assign(preferences, next.preferences)
-  }
-)
-
-const periodOptions = CRM_OVERVIEW_PERIODS.map((p) => ({
-  label: p.label,
-  value: p.value,
-}))
-const localeOptions = [
-  { label: 'Match the lead', value: 'auto' },
-  { label: 'Always English', value: 'en' },
-  { label: 'Always Polish', value: 'pl' },
-]
-
-async function save() {
-  if (!props.canEdit || saving.value) return
-  saving.value = true
-  try {
-    const settings = await adminApiSend<NucCrmSettingsInterface>(
-      '/api/admin/crm/settings',
-      'PATCH',
-      {
-        sla: { ...sla },
-        preferences: {
-          chartPeriod: preferences.chartPeriod as CrmOverviewPeriod,
-          draftLocale: preferences.draftLocale,
-        },
-      }
-    )
-    toast.success('Settings saved.')
-    if (settings) emit('saved', settings)
-  } catch (e) {
-    toast.error(e, "Couldn't save settings.")
-  } finally {
-    saving.value = false
-  }
-}
+const { saving, sla, preferences, save } = useCrmSettingsGeneral(props, emit)
 </script>

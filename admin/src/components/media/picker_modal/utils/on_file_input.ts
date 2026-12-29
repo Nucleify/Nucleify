@@ -1,4 +1,4 @@
-import type { Ctx } from './context'
+import type { Ctx } from '../types'
 
 export function onFileInput(ctx: Ctx, event: Event) {
   const input = event.target as HTMLInputElement

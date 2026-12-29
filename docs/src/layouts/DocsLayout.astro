@@ -1,23 +1,16 @@
 ---
 import '../styles/docs.scss'
 import 'highlight.js/styles/github-dark.min.css'
-import DocsBrandMark from '../components/DocsBrandMark.astro'
-import DocsRoutePreload from '../components/DocsRoutePreload.astro'
-import DocsSoftNav from '../components/DocsSoftNav.astro'
-import DocsWebMcp from '../components/DocsWebMcp.astro'
-import { docsNavAriaLabel, docsOnThisPageLabel } from '../lib/constants/docs_ui'
+import DocsBrandMark from '../components/docs_brand_mark/index.astro'
+import DocsRoutePreload from '../components/docs_route_preload/index.astro'
+import DocsSoftNav from '../components/docs_soft_nav/index.astro'
+import DocsWebMcp from '../components/docs_web_mcp/index.astro'
+import { buildDocsLayout, type DocsLayoutProps } from '../lib/docs_layout'
+import inlineStyles from '../styles/_docs_layout_inline.scss?inline'
 
-interface Props {
-  title: string
-  lang: string
-  category: string
-  slug: string
-}
+type Props = DocsLayoutProps
 
-const { title, lang, category, slug } = Astro.props
-const pageTitle = `${title} · Nucleify Docs`
-const navLabel = docsNavAriaLabel(lang)
-const tocLabel = docsOnThisPageLabel(lang)
+const { lang, pageTitle, navLabel, tocLabel } = buildDocsLayout(Astro.props)
 ---
 
 <!doctype html>
@@ -41,19 +34,7 @@ const tocLabel = docsOnThisPageLabel(lang)
     />
     <meta name="agent:documentation" content="https://docs.nucleify.io/llms.txt" />
     <title>{pageTitle}</title>
-    <style is:inline>
-      html,
-      body {
-        margin: 0;
-        min-height: 100%;
-        background: #03050c;
-        color: #e7ebe8;
-      }
-      html[data-soft-nav='loading'] [data-spa-page] {
-        opacity: 0.72;
-        transition: opacity 0.12s ease;
-      }
-    </style>
+    <style is:inline set:html={inlineStyles} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

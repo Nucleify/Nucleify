@@ -2,7 +2,7 @@
 name: pipeline
 description: >-
   Nucleify PLAN/DO/COMMIT/PUSH in one skill. Invoke `/pipeline plan-do-commit-push`
-  (or space-separated steps). Replaces former /plan /do /commit /push combos.
+  (or space-separated steps). Preferred chain; combo skills under `.cursor/skills/` still work.
 disable-model-invocation: true
 ---
 

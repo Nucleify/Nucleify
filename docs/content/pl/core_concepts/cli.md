@@ -32,7 +32,7 @@ nuc emit --help
 nuc emit <komenda> [opcje] [argumenty]
 nuc emit convert web --target=next
 nuc emit build --target=vue
-nuc emit ./Button.vue --target=next
+nuc emit check
 ```
 
 `npx @nucleify/cli@latest …` wystarczy do jednorazowego uruchomienia bez instalacji globalnej. W monorepo Nucleify używaj tej samej formy `nuc emit …` z roota (po zainstalowanym CLI).
@@ -61,9 +61,9 @@ emit
 ├── version
 ├── scaffold <app> [--cwd]
 ├── convert <product> --target=<…> [--force] [--path] [--git] [--out] [--cwd]
-├── build [--target] [--app] [--force] [--dump-ir] [--cwd]
+├── build [--target] [--app] [--force] [--dump-ir] [--cwd] [--workers] [--optimize]
 ├── check [--cwd]
-├── watch
+├── watch [--target] [--cwd] [--force]
 └── import [path] [--from] [--force]
 ```
 
@@ -98,7 +98,7 @@ nuc emit scaffold <app> [--cwd=<root>]
 
 | Argument / opcja | Wymagane | Wartości / domyślne | Opis |
 |------------------|----------|---------------------|------|
-| `<app>` | tak | `vue` \| `react` \| `nuxt` \| `next` \| `solid` \| `svelte` \| `astro` | Framework demo |
+| `<app>` | tak | `vue` \| `react` \| `nuxt` \| `next` \| `solid` \| `svelte` \| `astro` (opcjonalnie `@major`, np. `svelte@4`, `next@15`) | Framework demo |
 | `--cwd` | nie | `process.cwd()` | Root workspace |
 
 Przykłady:
@@ -114,7 +114,7 @@ nuc emit scaffold vue --cwd=/path/to/nucleify
 
 ## `convert`
 
-Generuje aplikację produktu w `{product}-{target}/` (albo w katalogu z `--out`) z profilu `web` / `admin`. **Tak - wrzucasz istniejącą aplikację frameworkową takim, jaka jest** - bez przepisywania na `*.nuc.tsx`, bez wcześniejszego podziału na `shared_modules`, bez tokenów Nucleify.
+Generuje aplikację produktu w `{source}_{target}/` (albo w katalogu z `--out`) z profilu `web` / `admin`. **Tak - wrzucasz istniejącą aplikację frameworkową takim, jaka jest** - bez przepisywania na `*.nuc.tsx`, bez wcześniejszego podziału na `shared_modules`, bez tokenów Nucleify.
 
 ```bash
 nuc emit convert <product> --target=<framework> \
@@ -123,12 +123,12 @@ nuc emit convert <product> --target=<framework> \
 
 | Argument / opcja | Wymagane | Wartości / domyślne | Opis |
 |------------------|----------|---------------------|------|
-| `<product>` | tak | `web` \| `admin` \| `docs` | Profil produktu (`docs` - convert jeszcze niedostępny) |
-| `--target` | tak | `next` \| `solid` \| `svelte` \| `astro` | Docelowy framework |
+| `<product>` | chyba że `--path` / `--git` | `web` \| `admin` \| `docs` \| dowolna nazwa folderu | Profil produktu (`docs` - convert jeszcze niedostępny). |
+| `--target` | tak | `vue` \| `react` \| `nuxt` \| `next` \| `solid` \| `svelte` \| `astro` (opcjonalnie `@major`) | Docelowy framework |
 | `--force` | nie | `false` | Wytrzyj i utwórz output od nowa |
 | `--path` | nie | — | Zewnętrzny folder istniejącej aplikacji frameworkowej (musi zawierać `src/`) - Next, Nuxt, Vue, React albo inny wspierany stack takim, jaki jest |
 | `--git` | nie | — | URL gita do płytkiego clone jako źródło convert |
-| `--out` | nie | `{product}-{target}` | Nazwa katalogu wyjściowego pod `--cwd` |
+| `--out` | nie | `{source}_{target}` | Nazwa katalogu wyjściowego pod `--cwd` |
 | `--cwd` | nie | `process.cwd()` | Root workspace |
 
 Ograniczenia:
@@ -153,7 +153,7 @@ nuc emit convert web --target=next --path=/path/to/your-app --out=my-next --forc
 nuc emit convert web --target=svelte --git=https://github.com/org/app.git --out=fork-svelte --force
 ```
 
-Równoważne skróty Make w repo: `make web --target=next` / `make admin -t=next` (wymaga `PATH="$PWD/.config/bin:$PATH"`) albo klasycznie `make web --target=next` - zob. [Kompilator](/pl/docs/core-concepts/compiler).
+Równoważne skróty Make w repo: `make web --target=next` / `make admin -t=next` (wymaga `PATH="$PWD/.config/bin:$PATH"`) albo klasycznie `make web TARGET=next` - zob. [Kompilator](/pl/docs/core-concepts/compiler).
 
 ---
 
@@ -165,7 +165,7 @@ Parsuje wszystkie `*.nuc.tsx` w workspace → IR → emituje do demo / aplikacji
 nuc emit build \
   [--target=all|vue|react|solid|svelte|astro] \
   [--app=vue|react|nuxt|next|solid|svelte|astro] \
-  [--force] [--dump-ir] [--cwd=<root>]
+  [--force] [--dump-ir] [--cwd=<root>] [--workers=<n|auto>] [--optimize]
 ```
 
 | Opcja | Wymagane | Wartości / domyślne | Opis |
@@ -175,6 +175,8 @@ nuc emit build \
 | `--force` | nie | `false` | Nadpisz brudny emit (bez `--force` brudne pliki są pomijane, exit ≠ 0) |
 | `--dump-ir` | nie | `false` | Zapisz `*.ir.json` obok źródła przenośnego |
 | `--cwd` | nie | `process.cwd()` | Root workspace |
+| `--workers` | nie | domyślne trybu | Liczba wątków albo `auto`. Tryb unoptimized daje `1`; inaczej liczba zależy od obciążenia |
+| `--optimize` | nie | `false` | Wymusza zoptymalizowany potok `NUC_OPTIMIZE`. Puste `NUC_OPTIMIZE` i tak rozwiązuje się jako optimized; `NUC_OPTIMIZE=unoptimized` wyłącza |
 
 Zachowanie:
 
@@ -225,13 +227,13 @@ nuc emit check
 
 ## `watch`
 
-Rezerwacja pod watch `*.nuc.tsx` i przebudowę.
+Przebudowuje `*.nuc.tsx` raz, potem obserwuje zmiany i przebudowuje do Ctrl+C.
 
 ```bash
-nuc emit watch
+nuc emit watch [--target=all|vue|react|solid|svelte|astro] [--cwd=<root>] [--force]
 ```
 
-**Status:** jeszcze niezaimplementowane - komenda kończy się błędem (`watch: not implemented yet`).
+Pierwszy przebieg używa `--force`. Kolejne przebudowy honorują `--force`, jeśli je podasz.
 
 ---
 
@@ -297,7 +299,7 @@ Playground w przeglądarce (bez lokalnej instalacji): [Playground](/pl/docs/core
 | `import` bez ścieżki | `import: path required …` |
 | Brudny emit przy `build` bez `--force` | `skipped dirty …`, exit ≠ 0 |
 | Brudny emit przy `check` | `check: N dirty emit file(s)`, exit ≠ 0 |
-| `watch` | zawsze exit ≠ 0 (niezaimplementowane) |
+| `watch` | działa do Ctrl+C; błąd przebudowy ustawia niezerowy kod wyjścia |
 
 Pomijanie emisji przy bootstrapie / hookach (gdy potrzeba lokalnie):
 
@@ -316,7 +318,7 @@ HUSKY=0 git commit -m "…"
 
 ```bash
 nuc emit convert web --target=next --path=/path/to/your-app --out=my-next --force
-# albo: --git=<url> · --target=solid|svelte|astro
+# albo: --git=<url> · --target=vue|react|nuxt|solid|svelte|astro
 ```
 
 Bez przepisywania na `*.nuc.tsx`, bez wcześniejszego refaktoru do `shared_modules`, bez tokenów Nucleify. Uruchamiaj z roota monorepo Nucleify, żeby aliasy działały.

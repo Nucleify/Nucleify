@@ -1,5 +1,5 @@
 import { fieldsFromPropsSchema } from '../../../../utils/widget_props_fields'
-import type { Ctx } from './context'
+import type { Ctx } from '../types'
 
 export function propsFields(ctx: Ctx, type: string) {
   const widget = ctx.resolveWidget(type)

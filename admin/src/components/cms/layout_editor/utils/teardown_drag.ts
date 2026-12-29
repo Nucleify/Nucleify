@@ -1,4 +1,4 @@
-import type { Ctx } from './context'
+import type { Ctx } from '../types'
 
 export function teardownDrag(ctx: Ctx) {
   window.removeEventListener('pointermove', ctx.onRowPointerMove)

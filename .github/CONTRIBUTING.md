@@ -41,18 +41,19 @@ Our [Discord server](https://discord.gg/NuShhvUE) is open for ad-hoc discussion 
 ## Reporting bugs
 
 Use [GitHub issues](https://github.com/Nucleify/Nucleify/issues/) to report bugs.  
-Make sure the bug hasn't been reported already and isn't fixed on `main`.
+Make sure the bug hasn't been reported already and isn't already fixed on `dev` or `prod`.
 
 ---
 
 ## Getting started
 
-Requirements: [Node.js](https://nodejs.org/en) (v22+), [pnpm](https://pnpm.io/), [Make](https://makefiletutorial.com/).
+Requirements: [Node.js](https://nodejs.org/en) (≥ 20; CI uses 22), [pnpm](https://pnpm.io/) 10.x, [Make](https://makefiletutorial.com/).
 
 ```bash
-git clone https://github.com/Nucleify/nucleify
-cd nucleify
-make setup
+git clone --recurse-submodules https://github.com/Nucleify/Nucleify.git
+cd Nucleify
+export PATH="$PWD/.config/bin:$PATH"
+make run
 ```
 
 Start the landing app:
@@ -80,13 +81,14 @@ Tests live in `web/vitests/` and `shared_modules/nuc_*/vitests/`.
 
 ## Checks
 
-`pre-commit` and `pre-push` hooks run automatically:
+`pre-commit` runs automatically (`pre-push` is a no-op):
 
 1. `pnpm btest` - bash test suite
 2. `pnpm check` - Biome lint
 3. `pnpm typeslint` - TypeScript type check
 4. `pnpm slint` - Stylelint (SCSS)
-5. `pnpm tests` - Vitest
+5. `pnpm build` - Nuxt production build
+6. `pnpm tests` - Vitest
 
 ---
 
@@ -95,7 +97,7 @@ Tests live in `web/vitests/` and `shared_modules/nuc_*/vitests/`.
 Use `snake_case` for branch names:
 
 ```
-nuc_colors
+nuc_api
 ui_corrections
 nucleify_rebranding
 ```
@@ -123,7 +125,7 @@ We follow the [Conventional Commits](https://www.conventionalcommits.org/en/v1.0
 Include the module name in brackets when applicable:
 
 ```
-feat(nuc_colors): implement custom color tokens
+feat(nuc_api): implement custom request helpers
 fix: prerender data fetching
 docs: update installation guide
 ```
@@ -134,7 +136,7 @@ docs: update installation guide
 
 - Target the `dev` branch
 - Use a conventional commit-formatted PR title
-- Update docs if the PR introduces or changes a feature (see [CODE_STANDARDS.md](./CODE_STANDARDS.md))
+- Update docs if the PR introduces or changes a feature (see [CODE_STANDARDS.md](../CODE_STANDARDS.md))
 
 ---
 
@@ -142,7 +144,7 @@ docs: update installation guide
 
 All contributions require code review before merging. Please:
 
-- Follow [CODE_STANDARDS.md](./CODE_STANDARDS.md)
+- Follow [CODE_STANDARDS.md](../CODE_STANDARDS.md)
 - Write clear, concise commit messages
 - Include tests for new functionality
 - Make PR descriptions self-explanatory

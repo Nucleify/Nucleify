@@ -1,5 +1,5 @@
 import { isPreviewReadyMessage } from '@shared_modules'
-import type { Ctx } from './context'
+import type { Ctx } from '../types'
 
 export function onMessage(ctx: Ctx, event: MessageEvent) {
   if (ctx.resolvedOrigin.value !== '*' && event.origin !== ctx.resolvedOrigin.value) {
