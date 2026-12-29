@@ -24,7 +24,7 @@ Shortcuts: `g c` → CRM, `g k` → Kanban. Rail badges: actionable leads (Kanba
 
 ## Data
 
-Migration `shared_modules/nuc_crm/supabase/migrations/20261227200000_nuc_crm.sql` (idempotent): `crm_leads`, `crm_lead_activities`, `crm_outbound_messages`, `crm_reply_drafts`, `crm_settings`, `crm_documents`, `crm_quote_reference_counters`; private buckets `crm-documents`, `crm-estimates`. RLS on, no policies — all access goes through the API with the service role.
+Migration `shared_modules/nuc_crm/supabase/migrations/20261227200000_nuc_crm.sql`: `crm_leads`, `crm_lead_activities`, `crm_outbound_messages`, `crm_reply_drafts`, `crm_settings`, `crm_documents`, `crm_quote_reference_counters`; private buckets `crm-documents`, `crm-estimates`. RLS on, no policies — all access goes through the API with the service role.
 
 Default documents (`supabase/api/default_documents.json`) are inserted on the first documents list; `POST /api/admin/crm/documents/reset` restores missing ones.
 
@@ -44,7 +44,7 @@ Seeder `20261227200001_nuc_crm_perms_seeder.sql`:
 
 ## API
 
-Handlers in `shared_modules/nuc_crm/supabase/api/` (`handleCrmApi`, registered in `gateway_dispatch.ts`):
+Handlers in `shared_modules/nuc_crm/supabase/api/` (`handleCrmApi`, registered in `gateway_dispatch/`):
 
 - `/api/admin/crm/leads[/:id[/notes|merge|drafts|estimate]]`
 - `/api/admin/crm/contact[/:submissionId/convert]`
