@@ -1,8 +1,3 @@
-export { ensureNuiRegistered } from './register'
-export {
-  type Palette,
-  resolveThemeMode,
-  type SetupNuiOptions,
-  setupNui,
-  type ThemeMode,
-} from './theme'
+export * from './dark_mode'
+export * from './register'
+export * from './theme'
