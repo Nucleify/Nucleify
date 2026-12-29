@@ -1,11 +1,5 @@
 import type { ApiAuthRoute } from 'nuc_api'
-import {
-  apiBody,
-  apiError,
-  fromSupabaseError,
-  readJsonBody,
-  whenAuth,
-} from 'nuc_api'
+import { readJsonBody, useApiStatus, whenAuth } from 'nuc_api'
 
 import { DRAFT_LIMITS } from './constants'
 import { loadLead } from './load_lead'
@@ -32,7 +26,12 @@ export const handleCrmDrafts: ApiAuthRoute = whenAuth(
   },
   async (ctx, userId) => {
     const leadId = ctx.segments[3]
-    if (!isUuid(leadId)) return apiError(400, 'Invalid lead id.')
+    if (!isUuid(leadId))
+      return useApiStatus({
+        kind: 'error',
+        status: 400,
+        error: 'Invalid lead id.',
+      })
     const body = await readJsonBody(ctx)
     const action = String(body.action ?? '')
     const denied = await crmGate(
@@ -46,7 +45,12 @@ export const handleCrmDrafts: ApiAuthRoute = whenAuth(
 
     if (action === 'create') {
       const lead = await loadLead(ctx, leadId)
-      if (!lead) return apiError(404, 'Lead not found.')
+      if (!lead)
+        return useApiStatus({
+          kind: 'error',
+          status: 404,
+          error: 'Lead not found.',
+        })
       const locale =
         body.locale === 'pl' || body.locale === 'en'
           ? body.locale
@@ -75,15 +79,20 @@ export const handleCrmDrafts: ApiAuthRoute = whenAuth(
         })
         .select('*')
         .single()
-      if (error) return fromSupabaseError(error)
+      if (error) return useApiStatus({ kind: 'supabase', supabase: error })
       await logCrmActivity(ctx.supabase, leadId, 'draft_generated', author, {
         category: template.category,
       })
-      return apiBody({ data }, 201)
+      return useApiStatus({ kind: 'body', body: { data }, status: 201 })
     }
 
     const draftId = String(body.draftId ?? '')
-    if (!isUuid(draftId)) return apiError(400, 'Invalid draft id.')
+    if (!isUuid(draftId))
+      return useApiStatus({
+        kind: 'error',
+        status: 400,
+        error: 'Invalid draft id.',
+      })
 
     if (action === 'save') {
       const category = CRM_DRAFT_CATEGORIES.includes(
@@ -102,8 +111,8 @@ export const handleCrmDrafts: ApiAuthRoute = whenAuth(
         .eq('id', draftId)
         .eq('lead_id', leadId)
         .eq('status', 'draft')
-      if (error) return fromSupabaseError(error)
-      return apiBody({ data: { saved: true } })
+      if (error) return useApiStatus({ kind: 'supabase', supabase: error })
+      return useApiStatus({ kind: 'body', body: { data: { saved: true } } })
     }
 
     if (action === 'discard') {
@@ -115,18 +124,32 @@ export const handleCrmDrafts: ApiAuthRoute = whenAuth(
         .eq('status', 'draft')
         .select('id')
         .maybeSingle()
-      if (error) return fromSupabaseError(error)
-      if (!data) return apiError(404, 'Draft not found.')
+      if (error) return useApiStatus({ kind: 'supabase', supabase: error })
+      if (!data)
+        return useApiStatus({
+          kind: 'error',
+          status: 404,
+          error: 'Draft not found.',
+        })
       await logCrmActivity(ctx.supabase, leadId, 'draft_discarded', author)
-      return apiBody({ data: { discarded: true } })
+      return useApiStatus({ kind: 'body', body: { data: { discarded: true } } })
     }
 
-    if (action !== 'approve') return apiError(400, 'Unknown draft action.')
+    if (action !== 'approve')
+      return useApiStatus({
+        kind: 'error',
+        status: 400,
+        error: 'Unknown draft action.',
+      })
 
     const subject = text(body.subject, DRAFT_LIMITS.subject)
     const message = text(body.body, DRAFT_LIMITS.body)
     if (!subject || !message)
-      return apiError(400, 'Subject and body are required.')
+      return useApiStatus({
+        kind: 'error',
+        status: 400,
+        error: 'Subject and body are required.',
+      })
     const { data: draft } = await ctx.supabase
       .from('crm_reply_drafts')
       .select('id,status')
@@ -134,10 +157,19 @@ export const handleCrmDrafts: ApiAuthRoute = whenAuth(
       .eq('lead_id', leadId)
       .maybeSingle()
     if (draft?.status !== 'draft') {
-      return apiError(409, 'This draft is no longer open.')
+      return useApiStatus({
+        kind: 'error',
+        status: 409,
+        error: 'This draft is no longer open.',
+      })
     }
     const lead = await loadLead(ctx, leadId)
-    if (!lead) return apiError(404, 'Lead not found.')
+    if (!lead)
+      return useApiStatus({
+        kind: 'error',
+        status: 404,
+        error: 'Lead not found.',
+      })
 
     const sendEmail = body.sendEmail === true
     const env = readCrmEnv(ctx)
@@ -200,6 +232,9 @@ export const handleCrmDrafts: ApiAuthRoute = whenAuth(
         to: 'replied',
       })
     }
-    return apiBody({ data: { sent, error: sent ? null : sendError } })
+    return useApiStatus({
+      kind: 'body',
+      body: { data: { sent, error: sent ? null : sendError } },
+    })
   }
 )

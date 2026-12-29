@@ -1,11 +1,5 @@
 import type { ApiAuthRoute } from 'nuc_api'
-import {
-  apiBody,
-  apiError,
-  fromSupabaseError,
-  readJsonBody,
-  whenAuth,
-} from 'nuc_api'
+import { readJsonBody, useApiStatus, whenAuth } from 'nuc_api'
 
 import { fallbackEstimateHtml } from './fallback_estimate_html'
 import { loadLead } from './load_lead'
@@ -46,7 +40,12 @@ export const handleCrmEstimate: ApiAuthRoute = whenAuth(
   },
   async (ctx, userId) => {
     const leadId = ctx.segments[3]
-    if (!isUuid(leadId)) return apiError(400, 'Invalid lead id.')
+    if (!isUuid(leadId))
+      return useApiStatus({
+        kind: 'error',
+        status: 400,
+        error: 'Invalid lead id.',
+      })
     const body = await readJsonBody(ctx)
     const send = body.mode === 'send'
     const denied = await crmGate(ctx, userId, send ? 'crm.send' : 'crm.write')
@@ -56,16 +55,27 @@ export const handleCrmEstimate: ApiAuthRoute = whenAuth(
     const source = text(body.source, 60)
     const target = text(body.target, 60)
     if (!CRM_SIZES.includes(size) || !source || !target) {
-      return apiError(
-        400,
-        'Please choose source framework, target framework, and estimate size.'
-      )
+      return useApiStatus({
+        kind: 'error',
+        status: 400,
+        error:
+          'Please choose source framework, target framework, and estimate size.',
+      })
     }
     if (source === target) {
-      return apiError(400, 'Source and target frameworks must be different.')
+      return useApiStatus({
+        kind: 'error',
+        status: 400,
+        error: 'Source and target frameworks must be different.',
+      })
     }
     const lead = await loadLead(ctx, leadId)
-    if (!lead) return apiError(404, 'Lead not found.')
+    if (!lead)
+      return useApiStatus({
+        kind: 'error',
+        status: 404,
+        error: 'Lead not found.',
+      })
 
     let template = fallbackEstimateHtml()
     const documentId = String(body.documentId ?? '')
@@ -76,10 +86,11 @@ export const handleCrmEstimate: ApiAuthRoute = whenAuth(
         .eq('id', documentId)
         .maybeSingle()
       if (!doc || doc.kind !== 'html' || !doc.html_template) {
-        return apiError(
-          400,
-          'Choose an HTML document as the estimate template.'
-        )
+        return useApiStatus({
+          kind: 'error',
+          status: 400,
+          error: 'Choose an HTML document as the estimate template.',
+        })
       }
       template = String(doc.html_template)
     }
@@ -117,7 +128,12 @@ export const handleCrmEstimate: ApiAuthRoute = whenAuth(
         upsert: true,
         contentType: 'text/html; charset=utf-8',
       })
-    if (upload.error) return apiError(500, upload.error.message)
+    if (upload.error)
+      return useApiStatus({
+        kind: 'error',
+        status: 500,
+        error: upload.error.message,
+      })
 
     const now = new Date().toISOString()
     const answers = { ...(lead.answers ?? {}) }
@@ -135,7 +151,8 @@ export const handleCrmEstimate: ApiAuthRoute = whenAuth(
         updated_at: now,
       })
       .eq('id', leadId)
-    if (updateError) return fromSupabaseError(updateError)
+    if (updateError)
+      return useApiStatus({ kind: 'supabase', supabase: updateError })
 
     const author = await resolveAuthorName(ctx.supabase, userId)
     const subject = isPl
@@ -158,7 +175,10 @@ export const handleCrmEstimate: ApiAuthRoute = whenAuth(
         attachment_path: path,
         status: 'generated',
       })
-      return apiBody({ data: { quoteRef, path, sent: false } })
+      return useApiStatus({
+        kind: 'body',
+        body: { data: { quoteRef, path, sent: false } },
+      })
     }
 
     const env = readCrmEnv(ctx)
@@ -194,8 +214,11 @@ export const handleCrmEstimate: ApiAuthRoute = whenAuth(
       author,
       sent ? { quote_ref: quoteRef } : { error: result.error }
     )
-    return apiBody({
-      data: { quoteRef, path, sent, error: result.error },
+    return useApiStatus({
+      kind: 'body',
+      body: {
+        data: { quoteRef, path, sent, error: result.error },
+      },
     })
   }
 )

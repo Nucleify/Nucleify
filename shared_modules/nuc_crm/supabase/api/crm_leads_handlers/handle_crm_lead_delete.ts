@@ -1,5 +1,5 @@
 import type { ApiAuthRoute } from 'nuc_api'
-import { apiBody, apiError, fromSupabaseError, whenAuth } from 'nuc_api'
+import { useApiStatus, whenAuth } from 'nuc_api'
 
 import {
   crmGate,
@@ -17,7 +17,12 @@ export const handleCrmLeadDelete: ApiAuthRoute = whenAuth(
     const denied = await crmGate(ctx, userId, 'crm.write')
     if (denied) return denied
     const id = ctx.segments[3]
-    if (!isUuid(id)) return apiError(400, 'Invalid lead id.')
+    if (!isUuid(id))
+      return useApiStatus({
+        kind: 'error',
+        status: 400,
+        error: 'Invalid lead id.',
+      })
     const url = new URL(ctx.event.path ?? '/', 'http://local')
     const anonymise = url.searchParams.get('mode') === 'anonymise'
 
@@ -36,8 +41,8 @@ export const handleCrmLeadDelete: ApiAuthRoute = whenAuth(
         .from('crm_leads')
         .delete()
         .eq('id', id)
-      if (error) return fromSupabaseError(error)
-      return apiBody({ data: { deleted: true } })
+      if (error) return useApiStatus({ kind: 'supabase', supabase: error })
+      return useApiStatus({ kind: 'body', body: { data: { deleted: true } } })
     }
 
     const email = `anonymised+${id}@deleted.invalid`
@@ -60,12 +65,12 @@ export const handleCrmLeadDelete: ApiAuthRoute = whenAuth(
         updated_at: new Date().toISOString(),
       })
       .eq('id', id)
-    if (error) return fromSupabaseError(error)
+    if (error) return useApiStatus({ kind: 'supabase', supabase: error })
     await ctx.supabase.from('crm_outbound_messages').delete().eq('lead_id', id)
     await ctx.supabase.from('crm_reply_drafts').delete().eq('lead_id', id)
     await ctx.supabase.from('crm_lead_activities').delete().eq('lead_id', id)
     const author = await resolveAuthorName(ctx.supabase, userId)
     await logCrmActivity(ctx.supabase, id, 'lead_anonymised', author)
-    return apiBody({ data: { anonymised: true } })
+    return useApiStatus({ kind: 'body', body: { data: { anonymised: true } } })
   }
 )

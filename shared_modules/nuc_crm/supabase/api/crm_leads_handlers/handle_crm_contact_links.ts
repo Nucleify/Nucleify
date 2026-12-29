@@ -1,5 +1,5 @@
 import type { ApiAuthRoute } from 'nuc_api'
-import { apiBody, fromSupabaseError, whenAuth } from 'nuc_api'
+import { useApiStatus, whenAuth } from 'nuc_api'
 
 import { LEADS_LIMIT } from './constants'
 import { crmGate } from '../crm_context'
@@ -15,11 +15,11 @@ export const handleCrmContactLinks: ApiAuthRoute = whenAuth(
       .select('id,contact_submission_id')
       .not('contact_submission_id', 'is', null)
       .limit(LEADS_LIMIT)
-    if (error) return fromSupabaseError(error)
+    if (error) return useApiStatus({ kind: 'supabase', supabase: error })
     const links: Record<string, string> = {}
     for (const row of data ?? []) {
       links[String(row.contact_submission_id)] = String(row.id)
     }
-    return apiBody({ data: links })
+    return useApiStatus({ kind: 'body', body: { data: links } })
   }
 )

@@ -1,6 +1,6 @@
 import { resolveUserPermissions } from 'nuc_admin'
 import type { ApiContext, ApiHandlerResult } from 'nuc_api'
-import { apiBody, fromSupabaseError, readJsonBody } from 'nuc_api'
+import { readJsonBody, useApiStatus } from 'nuc_api'
 
 export async function handleAdminMePatch(
   ctx: ApiContext,
@@ -63,13 +63,14 @@ export async function handleAdminMePatch(
         preferences: (patch.preferences as Record<string, unknown>) ?? {},
         updated_at: patch.updated_at,
       })
-    if (upsertError) return fromSupabaseError(upsertError)
+    if (upsertError)
+      return useApiStatus({ kind: 'supabase', supabase: upsertError })
   } else if (Object.keys(patch).length > 1) {
     const { error } = await ctx.supabase
       .from('user_profiles')
       .update(patch)
       .eq('id', userId)
-    if (error) return fromSupabaseError(error)
+    if (error) return useApiStatus({ kind: 'supabase', supabase: error })
   }
 
   const { data: profile, error: profileError } = await ctx.supabase
@@ -77,19 +78,23 @@ export async function handleAdminMePatch(
     .select('id, email, display_name, locale, status, preferences')
     .eq('id', userId)
     .maybeSingle()
-  if (profileError) return fromSupabaseError(profileError)
+  if (profileError)
+    return useApiStatus({ kind: 'supabase', supabase: profileError })
 
   const resolved = await resolveUserPermissions(ctx.supabase, userId)
-  return apiBody({
-    data: {
-      ...profile,
-      preferences:
-        profile?.preferences && typeof profile.preferences === 'object'
-          ? profile.preferences
-          : {},
-      permissions: resolved.permissions,
-      roles: resolved.roles,
-      bootstrap: resolved.bootstrap,
+  return useApiStatus({
+    kind: 'body',
+    body: {
+      data: {
+        ...profile,
+        preferences:
+          profile?.preferences && typeof profile.preferences === 'object'
+            ? profile.preferences
+            : {},
+        permissions: resolved.permissions,
+        roles: resolved.roles,
+        bootstrap: resolved.bootstrap,
+      },
     },
   })
 }

@@ -1,11 +1,5 @@
 import type { ApiAuthRoute } from 'nuc_api'
-import {
-  apiBody,
-  apiError,
-  fromSupabaseError,
-  readJsonBody,
-  whenAuth,
-} from 'nuc_api'
+import { readJsonBody, useApiStatus, whenAuth } from 'nuc_api'
 
 import { MAX_HTML_BYTES, MAX_PDF_BYTES } from './constants'
 import { decodeBase64 } from './decode_base64'
@@ -27,13 +21,27 @@ export const handleCrmDocumentCreate: ApiAuthRoute = whenAuth(
     const description = String(body.description ?? '')
       .trim()
       .slice(0, 1000)
-    if (!title) return apiError(400, 'Document title is required.')
+    if (!title)
+      return useApiStatus({
+        kind: 'error',
+        status: 400,
+        error: 'Document title is required.',
+      })
 
     if (body.kind === 'html') {
       const html = String(body.htmlTemplate ?? '').trim()
-      if (!html) return apiError(400, 'HTML template content is required.')
+      if (!html)
+        return useApiStatus({
+          kind: 'error',
+          status: 400,
+          error: 'HTML template content is required.',
+        })
       if (new TextEncoder().encode(html).byteLength > MAX_HTML_BYTES) {
-        return apiError(400, 'HTML template must not exceed 512 KB.')
+        return useApiStatus({
+          kind: 'error',
+          status: 400,
+          error: 'HTML template must not exceed 512 KB.',
+        })
       }
       const { data, error } = await ctx.supabase
         .from('crm_documents')
@@ -50,19 +58,31 @@ export const handleCrmDocumentCreate: ApiAuthRoute = whenAuth(
         })
         .select('*')
         .single()
-      if (error) return fromSupabaseError(error)
-      return apiBody({ data }, 201)
+      if (error) return useApiStatus({ kind: 'supabase', supabase: error })
+      return useApiStatus({ kind: 'body', body: { data }, status: 201 })
     }
 
     if (body.kind !== 'pdf') {
-      return apiError(400, 'Document kind must be pdf or html.')
+      return useApiStatus({
+        kind: 'error',
+        status: 400,
+        error: 'Document kind must be pdf or html.',
+      })
     }
     const bytes = decodeBase64(String(body.fileBase64 ?? ''))
     if (!bytes || bytes.byteLength === 0 || bytes.byteLength > MAX_PDF_BYTES) {
-      return apiError(400, 'PDF file must be between 1 byte and 10 MB.')
+      return useApiStatus({
+        kind: 'error',
+        status: 400,
+        error: 'PDF file must be between 1 byte and 10 MB.',
+      })
     }
     if (new TextDecoder().decode(bytes.subarray(0, 5)) !== '%PDF-') {
-      return apiError(400, 'Uploaded file is not a valid PDF document.')
+      return useApiStatus({
+        kind: 'error',
+        status: 400,
+        error: 'Uploaded file is not a valid PDF document.',
+      })
     }
     const fileName = sanitizeFileName(
       String(body.fileName ?? '') || slugifyFileName(title, 'pdf'),
@@ -75,7 +95,12 @@ export const handleCrmDocumentCreate: ApiAuthRoute = whenAuth(
         contentType: 'application/pdf',
         upsert: true,
       })
-    if (upload.error) return apiError(500, upload.error.message)
+    if (upload.error)
+      return useApiStatus({
+        kind: 'error',
+        status: 500,
+        error: upload.error.message,
+      })
     const { data, error } = await ctx.supabase
       .from('crm_documents')
       .insert({
@@ -91,8 +116,8 @@ export const handleCrmDocumentCreate: ApiAuthRoute = whenAuth(
       await ctx.supabase.storage
         .from(CRM_DOCUMENTS_BUCKET)
         .remove([storagePath])
-      return fromSupabaseError(error)
+      return useApiStatus({ kind: 'supabase', supabase: error })
     }
-    return apiBody({ data }, 201)
+    return useApiStatus({ kind: 'body', body: { data }, status: 201 })
   }
 )

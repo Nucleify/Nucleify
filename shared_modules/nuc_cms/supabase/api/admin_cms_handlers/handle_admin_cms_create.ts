@@ -1,6 +1,6 @@
 import { requirePermission } from 'nuc_admin'
 import type { ApiContext, ApiHandlerResult } from 'nuc_api'
-import { apiBody, apiError, fromSupabaseError, readJsonBody } from 'nuc_api'
+import { readJsonBody, useApiStatus } from 'nuc_api'
 
 export async function handleAdminCmsCreate(
   ctx: ApiContext,
@@ -15,7 +15,12 @@ export async function handleAdminCmsCreate(
   }
 
   const gate = await requirePermission(ctx.supabase, userId, 'cms.write')
-  if (!gate.ok) return apiError(gate.status, gate.error)
+  if (!gate.ok)
+    return useApiStatus({
+      kind: 'error',
+      status: gate.status,
+      error: gate.error,
+    })
 
   const body = await readJsonBody(ctx)
   const slug = String(body.slug ?? '')
@@ -27,9 +32,14 @@ export async function handleAdminCmsCreate(
   const markdown = String(body.body ?? '')
   const status = String(body.status ?? 'draft')
 
-  if (!slug) return apiError(400, 'slug required')
+  if (!slug)
+    return useApiStatus({ kind: 'error', status: 400, error: 'slug required' })
   if (status !== 'draft' && status !== 'published') {
-    return apiError(400, 'status must be draft or published')
+    return useApiStatus({
+      kind: 'error',
+      status: 400,
+      error: 'status must be draft or published',
+    })
   }
 
   const now = new Date().toISOString()
@@ -45,6 +55,6 @@ export async function handleAdminCmsCreate(
     })
     .select('id, slug, locale, title, body, status, updated_at, created_at')
     .single()
-  if (error) return fromSupabaseError(error)
-  return apiBody({ data }, 201)
+  if (error) return useApiStatus({ kind: 'supabase', supabase: error })
+  return useApiStatus({ kind: 'body', body: { data }, status: 201 })
 }

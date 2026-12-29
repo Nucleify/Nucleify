@@ -1,7 +1,7 @@
 import { getQuery } from 'h3'
 
 import type { ApiContext, ApiHandlerResult } from 'nuc_api'
-import { apiBody, apiError, apiNotHandled } from 'nuc_api'
+import { useApiStatus } from 'nuc_api'
 
 import { bearerToken } from './bearer_token'
 import { safeEqual } from './safe_equal'
@@ -22,13 +22,27 @@ export async function handleCrmKnowledgePublic(
   ctx: ApiContext
 ): Promise<ApiHandlerResult> {
   if (ctx.segments[0] !== 'crm-knowledge' || ctx.segments.length !== 1) {
-    return apiNotHandled()
+    return useApiStatus()
   }
-  if (ctx.method !== 'GET') return apiError(405, 'Method not allowed')
+  if (ctx.method !== 'GET')
+    return useApiStatus({
+      kind: 'error',
+      status: 405,
+      error: 'Method not allowed',
+    })
   const expected = readCrmEnv(ctx).knowledgeApiToken
-  if (!expected) return apiError(503, 'Knowledge API is not configured.')
+  if (!expected)
+    return useApiStatus({
+      kind: 'error',
+      status: 503,
+      error: 'Knowledge API is not configured.',
+    })
   if (!safeEqual(bearerToken(ctx), expected)) {
-    return apiError(401, 'Invalid knowledge API token.')
+    return useApiStatus({
+      kind: 'error',
+      status: 401,
+      error: 'Invalid knowledge API token.',
+    })
   }
   const raw = await readCrmSetting(ctx.supabase, CRM_SETTINGS_KEYS.knowledge)
   const base = parseKnowledgeBase(raw)
@@ -42,7 +56,13 @@ export async function handleCrmKnowledgePublic(
     query: typeof query.q === 'string' ? query.q : '',
   })
   if (query.format === 'markdown') {
-    return apiBody({ data: { markdown: knowledgeToMarkdown(base, articles) } })
+    return useApiStatus({
+      kind: 'body',
+      body: { data: { markdown: knowledgeToMarkdown(base, articles) } },
+    })
   }
-  return apiBody({ data: { folders: base.folders, articles } })
+  return useApiStatus({
+    kind: 'body',
+    body: { data: { folders: base.folders, articles } },
+  })
 }

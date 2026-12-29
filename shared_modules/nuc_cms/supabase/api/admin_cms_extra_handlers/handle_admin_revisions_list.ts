@@ -1,6 +1,6 @@
 import { requirePermission } from 'nuc_admin'
 import type { ApiContext, ApiHandlerResult } from 'nuc_api'
-import { apiBody, apiError, decodeSeg, fromSupabaseError } from 'nuc_api'
+import { decodeSeg, useApiStatus } from 'nuc_api'
 
 export async function handleAdminRevisionsList(
   ctx: ApiContext,
@@ -17,7 +17,12 @@ export async function handleAdminRevisionsList(
   const collectionSlug = decodeSeg(ctx.segments[2] || '')
   const id = decodeSeg(ctx.segments[3] || '')
   const gate = await requirePermission(ctx.supabase, userId, 'cms.read')
-  if (!gate.ok) return apiError(gate.status, gate.error)
+  if (!gate.ok)
+    return useApiStatus({
+      kind: 'error',
+      status: gate.status,
+      error: gate.error,
+    })
 
   const { data: doc } = await ctx.supabase
     .from('cms_documents')
@@ -25,7 +30,12 @@ export async function handleAdminRevisionsList(
     .eq('collection_slug', collectionSlug)
     .eq('id', id)
     .maybeSingle()
-  if (!doc) return apiError(404, 'Document not found')
+  if (!doc)
+    return useApiStatus({
+      kind: 'error',
+      status: 404,
+      error: 'Document not found',
+    })
 
   const { data, error } = await ctx.supabase
     .from('cms_document_revisions')
@@ -33,6 +43,6 @@ export async function handleAdminRevisionsList(
     .eq('document_id', id)
     .order('created_at', { ascending: false })
     .limit(50)
-  if (error) return fromSupabaseError(error)
-  return apiBody({ data: data ?? [] })
+  if (error) return useApiStatus({ kind: 'supabase', supabase: error })
+  return useApiStatus({ kind: 'body', body: { data: data ?? [] } })
 }

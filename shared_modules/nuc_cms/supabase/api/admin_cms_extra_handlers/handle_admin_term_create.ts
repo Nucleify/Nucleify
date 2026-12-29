@@ -1,6 +1,6 @@
 import { requirePermission } from 'nuc_admin'
 import type { ApiContext, ApiHandlerResult } from 'nuc_api'
-import { apiBody, apiError, fromSupabaseError, readJsonBody } from 'nuc_api'
+import { readJsonBody, useApiStatus } from 'nuc_api'
 
 export async function handleAdminTermCreate(
   ctx: ApiContext,
@@ -14,7 +14,12 @@ export async function handleAdminTermCreate(
     return null
   }
   const gate = await requirePermission(ctx.supabase, userId, 'cms.write')
-  if (!gate.ok) return apiError(gate.status, gate.error)
+  if (!gate.ok)
+    return useApiStatus({
+      kind: 'error',
+      status: gate.status,
+      error: gate.error,
+    })
   const body = await readJsonBody(ctx)
   const taxonomy = String(body.taxonomy ?? 'category').trim()
   const name = String(body.name ?? '').trim()
@@ -23,12 +28,17 @@ export async function handleAdminTermCreate(
     .toLowerCase()
     .replace(/[^a-z0-9-_]/g, '-')
   const locale = String(body.locale ?? 'en').trim() || 'en'
-  if (!name || !slug) return apiError(400, 'name and slug required')
+  if (!name || !slug)
+    return useApiStatus({
+      kind: 'error',
+      status: 400,
+      error: 'name and slug required',
+    })
   const { data, error } = await ctx.supabase
     .from('cms_terms')
     .insert({ taxonomy, name, slug, locale })
     .select('id, taxonomy, slug, name, locale')
     .single()
-  if (error) return fromSupabaseError(error)
-  return apiBody({ data }, 201)
+  if (error) return useApiStatus({ kind: 'supabase', supabase: error })
+  return useApiStatus({ kind: 'body', body: { data }, status: 201 })
 }

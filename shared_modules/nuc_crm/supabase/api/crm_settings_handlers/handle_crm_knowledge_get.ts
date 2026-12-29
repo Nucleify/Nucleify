@@ -1,5 +1,5 @@
 import type { ApiAuthRoute } from 'nuc_api'
-import { apiBody, whenAuth } from 'nuc_api'
+import { useApiStatus, whenAuth } from 'nuc_api'
 
 import { crmGate, readCrmSetting } from '../crm_context'
 
@@ -12,6 +12,9 @@ export const handleCrmKnowledgeGet: ApiAuthRoute = whenAuth(
     const denied = await crmGate(ctx, userId, 'crm.read')
     if (denied) return denied
     const raw = await readCrmSetting(ctx.supabase, CRM_SETTINGS_KEYS.knowledge)
-    return apiBody({ data: parseKnowledgeBase(raw) })
+    return useApiStatus({
+      kind: 'body',
+      body: { data: parseKnowledgeBase(raw) },
+    })
   }
 )

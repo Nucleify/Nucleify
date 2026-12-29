@@ -1,5 +1,5 @@
 import type { ApiAuthRoute } from 'nuc_api'
-import { apiBody, fromSupabaseError, whenAuth } from 'nuc_api'
+import { useApiStatus, whenAuth } from 'nuc_api'
 
 import { LEADS_LIMIT } from './constants'
 import { crmGate, LEAD_COLUMNS } from '../crm_context'
@@ -14,7 +14,7 @@ export const handleCrmLeadsList: ApiAuthRoute = whenAuth(
       .select(LEAD_COLUMNS)
       .order('created_at', { ascending: false })
       .limit(LEADS_LIMIT)
-    if (error) return fromSupabaseError(error)
-    return apiBody({ data: data ?? [] })
+    if (error) return useApiStatus({ kind: 'supabase', supabase: error })
+    return useApiStatus({ kind: 'body', body: { data: data ?? [] } })
   }
 )

@@ -1,5 +1,5 @@
 import type { ApiAuthRoute } from 'nuc_api'
-import { apiBody, apiError, fromSupabaseError, whenAuth } from 'nuc_api'
+import { useApiStatus, whenAuth } from 'nuc_api'
 
 import { crmGate, isUuid, LEAD_COLUMNS } from '../crm_context'
 
@@ -9,7 +9,12 @@ export const handleCrmLeadGet: ApiAuthRoute = whenAuth(
     const denied = await crmGate(ctx, userId, 'crm.read')
     if (denied) return denied
     const id = ctx.segments[3]
-    if (!isUuid(id)) return apiError(400, 'Invalid lead id.')
+    if (!isUuid(id))
+      return useApiStatus({
+        kind: 'error',
+        status: 400,
+        error: 'Invalid lead id.',
+      })
     const [lead, activities, messages, drafts] = await Promise.all([
       ctx.supabase
         .from('crm_leads')
@@ -35,14 +40,23 @@ export const handleCrmLeadGet: ApiAuthRoute = whenAuth(
         .eq('lead_id', id)
         .order('created_at', { ascending: false }),
     ])
-    if (lead.error) return fromSupabaseError(lead.error)
-    if (!lead.data) return apiError(404, 'Lead not found.')
-    return apiBody({
-      data: {
-        lead: lead.data,
-        activities: activities.data ?? [],
-        messages: messages.data ?? [],
-        drafts: drafts.data ?? [],
+    if (lead.error)
+      return useApiStatus({ kind: 'supabase', supabase: lead.error })
+    if (!lead.data)
+      return useApiStatus({
+        kind: 'error',
+        status: 404,
+        error: 'Lead not found.',
+      })
+    return useApiStatus({
+      kind: 'body',
+      body: {
+        data: {
+          lead: lead.data,
+          activities: activities.data ?? [],
+          messages: messages.data ?? [],
+          drafts: drafts.data ?? [],
+        },
       },
     })
   }

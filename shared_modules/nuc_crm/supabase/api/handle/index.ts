@@ -1,1 +1,1 @@
-export { handleCrmApi } from './handle_crm_api'
+export * from './handle_crm_api'

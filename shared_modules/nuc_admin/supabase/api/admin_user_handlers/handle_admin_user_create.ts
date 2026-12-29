@@ -1,6 +1,6 @@
 import { requirePermission } from 'nuc_admin'
 import type { ApiContext, ApiHandlerResult } from 'nuc_api'
-import { apiBody, apiError, fromSupabaseError, readJsonBody } from 'nuc_api'
+import { readJsonBody, useApiStatus } from 'nuc_api'
 
 export async function handleAdminUserCreate(
   ctx: ApiContext,
@@ -15,7 +15,12 @@ export async function handleAdminUserCreate(
   }
 
   const gate = await requirePermission(ctx.supabase, userId, 'users.write')
-  if (!gate.ok) return apiError(gate.status, gate.error)
+  if (!gate.ok)
+    return useApiStatus({
+      kind: 'error',
+      status: gate.status,
+      error: gate.error,
+    })
 
   const body = await readJsonBody(ctx)
   const email = String(body.email ?? '')
@@ -26,10 +31,18 @@ export async function handleAdminUserCreate(
   const locale = String(body.locale ?? 'en').trim() || 'en'
 
   if (!email || !password) {
-    return apiError(400, 'email and password are required')
+    return useApiStatus({
+      kind: 'error',
+      status: 400,
+      error: 'email and password are required',
+    })
   }
   if (password.length < 8) {
-    return apiError(400, 'password must be at least 8 characters')
+    return useApiStatus({
+      kind: 'error',
+      status: 400,
+      error: 'password must be at least 8 characters',
+    })
   }
 
   const { data: created, error: createError } =
@@ -39,9 +52,19 @@ export async function handleAdminUserCreate(
       email_confirm: true,
       user_metadata: { display_name: displayName },
     })
-  if (createError) return apiError(400, createError.message)
+  if (createError)
+    return useApiStatus({
+      kind: 'error',
+      status: 400,
+      error: createError.message,
+    })
   const newId = created.user?.id
-  if (!newId) return apiError(500, 'User create returned no id')
+  if (!newId)
+    return useApiStatus({
+      kind: 'error',
+      status: 500,
+      error: 'User create returned no id',
+    })
 
   const now = new Date().toISOString()
   const { data: profile, error: profileError } = await ctx.supabase
@@ -59,7 +82,12 @@ export async function handleAdminUserCreate(
     )
     .select('id, email, display_name, locale, status, created_at, updated_at')
     .single()
-  if (profileError) return fromSupabaseError(profileError)
+  if (profileError)
+    return useApiStatus({ kind: 'supabase', supabase: profileError })
 
-  return apiBody({ data: { ...profile, role_slugs: [] } }, 201)
+  return useApiStatus({
+    kind: 'body',
+    body: { data: { ...profile, role_slugs: [] } },
+    status: 201,
+  })
 }

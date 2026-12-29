@@ -1,12 +1,6 @@
 import { requirePermission } from 'nuc_admin'
 import type { ApiContext, ApiHandlerResult } from 'nuc_api'
-import {
-  apiBody,
-  apiError,
-  decodeSeg,
-  fromSupabaseError,
-  readJsonBody,
-} from 'nuc_api'
+import { decodeSeg, readJsonBody, useApiStatus } from 'nuc_api'
 
 export async function handleAdminContactPatch(
   ctx: ApiContext,
@@ -20,12 +14,17 @@ export async function handleAdminContactPatch(
     return null
   }
   const gate = await requirePermission(ctx.supabase, userId, 'cms.contact.read')
-  if (!gate.ok) return apiError(gate.status, gate.error)
+  if (!gate.ok)
+    return useApiStatus({
+      kind: 'error',
+      status: gate.status,
+      error: gate.error,
+    })
   const id = decodeSeg(ctx.segments[2] || '')
   const body = await readJsonBody(ctx)
   const status = String(body.status ?? '').trim()
   if (!['new', 'read', 'archived'].includes(status)) {
-    return apiError(400, 'invalid status')
+    return useApiStatus({ kind: 'error', status: 400, error: 'invalid status' })
   }
   const { data, error } = await ctx.supabase
     .from('cms_contact_submissions')
@@ -33,7 +32,12 @@ export async function handleAdminContactPatch(
     .eq('id', id)
     .select('id, status')
     .maybeSingle()
-  if (error) return fromSupabaseError(error)
-  if (!data) return apiError(404, 'Submission not found')
-  return apiBody({ data })
+  if (error) return useApiStatus({ kind: 'supabase', supabase: error })
+  if (!data)
+    return useApiStatus({
+      kind: 'error',
+      status: 404,
+      error: 'Submission not found',
+    })
+  return useApiStatus({ kind: 'body', body: { data } })
 }

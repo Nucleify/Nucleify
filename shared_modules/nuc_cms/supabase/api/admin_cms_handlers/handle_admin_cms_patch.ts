@@ -2,13 +2,7 @@ import { getQuery } from 'h3'
 
 import { requirePermission } from 'nuc_admin'
 import type { ApiContext, ApiHandlerResult } from 'nuc_api'
-import {
-  apiBody,
-  apiError,
-  decodeSeg,
-  fromSupabaseError,
-  readJsonBody,
-} from 'nuc_api'
+import { decodeSeg, readJsonBody, useApiStatus } from 'nuc_api'
 
 export async function handleAdminCmsPatch(
   ctx: ApiContext,
@@ -23,10 +17,16 @@ export async function handleAdminCmsPatch(
   }
 
   const gate = await requirePermission(ctx.supabase, userId, 'cms.write')
-  if (!gate.ok) return apiError(gate.status, gate.error)
+  if (!gate.ok)
+    return useApiStatus({
+      kind: 'error',
+      status: gate.status,
+      error: gate.error,
+    })
 
   const slug = decodeSeg(ctx.segments[2] || '')
-  if (!slug) return apiError(400, 'slug required')
+  if (!slug)
+    return useApiStatus({ kind: 'error', status: 400, error: 'slug required' })
 
   const query = getQuery(ctx.event)
   const locale = String(query.locale ?? 'en').trim() || 'en'
@@ -40,7 +40,11 @@ export async function handleAdminCmsPatch(
   if (body.status !== undefined) {
     const status = String(body.status)
     if (status !== 'draft' && status !== 'published') {
-      return apiError(400, 'status must be draft or published')
+      return useApiStatus({
+        kind: 'error',
+        status: 400,
+        error: 'status must be draft or published',
+      })
     }
     patch.status = status
   }
@@ -52,7 +56,12 @@ export async function handleAdminCmsPatch(
     .eq('locale', locale)
     .select('id, slug, locale, title, body, status, updated_at, created_at')
     .maybeSingle()
-  if (error) return fromSupabaseError(error)
-  if (!data) return apiError(404, 'Entry not found')
-  return apiBody({ data })
+  if (error) return useApiStatus({ kind: 'supabase', supabase: error })
+  if (!data)
+    return useApiStatus({
+      kind: 'error',
+      status: 404,
+      error: 'Entry not found',
+    })
+  return useApiStatus({ kind: 'body', body: { data } })
 }

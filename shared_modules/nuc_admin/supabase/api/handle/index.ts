@@ -1,1 +1,1 @@
-export { handleAdminApi } from './handle_admin_api'
+export * from './handle_admin_api'

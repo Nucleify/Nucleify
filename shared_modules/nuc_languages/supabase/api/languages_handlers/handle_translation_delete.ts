@@ -1,5 +1,5 @@
 import type { ApiContext, ApiHandlerResult } from 'nuc_api'
-import { apiOk, fromSupabaseError, segId } from 'nuc_api'
+import { segId, useApiStatus } from 'nuc_api'
 
 export async function handleTranslationDelete(
   ctx: ApiContext
@@ -10,6 +10,6 @@ export async function handleTranslationDelete(
     .from('translations')
     .delete()
     .eq('id', id)
-  if (error) return fromSupabaseError(error)
-  return apiOk(ctx, { message: 'Deleted' })
+  if (error) return useApiStatus({ kind: 'supabase', supabase: error })
+  return useApiStatus({ kind: 'ok', ctx, data: { message: 'Deleted' } })
 }

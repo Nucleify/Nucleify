@@ -2,7 +2,7 @@ import { getQuery } from 'h3'
 
 import { requirePermission } from 'nuc_admin'
 import type { ApiContext, ApiHandlerResult } from 'nuc_api'
-import { apiBody, apiError, escapeIlike, fromSupabaseError } from 'nuc_api'
+import { escapeIlike, useApiStatus } from 'nuc_api'
 
 import { loadUserRoleSlugs } from './load_user_role_slugs'
 
@@ -19,7 +19,12 @@ export async function handleAdminUsersList(
   }
 
   const gate = await requirePermission(ctx.supabase, userId, 'users.read')
-  if (!gate.ok) return apiError(gate.status, gate.error)
+  if (!gate.ok)
+    return useApiStatus({
+      kind: 'error',
+      status: gate.status,
+      error: gate.error,
+    })
 
   const query = getQuery(ctx.event)
   const search = String(query.search ?? '').trim()
@@ -36,7 +41,7 @@ export async function handleAdminUsersList(
   }
 
   const { data, error } = await q
-  if (error) return fromSupabaseError(error)
+  if (error) return useApiStatus({ kind: 'supabase', supabase: error })
 
   const ids = (data ?? []).map((row) => String(row.id))
   const rolesByUser = await loadUserRoleSlugs(ctx, ids)
@@ -45,5 +50,5 @@ export async function handleAdminUsersList(
     role_slugs: rolesByUser.get(String(row.id)) ?? [],
   }))
 
-  return apiBody({ data: payload })
+  return useApiStatus({ kind: 'body', body: { data: payload } })
 }

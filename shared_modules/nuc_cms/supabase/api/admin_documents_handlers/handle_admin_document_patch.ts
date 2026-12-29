@@ -1,12 +1,6 @@
 import { requirePermission } from 'nuc_admin'
 import type { ApiContext, ApiHandlerResult } from 'nuc_api'
-import {
-  apiBody,
-  apiError,
-  decodeSeg,
-  fromSupabaseError,
-  readJsonBody,
-} from 'nuc_api'
+import { decodeSeg, readJsonBody, useApiStatus } from 'nuc_api'
 import {
   buildSearchText,
   getCollectionConfig,
@@ -36,12 +30,21 @@ export async function handleAdminDocumentPatch(
   const collectionSlug = decodeSeg(ctx.segments[2] || '')
   const id = decodeSeg(ctx.segments[3] || '')
   if (!getCollectionConfig(collectionSlug)) {
-    return apiError(404, 'Unknown collection')
+    return useApiStatus({
+      kind: 'error',
+      status: 404,
+      error: 'Unknown collection',
+    })
   }
   if (!id || id === 'publish' || id === 'unpublish') return null
 
   const gate = await requirePermission(ctx.supabase, userId, 'cms.write')
-  if (!gate.ok) return apiError(gate.status, gate.error)
+  if (!gate.ok)
+    return useApiStatus({
+      kind: 'error',
+      status: gate.status,
+      error: gate.error,
+    })
 
   const body = await readJsonBody(ctx)
   const patch: Record<string, unknown> = {
@@ -54,13 +57,24 @@ export async function handleAdminDocumentPatch(
     .eq('collection_slug', collectionSlug)
     .eq('id', id)
     .maybeSingle()
-  if (currentError) return fromSupabaseError(currentError)
-  if (!current) return apiError(404, 'Document not found')
+  if (currentError)
+    return useApiStatus({ kind: 'supabase', supabase: currentError })
+  if (!current)
+    return useApiStatus({
+      kind: 'error',
+      status: 404,
+      error: 'Document not found',
+    })
 
   if (body.title !== undefined) patch.title = String(body.title ?? '').trim()
   if (body.slug !== undefined) {
     const slug = normalizeSlug(body.slug)
-    if (!slug) return apiError(400, 'slug required')
+    if (!slug)
+      return useApiStatus({
+        kind: 'error',
+        status: 400,
+        error: 'slug required',
+      })
     patch.slug = slug
   }
   if (body.locale !== undefined) {
@@ -79,7 +93,11 @@ export async function handleAdminDocumentPatch(
   if (body.status !== undefined) {
     const status = String(body.status)
     if (!ALLOWED_STATUSES.has(status)) {
-      return apiError(400, 'invalid status')
+      return useApiStatus({
+        kind: 'error',
+        status: 400,
+        error: 'invalid status',
+      })
     }
     const resolved = resolveStatusAndPublishAt(
       status,
@@ -134,7 +152,12 @@ export async function handleAdminDocumentPatch(
     }
     if (collectionSlug === 'pages') {
       const layoutCheck = validateDocumentData(data)
-      if (!layoutCheck.ok) return apiError(400, layoutCheck.error)
+      if (!layoutCheck.ok)
+        return useApiStatus({
+          kind: 'error',
+          status: 400,
+          error: layoutCheck.error,
+        })
       if (Array.isArray(data.sections) || isPlainObject(data.layout)) {
         data.version = layoutCheck.layout.version
         data.sections = layoutCheck.layout.sections
@@ -161,7 +184,11 @@ export async function handleAdminDocumentPatch(
     current.updated_at &&
     current.updated_at !== body.expectedUpdatedAt
   ) {
-    return apiError(409, 'Document was modified by someone else')
+    return useApiStatus({
+      kind: 'error',
+      status: 409,
+      error: 'Document was modified by someone else',
+    })
   }
 
   const { data, error } = await ctx.supabase
@@ -171,13 +198,18 @@ export async function handleAdminDocumentPatch(
     .eq('id', id)
     .select(DOC_SELECT)
     .maybeSingle()
-  if (error) return fromSupabaseError(error)
-  if (!data) return apiError(404, 'Document not found')
+  if (error) return useApiStatus({ kind: 'supabase', supabase: error })
+  if (!data)
+    return useApiStatus({
+      kind: 'error',
+      status: 404,
+      error: 'Document not found',
+    })
   await recordCmsActivity(ctx.supabase, {
     actorId: userId,
     action: 'document.update',
     entityId: id,
     meta: { collection: collectionSlug },
   })
-  return apiBody({ data: toAdminRow(data) })
+  return useApiStatus({ kind: 'body', body: { data: toAdminRow(data) } })
 }

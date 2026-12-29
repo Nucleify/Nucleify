@@ -1,6 +1,6 @@
 import { requirePermission } from 'nuc_admin'
 import type { ApiContext, ApiHandlerResult } from 'nuc_api'
-import { apiError } from 'nuc_api'
+import { useApiStatus } from 'nuc_api'
 
 import type { CrmPermissionSlug } from './types'
 
@@ -11,5 +11,7 @@ export async function crmGate(
   slug: CrmPermissionSlug
 ): Promise<ApiHandlerResult | null> {
   const gate = await requirePermission(ctx.supabase, userId, slug)
-  return gate.ok ? null : apiError(gate.status, gate.error)
+  return gate.ok
+    ? null
+    : useApiStatus({ kind: 'error', status: gate.status, error: gate.error })
 }

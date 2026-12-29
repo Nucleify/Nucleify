@@ -2,7 +2,7 @@ import { closeToast } from './close_toast'
 import { getToastInstance } from './get_toast_instance'
 import type { ToastSeverityType } from './types'
 
-import type { MessageOrMessagesType } from '../../types/errors/variables'
+import type { MessageOrMessagesType } from '../../types/errors'
 
 export function flashToast(
   messageOrMessages: MessageOrMessagesType,
@@ -29,11 +29,16 @@ export function flashToast(
       break
   }
 
-  const toast = getToastInstance()
-  if (!toast?.add) return
-  toast.add({
+  const payload = {
     severity,
     summary: message,
     life: life ?? 5000,
-  })
+  }
+  const toast = getToastInstance()
+  if (toast?.add) {
+    toast.add(payload)
+    return
+  }
+  if (typeof window === 'undefined') return
+  window.dispatchEvent(new CustomEvent('nui-toast-add', { detail: payload }))
 }

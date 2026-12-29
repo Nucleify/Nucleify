@@ -1,6 +1,6 @@
 import { requirePermission } from 'nuc_admin'
 import type { ApiContext, ApiHandlerResult } from 'nuc_api'
-import { apiBody, apiError } from 'nuc_api'
+import { useApiStatus } from 'nuc_api'
 import { getAdminConfig } from 'nuc_cms'
 
 export async function handleAdminCollectionsList(
@@ -15,11 +15,19 @@ export async function handleAdminCollectionsList(
     return null
   }
   const gate = await requirePermission(ctx.supabase, userId, 'cms.read')
-  if (!gate.ok) return apiError(gate.status, gate.error)
-  return apiBody({
-    data: getAdminConfig().collections.map((c) => ({
-      slug: c.slug,
-      labels: c.labels,
-    })),
+  if (!gate.ok)
+    return useApiStatus({
+      kind: 'error',
+      status: gate.status,
+      error: gate.error,
+    })
+  return useApiStatus({
+    kind: 'body',
+    body: {
+      data: getAdminConfig().collections.map((c) => ({
+        slug: c.slug,
+        labels: c.labels,
+      })),
+    },
   })
 }

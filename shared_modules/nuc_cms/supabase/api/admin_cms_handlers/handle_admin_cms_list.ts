@@ -2,7 +2,7 @@ import { getQuery } from 'h3'
 
 import { requirePermission } from 'nuc_admin'
 import type { ApiContext, ApiHandlerResult } from 'nuc_api'
-import { apiBody, apiError, fromSupabaseError } from 'nuc_api'
+import { useApiStatus } from 'nuc_api'
 
 export async function handleAdminCmsList(
   ctx: ApiContext,
@@ -17,7 +17,12 @@ export async function handleAdminCmsList(
   }
 
   const gate = await requirePermission(ctx.supabase, userId, 'cms.read')
-  if (!gate.ok) return apiError(gate.status, gate.error)
+  if (!gate.ok)
+    return useApiStatus({
+      kind: 'error',
+      status: gate.status,
+      error: gate.error,
+    })
 
   const query = getQuery(ctx.event)
   const locale = String(query.locale ?? '').trim()
@@ -31,6 +36,6 @@ export async function handleAdminCmsList(
   if (locale) q = q.eq('locale', locale)
 
   const { data, error } = await q
-  if (error) return fromSupabaseError(error)
-  return apiBody({ data: data ?? [] })
+  if (error) return useApiStatus({ kind: 'supabase', supabase: error })
+  return useApiStatus({ kind: 'body', body: { data: data ?? [] } })
 }

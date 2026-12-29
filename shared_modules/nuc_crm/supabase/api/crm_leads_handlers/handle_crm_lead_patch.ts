@@ -1,11 +1,5 @@
 import type { ApiAuthRoute } from 'nuc_api'
-import {
-  apiBody,
-  apiError,
-  fromSupabaseError,
-  readJsonBody,
-  whenAuth,
-} from 'nuc_api'
+import { readJsonBody, useApiStatus, whenAuth } from 'nuc_api'
 
 import {
   crmGate,
@@ -36,15 +30,26 @@ export const handleCrmLeadPatch: ApiAuthRoute = whenAuth(
     const denied = await crmGate(ctx, userId, 'crm.write')
     if (denied) return denied
     const id = ctx.segments[3]
-    if (!isUuid(id)) return apiError(400, 'Invalid lead id.')
+    if (!isUuid(id))
+      return useApiStatus({
+        kind: 'error',
+        status: 400,
+        error: 'Invalid lead id.',
+      })
     const body = await readJsonBody(ctx)
     const { data: current, error: loadError } = await ctx.supabase
       .from('crm_leads')
       .select(LEAD_COLUMNS)
       .eq('id', id)
       .maybeSingle()
-    if (loadError) return fromSupabaseError(loadError)
-    if (!current) return apiError(404, 'Lead not found.')
+    if (loadError)
+      return useApiStatus({ kind: 'supabase', supabase: loadError })
+    if (!current)
+      return useApiStatus({
+        kind: 'error',
+        status: 404,
+        error: 'Lead not found.',
+      })
     const lead = current as unknown as NucCrmLeadInterface
 
     const updates: Record<string, unknown> = {}
@@ -52,14 +57,23 @@ export const handleCrmLeadPatch: ApiAuthRoute = whenAuth(
 
     if (body.stage !== undefined) {
       const stage = body.stage as CrmStage
-      if (!CRM_STAGE_IDS.includes(stage)) return apiError(400, 'Invalid stage.')
+      if (!CRM_STAGE_IDS.includes(stage))
+        return useApiStatus({
+          kind: 'error',
+          status: 400,
+          error: 'Invalid stage.',
+        })
       const lostReason =
         stage === 'lost' ? (body.lostReason as CrmLostReason) : null
       if (
         stage === 'lost' &&
         !CRM_LOST_REASON_IDS.includes(lostReason as CrmLostReason)
       ) {
-        return apiError(400, 'Choose a lost reason.')
+        return useApiStatus({
+          kind: 'error',
+          status: 400,
+          error: 'Choose a lost reason.',
+        })
       }
       if (stage !== lead.stage || lostReason !== lead.lost_reason) {
         updates.stage = stage
@@ -83,7 +97,11 @@ export const handleCrmLeadPatch: ApiAuthRoute = whenAuth(
           ? lead.next_action_at
           : parseIsoOrNull(body.nextActionAt)
       if (nextActionAt === undefined) {
-        return apiError(400, 'Next action date is invalid.')
+        return useApiStatus({
+          kind: 'error',
+          status: 400,
+          error: 'Next action date is invalid.',
+        })
       }
       updates.owner = owner
       updates.next_action_at = nextActionAt
@@ -96,7 +114,11 @@ export const handleCrmLeadPatch: ApiAuthRoute = whenAuth(
     if (body.size !== undefined) {
       const size = body.size === '' || body.size === null ? null : body.size
       if (size !== null && !CRM_SIZES.includes(size as CrmLeadSize)) {
-        return apiError(400, 'Invalid size.')
+        return useApiStatus({
+          kind: 'error',
+          status: 400,
+          error: 'Invalid size.',
+        })
       }
       updates.size = size
     }
@@ -108,12 +130,18 @@ export const handleCrmLeadPatch: ApiAuthRoute = whenAuth(
       const value = String(body[key] ?? '')
         .trim()
         .slice(0, max)
-      if (key === 'name' && !value) return apiError(400, 'Name is required.')
+      if (key === 'name' && !value)
+        return useApiStatus({
+          kind: 'error',
+          status: 400,
+          error: 'Name is required.',
+        })
       updates[column] = value || null
     }
     if (typeof body.budgetGap === 'boolean') updates.budget_gap = body.budgetGap
 
-    if (!Object.keys(updates).length) return apiBody({ data: lead })
+    if (!Object.keys(updates).length)
+      return useApiStatus({ kind: 'body', body: { data: lead } })
     updates.updated_at = new Date().toISOString()
 
     const { data, error } = await ctx.supabase
@@ -122,7 +150,7 @@ export const handleCrmLeadPatch: ApiAuthRoute = whenAuth(
       .eq('id', id)
       .select(LEAD_COLUMNS)
       .single()
-    if (error) return fromSupabaseError(error)
+    if (error) return useApiStatus({ kind: 'supabase', supabase: error })
 
     const author = await resolveAuthorName(ctx.supabase, userId)
     for (const activity of activities) {
@@ -138,9 +166,13 @@ export const handleCrmLeadPatch: ApiAuthRoute = whenAuth(
           .from('crm_leads')
           .update({ stage: lead.stage, lost_reason: lead.lost_reason })
           .eq('id', id)
-        return apiError(500, 'Stage change could not be logged; reverted.')
+        return useApiStatus({
+          kind: 'error',
+          status: 500,
+          error: 'Stage change could not be logged; reverted.',
+        })
       }
     }
-    return apiBody({ data })
+    return useApiStatus({ kind: 'body', body: { data } })
   }
 )

@@ -1,5 +1,5 @@
 import type { ApiAuthRoute } from 'nuc_api'
-import { apiBody, apiError, whenAuth } from 'nuc_api'
+import { useApiStatus, whenAuth } from 'nuc_api'
 
 import { SEEDED_KEY } from './constants'
 import { insertMissingDefaults } from './insert_missing_defaults'
@@ -11,9 +11,13 @@ export const handleCrmDocumentsReset: ApiAuthRoute = whenAuth(
     const denied = await crmGate(ctx, userId, 'crm.documents.write')
     if (denied) return denied
     const result = await insertMissingDefaults(ctx.supabase)
-    if (result.error) return apiError(500, result.error)
+    if (result.error)
+      return useApiStatus({ kind: 'error', status: 500, error: result.error })
     const author = await resolveAuthorName(ctx.supabase, userId)
     await writeCrmSetting(ctx.supabase, SEEDED_KEY, true, author)
-    return apiBody({ data: { restored: result.restored, total: result.total } })
+    return useApiStatus({
+      kind: 'body',
+      body: { data: { restored: result.restored, total: result.total } },
+    })
   }
 )

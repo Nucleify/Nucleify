@@ -1,12 +1,6 @@
 import { requirePermission } from 'nuc_admin'
 import type { ApiContext, ApiHandlerResult } from 'nuc_api'
-import {
-  apiBody,
-  apiError,
-  decodeSeg,
-  fromSupabaseError,
-  readJsonBody,
-} from 'nuc_api'
+import { decodeSeg, readJsonBody, useApiStatus } from 'nuc_api'
 import {
   buildSearchText,
   getCollectionConfig,
@@ -35,11 +29,20 @@ export async function handleAdminDocumentsCreate(
 
   const collectionSlug = decodeSeg(ctx.segments[2] || '')
   if (!getCollectionConfig(collectionSlug)) {
-    return apiError(404, 'Unknown collection')
+    return useApiStatus({
+      kind: 'error',
+      status: 404,
+      error: 'Unknown collection',
+    })
   }
 
   const gate = await requirePermission(ctx.supabase, userId, 'cms.write')
-  if (!gate.ok) return apiError(gate.status, gate.error)
+  if (!gate.ok)
+    return useApiStatus({
+      kind: 'error',
+      status: gate.status,
+      error: gate.error,
+    })
 
   const body = await readJsonBody(ctx)
   const slug = normalizeSlug(body.slug)
@@ -47,17 +50,23 @@ export async function handleAdminDocumentsCreate(
   const title = String(body.title ?? '').trim()
   const statusRaw = String(body.status ?? 'draft')
   if (!ALLOWED_STATUSES.has(statusRaw)) {
-    return apiError(400, 'invalid status')
+    return useApiStatus({ kind: 'error', status: 400, error: 'invalid status' })
   }
   const data = buildDataPayload(body)
   const template =
     String(body.template ?? data.template ?? 'rail').trim() || 'rail'
 
-  if (!slug) return apiError(400, 'slug required')
+  if (!slug)
+    return useApiStatus({ kind: 'error', status: 400, error: 'slug required' })
 
   if (collectionSlug === 'pages') {
     const layoutCheck = validateDocumentData(data)
-    if (!layoutCheck.ok) return apiError(400, layoutCheck.error)
+    if (!layoutCheck.ok)
+      return useApiStatus({
+        kind: 'error',
+        status: 400,
+        error: layoutCheck.error,
+      })
     if (Array.isArray(data.sections) || isPlainObject(data.layout)) {
       data.version = layoutCheck.layout.version
       data.sections = layoutCheck.layout.sections
@@ -91,12 +100,16 @@ export async function handleAdminDocumentsCreate(
     })
     .select(DOC_SELECT)
     .single()
-  if (error) return fromSupabaseError(error)
+  if (error) return useApiStatus({ kind: 'supabase', supabase: error })
   await recordCmsActivity(ctx.supabase, {
     actorId: userId,
     action: 'document.create',
     entityId: row.id,
     meta: { collection: collectionSlug, slug },
   })
-  return apiBody({ data: toAdminRow(row) }, 201)
+  return useApiStatus({
+    kind: 'body',
+    body: { data: toAdminRow(row) },
+    status: 201,
+  })
 }

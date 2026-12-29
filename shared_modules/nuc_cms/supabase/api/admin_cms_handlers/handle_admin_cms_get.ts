@@ -2,7 +2,7 @@ import { getQuery } from 'h3'
 
 import { requirePermission } from 'nuc_admin'
 import type { ApiContext, ApiHandlerResult } from 'nuc_api'
-import { apiBody, apiError, decodeSeg, fromSupabaseError } from 'nuc_api'
+import { decodeSeg, useApiStatus } from 'nuc_api'
 
 export async function handleAdminCmsGet(
   ctx: ApiContext,
@@ -17,10 +17,16 @@ export async function handleAdminCmsGet(
   }
 
   const gate = await requirePermission(ctx.supabase, userId, 'cms.read')
-  if (!gate.ok) return apiError(gate.status, gate.error)
+  if (!gate.ok)
+    return useApiStatus({
+      kind: 'error',
+      status: gate.status,
+      error: gate.error,
+    })
 
   const slug = decodeSeg(ctx.segments[2] || '')
-  if (!slug) return apiError(400, 'slug required')
+  if (!slug)
+    return useApiStatus({ kind: 'error', status: 400, error: 'slug required' })
 
   const query = getQuery(ctx.event)
   const locale = String(query.locale ?? 'en').trim() || 'en'
@@ -31,7 +37,12 @@ export async function handleAdminCmsGet(
     .eq('slug', slug)
     .eq('locale', locale)
     .maybeSingle()
-  if (error) return fromSupabaseError(error)
-  if (!data) return apiError(404, 'Entry not found')
-  return apiBody({ data })
+  if (error) return useApiStatus({ kind: 'supabase', supabase: error })
+  if (!data)
+    return useApiStatus({
+      kind: 'error',
+      status: 404,
+      error: 'Entry not found',
+    })
+  return useApiStatus({ kind: 'body', body: { data } })
 }

@@ -2,7 +2,7 @@ import { getQuery } from 'h3'
 
 import { requirePermission } from 'nuc_admin'
 import type { ApiContext, ApiHandlerResult } from 'nuc_api'
-import { apiBody, apiError, fromSupabaseError } from 'nuc_api'
+import { useApiStatus } from 'nuc_api'
 
 import { escapeIlikePattern } from './escape_ilike_pattern'
 
@@ -18,9 +18,14 @@ export async function handleAdminDocumentsSearch(
     return null
   }
   const gate = await requirePermission(ctx.supabase, userId, 'cms.read')
-  if (!gate.ok) return apiError(gate.status, gate.error)
+  if (!gate.ok)
+    return useApiStatus({
+      kind: 'error',
+      status: gate.status,
+      error: gate.error,
+    })
   const q = String(getQuery(ctx.event).q ?? '').trim()
-  if (!q) return apiBody({ data: [] })
+  if (!q) return useApiStatus({ kind: 'body', body: { data: [] } })
 
   // Short queries match title/slug only. search_text is full document body and
   // matches nearly every single letter (HTML, "of", class names, …).
@@ -56,7 +61,8 @@ export async function handleAdminDocumentsSearch(
       .limit(12),
   ])
 
-  if (docsRes.error) return fromSupabaseError(docsRes.error)
+  if (docsRes.error)
+    return useApiStatus({ kind: 'supabase', supabase: docsRes.error })
   // Terms / media are best-effort — do not fail the whole search if one table is empty.
 
   const lowered = q.toLowerCase()
@@ -89,5 +95,8 @@ export async function handleAdminDocumentsSearch(
     collection_slug: 'media',
   }))
 
-  return apiBody({ data: [...terms, ...docs, ...media] })
+  return useApiStatus({
+    kind: 'body',
+    body: { data: [...terms, ...docs, ...media] },
+  })
 }

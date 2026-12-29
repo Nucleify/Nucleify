@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
+import * as apiErrorsMod from '../utils/api_errors'
 import { apiHandle } from '../utils/api_handle'
 import * as apiRequestMod from '../utils/api_request'
-import * as apiErrorsMod from '../utils/use_api_errors'
 
 describe('apiHandle', () => {
   let onSuccess: ReturnType<typeof vi.fn>

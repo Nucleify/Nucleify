@@ -1,1 +1,1 @@
-export { handlePublicPagesApi } from './handle_public_pages_api'
+export * from './handle_public_pages_api'

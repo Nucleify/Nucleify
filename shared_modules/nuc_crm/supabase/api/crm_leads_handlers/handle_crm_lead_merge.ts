@@ -1,11 +1,5 @@
 import type { ApiAuthRoute } from 'nuc_api'
-import {
-  apiBody,
-  apiError,
-  fromSupabaseError,
-  readJsonBody,
-  whenAuth,
-} from 'nuc_api'
+import { readJsonBody, useApiStatus, whenAuth } from 'nuc_api'
 
 import {
   crmGate,
@@ -35,17 +29,26 @@ export const handleCrmLeadMerge: ApiAuthRoute = whenAuth(
       !isUuid(duplicateId) ||
       primaryId === duplicateId
     ) {
-      return apiError(400, 'Invalid merge payload.')
+      return useApiStatus({
+        kind: 'error',
+        status: 400,
+        error: 'Invalid merge payload.',
+      })
     }
     const { data: rows, error } = await ctx.supabase
       .from('crm_leads')
       .select(LEAD_COLUMNS)
       .in('id', [primaryId, duplicateId])
-    if (error) return fromSupabaseError(error)
+    if (error) return useApiStatus({ kind: 'supabase', supabase: error })
     const list = (rows ?? []) as unknown as NucCrmLeadInterface[]
     const primary = list.find((row) => row.id === primaryId)
     const duplicate = list.find((row) => row.id === duplicateId)
-    if (!primary || !duplicate) return apiError(404, 'Lead not found.')
+    if (!primary || !duplicate)
+      return useApiStatus({
+        kind: 'error',
+        status: 404,
+        error: 'Lead not found.',
+      })
 
     for (const table of [
       'crm_lead_activities',
@@ -56,7 +59,8 @@ export const handleCrmLeadMerge: ApiAuthRoute = whenAuth(
         .from(table)
         .update({ lead_id: primaryId })
         .eq('lead_id', duplicateId)
-      if (moved.error) return fromSupabaseError(moved.error)
+      if (moved.error)
+        return useApiStatus({ kind: 'supabase', supabase: moved.error })
     }
 
     const primaryMsg = primary.message?.trim() ?? ''
@@ -87,7 +91,8 @@ export const handleCrmLeadMerge: ApiAuthRoute = whenAuth(
         updated_at: new Date().toISOString(),
       })
       .eq('id', primaryId)
-    if (updateError) return fromSupabaseError(updateError)
+    if (updateError)
+      return useApiStatus({ kind: 'supabase', supabase: updateError })
 
     const author = await resolveAuthorName(ctx.supabase, userId)
     await logCrmActivity(ctx.supabase, primaryId, 'merged_duplicate', author, {
@@ -101,13 +106,17 @@ export const handleCrmLeadMerge: ApiAuthRoute = whenAuth(
       .from('crm_leads')
       .delete()
       .eq('id', duplicateId)
-    if (deleteError) return fromSupabaseError(deleteError)
+    if (deleteError)
+      return useApiStatus({ kind: 'supabase', supabase: deleteError })
     if (!primary.quote_ref && duplicate.quote_ref) {
       await ctx.supabase
         .from('crm_leads')
         .update({ quote_ref: duplicate.quote_ref })
         .eq('id', primaryId)
     }
-    return apiBody({ data: { primaryId, removedId: duplicateId } })
+    return useApiStatus({
+      kind: 'body',
+      body: { data: { primaryId, removedId: duplicateId } },
+    })
   }
 )

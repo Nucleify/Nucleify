@@ -1,6 +1,6 @@
 import { requirePermission } from 'nuc_admin'
 import type { ApiContext, ApiHandlerResult } from 'nuc_api'
-import { apiBody, apiError, fromSupabaseError, readJsonBody } from 'nuc_api'
+import { readJsonBody, useApiStatus } from 'nuc_api'
 
 import { MEDIA_SELECT } from './constants'
 
@@ -16,7 +16,12 @@ export async function handleAdminMediaCreate(
     return null
   }
   const gate = await requirePermission(ctx.supabase, userId, 'media.write')
-  if (!gate.ok) return apiError(gate.status, gate.error)
+  if (!gate.ok)
+    return useApiStatus({
+      kind: 'error',
+      status: gate.status,
+      error: gate.error,
+    })
 
   const body = await readJsonBody(ctx)
   const filename = String(body.filename ?? '').trim()
@@ -27,7 +32,12 @@ export async function handleAdminMediaCreate(
   let storagePath = String(body.storage_path ?? body.storagePath ?? '').trim()
   let size = Number(body.size ?? 0)
 
-  if (!filename) return apiError(400, 'filename required')
+  if (!filename)
+    return useApiStatus({
+      kind: 'error',
+      status: 400,
+      error: 'filename required',
+    })
 
   if (contentBase64) {
     const raw = contentBase64.includes(',')
@@ -37,7 +47,11 @@ export async function handleAdminMediaCreate(
     try {
       bytes = Buffer.from(raw, 'base64')
     } catch {
-      return apiError(400, 'invalid contentBase64')
+      return useApiStatus({
+        kind: 'error',
+        status: 400,
+        error: 'invalid contentBase64',
+      })
     }
     size = bytes.byteLength
     const safeName = filename.replace(/[^a-zA-Z0-9._-]/g, '_')
@@ -46,12 +60,20 @@ export async function handleAdminMediaCreate(
       .from('cms-media')
       .upload(storagePath, bytes, { contentType: mime, upsert: false })
     if (uploadError) {
-      return apiError(400, uploadError.message || 'Upload failed')
+      return useApiStatus({
+        kind: 'error',
+        status: 400,
+        error: uploadError.message || 'Upload failed',
+      })
     }
   }
 
   if (!storagePath)
-    return apiError(400, 'storage_path or contentBase64 required')
+    return useApiStatus({
+      kind: 'error',
+      status: 400,
+      error: 'storage_path or contentBase64 required',
+    })
 
   const { data: publicData } = ctx.supabase.storage
     .from('cms-media')
@@ -72,6 +94,6 @@ export async function handleAdminMediaCreate(
     })
     .select(MEDIA_SELECT)
     .single()
-  if (error) return fromSupabaseError(error)
-  return apiBody({ data }, 201)
+  if (error) return useApiStatus({ kind: 'supabase', supabase: error })
+  return useApiStatus({ kind: 'body', body: { data }, status: 201 })
 }

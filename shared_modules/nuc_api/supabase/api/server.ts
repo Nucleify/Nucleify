@@ -1,5 +1,5 @@
-export * from './gateway.server'
+export * from './gateway'
 export { resolveGatewayUserFromAccessToken } from './gateway_jwt'
 export * from './response'
 export * from './routes'
-export { ensureServerEnv, readServerEnv } from './server_env'
+export { ensureServerEnv } from './server_env'

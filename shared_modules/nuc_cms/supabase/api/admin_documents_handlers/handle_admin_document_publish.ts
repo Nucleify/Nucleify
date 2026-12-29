@@ -1,6 +1,6 @@
 import { requirePermission } from 'nuc_admin'
 import type { ApiContext, ApiHandlerResult } from 'nuc_api'
-import { apiBody, apiError, decodeSeg, fromSupabaseError } from 'nuc_api'
+import { decodeSeg, useApiStatus } from 'nuc_api'
 import {
   buildSearchText,
   getCollectionConfig,
@@ -28,7 +28,11 @@ export async function handleAdminDocumentPublish(
   const action = decodeSeg(ctx.segments[4] || '')
   if (action !== 'publish' && action !== 'unpublish') return null
   if (!getCollectionConfig(collectionSlug)) {
-    return apiError(404, 'Unknown collection')
+    return useApiStatus({
+      kind: 'error',
+      status: 404,
+      error: 'Unknown collection',
+    })
   }
 
   const publishGate = await requirePermission(
@@ -38,7 +42,12 @@ export async function handleAdminDocumentPublish(
   )
   if (!publishGate.ok) {
     const writeGate = await requirePermission(ctx.supabase, userId, 'cms.write')
-    if (!writeGate.ok) return apiError(publishGate.status, publishGate.error)
+    if (!writeGate.ok)
+      return useApiStatus({
+        kind: 'error',
+        status: publishGate.status,
+        error: publishGate.error,
+      })
   }
 
   const { data: existing } = await ctx.supabase
@@ -47,7 +56,12 @@ export async function handleAdminDocumentPublish(
     .eq('collection_slug', collectionSlug)
     .eq('id', id)
     .maybeSingle()
-  if (!existing) return apiError(404, 'Document not found')
+  if (!existing)
+    return useApiStatus({
+      kind: 'error',
+      status: 404,
+      error: 'Document not found',
+    })
 
   const now = new Date().toISOString()
   if (action === 'publish') {
@@ -88,13 +102,18 @@ export async function handleAdminDocumentPublish(
     .eq('id', id)
     .select(DOC_SELECT)
     .maybeSingle()
-  if (error) return fromSupabaseError(error)
-  if (!data) return apiError(404, 'Document not found')
+  if (error) return useApiStatus({ kind: 'supabase', supabase: error })
+  if (!data)
+    return useApiStatus({
+      kind: 'error',
+      status: 404,
+      error: 'Document not found',
+    })
   await recordCmsActivity(ctx.supabase, {
     actorId: userId,
     action: action === 'publish' ? 'document.publish' : 'document.unpublish',
     entityId: id,
     meta: { collection: collectionSlug },
   })
-  return apiBody({ data: toAdminRow(data) })
+  return useApiStatus({ kind: 'body', body: { data: toAdminRow(data) } })
 }

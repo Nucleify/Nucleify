@@ -2,7 +2,7 @@ import { getQuery } from 'h3'
 
 import { requirePermission } from 'nuc_admin'
 import type { ApiContext, ApiHandlerResult } from 'nuc_api'
-import { apiBody, apiError, decodeSeg, fromSupabaseError } from 'nuc_api'
+import { decodeSeg, useApiStatus } from 'nuc_api'
 import { getCollectionConfig } from 'nuc_cms'
 
 export async function handleAdminDocumentsList(
@@ -19,11 +19,20 @@ export async function handleAdminDocumentsList(
 
   const collectionSlug = decodeSeg(ctx.segments[2] || '')
   if (!getCollectionConfig(collectionSlug)) {
-    return apiError(404, 'Unknown collection')
+    return useApiStatus({
+      kind: 'error',
+      status: 404,
+      error: 'Unknown collection',
+    })
   }
 
   const gate = await requirePermission(ctx.supabase, userId, 'cms.read')
-  if (!gate.ok) return apiError(gate.status, gate.error)
+  if (!gate.ok)
+    return useApiStatus({
+      kind: 'error',
+      status: gate.status,
+      error: gate.error,
+    })
 
   const query = getQuery(ctx.event)
   const locale = String(query.locale ?? '').trim()
@@ -45,6 +54,6 @@ export async function handleAdminDocumentsList(
   else if (!includeTrash) q = q.neq('status', 'trash')
 
   const { data, error } = await q
-  if (error) return fromSupabaseError(error)
-  return apiBody({ data: data ?? [] })
+  if (error) return useApiStatus({ kind: 'supabase', supabase: error })
+  return useApiStatus({ kind: 'body', body: { data: data ?? [] } })
 }

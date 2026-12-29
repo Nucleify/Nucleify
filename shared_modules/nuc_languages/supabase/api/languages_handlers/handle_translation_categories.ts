@@ -1,5 +1,5 @@
 import type { ApiContext, ApiHandlerResult } from 'nuc_api'
-import { apiOk, fromSupabaseError, segLocale } from 'nuc_api'
+import { segLocale, useApiStatus } from 'nuc_api'
 
 import { categoryPrefixFromKey } from './category_prefix_from_key'
 
@@ -11,7 +11,7 @@ export async function handleTranslationCategories(
     .from('translations')
     .select('key')
     .eq('locale', locale)
-  if (error) return fromSupabaseError(error)
+  if (error) return useApiStatus({ kind: 'supabase', supabase: error })
   const counts = new Map<string, number>()
   for (const row of data ?? []) {
     const key = String((row as { key?: string }).key ?? '')
@@ -19,10 +19,11 @@ export async function handleTranslationCategories(
     const cat = categoryPrefixFromKey(key)
     counts.set(cat, (counts.get(cat) ?? 0) + 1)
   }
-  return apiOk(
+  return useApiStatus({
+    kind: 'ok',
     ctx,
-    [...counts.entries()]
+    data: [...counts.entries()]
       .map(([name, count]) => ({ name, count }))
-      .sort((a, b) => a.name.localeCompare(b.name))
-  )
+      .sort((a, b) => a.name.localeCompare(b.name)),
+  })
 }

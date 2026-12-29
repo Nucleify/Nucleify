@@ -1,12 +1,6 @@
 import { clearUserPermissionsCache, requirePermission } from 'nuc_admin'
 import type { ApiContext, ApiHandlerResult } from 'nuc_api'
-import {
-  apiBody,
-  apiError,
-  fromSupabaseError,
-  normalizeUuid,
-  readJsonBody,
-} from 'nuc_api'
+import { normalizeUuid, readJsonBody, useApiStatus } from 'nuc_api'
 
 import { loadUserRoleSlugs } from './load_user_role_slugs'
 
@@ -23,10 +17,20 @@ export async function handleAdminUserPatch(
   }
 
   const gate = await requirePermission(ctx.supabase, userId, 'users.write')
-  if (!gate.ok) return apiError(gate.status, gate.error)
+  if (!gate.ok)
+    return useApiStatus({
+      kind: 'error',
+      status: gate.status,
+      error: gate.error,
+    })
 
   const id = normalizeUuid(ctx.segments[2])
-  if (!id) return apiError(400, 'Invalid user id')
+  if (!id)
+    return useApiStatus({
+      kind: 'error',
+      status: 400,
+      error: 'Invalid user id',
+    })
 
   const body = await readJsonBody(ctx)
   const patch: Record<string, unknown> = {
@@ -46,7 +50,11 @@ export async function handleAdminUserPatch(
   if (body.status !== undefined) {
     const status = String(body.status)
     if (status !== 'active' && status !== 'disabled') {
-      return apiError(400, 'status must be active or disabled')
+      return useApiStatus({
+        kind: 'error',
+        status: 400,
+        error: 'status must be active or disabled',
+      })
     }
     patch.status = status
   }
@@ -57,8 +65,9 @@ export async function handleAdminUserPatch(
     .eq('id', id)
     .select('id, email, display_name, locale, status, created_at, updated_at')
     .maybeSingle()
-  if (error) return fromSupabaseError(error)
-  if (!data) return apiError(404, 'User not found')
+  if (error) return useApiStatus({ kind: 'supabase', supabase: error })
+  if (!data)
+    return useApiStatus({ kind: 'error', status: 404, error: 'User not found' })
 
   if (Array.isArray(body.role_slugs)) {
     const slugs = body.role_slugs.map((s) => String(s).trim()).filter(Boolean)
@@ -66,13 +75,14 @@ export async function handleAdminUserPatch(
       .from('roles')
       .select('id, slug')
       .in('slug', slugs.length ? slugs : ['__none__'])
-    if (rolesError) return fromSupabaseError(rolesError)
+    if (rolesError)
+      return useApiStatus({ kind: 'supabase', supabase: rolesError })
 
     const { error: delError } = await ctx.supabase
       .from('user_roles')
       .delete()
       .eq('user_id', id)
-    if (delError) return fromSupabaseError(delError)
+    if (delError) return useApiStatus({ kind: 'supabase', supabase: delError })
 
     if ((roles ?? []).length > 0) {
       const rows = (roles ?? []).map((r) => ({
@@ -82,13 +92,17 @@ export async function handleAdminUserPatch(
       const { error: insError } = await ctx.supabase
         .from('user_roles')
         .insert(rows)
-      if (insError) return fromSupabaseError(insError)
+      if (insError)
+        return useApiStatus({ kind: 'supabase', supabase: insError })
     }
     clearUserPermissionsCache()
   }
 
   const rolesByUser = await loadUserRoleSlugs(ctx, [id])
-  return apiBody({
-    data: { ...data, role_slugs: rolesByUser.get(id) ?? [] },
+  return useApiStatus({
+    kind: 'body',
+    body: {
+      data: { ...data, role_slugs: rolesByUser.get(id) ?? [] },
+    },
   })
 }

@@ -1,12 +1,5 @@
 import type { ApiContext, ApiHandlerResult } from 'nuc_api'
-import {
-  apiError,
-  apiOk,
-  fromSupabaseError,
-  nowIso,
-  readJsonBody,
-  segId,
-} from 'nuc_api'
+import { nowIso, readJsonBody, segId, useApiStatus } from 'nuc_api'
 import { formatRowsResponseTimestamps } from 'nuc_server'
 
 export async function handleTranslationPatch(
@@ -29,7 +22,16 @@ export async function handleTranslationPatch(
     .eq('id', id)
     .select('*')
     .maybeSingle()
-  if (error) return fromSupabaseError(error)
-  if (!data) return apiError(404, 'Translation not found')
-  return apiOk(ctx, formatRowsResponseTimestamps([data])[0])
+  if (error) return useApiStatus({ kind: 'supabase', supabase: error })
+  if (!data)
+    return useApiStatus({
+      kind: 'error',
+      status: 404,
+      error: 'Translation not found',
+    })
+  return useApiStatus({
+    kind: 'ok',
+    ctx,
+    data: formatRowsResponseTimestamps([data])[0],
+  })
 }

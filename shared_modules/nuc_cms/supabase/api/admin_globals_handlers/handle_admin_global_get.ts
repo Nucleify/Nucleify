@@ -2,7 +2,7 @@ import { getQuery } from 'h3'
 
 import { requirePermission } from 'nuc_admin'
 import type { ApiContext, ApiHandlerResult } from 'nuc_api'
-import { apiBody, apiError, decodeSeg, fromSupabaseError } from 'nuc_api'
+import { decodeSeg, useApiStatus } from 'nuc_api'
 import { getGlobalConfig } from 'nuc_cms'
 
 import { GLOBAL_SELECT } from './constants'
@@ -20,10 +20,16 @@ export async function handleAdminGlobalGet(
   }
 
   const slug = decodeSeg(ctx.segments[2] || '')
-  if (!getGlobalConfig(slug)) return apiError(404, 'Unknown global')
+  if (!getGlobalConfig(slug))
+    return useApiStatus({ kind: 'error', status: 404, error: 'Unknown global' })
 
   const gate = await requirePermission(ctx.supabase, userId, 'cms.read')
-  if (!gate.ok) return apiError(gate.status, gate.error)
+  if (!gate.ok)
+    return useApiStatus({
+      kind: 'error',
+      status: gate.status,
+      error: gate.error,
+    })
 
   const query = getQuery(ctx.event)
   const locale = String(query.locale ?? 'en').trim() || 'en'
@@ -34,18 +40,21 @@ export async function handleAdminGlobalGet(
     .eq('global_slug', slug)
     .eq('locale', locale)
     .maybeSingle()
-  if (error) return fromSupabaseError(error)
+  if (error) return useApiStatus({ kind: 'supabase', supabase: error })
 
   if (!data) {
-    return apiBody({
-      data: {
-        id: null,
-        global_slug: slug,
-        locale,
-        status: 'draft',
-        data: {},
+    return useApiStatus({
+      kind: 'body',
+      body: {
+        data: {
+          id: null,
+          global_slug: slug,
+          locale,
+          status: 'draft',
+          data: {},
+        },
       },
     })
   }
-  return apiBody({ data })
+  return useApiStatus({ kind: 'body', body: { data } })
 }

@@ -2,13 +2,7 @@ import { getQuery } from 'h3'
 
 import { requirePermission } from 'nuc_admin'
 import type { ApiContext, ApiHandlerResult } from 'nuc_api'
-import {
-  apiBody,
-  apiError,
-  decodeSeg,
-  fromSupabaseError,
-  readJsonBody,
-} from 'nuc_api'
+import { decodeSeg, readJsonBody, useApiStatus } from 'nuc_api'
 import { getGlobalConfig } from 'nuc_cms'
 
 import { GLOBAL_SELECT } from './constants'
@@ -27,7 +21,8 @@ export async function handleAdminGlobalPatch(
   }
 
   const slug = decodeSeg(ctx.segments[2] || '')
-  if (!getGlobalConfig(slug)) return apiError(404, 'Unknown global')
+  if (!getGlobalConfig(slug))
+    return useApiStatus({ kind: 'error', status: 404, error: 'Unknown global' })
 
   const writeGate = await requirePermission(ctx.supabase, userId, 'cms.write')
   if (!writeGate.ok) {
@@ -38,10 +33,18 @@ export async function handleAdminGlobalPatch(
         'settings.write'
       )
       if (!settingsGate.ok) {
-        return apiError(writeGate.status, writeGate.error)
+        return useApiStatus({
+          kind: 'error',
+          status: writeGate.status,
+          error: writeGate.error,
+        })
       }
     } else {
-      return apiError(writeGate.status, writeGate.error)
+      return useApiStatus({
+        kind: 'error',
+        status: writeGate.status,
+        error: writeGate.error,
+      })
     }
   }
 
@@ -50,7 +53,11 @@ export async function handleAdminGlobalPatch(
   const locale = String(body.locale ?? query.locale ?? 'en').trim() || 'en'
   const status = String(body.status ?? 'draft')
   if (status !== 'draft' && status !== 'published') {
-    return apiError(400, 'status must be draft or published')
+    return useApiStatus({
+      kind: 'error',
+      status: 400,
+      error: 'status must be draft or published',
+    })
   }
   const data = isPlainObject(body.data) ? body.data : {}
   const now = new Date().toISOString()
@@ -61,7 +68,7 @@ export async function handleAdminGlobalPatch(
     .eq('global_slug', slug)
     .eq('locale', locale)
     .maybeSingle()
-  if (findError) return fromSupabaseError(findError)
+  if (findError) return useApiStatus({ kind: 'supabase', supabase: findError })
 
   if (existing?.id) {
     const { data: row, error } = await ctx.supabase
@@ -70,8 +77,8 @@ export async function handleAdminGlobalPatch(
       .eq('id', existing.id)
       .select(GLOBAL_SELECT)
       .single()
-    if (error) return fromSupabaseError(error)
-    return apiBody({ data: row })
+    if (error) return useApiStatus({ kind: 'supabase', supabase: error })
+    return useApiStatus({ kind: 'body', body: { data: row } })
   }
 
   const { data: row, error } = await ctx.supabase
@@ -85,6 +92,6 @@ export async function handleAdminGlobalPatch(
     })
     .select(GLOBAL_SELECT)
     .single()
-  if (error) return fromSupabaseError(error)
-  return apiBody({ data: row }, 201)
+  if (error) return useApiStatus({ kind: 'supabase', supabase: error })
+  return useApiStatus({ kind: 'body', body: { data: row }, status: 201 })
 }

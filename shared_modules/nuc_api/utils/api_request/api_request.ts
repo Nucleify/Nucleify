@@ -4,8 +4,7 @@ import { parseApiError } from './parse_api_error'
 import { inflightGetRequests } from './state'
 
 import { getSupabaseAccessToken } from '../../supabase/client'
-import type { HttpMethodType } from '../../types/http/functions'
-import type { ApiResponseType } from '../../types/response/variables'
+import type { ApiResponseType, HttpMethodType } from '../../types/request'
 
 export async function apiRequest<T>(
   url: string,

@@ -2,7 +2,7 @@ import { getQuery } from 'h3'
 
 import { requirePermission } from 'nuc_admin'
 import type { ApiContext, ApiHandlerResult } from 'nuc_api'
-import { apiBody, apiError, fromSupabaseError } from 'nuc_api'
+import { useApiStatus } from 'nuc_api'
 
 export async function handleAdminCommentsList(
   ctx: ApiContext,
@@ -22,7 +22,12 @@ export async function handleAdminCommentsList(
   )
   if (!gate.ok) {
     const read = await requirePermission(ctx.supabase, userId, 'cms.read')
-    if (!read.ok) return apiError(gate.status, gate.error)
+    if (!read.ok)
+      return useApiStatus({
+        kind: 'error',
+        status: gate.status,
+        error: gate.error,
+      })
   }
   const status = String(getQuery(ctx.event).status ?? '').trim()
   let q = ctx.supabase
@@ -34,6 +39,6 @@ export async function handleAdminCommentsList(
     .limit(100)
   if (status) q = q.eq('status', status)
   const { data, error } = await q
-  if (error) return fromSupabaseError(error)
-  return apiBody({ data: data ?? [] })
+  if (error) return useApiStatus({ kind: 'supabase', supabase: error })
+  return useApiStatus({ kind: 'body', body: { data: data ?? [] } })
 }

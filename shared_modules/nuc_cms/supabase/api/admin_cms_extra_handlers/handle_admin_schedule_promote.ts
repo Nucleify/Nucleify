@@ -1,6 +1,6 @@
 import { requirePermission } from 'nuc_admin'
 import type { ApiContext, ApiHandlerResult } from 'nuc_api'
-import { apiBody, apiError, fromSupabaseError } from 'nuc_api'
+import { useApiStatus } from 'nuc_api'
 import { recordCmsActivity } from 'nuc_cms'
 
 export async function handleAdminSchedulePromote(
@@ -16,7 +16,12 @@ export async function handleAdminSchedulePromote(
     return null
   }
   const gate = await requirePermission(ctx.supabase, userId, 'cms.publish')
-  if (!gate.ok) return apiError(gate.status, gate.error)
+  if (!gate.ok)
+    return useApiStatus({
+      kind: 'error',
+      status: gate.status,
+      error: gate.error,
+    })
 
   const now = new Date().toISOString()
   const { data, error } = await ctx.supabase
@@ -25,7 +30,7 @@ export async function handleAdminSchedulePromote(
     .eq('status', 'scheduled')
     .lte('published_at', now)
     .select('id, slug, collection_slug')
-  if (error) return fromSupabaseError(error)
+  if (error) return useApiStatus({ kind: 'supabase', supabase: error })
   for (const row of data ?? []) {
     await recordCmsActivity(ctx.supabase, {
       actorId: userId,
@@ -34,5 +39,8 @@ export async function handleAdminSchedulePromote(
       meta: { slug: row.slug, collection: row.collection_slug },
     })
   }
-  return apiBody({ data: { promoted: data?.length ?? 0, items: data ?? [] } })
+  return useApiStatus({
+    kind: 'body',
+    body: { data: { promoted: data?.length ?? 0, items: data ?? [] } },
+  })
 }

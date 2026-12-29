@@ -2,7 +2,7 @@ import { getQuery } from 'h3'
 
 import { requirePermission } from 'nuc_admin'
 import type { ApiContext, ApiHandlerResult } from 'nuc_api'
-import { apiDeleted, apiError, decodeSeg, fromSupabaseError } from 'nuc_api'
+import { decodeSeg, useApiStatus } from 'nuc_api'
 import { getCollectionConfig, recordCmsActivity } from 'nuc_cms'
 
 export async function handleAdminDocumentDelete(
@@ -20,12 +20,22 @@ export async function handleAdminDocumentDelete(
   const collectionSlug = decodeSeg(ctx.segments[2] || '')
   const id = decodeSeg(ctx.segments[3] || '')
   if (!getCollectionConfig(collectionSlug)) {
-    return apiError(404, 'Unknown collection')
+    return useApiStatus({
+      kind: 'error',
+      status: 404,
+      error: 'Unknown collection',
+    })
   }
-  if (!id) return apiError(400, 'id required')
+  if (!id)
+    return useApiStatus({ kind: 'error', status: 400, error: 'id required' })
 
   const gate = await requirePermission(ctx.supabase, userId, 'cms.write')
-  if (!gate.ok) return apiError(gate.status, gate.error)
+  if (!gate.ok)
+    return useApiStatus({
+      kind: 'error',
+      status: gate.status,
+      error: gate.error,
+    })
 
   const soft = String(getQuery(ctx.event).hard ?? '') !== '1'
   if (soft) {
@@ -35,14 +45,14 @@ export async function handleAdminDocumentDelete(
       .update({ status: 'trash', deleted_at: now, updated_at: now })
       .eq('collection_slug', collectionSlug)
       .eq('id', id)
-    if (error) return fromSupabaseError(error)
+    if (error) return useApiStatus({ kind: 'supabase', supabase: error })
     await recordCmsActivity(ctx.supabase, {
       actorId: userId,
       action: 'document.trash',
       entityId: id,
       meta: { collection: collectionSlug },
     })
-    return apiDeleted()
+    return useApiStatus({ kind: 'deleted' })
   }
 
   const { error } = await ctx.supabase
@@ -50,12 +60,12 @@ export async function handleAdminDocumentDelete(
     .delete()
     .eq('collection_slug', collectionSlug)
     .eq('id', id)
-  if (error) return fromSupabaseError(error)
+  if (error) return useApiStatus({ kind: 'supabase', supabase: error })
   await recordCmsActivity(ctx.supabase, {
     actorId: userId,
     action: 'document.delete',
     entityId: id,
     meta: { collection: collectionSlug },
   })
-  return apiDeleted()
+  return useApiStatus({ kind: 'deleted' })
 }

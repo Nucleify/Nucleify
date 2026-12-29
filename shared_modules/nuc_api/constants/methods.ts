@@ -1,3 +1,9 @@
-import type { HttpMethodType } from '../types/http/functions'
+import type { HttpMethodType } from '../types/request'
 
-export const httpMethods: HttpMethodType[] = ['GET', 'POST', 'PUT', 'DELETE']
+export const httpMethods: HttpMethodType[] = [
+  'GET',
+  'POST',
+  'PUT',
+  'DELETE',
+  'PATCH',
+]

@@ -1,10 +1,5 @@
 import type { ApiContext, ApiHandlerResult } from 'nuc_api'
-import {
-  apiMethodNotAllowed,
-  apiNotHandled,
-  dispatchAuthRoutes,
-  withGatewayUser,
-} from 'nuc_api'
+import { dispatchWith, useApiStatus, withGatewayUser } from 'nuc_api'
 
 import { adminRoutes } from './constants'
 
@@ -12,9 +7,9 @@ import { adminRoutes } from './constants'
 export async function handleAdminApi(
   ctx: ApiContext
 ): Promise<ApiHandlerResult> {
-  if (ctx.segments[0] !== 'admin') return apiNotHandled()
+  if (ctx.segments[0] !== 'admin') return useApiStatus()
   return withGatewayUser(ctx, async (gatewayCtx, userId) => {
-    const result = await dispatchAuthRoutes(adminRoutes, gatewayCtx, userId)
-    return result ?? apiMethodNotAllowed()
+    const result = await dispatchWith(adminRoutes, gatewayCtx, userId)
+    return result ?? useApiStatus(405)
   })
 }

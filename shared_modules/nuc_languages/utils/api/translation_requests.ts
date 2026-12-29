@@ -4,28 +4,25 @@ import { getTranslationCategories } from './get_translation_categories'
 import { getTranslationsPage } from './get_translations_page'
 import { updateTranslationValue } from './update_translation_value'
 
-import type { CloseDialogType } from '../../../nuc_api/types/request/variables'
-import type { AppFramework } from '../../../nuc_api/utils/app_framework'
-import { createEntityRequestState } from '../../../nuc_api/utils/create_entity_request_state'
-import { createEntityRequestsCore } from '../../../nuc_api/utils/create_entity_requests.core'
-import { useApiSuccess } from '../../../nuc_api/utils/use_api_success'
+import type { CloseDialogType } from '../../../nuc_api/types/request'
+import { apiSuccess } from '../../../nuc_api/utils/api_success'
+import { createEntityRequests } from '../../../nuc_api/utils/entity_requests'
+import { createRequestState } from '../../../nuc_api/utils/entity_state'
 import type { UseLoadingInterface } from '../../../nuc_globals/loading/types/loading/interfaces'
 import { useLoading } from '../../../nuc_globals/loading/utils/use_loading'
 import type { NucTranslationRequestsInterface } from '../../types/api/translation/interfaces'
 import type { NucTranslationObjectInterface } from '../../types/object/translation/interfaces'
 
 export function translationRequests(
-  close?: CloseDialogType,
-  framework: AppFramework = 'nuxt'
+  close?: CloseDialogType
 ): NucTranslationRequestsInterface {
   const { results, setResults } =
-    createEntityRequestState<NucTranslationObjectInterface>(framework)
+    createRequestState<NucTranslationObjectInterface>()
 
   const { loading, setLoading }: UseLoadingInterface = useLoading()
-  const { apiSuccess } = useApiSuccess()
 
   const { getAll, store, edit, remove } =
-    createEntityRequestsCore<NucTranslationObjectInterface>({
+    createEntityRequests<NucTranslationObjectInterface>({
       baseUrl: TRANSLATIONS_URL,
       close,
       apiSuccess,

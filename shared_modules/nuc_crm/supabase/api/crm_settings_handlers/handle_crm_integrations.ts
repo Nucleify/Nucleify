@@ -1,5 +1,5 @@
 import type { ApiAuthRoute } from 'nuc_api'
-import { apiBody, whenAuth } from 'nuc_api'
+import { useApiStatus, whenAuth } from 'nuc_api'
 
 import { crmGate, readCrmEnv } from '../crm_context'
 
@@ -21,6 +21,6 @@ export const handleCrmIntegrations: ApiAuthRoute = whenAuth(
       resendReplyTo: env.replyTo,
       knowledgeApiToken: Boolean(env.knowledgeApiToken),
     }
-    return apiBody({ data })
+    return useApiStatus({ kind: 'body', body: { data } })
   }
 )

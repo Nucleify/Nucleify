@@ -1,5 +1,5 @@
 import type { ApiContext, ApiHandlerResult } from 'nuc_api'
-import { apiOk, fromSupabaseError, segLocale } from 'nuc_api'
+import { segLocale, useApiStatus } from 'nuc_api'
 
 import { fetchTranslationsByLocale } from './fetch_translations_by_locale'
 
@@ -11,6 +11,6 @@ export async function handleTranslationLocale(
     ctx.supabase,
     segLocale(ctx)!
   )
-  if (error) return fromSupabaseError(error)
-  return apiOk(ctx, rows)
+  if (error) return useApiStatus({ kind: 'supabase', supabase: error })
+  return useApiStatus({ kind: 'ok', ctx, data: rows })
 }

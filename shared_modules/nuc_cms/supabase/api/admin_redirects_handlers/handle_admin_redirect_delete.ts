@@ -1,6 +1,6 @@
 import { requirePermission } from 'nuc_admin'
 import type { ApiContext, ApiHandlerResult } from 'nuc_api'
-import { apiDeleted, apiError, decodeSeg, fromSupabaseError } from 'nuc_api'
+import { decodeSeg, useApiStatus } from 'nuc_api'
 
 export async function handleAdminRedirectDelete(
   ctx: ApiContext,
@@ -14,14 +14,20 @@ export async function handleAdminRedirectDelete(
     return null
   }
   const gate = await requirePermission(ctx.supabase, userId, 'cms.write')
-  if (!gate.ok) return apiError(gate.status, gate.error)
+  if (!gate.ok)
+    return useApiStatus({
+      kind: 'error',
+      status: gate.status,
+      error: gate.error,
+    })
 
   const id = decodeSeg(ctx.segments[2] || '')
-  if (!id) return apiError(400, 'id required')
+  if (!id)
+    return useApiStatus({ kind: 'error', status: 400, error: 'id required' })
   const { error } = await ctx.supabase
     .from('cms_redirects')
     .delete()
     .eq('id', id)
-  if (error) return fromSupabaseError(error)
-  return apiDeleted()
+  if (error) return useApiStatus({ kind: 'supabase', supabase: error })
+  return useApiStatus({ kind: 'deleted' })
 }

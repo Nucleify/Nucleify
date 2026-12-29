@@ -1,7 +1,7 @@
 import { getQuery } from 'h3'
 
 import type { ApiContext, ApiHandlerResult } from 'nuc_api'
-import { apiOk, fromSupabaseError } from 'nuc_api'
+import { useApiStatus } from 'nuc_api'
 import { formatRowsResponseTimestamps } from 'nuc_server'
 
 import { buildTranslationSearchFilter } from './build_translation_search_filter'
@@ -34,13 +34,17 @@ export async function handleTranslationList(
   const { data, error, count } = await q
     .order('key', { ascending: true })
     .range(from, from + perPage - 1)
-  if (error) return fromSupabaseError(error)
+  if (error) return useApiStatus({ kind: 'supabase', supabase: error })
 
   const total = count ?? 0
-  return apiOk(ctx, {
-    data: formatRowsResponseTimestamps((data ?? []) as unknown[]),
-    current_page: page,
-    last_page: Math.max(1, Math.ceil(total / perPage)),
-    total,
+  return useApiStatus({
+    kind: 'ok',
+    ctx,
+    data: {
+      data: formatRowsResponseTimestamps((data ?? []) as unknown[]),
+      current_page: page,
+      last_page: Math.max(1, Math.ceil(total / perPage)),
+      total,
+    },
   })
 }

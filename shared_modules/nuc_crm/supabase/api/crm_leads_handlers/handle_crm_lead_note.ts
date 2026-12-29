@@ -1,5 +1,5 @@
 import type { ApiAuthRoute } from 'nuc_api'
-import { apiBody, apiError, readJsonBody, whenAuth } from 'nuc_api'
+import { readJsonBody, useApiStatus, whenAuth } from 'nuc_api'
 
 import {
   crmGate,
@@ -18,12 +18,22 @@ export const handleCrmLeadNote: ApiAuthRoute = whenAuth(
     const denied = await crmGate(ctx, userId, 'crm.write')
     if (denied) return denied
     const id = ctx.segments[3]
-    if (!isUuid(id)) return apiError(400, 'Invalid lead id.')
+    if (!isUuid(id))
+      return useApiStatus({
+        kind: 'error',
+        status: 400,
+        error: 'Invalid lead id.',
+      })
     const body = await readJsonBody(ctx)
     const text = String(body.text ?? '')
       .trim()
       .slice(0, 4000)
-    if (!text) return apiError(400, 'Note is empty.')
+    if (!text)
+      return useApiStatus({
+        kind: 'error',
+        status: 400,
+        error: 'Note is empty.',
+      })
     const isContact = body.kind === 'contact'
     const method = ['call', 'email', 'meeting'].includes(String(body.method))
       ? String(body.method)
@@ -36,7 +46,12 @@ export const handleCrmLeadNote: ApiAuthRoute = whenAuth(
       author,
       isContact ? { text, method } : { text }
     )
-    if (logError) return apiError(500, logError)
-    return apiBody({ data: { ok: true } }, 201)
+    if (logError)
+      return useApiStatus({ kind: 'error', status: 500, error: logError })
+    return useApiStatus({
+      kind: 'body',
+      body: { data: { ok: true } },
+      status: 201,
+    })
   }
 )

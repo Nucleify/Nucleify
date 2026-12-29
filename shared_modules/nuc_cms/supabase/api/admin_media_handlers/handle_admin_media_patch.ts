@@ -1,12 +1,6 @@
 import { requirePermission } from 'nuc_admin'
 import type { ApiContext, ApiHandlerResult } from 'nuc_api'
-import {
-  apiBody,
-  apiError,
-  decodeSeg,
-  fromSupabaseError,
-  readJsonBody,
-} from 'nuc_api'
+import { decodeSeg, readJsonBody, useApiStatus } from 'nuc_api'
 
 import { MEDIA_SELECT } from './constants'
 
@@ -22,10 +16,16 @@ export async function handleAdminMediaPatch(
     return null
   }
   const gate = await requirePermission(ctx.supabase, userId, 'media.write')
-  if (!gate.ok) return apiError(gate.status, gate.error)
+  if (!gate.ok)
+    return useApiStatus({
+      kind: 'error',
+      status: gate.status,
+      error: gate.error,
+    })
 
   const id = decodeSeg(ctx.segments[2] || '')
-  if (!id) return apiError(400, 'id required')
+  if (!id)
+    return useApiStatus({ kind: 'error', status: 400, error: 'id required' })
   const body = await readJsonBody(ctx)
   const patch: Record<string, unknown> = {}
   if (body.alt !== undefined) patch.alt = String(body.alt ?? '')
@@ -43,7 +43,12 @@ export async function handleAdminMediaPatch(
     .eq('id', id)
     .select(MEDIA_SELECT)
     .maybeSingle()
-  if (error) return fromSupabaseError(error)
-  if (!data) return apiError(404, 'Media not found')
-  return apiBody({ data })
+  if (error) return useApiStatus({ kind: 'supabase', supabase: error })
+  if (!data)
+    return useApiStatus({
+      kind: 'error',
+      status: 404,
+      error: 'Media not found',
+    })
+  return useApiStatus({ kind: 'body', body: { data } })
 }

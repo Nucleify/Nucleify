@@ -1,1 +1,1 @@
-export { translationRequests } from './translation_requests'
+export * from './translation_requests'

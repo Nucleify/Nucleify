@@ -1,5 +1,5 @@
 import type { ApiAuthRoute } from 'nuc_api'
-import { apiBody, fromSupabaseError, whenAuth } from 'nuc_api'
+import { useApiStatus, whenAuth } from 'nuc_api'
 
 import { loadActiveLeads } from './load_active_leads'
 import {
@@ -26,7 +26,7 @@ export const handleCrmFollowupCheck: ApiAuthRoute = whenAuth(
     if (denied) return denied
     const settings = await loadCrmSettings(ctx.supabase)
     const { leads, error } = await loadActiveLeads(ctx)
-    if (error) return fromSupabaseError(error)
+    if (error) return useApiStatus({ kind: 'supabase', supabase: error })
     const now = new Date()
     const followups = leads
       .map((lead) => ({
@@ -88,14 +88,17 @@ export const handleCrmFollowupCheck: ApiAuthRoute = whenAuth(
       digestError = result.error
     }
 
-    return apiBody({
-      data: {
-        followups: followups.length,
-        overdueReplies: overdue.length,
-        nextActions: nextActions.length,
-        remindersLogged: logged,
-        digestSent,
-        digestError,
+    return useApiStatus({
+      kind: 'body',
+      body: {
+        data: {
+          followups: followups.length,
+          overdueReplies: overdue.length,
+          nextActions: nextActions.length,
+          remindersLogged: logged,
+          digestSent,
+          digestError,
+        },
       },
     })
   }

@@ -2,7 +2,7 @@ import { getQuery } from 'h3'
 
 import { requirePermission } from 'nuc_admin'
 import type { ApiContext, ApiHandlerResult } from 'nuc_api'
-import { apiDeleted, apiError, decodeSeg, fromSupabaseError } from 'nuc_api'
+import { decodeSeg, useApiStatus } from 'nuc_api'
 
 export async function handleAdminMediaDelete(
   ctx: ApiContext,
@@ -16,10 +16,16 @@ export async function handleAdminMediaDelete(
     return null
   }
   const gate = await requirePermission(ctx.supabase, userId, 'media.write')
-  if (!gate.ok) return apiError(gate.status, gate.error)
+  if (!gate.ok)
+    return useApiStatus({
+      kind: 'error',
+      status: gate.status,
+      error: gate.error,
+    })
 
   const id = decodeSeg(ctx.segments[2] || '')
-  if (!id) return apiError(400, 'id required')
+  if (!id)
+    return useApiStatus({ kind: 'error', status: 400, error: 'id required' })
 
   // Soft-delete by default; ?hard=1 removes storage object.
   const hard = String(getQuery(ctx.event).hard ?? '') === '1'
@@ -28,8 +34,8 @@ export async function handleAdminMediaDelete(
       .from('cms_media')
       .update({ deleted_at: new Date().toISOString() })
       .eq('id', id)
-    if (error) return fromSupabaseError(error)
-    return apiDeleted()
+    if (error) return useApiStatus({ kind: 'supabase', supabase: error })
+    return useApiStatus({ kind: 'deleted' })
   }
 
   const { data: existing } = await ctx.supabase
@@ -39,10 +45,10 @@ export async function handleAdminMediaDelete(
     .maybeSingle()
 
   const { error } = await ctx.supabase.from('cms_media').delete().eq('id', id)
-  if (error) return fromSupabaseError(error)
+  if (error) return useApiStatus({ kind: 'supabase', supabase: error })
 
   if (existing?.storage_path) {
     await ctx.supabase.storage.from('cms-media').remove([existing.storage_path])
   }
-  return apiDeleted()
+  return useApiStatus({ kind: 'deleted' })
 }

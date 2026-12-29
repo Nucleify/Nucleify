@@ -1,5 +1,5 @@
 import type { ApiAuthRoute } from 'nuc_api'
-import { apiBody, apiError, readJsonBody, whenAuth } from 'nuc_api'
+import { readJsonBody, useApiStatus, whenAuth } from 'nuc_api'
 
 import { crmGate, resolveAuthorName, writeCrmSetting } from '../crm_context'
 
@@ -14,7 +14,11 @@ export const handleCrmKnowledgePut: ApiAuthRoute = whenAuth(
     const body = await readJsonBody(ctx)
     const base = parseKnowledgeBase(body.base ?? body)
     if (JSON.stringify(base).length > 1024 * 1024) {
-      return apiError(400, 'Knowledge base must not exceed 1 MB.')
+      return useApiStatus({
+        kind: 'error',
+        status: 400,
+        error: 'Knowledge base must not exceed 1 MB.',
+      })
     }
     const author = await resolveAuthorName(ctx.supabase, userId)
     const error = await writeCrmSetting(
@@ -23,7 +27,7 @@ export const handleCrmKnowledgePut: ApiAuthRoute = whenAuth(
       base,
       author
     )
-    if (error) return apiError(500, error)
-    return apiBody({ data: base })
+    if (error) return useApiStatus({ kind: 'error', status: 500, error: error })
+    return useApiStatus({ kind: 'body', body: { data: base } })
   }
 )

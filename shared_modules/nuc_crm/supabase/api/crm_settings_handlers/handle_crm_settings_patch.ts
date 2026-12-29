@@ -1,5 +1,5 @@
 import type { ApiAuthRoute } from 'nuc_api'
-import { apiBody, apiError, readJsonBody, whenAuth } from 'nuc_api'
+import { readJsonBody, useApiStatus, whenAuth } from 'nuc_api'
 
 import {
   crmGate,
@@ -37,8 +37,12 @@ export const handleCrmSettingsPatch: ApiAuthRoute = whenAuth(
     }
     for (const [key, value] of writes) {
       const error = await writeCrmSetting(ctx.supabase, key, value, author)
-      if (error) return apiError(500, error)
+      if (error)
+        return useApiStatus({ kind: 'error', status: 500, error: error })
     }
-    return apiBody({ data: await loadCrmSettings(ctx.supabase) })
+    return useApiStatus({
+      kind: 'body',
+      body: { data: await loadCrmSettings(ctx.supabase) },
+    })
   }
 )

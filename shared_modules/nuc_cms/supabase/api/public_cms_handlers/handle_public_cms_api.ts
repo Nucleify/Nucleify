@@ -1,13 +1,7 @@
 import { getQuery, readBody } from 'h3'
 
 import type { ApiContext, ApiHandlerResult } from 'nuc_api'
-import {
-  apiBody,
-  apiError,
-  apiNotHandled,
-  decodeSeg,
-  fromSupabaseError,
-} from 'nuc_api'
+import { decodeSeg, useApiStatus } from 'nuc_api'
 import { verifyPreviewToken } from 'nuc_cms/cms/preview_token'
 
 import { documentPayload } from './document_payload'
@@ -16,18 +10,22 @@ import { documentPayload } from './document_payload'
 export async function handlePublicCmsApi(
   ctx: ApiContext
 ): Promise<ApiHandlerResult> {
-  if (ctx.segments[0] !== 'public') return apiNotHandled()
+  if (ctx.segments[0] !== 'public') return useApiStatus()
 
   // GET /api/public/preview/:slug?token=&locale=
   if (ctx.segments[1] === 'preview' && ctx.method === 'GET') {
-    if (ctx.segments.length !== 3) return apiNotHandled()
+    if (ctx.segments.length !== 3) return useApiStatus()
     const slug = decodeSeg(ctx.segments[2] || '')
     const query = getQuery(ctx.event)
     const token = String(query.token ?? '')
     const locale = String(query.locale ?? 'en').trim() || 'en'
     const verified = await verifyPreviewToken(token)
     if (!verified || verified.slug !== slug || verified.locale !== locale) {
-      return apiError(403, 'Invalid or expired preview token')
+      return useApiStatus({
+        kind: 'error',
+        status: 403,
+        error: 'Invalid or expired preview token',
+      })
     }
     const { data, error } = await ctx.supabase
       .from('cms_documents')
@@ -39,23 +37,31 @@ export async function handlePublicCmsApi(
       .eq('locale', locale)
       .neq('status', 'trash')
       .maybeSingle()
-    if (error) return fromSupabaseError(error)
-    if (!data) return apiError(404, 'Document not found')
+    if (error) return useApiStatus({ kind: 'supabase', supabase: error })
+    if (!data)
+      return useApiStatus({
+        kind: 'error',
+        status: 404,
+        error: 'Document not found',
+      })
     const { draft_data: draft, ...row } = data as Record<string, unknown>
     if (draft && typeof draft === 'object' && !Array.isArray(draft)) {
       row.data = draft
     }
-    return apiBody({
-      data: {
-        ...documentPayload(row),
-        preview: true,
+    return useApiStatus({
+      kind: 'body',
+      body: {
+        data: {
+          ...documentPayload(row),
+          preview: true,
+        },
       },
     })
   }
 
   // GET /api/public/globals/:slug?locale=
   if (ctx.segments[1] === 'globals' && ctx.method === 'GET') {
-    if (ctx.segments.length !== 3) return apiNotHandled()
+    if (ctx.segments.length !== 3) return useApiStatus()
     const globalSlug = decodeSeg(ctx.segments[2] || '')
     const locale = String(getQuery(ctx.event).locale ?? 'en').trim() || 'en'
     const { data, error } = await ctx.supabase
@@ -65,19 +71,25 @@ export async function handlePublicCmsApi(
       .eq('locale', locale)
       .eq('status', 'published')
       .maybeSingle()
-    if (error) return fromSupabaseError(error)
+    if (error) return useApiStatus({ kind: 'supabase', supabase: error })
     if (!data) {
-      return apiBody({
-        data: { slug: globalSlug, locale, data: {}, source: 'missing' },
+      return useApiStatus({
+        kind: 'body',
+        body: {
+          data: { slug: globalSlug, locale, data: {}, source: 'missing' },
+        },
       })
     }
-    return apiBody({
-      data: {
-        slug: data.global_slug,
-        locale: data.locale,
-        data: data.data ?? {},
-        updated_at: data.updated_at,
-        source: 'cms',
+    return useApiStatus({
+      kind: 'body',
+      body: {
+        data: {
+          slug: data.global_slug,
+          locale: data.locale,
+          data: data.data ?? {},
+          updated_at: data.updated_at,
+          source: 'cms',
+        },
       },
     })
   }
@@ -93,13 +105,13 @@ export async function handlePublicCmsApi(
       .select('from_path, to_path, status_code, enabled')
       .eq('enabled', true)
       .order('from_path', { ascending: true })
-    if (error) return fromSupabaseError(error)
-    return apiBody({ data: data ?? [] })
+    if (error) return useApiStatus({ kind: 'supabase', supabase: error })
+    return useApiStatus({ kind: 'body', body: { data: data ?? [] } })
   }
 
   // GET /api/public/menus/:slug?locale=
   if (ctx.segments[1] === 'menus' && ctx.method === 'GET') {
-    if (ctx.segments.length !== 3) return apiNotHandled()
+    if (ctx.segments.length !== 3) return useApiStatus()
     const menuSlug = decodeSeg(ctx.segments[2] || '')
     const locale = String(getQuery(ctx.event).locale ?? 'en').trim() || 'en'
     const { data, error } = await ctx.supabase
@@ -108,19 +120,25 @@ export async function handlePublicCmsApi(
       .eq('slug', menuSlug)
       .eq('locale', locale)
       .maybeSingle()
-    if (error) return fromSupabaseError(error)
+    if (error) return useApiStatus({ kind: 'supabase', supabase: error })
     if (!data) {
-      return apiBody({
-        data: { slug: menuSlug, locale, items: [], source: 'missing' },
+      return useApiStatus({
+        kind: 'body',
+        body: {
+          data: { slug: menuSlug, locale, items: [], source: 'missing' },
+        },
       })
     }
-    return apiBody({
-      data: {
-        slug: data.slug,
-        locale: data.locale,
-        label: data.label,
-        items: data.items ?? [],
-        source: 'cms',
+    return useApiStatus({
+      kind: 'body',
+      body: {
+        data: {
+          slug: data.slug,
+          locale: data.locale,
+          label: data.label,
+          items: data.items ?? [],
+          source: 'cms',
+        },
       },
     })
   }
@@ -139,7 +157,7 @@ export async function handlePublicCmsApi(
         .eq('locale', locale)
         .order('published_at', { ascending: false })
         .limit(50)
-      if (error) return fromSupabaseError(error)
+      if (error) return useApiStatus({ kind: 'supabase', supabase: error })
       const posts = (data ?? []).map((row) => {
         const payload =
           row.data && typeof row.data === 'object'
@@ -159,7 +177,7 @@ export async function handlePublicCmsApi(
           seo: payload.seo ?? null,
         }
       })
-      return apiBody({ data: { locale, posts } })
+      return useApiStatus({ kind: 'body', body: { data: { locale, posts } } })
     }
     if (ctx.segments.length === 3) {
       const slug = decodeSeg(ctx.segments[2] || '')
@@ -173,10 +191,18 @@ export async function handlePublicCmsApi(
         .eq('locale', locale)
         .eq('status', 'published')
         .maybeSingle()
-      if (error) return fromSupabaseError(error)
-      if (!data) return apiError(404, 'Post not found')
-      return apiBody({
-        data: documentPayload(data as Record<string, unknown>),
+      if (error) return useApiStatus({ kind: 'supabase', supabase: error })
+      if (!data)
+        return useApiStatus({
+          kind: 'error',
+          status: 404,
+          error: 'Post not found',
+        })
+      return useApiStatus({
+        kind: 'body',
+        body: {
+          data: documentPayload(data as Record<string, unknown>),
+        },
       })
     }
   }
@@ -192,8 +218,8 @@ export async function handlePublicCmsApi(
         .eq('status', 'approved')
         .order('created_at', { ascending: true })
         .limit(200)
-      if (error) return fromSupabaseError(error)
-      return apiBody({ data: data ?? [] })
+      if (error) return useApiStatus({ kind: 'supabase', supabase: error })
+      return useApiStatus({ kind: 'body', body: { data: data ?? [] } })
     }
     if (ctx.method === 'POST' && ctx.segments.length === 2) {
       const body = (await readBody(ctx.event)) as Record<string, unknown>
@@ -208,7 +234,11 @@ export async function handlePublicCmsApi(
         .trim()
         .slice(0, 4000)
       if (!documentId || !authorName || !text) {
-        return apiError(400, 'documentId, authorName, and body required')
+        return useApiStatus({
+          kind: 'error',
+          status: 400,
+          error: 'documentId, authorName, and body required',
+        })
       }
       const { data: doc } = await ctx.supabase
         .from('cms_documents')
@@ -217,7 +247,12 @@ export async function handlePublicCmsApi(
         .eq('collection_slug', 'posts')
         .eq('status', 'published')
         .maybeSingle()
-      if (!doc) return apiError(404, 'Post not found')
+      if (!doc)
+        return useApiStatus({
+          kind: 'error',
+          status: 404,
+          error: 'Post not found',
+        })
       const { data, error } = await ctx.supabase
         .from('cms_comments')
         .insert({
@@ -229,8 +264,8 @@ export async function handlePublicCmsApi(
         })
         .select('id, status, created_at')
         .single()
-      if (error) return fromSupabaseError(error)
-      return apiBody({ data }, 201)
+      if (error) return useApiStatus({ kind: 'supabase', supabase: error })
+      return useApiStatus({ kind: 'body', body: { data }, status: 201 })
     }
   }
 
@@ -247,7 +282,8 @@ export async function handlePublicCmsApi(
       .eq('status', 'published')
       .eq('locale', locale)
       .in('collection_slug', ['pages', 'posts'])
-    if (pagesError) return fromSupabaseError(pagesError)
+    if (pagesError)
+      return useApiStatus({ kind: 'supabase', supabase: pagesError })
     const urls = (pages ?? [])
       .filter((row) => {
         const seo =
@@ -265,8 +301,8 @@ export async function handlePublicCmsApi(
         published_at: row.published_at,
         collection: row.collection_slug,
       }))
-    return apiBody({ data: { locale, urls } })
+    return useApiStatus({ kind: 'body', body: { data: { locale, urls } } })
   }
 
-  return apiNotHandled()
+  return useApiStatus()
 }

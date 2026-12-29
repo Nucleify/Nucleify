@@ -1,4 +1,4 @@
-import type { ApiResponseType } from '../../types/response/variables'
+import type { ApiResponseType } from '../../types/request'
 
 // Next (dev) + React StrictMode can invoke client effects twice, which often
 // results in duplicate GETs. We de-duplicate *in-flight* GET requests by URL.

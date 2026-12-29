@@ -1,6 +1,6 @@
 import { resolveUserPermissions } from 'nuc_admin'
 import type { ApiContext, ApiHandlerResult } from 'nuc_api'
-import { apiBody, apiError } from 'nuc_api'
+import { useApiStatus } from 'nuc_api'
 
 export async function handleAdminMe(
   ctx: ApiContext,
@@ -22,23 +22,30 @@ export async function handleAdminMe(
       .select('id, email, display_name, locale, status, preferences')
       .eq('id', userId)
       .maybeSingle()
-    return apiBody({
-      data: {
-        id: userId,
-        email: profile?.email ?? userData.user?.email ?? null,
-        display_name: profile?.display_name ?? '',
-        locale: profile?.locale ?? 'en',
-        status: profile?.status ?? 'active',
-        preferences:
-          profile?.preferences && typeof profile.preferences === 'object'
-            ? profile.preferences
-            : {},
-        permissions: resolved.permissions,
-        roles: resolved.roles,
-        bootstrap: resolved.bootstrap,
+    return useApiStatus({
+      kind: 'body',
+      body: {
+        data: {
+          id: userId,
+          email: profile?.email ?? userData.user?.email ?? null,
+          display_name: profile?.display_name ?? '',
+          locale: profile?.locale ?? 'en',
+          status: profile?.status ?? 'active',
+          preferences:
+            profile?.preferences && typeof profile.preferences === 'object'
+              ? profile.preferences
+              : {},
+          permissions: resolved.permissions,
+          roles: resolved.roles,
+          bootstrap: resolved.bootstrap,
+        },
       },
     })
   } catch (e) {
-    return apiError(500, e instanceof Error ? e.message : 'Failed to load me')
+    return useApiStatus({
+      kind: 'error',
+      status: 500,
+      error: e instanceof Error ? e.message : 'Failed to load me',
+    })
   }
 }

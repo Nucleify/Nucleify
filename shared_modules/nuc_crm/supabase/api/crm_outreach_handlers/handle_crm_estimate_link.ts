@@ -1,5 +1,5 @@
 import type { ApiAuthRoute } from 'nuc_api'
-import { apiBody, apiError, whenAuth } from 'nuc_api'
+import { useApiStatus, whenAuth } from 'nuc_api'
 
 import { loadLead } from './load_lead'
 import { crmGate, isUuid } from '../crm_context'
@@ -17,13 +17,31 @@ export const handleCrmEstimateLink: ApiAuthRoute = whenAuth(
     const denied = await crmGate(ctx, userId, 'crm.read')
     if (denied) return denied
     const leadId = ctx.segments[3]
-    if (!isUuid(leadId)) return apiError(400, 'Invalid lead id.')
+    if (!isUuid(leadId))
+      return useApiStatus({
+        kind: 'error',
+        status: 400,
+        error: 'Invalid lead id.',
+      })
     const lead = await loadLead(ctx, leadId)
-    if (!lead?.estimate_path) return apiError(404, 'No estimate stored yet.')
+    if (!lead?.estimate_path)
+      return useApiStatus({
+        kind: 'error',
+        status: 404,
+        error: 'No estimate stored yet.',
+      })
     const { data, error } = await ctx.supabase.storage
       .from(CRM_ESTIMATES_BUCKET)
       .createSignedUrl(lead.estimate_path, 300)
-    if (error || !data) return apiError(500, error?.message ?? 'Link failed.')
-    return apiBody({ data: { url: data.signedUrl } })
+    if (error || !data)
+      return useApiStatus({
+        kind: 'error',
+        status: 500,
+        error: error?.message ?? 'Link failed.',
+      })
+    return useApiStatus({
+      kind: 'body',
+      body: { data: { url: data.signedUrl } },
+    })
   }
 )

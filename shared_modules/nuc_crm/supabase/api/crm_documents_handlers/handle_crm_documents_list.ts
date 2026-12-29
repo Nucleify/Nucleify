@@ -1,5 +1,5 @@
 import type { ApiAuthRoute } from 'nuc_api'
-import { apiBody, fromSupabaseError, whenAuth } from 'nuc_api'
+import { useApiStatus, whenAuth } from 'nuc_api'
 
 import { SEEDED_KEY } from './constants'
 import { insertMissingDefaults } from './insert_missing_defaults'
@@ -22,7 +22,7 @@ export const handleCrmDocumentsList: ApiAuthRoute = whenAuth(
       .from('crm_documents')
       .select('*')
       .order('created_at', { ascending: true })
-    if (error) return fromSupabaseError(error)
-    return apiBody({ data: data ?? [] })
+    if (error) return useApiStatus({ kind: 'supabase', supabase: error })
+    return useApiStatus({ kind: 'body', body: { data: data ?? [] } })
   }
 )

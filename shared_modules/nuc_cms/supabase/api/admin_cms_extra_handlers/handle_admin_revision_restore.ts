@@ -1,6 +1,6 @@
 import { requirePermission } from 'nuc_admin'
 import type { ApiContext, ApiHandlerResult } from 'nuc_api'
-import { apiBody, apiError, decodeSeg, fromSupabaseError } from 'nuc_api'
+import { decodeSeg, useApiStatus } from 'nuc_api'
 import { recordCmsActivity } from 'nuc_cms'
 
 import { DOC_SELECT } from './constants'
@@ -24,7 +24,12 @@ export async function handleAdminRevisionRestore(
   const id = decodeSeg(ctx.segments[3] || '')
   const revisionId = decodeSeg(ctx.segments[5] || '')
   const gate = await requirePermission(ctx.supabase, userId, 'cms.write')
-  if (!gate.ok) return apiError(gate.status, gate.error)
+  if (!gate.ok)
+    return useApiStatus({
+      kind: 'error',
+      status: gate.status,
+      error: gate.error,
+    })
 
   const { data: revision, error: revError } = await ctx.supabase
     .from('cms_document_revisions')
@@ -32,8 +37,13 @@ export async function handleAdminRevisionRestore(
     .eq('id', revisionId)
     .eq('document_id', id)
     .maybeSingle()
-  if (revError) return fromSupabaseError(revError)
-  if (!revision) return apiError(404, 'Revision not found')
+  if (revError) return useApiStatus({ kind: 'supabase', supabase: revError })
+  if (!revision)
+    return useApiStatus({
+      kind: 'error',
+      status: 404,
+      error: 'Revision not found',
+    })
 
   const { data: current } = await ctx.supabase
     .from('cms_documents')
@@ -41,7 +51,12 @@ export async function handleAdminRevisionRestore(
     .eq('collection_slug', collectionSlug)
     .eq('id', id)
     .maybeSingle()
-  if (!current) return apiError(404, 'Document not found')
+  if (!current)
+    return useApiStatus({
+      kind: 'error',
+      status: 404,
+      error: 'Document not found',
+    })
 
   const now = new Date().toISOString()
   const { data, error } = await ctx.supabase
@@ -58,19 +73,27 @@ export async function handleAdminRevisionRestore(
     .eq('id', id)
     .select(DOC_SELECT)
     .maybeSingle()
-  if (error) return fromSupabaseError(error)
-  if (!data) return apiError(404, 'Document not found')
+  if (error) return useApiStatus({ kind: 'supabase', supabase: error })
+  if (!data)
+    return useApiStatus({
+      kind: 'error',
+      status: 404,
+      error: 'Document not found',
+    })
   await recordCmsActivity(ctx.supabase, {
     actorId: userId,
     action: 'revision.restore',
     entityId: id,
     meta: { revisionId },
   })
-  return apiBody({
-    data: {
-      ...data,
-      data: revision.data,
-      has_draft: current.status === 'published',
+  return useApiStatus({
+    kind: 'body',
+    body: {
+      data: {
+        ...data,
+        data: revision.data,
+        has_draft: current.status === 'published',
+      },
     },
   })
 }

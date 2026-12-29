@@ -1,6 +1,6 @@
 import { requirePermission } from 'nuc_admin'
 import type { ApiContext, ApiHandlerResult } from 'nuc_api'
-import { apiBody, apiError } from 'nuc_api'
+import { useApiStatus } from 'nuc_api'
 
 import { countRows } from './count_rows'
 import { dayKey } from './day_key'
@@ -18,7 +18,12 @@ export async function handleAdminDashboard(
     return null
   }
   const gate = await requirePermission(ctx.supabase, userId, 'cms.read')
-  if (!gate.ok) return apiError(gate.status, gate.error)
+  if (!gate.ok)
+    return useApiStatus({
+      kind: 'error',
+      status: gate.status,
+      error: gate.error,
+    })
 
   const since14 = new Date()
   since14.setUTCDate(since14.getUTCDate() - 13)
@@ -383,46 +388,49 @@ export async function handleAdminDashboard(
     },
   ]
 
-  return apiBody({
-    data: {
-      drafts: draftsRes.data ?? [],
-      scheduled: scheduledRes.data ?? [],
-      contactNew: contactRes.data ?? [],
-      commentsPending: commentsRes.data ?? [],
-      trash: trashRes.data ?? [],
-      mediaRecent: mediaRes.data ?? [],
-      recentActivity: recentActivityRes.data ?? [],
-      myWork,
-      calendar,
-      attention,
-      access,
-      health,
-      gaps: {
-        missingLocales,
-        brokenRedirects,
-        mediaMissingAlt,
-      },
-      stats: {
-        drafts: draftCount,
-        published: publishedCount,
-        scheduled: scheduledCount,
-        trash: trashCount,
-        contactNew: contactNewCount,
-        commentsPending: commentsPendingCount,
-        media: mediaCount,
-        activity7d,
-      },
-      charts: {
-        activityByDay: dayKeys.map((day) => ({
-          day,
-          count: byDay[day] ?? 0,
-        })),
-        statusBreakdown: [
-          { label: 'Published', count: publishedCount },
-          { label: 'Drafts', count: draftCount },
-          { label: 'Scheduled', count: scheduledCount },
-          { label: 'Trash', count: trashCount },
-        ],
+  return useApiStatus({
+    kind: 'body',
+    body: {
+      data: {
+        drafts: draftsRes.data ?? [],
+        scheduled: scheduledRes.data ?? [],
+        contactNew: contactRes.data ?? [],
+        commentsPending: commentsRes.data ?? [],
+        trash: trashRes.data ?? [],
+        mediaRecent: mediaRes.data ?? [],
+        recentActivity: recentActivityRes.data ?? [],
+        myWork,
+        calendar,
+        attention,
+        access,
+        health,
+        gaps: {
+          missingLocales,
+          brokenRedirects,
+          mediaMissingAlt,
+        },
+        stats: {
+          drafts: draftCount,
+          published: publishedCount,
+          scheduled: scheduledCount,
+          trash: trashCount,
+          contactNew: contactNewCount,
+          commentsPending: commentsPendingCount,
+          media: mediaCount,
+          activity7d,
+        },
+        charts: {
+          activityByDay: dayKeys.map((day) => ({
+            day,
+            count: byDay[day] ?? 0,
+          })),
+          statusBreakdown: [
+            { label: 'Published', count: publishedCount },
+            { label: 'Drafts', count: draftCount },
+            { label: 'Scheduled', count: scheduledCount },
+            { label: 'Trash', count: trashCount },
+          ],
+        },
       },
     },
   })

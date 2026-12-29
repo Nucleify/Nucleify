@@ -1,1 +1,1 @@
-export { handlePublicCmsApi } from './handle_public_cms_api'
+export * from './handle_public_cms_api'

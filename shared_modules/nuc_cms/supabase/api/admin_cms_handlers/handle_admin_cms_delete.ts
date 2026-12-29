@@ -2,7 +2,7 @@ import { getQuery } from 'h3'
 
 import { requirePermission } from 'nuc_admin'
 import type { ApiContext, ApiHandlerResult } from 'nuc_api'
-import { apiDeleted, apiError, decodeSeg, fromSupabaseError } from 'nuc_api'
+import { decodeSeg, useApiStatus } from 'nuc_api'
 
 export async function handleAdminCmsDelete(
   ctx: ApiContext,
@@ -17,10 +17,16 @@ export async function handleAdminCmsDelete(
   }
 
   const gate = await requirePermission(ctx.supabase, userId, 'cms.write')
-  if (!gate.ok) return apiError(gate.status, gate.error)
+  if (!gate.ok)
+    return useApiStatus({
+      kind: 'error',
+      status: gate.status,
+      error: gate.error,
+    })
 
   const slug = decodeSeg(ctx.segments[2] || '')
-  if (!slug) return apiError(400, 'slug required')
+  if (!slug)
+    return useApiStatus({ kind: 'error', status: 400, error: 'slug required' })
 
   const query = getQuery(ctx.event)
   const locale = String(query.locale ?? 'en').trim() || 'en'
@@ -30,6 +36,6 @@ export async function handleAdminCmsDelete(
     .delete()
     .eq('slug', slug)
     .eq('locale', locale)
-  if (error) return fromSupabaseError(error)
-  return apiDeleted()
+  if (error) return useApiStatus({ kind: 'supabase', supabase: error })
+  return useApiStatus({ kind: 'deleted' })
 }

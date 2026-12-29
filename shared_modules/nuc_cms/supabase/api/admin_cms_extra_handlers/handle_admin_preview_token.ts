@@ -1,6 +1,6 @@
 import { requirePermission } from 'nuc_admin'
 import type { ApiContext, ApiHandlerResult } from 'nuc_api'
-import { apiBody, apiError, decodeSeg, fromSupabaseError } from 'nuc_api'
+import { decodeSeg, useApiStatus } from 'nuc_api'
 import { signPreviewToken } from 'nuc_cms/cms/preview_token'
 
 export async function handleAdminPreviewToken(
@@ -18,7 +18,12 @@ export async function handleAdminPreviewToken(
   const collectionSlug = decodeSeg(ctx.segments[2] || '')
   const id = decodeSeg(ctx.segments[3] || '')
   const gate = await requirePermission(ctx.supabase, userId, 'cms.read')
-  if (!gate.ok) return apiError(gate.status, gate.error)
+  if (!gate.ok)
+    return useApiStatus({
+      kind: 'error',
+      status: gate.status,
+      error: gate.error,
+    })
 
   const { data, error } = await ctx.supabase
     .from('cms_documents')
@@ -26,18 +31,26 @@ export async function handleAdminPreviewToken(
     .eq('collection_slug', collectionSlug)
     .eq('id', id)
     .maybeSingle()
-  if (error) return fromSupabaseError(error)
-  if (!data) return apiError(404, 'Document not found')
+  if (error) return useApiStatus({ kind: 'supabase', supabase: error })
+  if (!data)
+    return useApiStatus({
+      kind: 'error',
+      status: 404,
+      error: 'Document not found',
+    })
 
   const token = await signPreviewToken({
     slug: data.slug,
     locale: data.locale,
     collection: data.collection_slug,
   })
-  return apiBody({
-    data: {
-      token,
-      path: `/${data.locale}/preview/${data.slug}?token=${encodeURIComponent(token)}`,
+  return useApiStatus({
+    kind: 'body',
+    body: {
+      data: {
+        token,
+        path: `/${data.locale}/preview/${data.slug}?token=${encodeURIComponent(token)}`,
+      },
     },
   })
 }
