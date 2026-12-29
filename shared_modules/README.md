@@ -6,11 +6,13 @@ Thin shared surface used by `web/`, `admin/`, `docs/` (and convert hosts).
 
 Currently absorbed (not git submodules):
 
+- `nuc_admin`
 - `nuc_api`
-- `nuc_dark_mode`
+- `nuc_cms`
+- `nuc_crm`
 - `nuc_globals`
 - `nuc_languages`
 - `nuc_stores`
-- `nuc_ui`
+- `nuc_ui` (includes `dark_mode`)
 
-Apps import from here directly (or via the `modules` alias → this package). There is no app-local `modules/` copy.
+Apps import from here directly (or via the `modules` / `@shared_modules` aliases). There is no app-local `modules/` copy.

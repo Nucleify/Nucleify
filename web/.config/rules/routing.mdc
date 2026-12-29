@@ -8,28 +8,30 @@ alwaysApply: false
 
 ## i18n
 
-Routes live under `[lang]/` (`en`, `pl`, …). `/` and `/en` redirect → `/en/home`.
+Routes live under `[lang]/` (`en`, `pl`, `vn`). `/` redirects to `/en/home`. `[lang]/index.vue` calls `redirectLangHome()`.
 
 ## Page convention
 
-Marketing URLs share one catch-all that hydrates the shell from CMS:
+Marketing URLs share one catch-all that renders the CMS frame:
 
 ```vue
 <!-- web/src/pages/[lang]/[slug].vue -->
-<script setup lang="ts">
-import { useRoute } from 'nuxt/app'
-import { computed } from 'vue'
-import { usePublicShellPage } from '../../composables/use_public_shell_page'
+<template>
+  <FramePage />
+</template>
 
-const route = useRoute()
-const slug = computed(() => String(route.params.slug || ''))
-await usePublicShellPage(slug)
+<script setup lang="ts">
+import FramePage from '~/components/pages/frame_page/index.vue'
 </script>
-<template><div /></template>
 ```
 
-Section SFCs live under `web/src/sections/`. SEO title/description come from the published page in admin (with hardcoded fallbacks for known marketing slugs).
+Preview: `web/src/pages/[lang]/preview/[slug].vue` → `preview_page/index.vue`.
+
+Section SFCs live under `shared_modules/nuc_cms/sections/`. `FramePage` loads the published page (`usePublicFramePage`) and maps sections. SEO comes from the published page (with hardcoded fallbacks for known marketing slugs).
+
+Blog routes are registered in `web/.config/nuxt/hooks.ts` `pages:extend` from `shared_modules/nuc_cms/pages/blog`.
 
 ## API
 
-`web/src/server/api/[...slug].ts` → `dispatchSupabaseApiGateway` from `shared_modules/nuc_api`.
+`web/src/server/api/[...slug].ts` → gateway via `web/src/server/nuc_server.ts`.
+Admin: `admin/src/server/api/[...slug].ts` plus `contact-form.post.ts`.

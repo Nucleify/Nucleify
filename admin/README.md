@@ -13,4 +13,4 @@ make admin --target=astro     # → admin_astro/
 pnpm --filter @nucleify/admin dev
 ```
 
-Alternate hosts: `make admin --target=next|solid|svelte|astro` → gitignored `admin-*`. Product convert does **not** require `*.nuc.tsx`.
+Alternate hosts: `make admin --target=next|solid|svelte|astro` → gitignored `admin_next/` / `admin_solid/` / `admin_svelte/` / `admin_astro/`. Product convert does **not** require `*.nuc.tsx`.

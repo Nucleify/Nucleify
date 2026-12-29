@@ -6,7 +6,7 @@ alwaysApply: false
 
 # Vitest - web
 
-Config: `web/.config/vitest.config.ts`. Entry: `web/vitest.config.ts`.
+Config: root `vitest.config.ts` (projects `web` and `shared`). Compiler tests use `compiler/vitest.config.ts`.
 
 Tests in:
 - `web/vitests/` - plugin registration, global helpers
@@ -17,4 +17,4 @@ pnpm tests        # vitest run
 pnpm test:watch   # vitest watch
 ```
 
-Conventions: `vi.clearAllMocks()` in `beforeEach`; typed callbacks `(): void`; mock `nucleify` for composable tests.
+Conventions: `vi.clearAllMocks()` in `beforeEach`; typed callbacks `(): void`. Mock `@shared_modules` or `nuc_client` in composable tests. Vitest still aliases `nucleify` → `shared_modules/index.ts`; do not use that alias in new app code.

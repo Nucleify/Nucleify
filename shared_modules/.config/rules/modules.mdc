@@ -8,9 +8,10 @@ alwaysApply: false
 
 Packages in `shared_modules/nuc_*` - absorbed into monorepo (not git submodules).
 
-Barrel: `shared_modules/index.ts`
+Barrel: `shared_modules/index.ts` (re-exports every module except `nuc_crm`)
+Exports: `shared_modules/package.json` (`nuc_admin`, `nuc_api`, `nuc_cms`, `nuc_crm`, `nuc_globals`, `nuc_languages`, `nuc_stores`, `nuc_ui`)
 Plugin registration (web): `web/src/plugins/modules.ts` → `registerNuc*(app)`
-API gateway: `shared_modules/nuc_api/supabase/api/gateway_dispatch.ts`
+API gateway: `shared_modules/nuc_api/supabase/api/gateway_dispatch/`
 
 ## Module structure
 
@@ -20,7 +21,7 @@ shared_modules/nuc_example/
 ├── nuc_example.ts      # Vue plugin
 ├── index.ts            # Vue barrel
 ├── _index.scss
-├── supabase/api/       # handle.ts, *_handlers.ts
+├── supabase/api/       # handle.ts or handle/, *_handlers/
 ├── supabase/migrations/
 ├── supabase/seeders/
 ├── constants/
@@ -33,5 +34,5 @@ shared_modules/nuc_example/
 
 - Inside a module: relative imports only
 - Do not import from app packages (`web`, `admin`, `docs`)
-- Public surface via `index.ts` and `shared_modules/index.ts`
+- Public surface via `index.ts`, `@shared_modules`, or `nuc_*` barrels
 - Do not import `from 'nucleify'` inside modules (circular)
