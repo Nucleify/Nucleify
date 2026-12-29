@@ -9,8 +9,6 @@ export const appConfig = {
 			"Nucleify - Migrate any existing app as-is · Vue, React, Nuxt, Next, Astro, Svelte & Solid",
 		titleTemplate: "%s",
 		meta: [
-			{ charset: "utf-8" },
-			{ name: "viewport", content: "width=device-width, initial-scale=1" },
 			{
 				name: "description",
 				content:
