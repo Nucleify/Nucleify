@@ -113,7 +113,7 @@ Monorepo egzekwuje jakość na pre-commit (pre-push jest no-op):
 
 - Suite bash, Biome, TypeScript (web), Stylelint
 - Produkcyjny build Nuxt
-- Vitest (web + shared) oraz testy kompilatora / check emit
+- Vitest (web + shared). Testy kompilatora i check emit idą osobno (`pnpm --dir compiler test`, `make compiler`).
 
 ---
 
@@ -123,7 +123,7 @@ Monorepo egzekwuje jakość na pre-commit (pre-push jest no-op):
 - Nie warstwa emisji „tylko komponenty” - konwersja produktu przenosi całe aplikacje ze współdzielonymi modułami
 - Nie low-code builder - piszesz prawdziwy TypeScript
 - Nie hostowany SaaS - Ty masz Supabase i deployment
-- Nie „tajemnicze moduły” - dziś produkt napędza sześć eksportowanych pakietów `nuc_*`
+- Nie „tajemnicze moduły” - dziś produkt napędza osiem eksportowanych pakietów `nuc_*`
 
 ---
 

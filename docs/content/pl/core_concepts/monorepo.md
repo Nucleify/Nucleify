@@ -12,13 +12,13 @@ Nucleify to workspace pnpm zbudowany pod **migrację między frameworkami** jako
 nucleify/
 ├── web/                    # @nucleify/web - landing Nuxt 4 (kanoniczny)
 ├── admin/                  # @nucleify/admin - panel admin Nuxt 4
-├── docs/                   # @nucleify/docs - dokumentacja Astro 5
+├── docs/                   # @nucleify/docs - dokumentacja Astro 7
 ├── compiler/               # @nucleify/compiler - convert produktu + opcjonalny emit przenośny
 ├── shared_modules/         # @nucleify/shared-modules - moduły nuc_*, w tym nuc_ui
 ├── overrides/              # overrides/{web,admin,docs,shared_modules}/
 ├── supabase/               # konfiguracja DB, migracje, edge functions
 ├── .config/                # Biome, Vitest, skrypty bash, helpery CI
-├── .cursor/                # agenci Cursor i reguły monorepo
+├── .cursor/                # skille Cursor i zsynchronizowane reguły monorepo
 ├── Makefile                # make run, make web, make admin, …
 └── package.json            # skrypty root workspace
 ```
@@ -39,25 +39,30 @@ web/
 │   └── nuxt/               # app, dev, i18n, nitro, runtime, structure, vite, …
 └── src/
     ├── pages/
-    │   ├── [lang]/         # cienkie wrappery routingu (i18n)
-    │   └── home/           # sekcje landingowe
+    │   ├── index.vue
+    │   ├── [lang]/index.vue
+    │   ├── [lang]/[slug].vue   # CMS FramePage
+    │   └── [lang]/preview/[slug].vue
+    ├── components/pages/       # FramePage, preview
     ├── plugins/
-    │   ├── modules.ts      # registerNuc* dla modułów współdzielonych
-    │   └── nucleify-ui.client.ts
+    │   ├── modules.ts          # registerNuc* dla modułów współdzielonych
+    │   └── nucleify_ui.client.ts
     ├── composables/
     ├── layouts/
-    ├── assets/             # wpis SCSS (importuje style shared_modules)
-    ├── nucleify.ts         # re-eksportuje powierzchnię współdzieloną + helpery app
+    ├── assets/                 # wpis SCSS (importuje style shared_modules)
     └── server/
         └── api/
-            └── [...slug].ts  # catch-all Nitro → gateway_dispatch
+            └── [...slug].ts    # catch-all Nitro → gateway_dispatch
 ```
+
+Trasy bloga rejestruje `hooks.ts`. Pluginy admina: `nucleify_ui.client.ts` i `supabase_config.ts`.
 
 Kluczowe fakty:
 
 - `srcDir` to `src` (nie `nuxt/`)
-- Alias `modules` → `../shared_modules`
-- Alias `#nuc-compiler/runtime` → `../compiler/runtime/index.ts`
+- Alias `modules` / `@shared_modules` → `shared_modules/`
+- Alias `nucleify` → `shared_modules/index.ts`
+- `#nuc-compiler/runtime` to ścieżka tsconfig kompilatora, nie alias Nuxt
 
 ### `admin/` - `@nucleify/admin`
 
@@ -67,7 +72,7 @@ Te same konwencje Nuxt co `web/`, skupione na stronach dashboardu pod `admin/src
 
 ## `docs/` - `@nucleify/docs`
 
-Statyczna strona dokumentacji Astro 5.
+Statyczna strona dokumentacji Astro 7.
 
 ```txt
 docs/
@@ -93,35 +98,36 @@ Convert produktu + opcjonalny emit przenośny (IR). Samodzielny - nie importuje 
 
 ```txt
 compiler/
-├── src/
-│   ├── parse/              # *.nuc.tsx → AST
-│   ├── ir/                 # reprezentacja pośrednia
-│   ├── emit/               # IR → .vue / React .tsx / Solid .tsx / Svelte .svelte / .css
-│   └── sync/               # import zwrotny z emisji, konwersja powłok produktu
-├── runtime/                # #nuc-compiler/runtime (component, state, handler, …)
+├── forge/
+│   ├── kernel/             # IR, parse, emit, #nuc-compiler/runtime
+│   ├── traits/
+│   ├── frameworks/
+│   └── engine/             # CLI, convert, sync, support
+├── types/
 ├── templates/              # źródła scaffold dla gitignored demo
 ├── tests/
-├── fixtures/
+├── formal/
 └── PORTABLE.md             # reguły autorskie dla *.nuc.tsx
 ```
 
-Gitignored demo emisji: `{vue,react,nuxt,next,solid,svelte}/demo/` (przez `make vue`, `make next`, `make solid`, `make svelte` itd.).
+Gitignored demo emisji: `{vue,react,nuxt,next,solid,svelte,astro}/demo/` (przez `make vue`, `make next`, `make solid`, `make svelte`, `make astro` itd.).
 
 ---
 
 ## `shared_modules/` - `@nucleify/shared-modules`
 
-Sześć eksportowanych modułów funkcjonalnych (nie submoduły git):
+Osiem eksportowanych modułów funkcjonalnych (nie submoduły git):
 
 | Moduł | Ścieżka |
 |-------|---------|
+| Użytkownicy i role admina | `shared_modules/nuc_admin/` |
 | Klient API i bramka | `shared_modules/nuc_api/` |
-| Kolory i motyw | `shared_modules/nuc_ui/` |
-| Tryb ciemny | `shared_modules/nuc_dark_mode/` |
+| Dokumenty i sekcje CMS | `shared_modules/nuc_cms/` |
+| Leady CRM i skrzynka | `shared_modules/nuc_crm/` |
 | Globalne i media | `shared_modules/nuc_globals/` |
 | i18n i tłumaczenia | `shared_modules/nuc_languages/` |
 | Storage i helpery stanu | `shared_modules/nuc_stores/` |
-| Tokeny NUI i rejestracja | `shared_modules/nuc_ui/` |
+| Tokeny, motyw, tryb ciemny | `shared_modules/nuc_ui/` |
 
 Barrel export: `shared_modules/index.ts` + `exports` w package. Każdy moduł jest samodzielny z opcjonalnym `supabase/`, `utils/`, `types/` i `vitests/`. Auth żyje w `nuc_api`.
 
@@ -161,7 +167,7 @@ Współdzielone narzędzia monorepo:
 
 - Biome (`pnpm check`, `pnpm write`)
 - Root config Vitest (`vitest.config.ts`) - projekty `web` i `shared`
-- Vitest kompilatora (`.config/vitest.compiler.config.ts`)
+- Vitest kompilatora (`compiler/vitest.config.ts`)
 - Skrypty bash: merge/apply Supabase, hook checks, prepare submodule
 - Hooki Husky delegują do `.config/bash/hook-checks.sh`
 
@@ -172,7 +178,7 @@ Współdzielone narzędzia monorepo:
 ```txt
 web / admin / docs
          ↓ importuje
-    shared_modules / compiler/runtime
+    shared_modules / compiler/forge
          ↓
     supabase (przez handlery API)
 ```
@@ -180,7 +186,7 @@ web / admin / docs
 **Reguły:**
 
 - Aplikacje importują z `shared_modules/`; moduły nigdy nie importują z aplikacji
-- Logika kompilatora pozostaje w `compiler/src/`
+- Logika kompilatora pozostaje w `compiler/forge/`
 - Nadpisania przesłaniają pliki app lub modułu w czasie buildu (tylko Nuxt)
 
 ---

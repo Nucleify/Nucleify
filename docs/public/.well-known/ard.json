@@ -349,7 +349,7 @@
       "displayName": "Nucleify Docs — Modules (EN)",
       "type": "text/html",
       "url": "https://docs.nucleify.io/en/docs/core-concepts/modules",
-      "description": "Six exported domain feature modules from @nucleify/shared-modules (nuc_* packages) with frontend utilities, components, and schemas.",
+      "description": "Eight exported domain feature modules from @nucleify/shared-modules (nuc_* packages) with frontend utilities, components, and schemas.",
       "representativeQueries": [
         "Nucleify shared_modules packages",
         "what modules are in @nucleify/shared-modules",
@@ -367,7 +367,7 @@
       "displayName": "Nucleify Docs — Moduły (PL)",
       "type": "text/html",
       "url": "https://docs.nucleify.io/pl/docs/core-concepts/modules",
-      "description": "Sześć eksportowanych modułów domenowych z @nucleify/shared-modules (pakiety nuc_*) z komponentami, logiką i schematami.",
+      "description": "Osiem eksportowanych modułów domenowych z @nucleify/shared-modules (pakiety nuc_*) z komponentami, logiką i schematami.",
       "representativeQueries": [
         "moduły shared_modules Nucleify",
         "jakie moduły są w @nucleify/shared-modules",

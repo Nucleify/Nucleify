@@ -25,20 +25,17 @@ make web
 
 Otwórz [http://localhost:7777/en/home](http://localhost:7777/en/home).
 
-Strony marketingowe współdzielą `web/src/pages/[lang]/[slug].vue`, które ładuje opublikowany layout CMS (`usePublicFramePage`). Sekcje SFC są w `shared_modules/nuc_cms/sections/`.
+Strony marketingowe współdzielą `web/src/pages/[lang]/[slug].vue`, które renderuje opublikowany layout CMS (`<FramePage />`). Sekcje SFC są w `shared_modules/nuc_cms/sections/`.
 
 ```vue
 <!-- web/src/pages/[lang]/[slug].vue -->
-<script setup lang="ts">
-import { useRoute } from 'nuxt/app'
-import { computed } from 'vue'
-import { usePublicFramePage } from '../../composables/use_public_frame_page'
+<template>
+  <FramePage />
+</template>
 
-const route = useRoute()
-const slug = computed(() => String(route.params.slug || ''))
-await usePublicFramePage(slug)
+<script setup lang="ts">
+import FramePage from '~/components/pages/frame_page/index.vue'
 </script>
-<template><div /></template>
 ```
 
 ---
@@ -49,7 +46,7 @@ await usePublicFramePage(slug)
 Przeglądarka  →  strona Nuxt (web/src/pages/)
               →  shared_modules/nuc_*/utils/   (composables, klient API)
               →  /api/*                         (bramka Nitro)
-              →  nuc_*/supabase/api/handle.ts   (handlery modułów)
+              →  nuc_*/supabase/api/handle.ts albo handle/   (handlery modułów)
               →  Supabase (PostgreSQL, Auth, Edge Functions)
 ```
 
@@ -67,18 +64,17 @@ curl http://localhost:8888/api/test
 Moduły rozwiązują się przez alias `modules` (`web/.config/nuxt/structure.ts` → `shared_modules/`):
 
 ```typescript
-import { useDarkMode } from 'modules/nuc_dark_mode/utils/use_dark_mode'
-import { apiRequest } from 'modules/nuc_api/utils/api_request'
+import { useDarkMode, apiRequest } from '@shared_modules'
 ```
 
-Cztery moduły rejestrują się automatycznie przy starcie aplikacji w `web/src/plugins/modules.ts`:
+Te moduły rejestrują się automatycznie przy starcie aplikacji w `web/src/plugins/modules.ts`:
 
 - `nuc_globals`
-- `nuc_cms`
-- `nuc_dark_mode`
+- `nuc_ui/dark_mode`
 - `nuc_languages`
+- `nuc_cms`
 
-`nuc_api` i `nuc_stores` importujesz tam, gdzie są potrzebne - bez globalnej rejestracji pluginu.
+`nuc_api`, `nuc_stores`, `nuc_admin` i `nuc_crm` importujesz tam, gdzie są potrzebne - bez globalnej rejestracji pluginu.
 
 ---
 
@@ -133,8 +129,13 @@ pnpm typeslint      # TypeScript (web)
 pnpm slint          # Stylelint (SCSS)
 pnpm build          # produkcyjny build Nuxt
 pnpm tests          # Vitest (web + shared)
-pnpm compiler:test  # testy jednostkowe kompilatora
-pnpm compiler:check # odciski emit
+```
+
+Testy kompilatora i odciski emit uruchamiasz osobno:
+
+```bash
+pnpm --dir compiler test
+pnpm --dir compiler check
 ```
 
 ---
@@ -145,23 +146,23 @@ pnpm compiler:check # odciski emit
 
 1. Dodaj handlery w `shared_modules/nuc_example/supabase/api/example_handlers.ts`
 2. Wyeksportuj `handleExampleApi` z `handle.ts`
-3. Zarejestruj handler w `shared_modules/nuc_api/supabase/api/gateway_dispatch.ts`
-4. Wywołuj `/api/example/...` z klienta przez helpery requestów `nuc_api`
+3. Zarejestruj handler w `shared_modules/nuc_api/supabase/api/gateway_dispatch/`
+4. Wywołuj `/api/example/...` z klienta przez helpery requestów z `@shared_modules`
 
 ### Nadpisz plik bez edycji upstream
 
 Odwzoruj ścieżkę pod `overrides/`:
 
 ```txt
-web/src/composables/useAuth.ts
-  → overrides/web/src/composables/useAuth.ts
+web/src/composables/use_web_app_head.ts
+  → overrides/web/src/composables/use_web_app_head.ts
 ```
 
 Zobacz [Nadpisywanie](/pl/docs/core-concepts/overriding).
 
 ### Autorsuj komponent przenośny
 
-Utwórz `Foo.nuc.tsx` obok miejsca użycia. Uruchom `nuc emit build`. Commituj `.nuc.tsx` i wygenerowane sąsiednie pliki (`.vue`, React/Solid `.tsx`, Svelte `.svelte`, `.css`). Nie edytuj ręcznie emitu jako źródła prawdy - użyj `nuc emit import --from=vue|react|solid|svelte`, jeśli edytowałeś emit.
+Utwórz `Foo.nuc.tsx` obok miejsca użycia. Uruchom `nuc emit build`. Commituj `.nuc.tsx` i wygenerowane sąsiednie pliki (`.vue`, React/Solid `.tsx`, Svelte `.svelte`, `.astro`, `.css`). Nie edytuj ręcznie emitu jako źródła prawdy - użyj `nuc emit import --from=vue|react|solid|svelte|astro`, jeśli edytowałeś emit.
 
 ---
 

@@ -10,7 +10,7 @@ Ludzie i projekty, które czynią Nucleify możliwym.
 
 | Imię i nazwisko | Rola | GitHub |
 |-----------------|------|--------|
-| Szymon Wieczorek | Architektura, kompilator, moduły, development full-stack | [@szymcode](https://github.com/szymcode) |
+| Szymon Radomski | Architektura, kompilator, moduły, development full-stack | [@SzymCode](https://github.com/SzymCode) |
 
 ---
 
@@ -21,16 +21,17 @@ Dziękujemy wszystkim, którzy przyczynili się do Nucleify! (Tylko osoby - boty
 | Imię i nazwisko | GitHub |
 |-----------------|--------|
 | Katarzyna Śmierzchalska | [@KatarzynaS97](https://github.com/KatarzynaS97) |
-| Kamil D. | [@K4mD4m](https://github.com/K4mD4m) |
+| Damian Kamyszek | [@K4mD4m](https://github.com/K4mD4m) |
 | Marcin Fuks | [@J0jeQ](https://github.com/J0jeQ) |
 | Jakub Malik | [@JakubMalik](https://github.com/JakubMalik) |
 | Kacper Bujak | [@kbujak09](https://github.com/kbujak09) |
 | – | [@karol199393](https://github.com/karol199393) |
-| – | [@domizalewska](https://github.com/domizalewska) |
-| Kamil Błoski | [@kbloski](https://github.com/kbloski) |
+| Dominika Zalewska | [@domizalewska](https://github.com/domizalewska) |
+| Kamil Błoński | [@kbloski](https://github.com/kbloski) |
 | – | [@Kacper658](https://github.com/Kacper658) |
 | Mateusz Szymański | [@dezmerek](https://github.com/dezmerek) |
-| – | [@pysifoo](https://github.com/pysifoo) |
+| – | [@pysifu](https://github.com/pysifu) |
+| Mścibor Srebrny | [@Mmesek](https://github.com/Mmesek) |
 
 Wszyscy kontrybutorzy są wymienieni na stronie [GitHub Contributors](https://github.com/Nucleify/Nucleify/graphs/contributors).
 
@@ -106,4 +107,4 @@ Zacznij od [Standardów kodowania](/pl/docs/about/coding-standards) i [Kodeksu p
 
 ## Licencja
 
-Nucleify to oprogramowanie open source na licencji [MIT License](https://opensource.org/licenses/MIT).
+Nucleify to oprogramowanie open source na licencji [BSD 3-Clause](https://opensource.org/license/bsd-3-clause). Zob. `LICENSE.md`.

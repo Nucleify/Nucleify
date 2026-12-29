@@ -20,10 +20,10 @@ Nucleify to **workspace pnpm**, który łączy wszystko, czego potrzebuje nowocz
 |--------|---------|------|
 | `@nucleify/web` | `web/` | Aplikacja landingowa Nuxt 4 (kanoniczna) |
 | `@nucleify/admin` | `admin/` | Panel administracyjny Nuxt 4 |
-| `@nucleify/docs` | `docs/` | Strona dokumentacji Astro 5 |
+| `@nucleify/docs` | `docs/` | Strona dokumentacji Astro 7 |
 | `@nucleify/compiler` | `compiler/` | Przenośny UI IR + konwersja produktu |
 | `@nucleify/cli` | publikowany | Instalowalne CLI `nuc emit` ([cli.nucleify.io](https://cli.nucleify.io)) |
-| `@nucleify/shared-modules` | `shared_modules/` | Sześć eksportowanych modułów funkcjonalnych |
+| `@nucleify/shared-modules` | `shared_modules/` | Osiem eksportowanych modułów funkcjonalnych |
 
 Katalogi wspierające:
 
@@ -101,15 +101,18 @@ Zobacz [Kompilator](/pl/docs/core-concepts/compiler) i `compiler/PORTABLE.md` po
 
 ## Współdzielone moduły
 
-Sześć eksportowanych modułów funkcjonalnych w `shared_modules/`:
+Osiem eksportowanych modułów funkcjonalnych w `shared_modules/`:
 
 | Moduł | Domena |
 |-------|--------|
-| `nuc_api` | Klient API, dispatch bramki, formularze auth, żądania encji |
-| `nuc_dark_mode` | Preferencja trybu ciemnego |
+| `nuc_admin` | Użytkownicy admina, role, API dashboardu |
+| `nuc_api` | Klient API, dispatch bramki, żądania encji |
+| `nuc_cms` | Dokumenty CMS, sekcje marketingowe, widgety |
+| `nuc_crm` | Leady CRM, dokumenty, skrzynka kontaktu |
 | `nuc_globals` | Media queries, style globalne, współdzielone typy |
 | `nuc_languages` | i18n, komunikaty locale, API tłumaczeń |
 | `nuc_stores` | Pomocniki Pinia/Zustand, utils cookie/localStorage |
+| `nuc_ui` | Design tokeny, Lit `nui-*`, tryb ciemny |
 
 Aplikacje importują moduły bezpośrednio lub przez alias `modules` (skonfigurowany w `web/.config/nuxt/structure.ts`). Rejestracja dla aplikacji web odbywa się w `web/src/plugins/modules.ts`.
 
@@ -124,10 +127,10 @@ Cały ruch API serwera przechodzi przez jeden catch-all Nitro:
 ```
 web/src/server/api/[...slug].ts
   → dispatchSupabaseApiGateway()
-  → shared_modules/nuc_*/supabase/api/handle.ts
+  → shared_modules/nuc_*/supabase/api/handle.ts albo handle/
 ```
 
-Handlery modułów rejestrują się w `shared_modules/nuc_api/supabase/api/gateway_dispatch.ts`. Kod klienta wywołuje `/api/...` - nigdy Supabase bezpośrednio z przeglądarki dla operacji uprzywilejowanych.
+Handlery modułów rejestrują się w `shared_modules/nuc_api/supabase/api/gateway_dispatch/`. Kod klienta wywołuje `/api/...` - nigdy Supabase bezpośrednio z przeglądarki dla operacji uprzywilejowanych.
 
 ---
 
@@ -145,15 +148,14 @@ nucleify/
 │   ├── nuxt.config.ts
 │   ├── .config/nuxt/       # rozdzielona konfiguracja Nuxt
 │   └── src/
-│       ├── pages/          # cienkie wrappery route (home, investor, …)
-│       ├── sections/       # sekcje marketingowe (hero, pillars, …)
-│       ├── templates/      # wspólne UI (holo cube, module board, …)
-│       ├── plugins/        # modules.ts, nucleify-ui.client.ts
+│       ├── pages/          # cienkie wrappery route ([lang]/[slug], preview, …)
+│       ├── components/     # FramePage i inne komponenty aplikacji
+│       ├── plugins/        # modules.ts, nucleify_ui.client.ts
 │       ├── composables/
 │       ├── layouts/
 │       └── server/api/     # bramka API Nitro [...slug].ts
 ├── admin/                  # @nucleify/admin - admin Nuxt 4
-├── docs/                   # @nucleify/docs - dokumentacja Astro 5
+├── docs/                   # @nucleify/docs - dokumentacja Astro 7
 ├── compiler/               # @nucleify/compiler - IR + konwersja produktu
 ├── shared_modules/         # moduły nuc_*, w tym nuc_ui
 ├── overrides/              # overrides/{web,admin,docs,shared_modules}/
@@ -187,7 +189,7 @@ export PATH="$PWD/.config/bin:$PATH"
 | `make admin --target=next` | Odpowiedniki convert dla admin |
 | `make vue` / `react` / `nuxt` / `next` / `solid` / `svelte` / `astro` | Demo emit portable (`{framework}/demo`) |
 | `make docs` | Uruchamia dev dokumentacji Astro |
-| `make compiler` | `pnpm compiler:check` + `pnpm compiler:build` |
+| `make compiler` | `pnpm --dir compiler check` + `pnpm --dir compiler build` |
 | `nuc emit convert web --target=next` | To monorepo → `web_next/` (dodaj `--path` / `--out` dla Twojej aplikacji) |
 | `nuc emit build` / `nuc emit check` | Emit przenośny + check fingerprintów |
 

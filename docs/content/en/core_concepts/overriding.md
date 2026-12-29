@@ -13,8 +13,8 @@ Overrides are **Nuxt-only**. They do not apply to the compiler import cycle, Ast
 3. When a match exists, the override **fully replaces** the original - no merge, no partial patch
 
 ```txt
-Original:  web/src/composables/useAuth.ts
-Override:  overrides/web/src/composables/useAuth.ts
+Original:  web/src/composables/use_web_app_head.ts
+Override:  overrides/web/src/composables/use_web_app_head.ts
 ```
 
 ---
@@ -39,11 +39,11 @@ Each subdirectory has a `README.md` with examples for that package.
 
 ## Examples
 
-### Override a landing page section
+### Override a marketing page
 
 ```txt
-Original:  web/src/pages/home/index.vue
-Override:  overrides/web/src/pages/home/index.vue
+Original:  web/src/pages/[lang]/[slug].vue
+Override:  overrides/web/src/pages/[lang]/[slug].vue
 ```
 
 Use when you fork branding or layout for a white-label deployment while keeping the upstream `web/` tree intact.
@@ -51,11 +51,11 @@ Use when you fork branding or layout for a white-label deployment while keeping 
 ### Override a composable
 
 ```txt
-Original:  web/src/composables/useAuth.ts
-Override:  overrides/web/src/composables/useAuth.ts
+Original:  web/src/composables/use_web_app_head.ts
+Override:  overrides/web/src/composables/use_web_app_head.ts
 ```
 
-Use when auth flow differs per deployment but the rest of the app stays the same.
+Use when head/meta behavior differs per deployment but the rest of the app stays the same.
 
 ### Override a module API handler
 
@@ -91,8 +91,8 @@ When behavior differs from what you expect in source:
 
 | Concern | Override? | Alternative |
 |---------|-----------|-------------|
-| Portable component emit | No | Edit `*.nuc.tsx`, run `pnpm compiler:build` |
-| Import emit back to authoring | No | `pnpm compiler -- import --from=vue\|react\|solid\|svelte` |
+| Portable component emit | No | Edit `*.nuc.tsx`, run `pnpm --dir compiler build` |
+| Import emit back to authoring | No | `pnpm --dir compiler compiler -- import --from=vue\|react\|solid\|svelte\|astro` |
 | Generated product host (Next / Solid / Svelte / Astro) | No* | Edit `web/`, convert with `make web --target=next\|solid\|svelte\|astro` |
 | Environment-specific config | No | Root `.env`, `web/.config/nuxt/runtime.ts` |
 | Database schema | No | Module migrations in `shared_modules/nuc_*/supabase/` |

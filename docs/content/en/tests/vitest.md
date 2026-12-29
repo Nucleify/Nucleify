@@ -11,10 +11,10 @@ pnpm tests              # all root projects (web + shared)
 pnpm test:watch         # watch mode
 pnpm test:web           # Nuxt project only
 pnpm test:shared        # shared_modules only
-pnpm compiler:test      # compiler unit tests
+pnpm --dir compiler test      # compiler unit tests
 ```
 
-CI and the Husky pre-commit hook run `pnpm tests` as part of `.config/bash/hook-checks.sh` alongside bash tests, Biome, TypeScript, Stylelint, Nuxt build, and compiler checks (pre-push is a no-op).
+CI and the Husky pre-commit hook run `pnpm tests` as part of `.config/bash/hook-checks.sh` alongside bash tests, Biome, TypeScript, Stylelint, and the Nuxt build (pre-push is a no-op). Compiler tests run separately.
 
 ---
 
@@ -28,7 +28,7 @@ Root `vitest.config.ts` defines workspace projects:
 - **Environment:** `nuxt` (via `@nuxt/test-utils`)
 - **Include:** `vitests/**/*.{test,spec}.{js,ts,jsx,tsx}`
 - **Timeout:** 30s
-- **Alias:** `nucleify` → `web/src/nucleify.ts`
+- **Alias:** `nucleify` → `shared_modules/index.ts`
 
 ### `shared` project
 
@@ -43,13 +43,13 @@ Both projects share setup from `.config/vitest_setup.ts` and use threaded pools.
 
 ### Compiler project
 
-Separate config at `.config/vitest.compiler.config.ts`:
+Separate config at `compiler/vitest.config.ts`:
 
 ```bash
-pnpm compiler:test
+pnpm --dir compiler test
 ```
 
-Tests live in `compiler/tests/` (including emit/import goldens for Vue, React, Solid, and Svelte).
+Tests live in `compiler/tests/` (including emit/import goldens for Vue, React, Solid, Svelte, and Astro).
 
 ---
 
@@ -125,8 +125,6 @@ Husky pre-commit runs (via `.config/bash/hook-checks.sh`), in order:
 4. `pnpm slint` - Stylelint on SCSS
 5. `pnpm build` - Nuxt production build
 6. `pnpm tests` - Vitest
-7. `pnpm compiler:test` - compiler unit tests
-8. `pnpm compiler:check` - emit fingerprints
 
 Pre-push is a no-op. Fix failures locally before committing.
 
@@ -153,4 +151,4 @@ pnpm test:watch
 
 - [Modules](/en/docs/core-concepts/modules) - `vitests/` folder convention
 - [Coding Standards](/en/docs/about/coding-standards) - naming and structure rules
-- [Compiler](/en/docs/core-concepts/compiler) - `pnpm compiler:test`
+- [Compiler](/en/docs/core-concepts/compiler) - `pnpm --dir compiler test`

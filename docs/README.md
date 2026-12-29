@@ -35,14 +35,14 @@ make deploy docs                  # Astro build → stage docs/dist → Vercel p
 - `web/` - Nuxt landing (canonical)
 - `admin/` - Nuxt admin
 - `docs/` - this Astro app
-- `compiler/` - portable UI compiler
+- `compiler/` - product convert + optional portable UI
 - `shared_modules/` - `nuc_*` feature modules
-- `web-{next,solid,svelte,astro}/` / `admin-{next,solid,svelte,astro}/` - generated product hosts
+- `web_next/` / `web_solid/` / `web_svelte/` / `web_astro/` / `admin_next/` / `admin_solid/` / `admin_svelte/` / `admin_astro/` - generated product hosts
 
 ## URLs
 
 Production: [https://docs.nucleify.io](https://docs.nucleify.io)
 
-- `/` → `/en/docs/getting_started/introduction`
+- `/` → `/en/docs/getting-started/introduction`
 - `/{lang}/docs/{category}/{slug}`
 - Sitemap: `public/sitemap.xml` · robots: `public/robots.txt`

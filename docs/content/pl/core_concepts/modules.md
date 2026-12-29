@@ -1,10 +1,10 @@
 # Moduły
 
-Nucleify dostarcza **sześć eksportowanych** modułów funkcjonalnych z `@nucleify/shared-modules`. Każdy to samodzielny pakiet domenowy z narzędziami frontendowymi, opcjonalnymi handlerami API Supabase, migracjami, typami i testami - konsumowany przez `web/`, `admin/`, `docs/` i generowane shelle (Next, Solid, Svelte, …).
+Nucleify dostarcza **osiem eksportowanych** modułów funkcjonalnych z `@nucleify/shared-modules`. Każdy to samodzielny pakiet domenowy z narzędziami frontendowymi, opcjonalnymi handlerami API Supabase, migracjami, typami i testami - konsumowany przez `web/`, `admin/`, `docs/` i generowane shelle (Next, Solid, Svelte, …).
 
 **Warunek migracji: brak.** Dołączenie do `shared_modules` to korzyść jądra **po** konwersji istniejącej aplikacji - nie warunek wstępny. Zewnętrzne aplikacje migrują **takim, jakie są** przez konwersję produktu (`--path` / `--git`). Zob. [FAQ migracji](/pl/docs/getting-started/migrate-faq).
 
-Nie ma katalogu `modules/` w root. Aplikacje importują przez ścieżki względne lub alias Nuxt `modules` → `shared_modules/`. Flow auth żyje w `nuc_api` (nie ma osobnego `nuc_users` / `nuc_auth`).
+Nie ma katalogu `modules/` w root. Aplikacje importują z `@shared_modules` albo barrela `nuc_*`. Flow auth żyje w `nuc_api` (nie ma osobnego `nuc_users` / `nuc_auth`).
 
 ---
 
@@ -12,14 +12,16 @@ Nie ma katalogu `modules/` w root. Aplikacje importują przez ścieżki względn
 
 | Moduł | Domena | Kluczowe ścieżki |
 |-------|--------|------------------|
-| `nuc_api` | Klient API, dispatch gateway, formularze auth, requesty encji, toasty | `supabase/api/gateway_dispatch.ts`, `utils/api_request.ts` |
-| `nuc_dark_mode` | Preferencja trybu ciemnego (load, persist, apply) | `utils/use_dark_mode.ts`, `nuc_dark_mode.ts` |
-| `nuc_globals` | Media queries, helpery obrazów, globalne style, wspólne typy | `media/`, `styles/`, `nuc_globals.ts` |
+| `nuc_admin` | Użytkownicy admina, role, API dashboardu | `supabase/api/handle/` |
+| `nuc_api` | Klient API, dispatch gateway, requesty encji, toasty | `supabase/api/gateway_dispatch/`, `utils/api_request/` |
+| `nuc_cms` | Dokumenty CMS, sekcje marketingowe, widgety | `sections/`, `cms/`, `supabase/api/handle/` |
+| `nuc_crm` | Leady CRM, dokumenty, skrzynka kontaktu | `supabase/api/handle/` |
+| `nuc_globals` | Media queries, helpery obrazów, globalne style, wspólne typy | `media/`, `styles/` |
 | `nuc_languages` | i18n, komunikaty locale, API tłumaczeń | `plugins/nuc_translations.ts`, `supabase/api/handle.ts` |
 | `nuc_stores` | Helpery Pinia/Zustand, utils cookie/localStorage/session | `pinia/`, `zustand/`, `cookie/` |
-| `nuc_ui` | Design tokeny, fonty, rejestracja Lit `nui-*` | `tokens.css`, `theme.ts`, `register.ts` |
+| `nuc_ui` | Design tokeny, fonty, rejestracja Lit `nui-*`, tryb ciemny | `tokens.css`, `theme/`, `register/`, `dark_mode/` |
 
-Moduły domenowe i `nuc_ui` są w `shared_modules/index.ts` i w `exports` w `package.json`. Inne foldery pod `shared_modules/` bez publicznego barrela nie są jeszcze częścią wspieranego API.
+Te moduły są w `exports` w `package.json`. Root barrel to `shared_modules/index.ts`. `nuc_crm` importujesz z `nuc_crm` albo `@shared_modules/nuc_crm`.
 
 ---
 
@@ -31,21 +33,17 @@ Każdy katalog `nuc_*` ma spójny układ:
 shared_modules/nuc_example/
 ├── config.json              # name, version, category, enabled
 ├── nuc_example.ts           # plugin Vue (registerNucExample)
-├── index.ts                 # barrel export Vue
-├── index.react.ts           # barrel export React (gdy potrzebny)
+├── index.ts                 # barrel export
 ├── _index.scss              # opcjonalne globalne style modułu
 ├── README.md
 ├── constants/
 ├── types/
-│   ├── interfaces.ts
-│   ├── interfaces.react.ts  # gdy typy React się różnią
-│   └── variables.ts
 ├── utils/                   # composables, hooki, funkcje czyste
 ├── components/              # opcjonalne UI wielokrotnego użytku
 ├── supabase/
 │   ├── api/
-│   │   ├── handle.ts        # wejście gateway (handleExampleApi)
-│   │   └── *_handlers.ts    # tabele tras
+│   │   ├── handle.ts        # wejście gateway (`handleExampleApi`); część modułów używa `handle/`
+│   │   └── *_handlers/      # tabele tras
 │   ├── migrations/
 │   ├── factories/
 │   └── seeders/
@@ -56,34 +54,41 @@ shared_modules/nuc_example/
 
 ## Rejestracja w Nuxt
 
-`web/src/plugins/modules.ts` rejestruje cztery moduły przy starcie aplikacji:
+`web/src/plugins/modules.ts` rejestruje moduły współdzielone przy starcie aplikacji:
 
 ```typescript
-import { registerNucCms } from '../../../shared_modules/nuc_cms/nuc_cms'
-import { registerNucDarkMode } from '../../../shared_modules/nuc_dark_mode/nuc_dark_mode'
-import { registerNucGlobals } from '../../../shared_modules/nuc_globals/nuc_globals'
-import { registerNucLanguages } from '../../../shared_modules/nuc_languages/nuc_languages'
+import { defineNuxtPlugin, useRuntimeConfig } from 'nuxt/app'
+
+import { registerNucDarkMode, registerNucGlobals } from '@shared_modules'
+import { registerNucCms } from '@shared_modules/nuc_cms/nuc_cms'
+import { registerNucLanguages } from '@shared_modules/nuc_languages/nuc_languages'
 
 export default defineNuxtPlugin({
   name: 'modules-registration',
   enforce: 'pre',
   setup(nuxtApp) {
-    registerNucGlobals(nuxtApp.vueApp)
+    const config = useRuntimeConfig()
+    const assetPrefix =
+      String(config.public.appEnv || '') === 'production'
+        ? ''
+        : String(config.public.appUrl || '')
+
+    registerNucGlobals(nuxtApp.vueApp, { assetPrefix })
     registerNucDarkMode(nuxtApp.vueApp)
-    registerNucCms(nuxtApp.vueApp)
     registerNucLanguages(nuxtApp)
+    registerNucCms(nuxtApp.vueApp)
   },
 })
 ```
 
-`nuc_api` i `nuc_stores` są importowane na żądanie - bez globalnego pluginu.
+`nuc_api`, `nuc_stores`, `nuc_admin` i `nuc_crm` importujesz na żądanie.
 
 Tłumaczenia ładują się też przez ścieżkę pluginu Nuxt w konfiguracji:
 
 ```typescript
 // web/.config/nuxt/structure.ts
 plugins: [
-  resolve(process.cwd(), '../shared_modules/nuc_languages/plugins/nuc_translations.ts'),
+  resolve(root, 'shared_modules/nuc_languages/plugins/nuc_translations.ts'),
 ],
 ```
 
@@ -93,14 +98,10 @@ plugins: [
 
 **Wewnątrz modułu** - tylko importy względne. Nigdy z `web/`, `admin/` ani `docs/`.
 
-**Z aplikacji** - alias lub ścieżka względna:
+**Z aplikacji** - barrel pakietu:
 
 ```typescript
-// przez alias (Nuxt)
-import { useDarkMode } from 'modules/nuc_dark_mode/utils/use_dark_mode'
-
-// jawna względna (też OK)
-import { apiRequest } from '../../../shared_modules/nuc_api/utils/api_request'
+import { useDarkMode, apiRequest } from '@shared_modules'
 ```
 
 **Publiczne API** - eksport przez `index.ts` i root barrel `shared_modules/index.ts`. Nie importuj `from 'nucleify'` w modułach (zależność cykliczna).
@@ -112,8 +113,13 @@ import { apiRequest } from '../../../shared_modules/nuc_api/utils/api_request'
 Handlery modułów eksportują async `handle*Api(ctx)`. Zarejestruj w rejestrze gateway:
 
 ```typescript
-// shared_modules/nuc_api/supabase/api/gateway_dispatch.ts
+// shared_modules/nuc_api/supabase/api/gateway_dispatch/constants.ts
 export const supabaseApiGatewayHandlers = [
+  handlePublicCmsApi,
+  handlePublicPagesApi,
+  handleCrmApi,
+  handleCmsAdminApi,
+  handleAdminApi,
   handleLanguagesApi,
 ] as const
 ```
@@ -130,19 +136,19 @@ web/src/server/api/[...slug].ts
 ### Wzorzec handlera
 
 ```typescript
-import { apiMethodNotAllowed, apiNotHandled, withGatewayUser } from 'nuc_api'
-import type { ApiContext, ApiHandlerResult } from 'nuc_server'
+import { dispatchWith, useApiStatus, withGatewayUser } from 'nuc_api'
+import type { ApiContext, ApiHandlerResult } from 'nuc_api'
 
 export async function handleExampleApi(ctx: ApiContext): Promise<ApiHandlerResult> {
-  if (ctx.segments[0] !== 'example') return apiNotHandled()
+  if (ctx.segments[0] !== 'example') return useApiStatus()
   return withGatewayUser(ctx, async (gatewayCtx, userId) => {
-    // dispatch tablicy tras …
-    return apiMethodNotAllowed()
+    const result = await dispatchWith(exampleRoutes, gatewayCtx, userId)
+    return result ?? useApiStatus(405)
   })
 }
 ```
 
-Kod klienta woła `/api/example/...` przez helpery request `nuc_api` - nie service keys Supabase w przeglądarce.
+Kod klienta woła `/api/example/...` przez helpery requestów z `@shared_modules` - nie service keys Supabase w przeglądarce.
 
 ---
 
@@ -169,15 +175,9 @@ Skrypty scalają SQL modułów przez `.config/bash/merge-module-supabase-sql.sh`
 
 ---
 
-## Warianty React
+## Konwersja frameworków
 
-Moduły wspierające konwersję produktu eksponują odpowiedniki `.react.ts`:
-
-- `index.react.ts` - barrel React
-- `utils/use_*.react.ts` - hooki React odzwierciedlające composables Vue
-- `types/interfaces.react.ts` - typy React gdy potrzebne
-
-Kompilator i convert produktu używają ich przy emisji powłok Next, Solid i Svelte.
+Kompilator konwertuje kanoniczne moduły Vue podczas generowania aplikacji dla innych frameworków.
 
 ---
 
@@ -185,11 +185,11 @@ Kompilator i convert produktu używają ich przy emisji powłok Next, Solid i Sv
 
 1. Skopiuj strukturę z istniejącego modułu `nuc_*`
 2. Dodaj metadane `config.json`
-3. Zaimplementuj `nuc_example.ts` z `registerNucExample`
+3. Zaimplementuj `nuc_example.ts` z `registerNucExample`, jeśli moduł potrzebuje pluginu Vue
 4. Eksportuj publiczne API z `index.ts`
-5. Dodaj do `shared_modules/index.ts` jeśli potrzebne globalnie
+5. Dodaj do `shared_modules/index.ts` i `exports` w `package.json`
 6. Zarejestruj plugin w `web/src/plugins/modules.ts` jeśli wymaga setupu app-wide
-7. Dodaj handler gateway w `gateway_dispatch.ts` jeśli eksponuje trasy API
+7. Dodaj handler gateway w `gateway_dispatch/` jeśli eksponuje trasy API
 8. Dodaj `vitests/` i uruchom `pnpm test:shared`
 
 Zob. [Feature-Sliced Design](/pl/docs/core-concepts/feature-sliced-design) dla uzasadnienia architektonicznego.

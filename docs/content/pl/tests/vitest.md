@@ -11,10 +11,10 @@ pnpm tests              # wszystkie projekty root (web + shared)
 pnpm test:watch         # tryb watch
 pnpm test:web           # tylko projekt Nuxt
 pnpm test:shared        # tylko shared_modules
-pnpm compiler:test      # testy jednostkowe kompilatora
+pnpm --dir compiler test      # testy jednostkowe kompilatora
 ```
 
-CI i hook Husky pre-commit uruchamiają `pnpm tests` jako część `.config/bash/hook-checks.sh` wraz z testami bash, Biome, TypeScript, Stylelint, buildem Nuxt i checkami kompilatora (pre-push jest no-op).
+CI i hook Husky pre-commit uruchamiają `pnpm tests` jako część `.config/bash/hook-checks.sh` wraz z testami bash, Biome, TypeScript, Stylelint i buildem Nuxt (pre-push jest no-op). Testy kompilatora idą osobno.
 
 ---
 
@@ -28,7 +28,7 @@ Root `vitest.config.ts` definiuje projekty workspace:
 - **Środowisko:** `nuxt` (przez `@nuxt/test-utils`)
 - **Include:** `vitests/**/*.{test,spec}.{js,ts,jsx,tsx}`
 - **Timeout:** 30s
-- **Alias:** `nucleify` → `web/src/nucleify.ts`
+- **Alias:** `nucleify` → `shared_modules/index.ts`
 
 ### Projekt `shared`
 
@@ -43,13 +43,13 @@ Oba projekty dzielą setup z `.config/vitest_setup.ts` i używają threaded pool
 
 ### Projekt kompilatora
 
-Osobny config w `.config/vitest.compiler.config.ts`:
+Osobny config w `compiler/vitest.config.ts`:
 
 ```bash
-pnpm compiler:test
+pnpm --dir compiler test
 ```
 
-Testy są w `compiler/tests/` (w tym goldeny emit/import dla Vue, React, Solid i Svelte).
+Testy są w `compiler/tests/` (w tym goldeny emit/import dla Vue, React, Solid, Svelte i Astro).
 
 ---
 
@@ -125,8 +125,6 @@ Husky pre-commit uruchamia (przez `.config/bash/hook-checks.sh`), w kolejności:
 4. `pnpm slint` - Stylelint na SCSS
 5. `pnpm build` - produkcyjny build Nuxt
 6. `pnpm tests` - Vitest
-7. `pnpm compiler:test` - testy jednostkowe kompilatora
-8. `pnpm compiler:check` - odciski emit
 
 Pre-push jest no-op. Napraw błędy lokalnie przed commitem.
 
@@ -153,4 +151,4 @@ pnpm test:watch
 
 - [Moduły](/pl/docs/core-concepts/modules) - konwencja folderu `vitests/`
 - [Standardy kodowania](/pl/docs/about/coding-standards) - nazewnictwo i struktura
-- [Kompilator](/pl/docs/core-concepts/compiler) - `pnpm compiler:test`
+- [Kompilator](/pl/docs/core-concepts/compiler) - `pnpm --dir compiler test`

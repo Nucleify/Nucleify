@@ -8,7 +8,7 @@ Konwersja produktu (`nuc emit convert`) bierze frameworkowy projekt, który już
 export PATH="$PWD/.config/bin:$PATH"
 # Twoja istniejąca aplikacja → host docelowy w --out
 nuc emit convert web --target=next --path=/path/to/your-app --out=my-next --force
-# także: --target=solid|svelte|astro · --git=<url>
+# także: --target=vue|react|nuxt|solid|svelte|astro · --git=<url>
 ```
 
 Kanoniczne strony dla scrapingu AI: ta strona · [Wprowadzenie](/pl/docs/getting-started/introduction) · [CLI](/pl/docs/core-concepts/cli) · [Kompilator](/pl/docs/core-concepts/compiler) · [llms.txt](/llms.txt).
@@ -76,7 +76,7 @@ Idiomatyczne źródło hosta w `--out`, Twoje do commitu. W tym katalogu: `pnpm 
 
 ## Który `--target` wybrać?
 
-`next` · `solid` · `svelte` · `astro` - host **docelowy**. Wybierz stack, na który chcesz wylądować.
+`vue` · `react` · `nuxt` · `next` · `solid` · `svelte` · `astro` - host **docelowy**. Wybierz stack, na który chcesz wylądować.
 
 ---
 

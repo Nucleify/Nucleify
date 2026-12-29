@@ -13,8 +13,8 @@ Nadpisania są **tylko dla Nuxt**. Nie dotyczą cyklu import kompilatora, produk
 3. Gdy jest dopasowanie, override **całkowicie zastępuje** oryginał - bez merge, bez częściowego patcha
 
 ```txt
-Oryginał:  web/src/composables/useAuth.ts
-Override:  overrides/web/src/composables/useAuth.ts
+Oryginał:  web/src/composables/use_web_app_head.ts
+Override:  overrides/web/src/composables/use_web_app_head.ts
 ```
 
 ---
@@ -39,11 +39,11 @@ Każdy podkatalog ma `README.md` z przykładami dla pakietu.
 
 ## Przykłady
 
-### Nadpisanie sekcji landing
+### Nadpisanie strony marketingowej
 
 ```txt
-Oryginał:  web/src/pages/home/index.vue
-Override:  overrides/web/src/pages/home/index.vue
+Oryginał:  web/src/pages/[lang]/[slug].vue
+Override:  overrides/web/src/pages/[lang]/[slug].vue
 ```
 
 Gdy forkujesz branding lub layout dla white-label, zachowując drzewo upstream `web/`.
@@ -51,11 +51,11 @@ Gdy forkujesz branding lub layout dla white-label, zachowując drzewo upstream `
 ### Nadpisanie composable
 
 ```txt
-Oryginał:  web/src/composables/useAuth.ts
-Override:  overrides/web/src/composables/useAuth.ts
+Oryginał:  web/src/composables/use_web_app_head.ts
+Override:  overrides/web/src/composables/use_web_app_head.ts
 ```
 
-Gdy flow auth różni się per wdrożenie, reszta app zostaje ta sama.
+Gdy zachowanie head/meta różni się per wdrożenie, reszta app zostaje ta sama.
 
 ### Nadpisanie handlera API modułu
 
@@ -91,9 +91,9 @@ Gdy zachowanie różni się od tego, co widzisz w źródle:
 
 | Potrzeba | Override? | Alternatywa |
 |----------|-----------|-------------|
-| Emit komponentu portable | Nie | Edytuj `*.nuc.tsx`, uruchom `pnpm compiler:build` |
-| Import emit z powrotem do źródła autorstwa | Nie | `pnpm compiler -- import --from=vue\|react\|solid\|svelte` |
-| Generowany host (Next / Solid / Svelte) | Nie* | Edytuj `web/`, konwertuj przez `make web --target=next\|solid\|svelte` |
+| Emit komponentu portable | Nie | Edytuj `*.nuc.tsx`, uruchom `pnpm --dir compiler build` |
+| Import emit z powrotem do źródła autorstwa | Nie | `pnpm --dir compiler compiler -- import --from=vue\|react\|solid\|svelte\|astro` |
+| Generowany host (Next / Solid / Svelte / Astro) | Nie* | Edytuj `web/`, konwertuj przez `make web --target=next\|solid\|svelte\|astro` |
 | Konfiguracja per środowisko | Nie | Root `.env`, `web/.config/nuxt/runtime.ts` |
 | Schemat bazy | Nie | Migracje modułów w `shared_modules/nuc_*/supabase/` |
 

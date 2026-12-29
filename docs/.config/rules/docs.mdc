@@ -6,19 +6,22 @@ alwaysApply: false
 
 # Docs (`@nucleify/docs`)
 
-Astro documentation app.
+Astro 7 documentation app.
 
 ## Conventions
 
-- Markdown content: `docs/content/{lang}/{category}/{slug}.md`
+- Markdown content: `docs/content/{lang}/{category}/{slug}.md` (`en`, `pl`; folders use `_`, public URLs use `-`)
 - Helpers/utils: `docs/src/lib/`
 - Categories defined in `docs/src/lib/constants/docs.ts`
 - Overrides: `overrides/docs/`
 - Rules: `docs/.config/rules/`
-- Agents: `web/.cursor/agents/`
+- Feature work: `/pipeline` in this chat (skills under `.cursor/skills/`)
+
+`/` serves the docs home. `/docs` redirects to `/en/docs/getting-started/introduction`.
 
 ## Commands
 
 ```bash
 pnpm docs   # pnpm --filter @nucleify/docs dev
+pnpm --filter @nucleify/docs run generate:markdown-bundle
 ```

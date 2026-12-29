@@ -20,10 +20,10 @@ Nucleify is a **pnpm workspace** that bundles everything for a modern product:
 |---------|------|------|
 | `@nucleify/web` | `web/` | Nuxt 4 landing app (canonical) |
 | `@nucleify/admin` | `admin/` | Nuxt 4 admin panel |
-| `@nucleify/docs` | `docs/` | Astro 5 documentation site |
+| `@nucleify/docs` | `docs/` | Astro 7 documentation site |
 | `@nucleify/compiler` | `compiler/` | IR portable UI + product convert |
 | `@nucleify/cli` | published | Installable `nuc emit` CLI ([cli.nucleify.io](https://cli.nucleify.io)) |
-| `@nucleify/shared-modules` | `shared_modules/` | Six exported feature modules |
+| `@nucleify/shared-modules` | `shared_modules/` | Eight exported feature modules |
 
 Supporting directories:
 
@@ -101,15 +101,18 @@ See [Compiler](/en/docs/core-concepts/compiler) and `compiler/PORTABLE.md` for t
 
 ## Shared modules
 
-Six exported feature modules live in `shared_modules/`:
+Eight exported feature modules live in `shared_modules/`:
 
 | Module | Domain |
 |--------|--------|
-| `nuc_api` | API client, gateway dispatch, auth forms, entity requests |
-| `nuc_dark_mode` | Dark mode preference |
+| `nuc_admin` | Admin users, roles, dashboard API |
+| `nuc_api` | API client, gateway dispatch, entity requests |
+| `nuc_cms` | CMS documents, marketing sections, widgets |
+| `nuc_crm` | CRM leads, documents, contact inbox |
 | `nuc_globals` | Media queries, global styles, shared types |
 | `nuc_languages` | i18n, locale messages, translations API |
 | `nuc_stores` | Pinia/Zustand helpers, cookie/localStorage utils |
+| `nuc_ui` | Design tokens, Lit `nui-*`, dark mode |
 
 Apps import modules directly or via the `modules` alias (configured in `web/.config/nuxt/structure.ts`). Registration for the web app happens in `web/src/plugins/modules.ts`.
 
@@ -124,10 +127,10 @@ All server API traffic flows through one Nitro catch-all:
 ```
 web/src/server/api/[...slug].ts
   → dispatchSupabaseApiGateway()
-  → shared_modules/nuc_*/supabase/api/handle.ts
+  → shared_modules/nuc_*/supabase/api/handle.ts or handle/
 ```
 
-Module handlers register in `shared_modules/nuc_api/supabase/api/gateway_dispatch.ts`. Client code calls `/api/...` - never Supabase directly from the browser for privileged operations.
+Module handlers register in `shared_modules/nuc_api/supabase/api/gateway_dispatch/`. Client code calls `/api/...` - never Supabase directly from the browser for privileged operations.
 
 ---
 
@@ -145,15 +148,14 @@ nucleify/
 │   ├── nuxt.config.ts
 │   ├── .config/nuxt/       # split Nuxt config
 │   └── src/
-│       ├── pages/          # Vue route wrappers (home, investor, …)
-│       ├── sections/       # Marketing section SFCs (hero, pillars, …)
-│       ├── templates/      # Shared UI pieces (holo cube, module board, …)
-│       ├── plugins/        # modules.ts, nucleify-ui.client.ts
+│       ├── pages/          # Vue route wrappers ([lang]/[slug], preview, …)
+│       ├── components/     # FramePage and other app components
+│       ├── plugins/        # modules.ts, nucleify_ui.client.ts
 │       ├── composables/
 │       ├── layouts/
 │       └── server/api/     # Nitro API gateway [...slug].ts
 ├── admin/                  # @nucleify/admin - Nuxt 4 admin
-├── docs/                   # @nucleify/docs - Astro 5 docs
+├── docs/                   # @nucleify/docs - Astro 7 docs
 ├── compiler/               # @nucleify/compiler - IR + product convert
 ├── shared_modules/         # nuc_* modules, including nuc_ui
 ├── overrides/              # overrides/{web,admin,docs,shared_modules}/
@@ -187,7 +189,7 @@ export PATH="$PWD/.config/bin:$PATH"
 | `make admin --target=next` | Admin convert equivalents |
 | `make vue` / `react` / `nuxt` / `next` / `solid` / `svelte` / `astro` | Portable emit demos (`{framework}/demo`) |
 | `make docs` | Start Astro docs dev |
-| `make compiler` | `pnpm compiler:check` + `pnpm compiler:build` |
+| `make compiler` | `pnpm --dir compiler check` + `pnpm --dir compiler build` |
 | `nuc emit convert web --target=next` | This monorepo → `web_next/` (add `--path` / `--out` for your app) |
 | `nuc emit build` / `nuc emit check` | Portable emit + fingerprint check |
 

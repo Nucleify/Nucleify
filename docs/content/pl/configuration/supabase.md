@@ -2,7 +2,7 @@
 
 Nucleify używa [Supabase](https://supabase.com) do PostgreSQL, Auth, Storage i Edge Functions. Schemat bazy i seedery są **własnością modułów funkcjonalnych** w `shared_modules/nuc_*/supabase/` i scalane na poziomie monorepo pod `supabase/`.
 
-Dostęp serwerowy z Nuxt idzie przez bramkę API Nitro - nie przez bezpośrednie wywołania service-role z przeglądarki. To samo dotyczy wygenerowanych shelli (Next, Solid, Svelte): współdzielą tę samą instancję Supabase i ten sam model modułów.
+Dostęp serwerowy z Nuxt idzie przez bramkę API Nitro - nie przez bezpośrednie wywołania service-role z przeglądarki. To samo dotyczy wygenerowanych shelli (Next, Solid, Svelte, Astro): współdzielą tę samą instancję Supabase i ten sam model modułów.
 
 ---
 
@@ -12,15 +12,20 @@ Dostęp serwerowy z Nuxt idzie przez bramkę API Nitro - nie przez bezpośrednie
 Przeglądarka
   → /api/*  (web/src/server/api/[...slug].ts)
   → dispatchSupabaseApiGateway()
-  → nuc_*/supabase/api/handle.ts
+  → nuc_*/supabase/api/handle.ts albo handle/
   → Supabase (PostgreSQL, Auth, Edge Functions)
 ```
 
 Rejestr bramki:
 
 ```typescript
-// shared_modules/nuc_api/supabase/api/gateway_dispatch.ts
+// shared_modules/nuc_api/supabase/api/gateway_dispatch/constants.ts
 export const supabaseApiGatewayHandlers = [
+  handlePublicCmsApi,
+  handlePublicPagesApi,
+  handleCrmApi,
+  handleCmsAdminApi,
+  handleAdminApi,
   handleLanguagesApi,
 ] as const
 ```
@@ -93,17 +98,17 @@ Implementacja:
 ### Wejście bramki (`handle.ts`)
 
 ```typescript
-import { apiNotHandled, apiMethodNotAllowed } from 'nuc_api'
+import { useApiStatus } from 'nuc_api'
 import type { ApiContext, ApiHandlerResult } from 'nuc_server'
 
 export async function handleExampleApi(ctx: ApiContext): Promise<ApiHandlerResult> {
-  if (ctx.segments[0] !== 'example') return apiNotHandled()
+  if (ctx.segments[0] !== 'example') return useApiStatus()
   // dispatch do tabeli tras …
-  return apiMethodNotAllowed()
+  return useApiStatus(405)
 }
 ```
 
-Zwróć `apiNotHandled()`, gdy prefiks ścieżki nie pasuje - bramka próbuje kolejnego handlera.
+Zwróć `useApiStatus()`, gdy prefiks ścieżki nie pasuje - bramka próbuje kolejnego handlera.
 
 ### Trasy z auth
 
@@ -119,10 +124,10 @@ return withGatewayUser(ctx, async (gatewayCtx, userId) => {
 
 ### Requesty klienta
 
-Używaj narzędzi requestów `nuc_api` z frontendu:
+Używaj helperów requestów z `@shared_modules` z frontendu:
 
 ```typescript
-import { apiRequest } from 'modules/nuc_api/utils/api_request'
+import { apiRequest } from '@shared_modules'
 ```
 
 Nigdy nie osadzaj klucza service role w kodzie klienta.
@@ -169,7 +174,7 @@ make web
 
 ```bash
 curl http://localhost:8888/api
-curl http://localhost:8888/api/colors/…   # trasy konkretnego modułu
+curl http://localhost:8888/api/test   # trasy konkretnego modułu
 ```
 
 ---

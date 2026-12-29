@@ -24,7 +24,7 @@ Complete index of Nucleify Docs in English (EN) and Polish (PL). Nucleify compil
 - **Playground** — https://docs.nucleify.io/en/docs/core-concepts/playground
   Browser sandbox at `play.nucleify.io` for optional portable UI components (not required for whole-app migration).
 - **Modules** — https://docs.nucleify.io/en/docs/core-concepts/modules
-  Six exported domain feature modules from `@nucleify/shared-modules` (`nuc_*` packages).
+  Eight exported domain feature modules from `@nucleify/shared-modules` (`nuc_*` packages).
 - **Feature-Sliced Design** — https://docs.nucleify.io/en/docs/core-concepts/feature-sliced-design
   Business-domain FSD organization across `shared_modules/nuc_*`.
 - **Overriding** — https://docs.nucleify.io/en/docs/core-concepts/overriding
@@ -74,7 +74,7 @@ Complete index of Nucleify Docs in English (EN) and Polish (PL). Nucleify compil
 - **Playground** — https://docs.nucleify.io/pl/docs/core-concepts/playground
   Przeglądarkowy sandbox dla opcjonalnych komponentów przenośnych (`play.nucleify.io`).
 - **Moduły** — https://docs.nucleify.io/pl/docs/core-concepts/modules
-  Sześć eksportowanych modułów domenowych z `@nucleify/shared-modules`.
+  Osiem eksportowanych modułów domenowych z `@nucleify/shared-modules`.
 - **Feature-Sliced Design** — https://docs.nucleify.io/pl/docs/core-concepts/feature-sliced-design
   Organizacja kodu według domen biznesowych w `shared_modules/nuc_*`.
 - **Nadpisywanie** — https://docs.nucleify.io/pl/docs/core-concepts/overriding

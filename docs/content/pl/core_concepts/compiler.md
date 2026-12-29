@@ -8,7 +8,7 @@ Ten zakres wykracza poza samą emisję komponentów: trasy i powierzchnia produk
 
 **Warunki migracji: brak.** Wrzucasz istniejący projekt frameworkowy i odpalasz convert. Bez przepisywania na `*.nuc.tsx`. Bez wcześniejszego podziału na `shared_modules`. Bez tokenów Nucleify. Autorstwo przenośne jest opcjonalne tylko dla nowego współdzielonego UI prezentacyjnego.
 
-Codzienne wejścia: **`nuc emit …`** ([CLI](/pl/docs/core-concepts/cli)) oraz Make (`export PATH="$PWD/.config/bin:$PATH"` dla `--target=` / `-t=`). W tym monorepo `pnpm compiler -- …` pozostaje lokalnym odpowiednikiem pakietu.
+Codzienne wejścia: **`nuc emit …`** ([CLI](/pl/docs/core-concepts/cli)) oraz Make (`export PATH="$PWD/.config/bin:$PATH"` dla `--target=` / `-t=`). W tym monorepo `pnpm --dir compiler compiler -- …` pozostaje lokalnym odpowiednikiem pakietu.
 
 
 ---
@@ -28,7 +28,7 @@ Nie re-eksportuj `*.nuc.tsx` z publicznych barreli (`index.ts`, `modules.ts`, �
 
 ## Wersja IR
 
-Przenośny IR jest wersjonowany jako `IR_VERSION` (obecnie **0.1.0**) w `compiler/src/ir/types.ts`.
+Przenośny IR jest wersjonowany jako `IR_VERSION` (obecnie **0.1.0**) w `compiler/forge/kernel/ir/version.ts`.
 
 - Schema, parsery i `compiler/tests/fixtures/ir/*.json` muszą być zsynchronizowane.
 - **Łamiące** zmiany kształtu IR → podnieś wersję i zmigruj fixture’y/testy w **tym samym PR**.
@@ -58,13 +58,15 @@ export default component({
 })
 ```
 
-Uruchomienie `pnpm compiler:build` emituje sąsiednie pliki:
+Uruchomienie `pnpm --dir compiler build` emituje sąsiednie pliki:
 
 ```txt
 portable/components/
 ├── Counter.nuc.tsx     # źródło (commitowane)
 ├── Counter.vue         # wygenerowany Vue SFC
 ├── Counter.tsx         # wygenerowany komponent React
+├── Counter.svelte      # wygenerowany SFC Svelte 5
+├── Counter.astro       # wygenerowany Astro
 └── Counter.css         # wyodrębnione style
 ```
 
@@ -105,7 +107,7 @@ nuc emit scaffold solid                          # tymczasowe demo → solid/dem
 nuc emit build --app=solid
 ```
 
-Odpowiedniki w monorepo (`pnpm compiler …` / `pnpm compiler:build` / `pnpm compiler:check` / `pnpm compiler:test`) wołają te same entrypointy `@nucleify/compiler`.
+Odpowiedniki w monorepo (`pnpm --dir compiler compiler -- …` / `pnpm --dir compiler build` / `pnpm --dir compiler check` / `pnpm --dir compiler test`) wołają te same entrypointy `@nucleify/compiler`.
 
 Pomiń kompilator przy bootstrapie / pomiń hooki gdy trzeba:
 
@@ -114,24 +116,24 @@ SKIP_COMPILER=1 make run
 HUSKY=0 git commit -m "…"   # pomiń suite pre-commit
 ```
 
-Pre-commit już uruchamia `compiler:check` (i powiązane checki kompilatora) przez Husky.
+Husky pre-commit uruchamia publiczny zestaw z `.config/bash/hook-checks.sh`. `check` / `test` kompilatora idą osobno (`make compiler`, `pnpm --dir compiler test`) oraz w CI pakietu kompilatora.
 
 ---
 
 ## Cykl: najpierw autorstwo
 
 1. Utwórz lub edytuj `Foo.nuc.tsx`
-2. Uruchom `pnpm compiler:build`
+2. Uruchom `pnpm --dir compiler build`
 3. Commituj źródło + wygenerowane sąsiednie pliki
-4. CI uruchamia `pnpm compiler:check`, aby upewnić się, że emisja jest aktualna
+4. Uruchom `pnpm --dir compiler check` (albo CI pakietu kompilatora), aby upewnić się, że emisja jest aktualna
 
 ## Cykl: najpierw emisja
 
-1. Dopracuj wygenerowany `Foo.vue`, `Foo.tsx` lub `Foo.svelte` bezpośrednio
-2. Zaimportuj zmiany z powrotem: `pnpm compiler -- import --from=vue|react|solid|svelte path/Foo.…`
+1. Dopracuj wygenerowany `Foo.vue`, `Foo.tsx`, `Foo.svelte` lub `Foo.astro` bezpośrednio
+2. Zaimportuj zmiany z powrotem: `pnpm --dir compiler compiler -- import --from=vue|react|solid|svelte|astro path/Foo.…`
 3. Źródło prawdy wraca do `Foo.nuc.tsx`
 
-Jeśli więcej niż jeden sibling emisji jest niezsynchronizowany, musisz podać `--from=`. Użyj `pnpm compiler -- build --force`, aby odrzucić edycje emisji.
+Jeśli więcej niż jeden sibling emisji jest niezsynchronizowany, musisz podać `--from=`. Użyj `pnpm --dir compiler compiler -- build --force`, aby odrzucić edycje emisji.
 
 ---
 
@@ -139,19 +141,19 @@ Jeśli więcej niż jeden sibling emisji jest niezsynchronizowany, musisz podać
 
 ```txt
 compiler/
-├── src/
-│   ├── parse/              # *.nuc.tsx → AST
-│   ├── ir/                 # reprezentacja pośrednia (IR_VERSION)
-│   ├── emit/               # IR → .vue / React .tsx / Solid .tsx / Svelte .svelte / .css
-│   └── sync/               # import zwrotny, konwersja hostów produktu
-├── runtime/                # #nuc-compiler/runtime
+├── forge/
+│   ├── kernel/             # IR, parse, emit, #nuc-compiler/runtime
+│   ├── traits/
+│   ├── frameworks/
+│   └── engine/             # CLI, convert, sync, support
+├── types/
 ├── templates/              # źródła scaffold dla gitignored demo
 ├── tests/                  # testy golden-file
-├── fixtures/
+├── formal/
 └── PORTABLE.md             # reguły autorskie
 ```
 
-Gitignored demo emisji: `{vue,react,nuxt,next,solid,svelte}/demo/` (przez `make vue`, `make next`, `make solid`, `make svelte` itd.).
+Gitignored demo emisji: `{vue,react,nuxt,next,solid,svelte,astro}/demo/` (przez `make vue`, `make next`, `make solid`, `make svelte`, `make astro` itd.).
 
 ---
 
@@ -177,7 +179,7 @@ nuc emit convert web --target=astro
 
 Aplikacje produktu Svelte to Vite SPA z runami Svelte 5 (jeszcze nie SvelteKit SSR). Portable emit Svelte używa `$state` / `$derived` / `$props` i eventów DOM jak `onclick`. Konwersja Astro hostuje te same wyspy React pod stronami Astro (`client:load`).
 
-Hosty po konwersji ładują **Instrument Sans** i **JetBrains Mono** przez tagi `<link>` w `<head>` (`shared_modules/nuc_ui/fonts.ts`). Nie ładuj tych rodzin przez CSS `@import` w zbundlowanym arkuszu - bundlery sklejają CSS, a `@import` w środku pliku jest ignorowany, więc typografia spada na systemowy mono.
+Hosty po konwersji ładują **Instrument Sans** i **JetBrains Mono** przez tagi `<link>` w `<head>` (`shared_modules/nuc_ui/fonts/`). Nie ładuj tych rodzin przez CSS `@import` w zbundlowanym arkuszu - bundlery sklejają CSS, a `@import` w środku pliku jest ignorowany, więc typografia spada na systemowy mono.
 
 ### Zewnętrzny folder lub URL git
 
@@ -199,26 +201,26 @@ Traktuj `web_next/`, `admin_next/`, `web_solid/`, `admin_solid/`, `web_svelte/`,
 
 ## Alias runtime
 
-Nuxt rozwiązuje runtime przez `web/.config/nuxt/structure.ts`:
+`#nuc-compiler/runtime` to ścieżka TypeScript w `compiler/tsconfig.json`:
 
-```typescript
-'#nuc-compiler/runtime': resolve(process.cwd(), '../compiler/runtime/index.ts')
+```json
+"#nuc-compiler/runtime": ["./forge/kernel/runtime/index.ts"]
 ```
 
-Helpery runtime (`component`, `state`, `derived`, `handler`) to markery compile-time - nie mogą pojawiać się w wyemitowanych bundlach.
+Hosty Nuxt nie mapują tego aliasu. Pliki przenośne `*.nuc.tsx` używają go jako importu markera compile-time. Helpery runtime (`component`, `state`, `derived`, `handler`) nie mogą pojawiać się w wyemitowanych bundlach.
 
 ---
 
 ## Testowanie
 
-Testy kompilatora są w `compiler/tests/` z dedykowaną konfiguracją Vitest (`.config/vitest.compiler.config.ts`). Testy golden porównują output emisji z fixture'ami w `compiler/tests/fixtures/`. Guardy obejmują sync wersji IR oraz skan barreli (bez `*.nuc.tsx` w publicznych entrypointach).
+Testy kompilatora są w `compiler/tests/` z dedykowaną konfiguracją Vitest (`compiler/vitest.config.ts`). Testy golden porównują output emisji z fixture'ami w `compiler/tests/fixtures/`. Guardy obejmują sync wersji IR oraz skan barreli (bez `*.nuc.tsx` w publicznych entrypointach).
 
 ```bash
-pnpm compiler:test
-pnpm compiler:check
+pnpm --dir compiler test
+pnpm --dir compiler check
 ```
 
-Szybki test ręczny: `make web`, `make vue` / `make solid` / `make svelte` dla demo emisji.
+Szybki test ręczny: `make web`, `make vue` / `make solid` / `make svelte` / `make astro` dla demo emisji.
 
 Zobacz [Vitest](/pl/docs/tests/vitest) po pełną konfigurację testów.
 
@@ -250,5 +252,5 @@ Dopracowanie to zwykła inżynieria. To **nie** jest twarde „nie możesz migro
 - [Playground](/pl/docs/core-concepts/playground) - sandbox w przeglądarce · [play.nucleify.io](https://play.nucleify.io)
 - [Układ monorepo](/pl/docs/core-concepts/monorepo) - gdzie kompilator pasuje w workspace
 - [Szybki start](/pl/docs/getting-started/quick-start) - zbuduj swój pierwszy komponent przenośny
-- [Web & Admin](/pl/docs/configuration/web) - konfiguracja Nuxt podłączająca alias runtime
+- [Web & Admin](/pl/docs/configuration/web) - konfiguracja Nuxt i aliasy
 - FAQ we wprowadzeniu: [Wprowadzenie](/pl/docs/getting-started/introduction#faq--migracja-istniej%C4%85cej-aplikacji)

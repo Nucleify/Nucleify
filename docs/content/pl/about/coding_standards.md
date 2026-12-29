@@ -31,7 +31,7 @@ Kanoniczne ścieżki produktu: `web/src/` (nie root `modules/` ani `nuxt/` jako 
 | `docs/` | `make docs` lub `pnpm docs` |
 | `compiler/` | `make compiler` |
 
-Uruchomienie: `make run`. Powłoka produktu: `make web`. Demo emit portable: `make vue` / `react` / `nuxt` / `next` / `solid` / `svelte` (to nie aplikacja produktu).
+Uruchomienie: `make run`. Powłoka produktu: `make web`. Demo emit portable: `make vue` / `react` / `nuxt` / `next` / `solid` / `svelte` / `astro` (to nie aplikacja produktu).
 
 ---
 
@@ -42,9 +42,8 @@ shared_modules/nuc_example/
 ├── config.json
 ├── nuc_example.ts           # registerNucExample (plugin Vue)
 ├── index.ts                 # barrel Vue
-├── index.react.ts           # barrel React (gdy potrzebny)
 ├── _index.scss
-├── supabase/api/handle.ts
+├── supabase/api/handle.ts          # albo handle/
 ├── constants/
 ├── types/
 ├── utils/
@@ -57,7 +56,7 @@ shared_modules/nuc_example/
 - Wewnątrz modułów: tylko importy względne
 - Nigdy nie importuj z `web/`, `admin/` ani `docs/` wewnątrz modułów
 - Nigdy `import from 'nucleify'` wewnątrz modułów (cykl)
-- Aplikacje importują przez alias `modules/…` lub ścieżki `shared_modules/…`
+- Aplikacje importują helpery klienta przez `@shared_modules` (handlery serwera importują `nuc_api`)
 
 ---
 
@@ -65,13 +64,12 @@ shared_modules/nuc_example/
 
 ```txt
 web/src/
-├── pages/[lang]/            # cienkie wrappery i18n
-├── pages/home/              # kompozycja landingu
+├── pages/[lang]/            # cienkie wrappery i18n ([slug], preview)
+├── components/pages/        # FramePage, preview
 ├── plugins/modules.ts       # registerNuc*
 ├── composables/             # tylko app-specific
 ├── layouts/
 ├── assets/                  # wejście SCSS
-├── nucleify.ts              # re-eksporty
 └── server/api/[...slug].ts  # bramka
 ```
 
@@ -85,9 +83,8 @@ web/src/
 
 | Rodzaj | Konwencja | Przykład |
 |--------|-----------|----------|
-| Vue SFC | PascalCase | `NucHomeHero.vue` |
+| Komponent Vue | folder `snake_case`, `index.vue` | `frame_page/index.vue` |
 | Composable | `use_` + snake_case | `use_dark_mode.ts` |
-| Sibling hook React | `.react.ts` | `use_dark_mode.react.ts` |
 | Komponent przenośny | PascalCase + `.nuc.tsx` | `Counter.nuc.tsx` |
 | Utils | snake_case | `api_request.ts` |
 | Typy | pliki snake_case | `interfaces.ts`, `variables.ts` |
@@ -100,24 +97,23 @@ web/src/
 
 - Strict typing - unikaj `any`, chyba że config Nuxt wymusza (dokumentuj biome-ignore)
 - Eksportuj typy z `types/` - nie duplikuj interfejsów między plikami
-- Używaj siblingów typów `.react.ts`, gdy props React odbiegają od Vue
 
 ---
 
 ## Komponenty Vue
 
 ```vue
+<template>
+  <nui-button @click="open = !open">{{ props.id }}</nui-button>
+</template>
+
 <script setup lang="ts">
 import { ref } from 'vue'
-import type { SomeType } from 'modules/nuc_example/types/interfaces'
+import type { SomeType } from '@shared_modules/nuc_example/types/interfaces'
 
 const props = defineProps<{ id: string }>()
 const open = ref(false)
 </script>
-
-<template>
-  <nui-button @click="open = !open">{{ props.id }}</nui-button>
-</template>
 ```
 
 - Preferuj Composition API z `<script setup>`
@@ -133,8 +129,8 @@ Gdy używasz autorstwa przenośnego, trzymaj się `compiler/PORTABLE.md`:
 
 - Bez store, routerów ani Supabase w plikach przenośnych
 - Na zewnątrz tylko props + events
-- Po zmianach: `nuc emit build` (lub `pnpm compiler:build`); commituj autorstwo + emit
-- Import edycji: `nuc emit import --from=vue|react|solid|svelte`
+- Po zmianach: `nuc emit build` (lub `pnpm --dir compiler build`); commituj autorstwo + emit
+- Import edycji: `nuc emit import --from=vue|react|solid|svelte|astro`
 - Nie re-eksportuj `*.nuc.tsx` z publicznych barreli (`index.ts`, `modules.ts`, …)
 - Łamiące zmiany IR podnoszą `IR_VERSION` i migrują fixture’y w tym samym PR
 
@@ -142,9 +138,9 @@ Gdy używasz autorstwa przenośnego, trzymaj się `compiler/PORTABLE.md`:
 
 ## Handlery API
 
-- Wejście: `handle.ts` eksportuje `handle*Api`
-- Rejestracja w `shared_modules/nuc_api/supabase/api/gateway_dispatch.ts`
-- Zwracaj `apiNotHandled()` dla niedopasowanych prefiksów
+- Wejście: `handle.ts` albo `handle/` eksportuje `handle*Api`
+- Rejestracja w `shared_modules/nuc_api/supabase/api/gateway_dispatch/`
+- Zwracaj `useApiStatus()` dla niedopasowanych prefiksów
 - Używaj `withGatewayUser` dla tras uwierzytelnionych
 - Włącz RLS na eksponowanych tabelach
 
@@ -189,11 +185,11 @@ Husky uruchamia to na pre-commit przez `.config/bash/hook-checks.sh` (pre-push j
 
 ---
 
-## Reguły Cursor i agenci
+## Reguły Cursor i skille
 
-- Źródło prawdy: `{pkg}/.config/rules/` oraz root `.config/rules/` → sync do `.cursor/rules/` przez `pnpm sync-rules` (też przy `prepare`)
+- Źródło prawdy: `{pkg}/.config/rules/` oraz root `.config/rules/` → sync do `.cursor/rules/` przez `pnpm sync-rules` (też przy `prepare`). Reguły kompilatora zostają w `compiler/.cursor/rules/` (i `compiler/.agent/rules/`).
 - Po klonie agent bierze zachowanie (commity, PR, design, odpowiedzi) z reguł projektu — **nie** wklejaj tego samego do Cursor User Rules (podwaja tokeny)
-- Agenci workflow feature: `web/.cursor/agents/`
+- Workflow feature: `/pipeline` (skille w `.cursor/skills/`; reguły kompilatora w `compiler/.cursor/rules/`)
 
 ---
 

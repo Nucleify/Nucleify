@@ -15,11 +15,11 @@ Layer-first projects scatter one feature across many folders:
 
 src/                                    shared_modules/
 ├── api/                                ├── nuc_api/
-│   ├── colors.ts                       │   ├── supabase/api/gateway_dispatch.ts
-│   └── languages.ts                    │   ├── utils/api_request.ts
+│   ├── colors.ts                       │   ├── supabase/api/gateway_dispatch/
+│   └── languages.ts                    │   ├── utils/api_request/
 ├── types/                              │   └── vitests/
 │   ├── colors.ts                       ├── nuc_cms/
-│   └── languages.ts                    │   ├── supabase/api/handle.ts
+│   └── languages.ts                    │   ├── supabase/api/handle/
 ├── styles/                             │   ├── styles/
 │   └── colors.scss                     │   └── vitests/
 └── tests/                              └── nuc_languages/
@@ -41,15 +41,18 @@ FSD fixes this by making **the module the unit of change**.
 
 ### Shared modules = domain slices
 
-The six exported modules map to cross-cutting product domains:
+The eight exported modules map to cross-cutting product domains:
 
 | Module | Slice |
 |--------|-------|
-| `nuc_api` | HTTP client, gateway, auth forms, entity state |
-| `nuc_dark_mode` | Appearance preference |
+| `nuc_admin` | Users, roles, dashboard API |
+| `nuc_api` | HTTP client, gateway, entity state |
+| `nuc_cms` | Documents, marketing sections, widgets |
+| `nuc_crm` | Leads, documents, contact inbox |
 | `nuc_globals` | Breakpoints, shared types, global SCSS |
 | `nuc_languages` | Locales, translation fetch, i18n plugin |
 | `nuc_stores` | Client persistence abstractions |
+| `nuc_ui` | Tokens, Lit registration, dark mode |
 
 Each slice is imported by `web/` and `admin/` without duplication.
 
@@ -59,8 +62,8 @@ Product apps are thin composition shells:
 
 ```txt
 web/src/
-├── pages/[lang]/           # routing + i18n wrappers
-├── pages/home/             # landing composition (sections)
+├── pages/[lang]/           # routing + i18n wrappers ([slug], preview)
+├── components/pages/       # FramePage and preview
 ├── composables/            # app-specific only
 ├── plugins/                # wire modules into Nuxt
 └── server/api/             # single gateway entry
@@ -94,10 +97,10 @@ Modules communicate through **defined public exports**, not deep imports into an
 
 ```typescript
 // ✅ Public barrel
-import { apiRequest } from 'modules/nuc_api/utils/api_request'
+import { apiRequest } from '@shared_modules'
 
 // ❌ Reach into another module's private handler
-import { internalHelper } from 'modules/nuc_cms/supabase/api/cms_helpers'
+import { internalHelper } from '@shared_modules/nuc_cms/supabase/api/cms_helpers'
 ```
 
 Gateway dispatch in `nuc_api` is the orchestration point for HTTP - individual modules register handlers, but routing between domains happens at the gateway, not via cross-imports in `utils/`.
@@ -111,7 +114,7 @@ Product convert migrates an existing app **without** `*.nuc.tsx`. Portable autho
 | Layer | Location | Framework coupling |
 |-------|----------|-------------------|
 | App source (convert) | `web/` / external tree | Existing framework - convert to Next / Solid / Svelte / Astro |
-| Domain logic | `shared_modules/nuc_*/utils/` | Vue composables + `.react.ts` hooks |
+| Domain logic | `shared_modules/nuc_*/utils/` | Vue composables |
 | Optional portable UI | `*.nuc.tsx` | None - emits Vue + React + Solid + Svelte (+ Astro) |
 
 Keep stores, routers, i18n containers, and API calls **out of** optional `*.nuc.tsx`. Portable components receive data via props and emit events - domain slices own the wiring in app or module utils.
@@ -133,7 +136,7 @@ They coexist: a `nuc_cms` organism component is still part of the `nuc_cms` slic
 
 1. **Identify the domain** - new slice or extend an existing `nuc_*`?
 2. **Co-locate** - API handler, types, utils, migrations, tests in one module folder
-3. **Export publicly** - `index.ts` / `index.react.ts`
+3. **Export publicly** - `index.ts`
 4. **Wire the app** - plugin registration, gateway handler, page composition
 5. **Avoid app-local copies** - if two apps need it, it belongs in `shared_modules/`
 
