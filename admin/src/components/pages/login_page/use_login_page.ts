@@ -1,15 +1,15 @@
 import { navigateTo, useHead, useRoute } from '#imports'
 import { computed, onMounted, ref } from 'vue'
-import { useAdminAuth } from '../../../composables/use_auth'
-import { useAdminToast } from '../../../composables/use_toast'
+import { useAuth } from '../../../composables/use_auth'
 import { REMEMBER_EMAIL_KEY } from './constants'
+
+import { flashToast } from '@shared_modules'
 
 export function useLoginPage() {
   useHead({ title: 'Sign in' })
 
   const route = useRoute()
-  const auth = useAdminAuth()
-  const toast = useAdminToast()
+  const auth = useAuth()
 
   const email = ref('')
   const password = ref('')
@@ -36,12 +36,12 @@ export function useLoginPage() {
     const nextEmail = email.value.trim()
     if (!nextEmail) {
       error.value = 'Enter your email.'
-      toast.error(error.value)
+      flashToast(error.value, 'error')
       return
     }
     if (!password.value) {
       error.value = 'Enter your password.'
-      toast.error(error.value)
+      flashToast(error.value, 'error')
       return
     }
     loading.value = true
@@ -57,7 +57,7 @@ export function useLoginPage() {
       await navigateTo(auth.homePath(lang.value))
     } catch (e) {
       error.value = e instanceof Error ? e.message : 'Sign-in failed'
-      toast.error(e, "Couldn't sign in. Check your email and password.")
+      flashToast(typeof e === 'string' ? e : (e instanceof Error && e.message ? e.message : "Couldn't sign in. Check your email and password."), 'error')
     } finally {
       loading.value = false
     }

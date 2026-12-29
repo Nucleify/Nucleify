@@ -1,19 +1,18 @@
-import type { GlobalConfig } from '@shared_modules'
 import {
+  apiRequest,
   defaultFooterGlobalData,
+  flashToast,
   getGlobalConfig,
   normalizeFooterGlobalData,
+  resolveApiHandleData,
+  type GlobalConfig,
 } from '@shared_modules'
 
-import { adminApiGet, adminApiSend } from '@admin'
-
-import { useToast } from '../use_toast'
 import { fieldDefaults } from './field_defaults'
 import { mergeDefaults } from './merge_defaults'
 import type { GlobalDocumentRow } from './types'
 
 export function useGlobalForm(globalSlug: MaybeRefOrGetter<string>) {
-  const toast = useToast()
   const slug = computed(() => toValue(globalSlug))
   const config = computed<GlobalConfig | undefined>(() =>
     getGlobalConfig(slug.value)
@@ -47,7 +46,7 @@ export function useGlobalForm(globalSlug: MaybeRefOrGetter<string>) {
     // Paint real form chrome immediately so layout does not jump when data arrives.
     seedDefaults(nextLocale)
     try {
-      const doc = await adminApiGet<GlobalDocumentRow>(endpoint(nextLocale))
+      const doc = resolveApiHandleData<GlobalDocumentRow>(await apiRequest<GlobalDocumentRow>(endpoint(nextLocale)))
       documentId.value = doc.id
       status.value = doc.status || 'draft'
       const raw = { ...(doc.data ?? {}) }
@@ -57,7 +56,7 @@ export function useGlobalForm(globalSlug: MaybeRefOrGetter<string>) {
           : mergeDefaults(raw, fieldDefaults(config.value?.fields))
     } catch (e) {
       error.value = e instanceof Error ? e.message : 'Failed to load global'
-      toast.error(e, "Couldn't load this global. Try refreshing.")
+      flashToast(typeof e === 'string' ? e : (e instanceof Error && e.message ? e.message : "Couldn't load this global. Try refreshing."), 'error')
     } finally {
       loading.value = false
     }
@@ -70,20 +69,20 @@ export function useGlobalForm(globalSlug: MaybeRefOrGetter<string>) {
     ok.value = ''
     if (nextStatus) status.value = nextStatus
     try {
-      const doc = await adminApiSend<GlobalDocumentRow>(endpoint(), 'PATCH', {
+      const doc = resolveApiHandleData<GlobalDocumentRow>(await apiRequest<GlobalDocumentRow>(endpoint(), 'PATCH', {
         locale: locale.value,
         status: status.value,
         data: model.value,
-      })
+      }))
       documentId.value = doc.id
       status.value = doc.status
       model.value = { ...(doc.data ?? {}) }
       ok.value = status.value === 'published' ? 'Published.' : 'Draft saved.'
-      toast.success(ok.value)
+      flashToast(ok.value, 'success')
       return doc
     } catch (e) {
       error.value = e instanceof Error ? e.message : 'Save failed'
-      toast.error(e, "Couldn't save. Check the fields and try again.")
+      flashToast(typeof e === 'string' ? e : (e instanceof Error && e.message ? e.message : "Couldn't save. Check the fields and try again."), 'error')
       return null
     } finally {
       saving.value = false

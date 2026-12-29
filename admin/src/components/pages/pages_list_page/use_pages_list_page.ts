@@ -1,15 +1,15 @@
 import type { AdminAction } from '@admin'
-import { adminApiGet, adminApiSend, useAdminToast } from '@admin'
 import { navigateTo, useHead, useRoute, useRuntimeConfig } from '#imports'
 import { computed, onMounted, ref } from 'vue'
 import type { PageRow } from './types'
+
+import { apiRequest, flashToast, resolveApiHandleData } from '@shared_modules'
 
 export function usePagesListPage() {
   useHead({ title: 'Pages' })
 
   const route = useRoute()
   const config = useRuntimeConfig()
-  const toast = useAdminToast()
   const lang = computed(() => String(route.params.lang || 'en'))
 
   const rows = ref<Record<string, unknown>[]>([])
@@ -37,7 +37,7 @@ export function usePagesListPage() {
     {
       id: 'import',
       label: 'Import JSON…',
-      onClick: () => toast.info('Paste JSON into a new page document for now.'),
+      onClick: () => flashToast('Paste JSON into a new page document for now.', 'info'),
     },
   ])
 
@@ -58,7 +58,7 @@ export function usePagesListPage() {
     try {
       const qs = statusFilter.value === 'trash' ? '?status=trash' : ''
       const data =
-        (await adminApiGet<PageRow[]>(`/api/admin/collections/pages${qs}`)) ??
+        (resolveApiHandleData<PageRow[]>(await apiRequest<PageRow[]>(`/api/admin/collections/pages${qs}`))) ??
         []
       rows.value = data.map((row) => ({
         ...row,
@@ -68,7 +68,7 @@ export function usePagesListPage() {
       }))
     } catch (e) {
       error.value = e instanceof Error ? e.message : 'Failed to load pages'
-      toast.error(e, "Couldn't load pages. Try refreshing.")
+      flashToast(typeof e === 'string' ? e : (e instanceof Error && e.message ? e.message : "Couldn't load pages. Try refreshing."), 'error')
     } finally {
       hydrated.value = true
     }
@@ -96,23 +96,21 @@ export function usePagesListPage() {
   async function bulk(action: string) {
     if (!selected.value.length) return
     try {
-      await adminApiSend('/api/admin/collections/pages/bulk', 'POST', {
+      resolveApiHandleData(await apiRequest('/api/admin/collections/pages/bulk', 'POST', {
         ids: selected.value,
         action,
-      })
+      }))
       selected.value = []
-      toast.success(
-        action === 'publish'
+      flashToast(action === 'publish'
           ? 'Published selected pages.'
           : action === 'trash'
             ? 'Moved selected pages to trash.'
             : action === 'restore'
               ? 'Restored selected pages.'
-              : 'Bulk update done.'
-      )
+              : 'Bulk update done.', 'success')
       await load()
     } catch (e) {
-      toast.error(e, "Couldn't update selected pages. Try again.")
+      flashToast(typeof e === 'string' ? e : (e instanceof Error && e.message ? e.message : "Couldn't update selected pages. Try again."), 'error')
     }
   }
 
@@ -136,10 +134,10 @@ export function usePagesListPage() {
         id: 'preview',
         label: 'Preview',
         onClick: async () => {
-          const result = await adminApiSend<{ path: string }>(
+          const result = resolveApiHandleData<{ path: string }>(await apiRequest<{ path: string }>(
             `/api/admin/collections/pages/${id}/preview-token`,
             'POST'
-          )
+          ))
           if (result?.path) {
             window.open(
               `${webOrigin}${result.path}`,
@@ -154,7 +152,7 @@ export function usePagesListPage() {
         label: 'Copy slug',
         onClick: async () => {
           await navigator.clipboard.writeText(slug)
-          toast.success('Slug copied.')
+          flashToast('Slug copied.', 'success')
         },
       },
       {
@@ -173,10 +171,10 @@ export function usePagesListPage() {
         label: row.status === 'trash' ? 'Restore' : 'Trash',
         danger: row.status !== 'trash',
         onClick: async () => {
-          await adminApiSend('/api/admin/collections/pages/bulk', 'POST', {
+          resolveApiHandleData(await apiRequest('/api/admin/collections/pages/bulk', 'POST', {
             ids: [id],
             action: row.status === 'trash' ? 'restore' : 'trash',
-          })
+          }))
           await load()
         },
       },

@@ -1,4 +1,4 @@
-import { adminApiGet, adminApiSend, formatCrmDate, useAdminToast } from '@admin'
+import { formatCrmDate } from '@admin'
 import {
   CRM_ACTIVITY_LABELS,
   crmStageLabel,
@@ -10,11 +10,12 @@ import {
 import { computed, reactive, ref, watch } from 'vue'
 import type { CrmLeadDrawerEmit, CrmLeadDrawerProps } from './types'
 
+import { apiRequest, flashToast, resolveApiHandleData } from '@shared_modules'
+
 export function useCrmLeadDrawer(
   props: CrmLeadDrawerProps,
   emit: CrmLeadDrawerEmit
 ) {
-  const toast = useAdminToast()
   const detail = ref<NucCrmLeadDetailInterface | null>(null)
   const loading = ref(false)
   const saving = ref(false)
@@ -116,9 +117,9 @@ export function useCrmLeadDrawer(
     loading.value = true
     error.value = ''
     try {
-      detail.value = await adminApiGet<NucCrmLeadDetailInterface>(
+      detail.value = resolveApiHandleData<NucCrmLeadDetailInterface>(await apiRequest<NucCrmLeadDetailInterface>(
         `/api/admin/crm/leads/${props.leadId}`
-      )
+      ))
       syncPipeline()
       if (detail.value?.lead) emit('updated', detail.value.lead)
     } catch (e) {
@@ -163,16 +164,16 @@ export function useCrmLeadDrawer(
     if (pipeline.size !== (current.size ?? '')) payload.size = pipeline.size
     saving.value = true
     try {
-      const updated = await adminApiSend<NucCrmLeadInterface>(
+      const updated = resolveApiHandleData<NucCrmLeadInterface>(await apiRequest<NucCrmLeadInterface>(
         `/api/admin/crm/leads/${current.id}`,
         'PATCH',
         payload
-      )
-      toast.success('Lead updated.')
+      ))
+      flashToast('Lead updated.', 'success')
       if (updated) emit('updated', updated)
       await reload()
     } catch (e) {
-      toast.error(e, "Couldn't update the lead. Try again.")
+      flashToast(typeof e === 'string' ? e : (e instanceof Error && e.message ? e.message : "Couldn't update the lead. Try again."), 'error')
     } finally {
       saving.value = false
     }
@@ -181,7 +182,7 @@ export function useCrmLeadDrawer(
   async function addNote() {
     if (!lead.value || !note.text.trim()) return
     try {
-      await adminApiSend(
+      resolveApiHandleData(await apiRequest(
         `/api/admin/crm/leads/${lead.value.id}/notes`,
         'POST',
         {
@@ -189,11 +190,11 @@ export function useCrmLeadDrawer(
           method: note.method,
           text: note.text,
         }
-      )
+      ))
       note.text = ''
       await reload()
     } catch (e) {
-      toast.error(e, "Couldn't save the note. Try again.")
+      flashToast(typeof e === 'string' ? e : (e instanceof Error && e.message ? e.message : "Couldn't save the note. Try again."), 'error')
     }
   }
 
@@ -202,18 +203,18 @@ export function useCrmLeadDrawer(
     mergeId.value = ''
     if (!lead.value || !duplicateId) return
     try {
-      await adminApiSend(
+      resolveApiHandleData(await apiRequest(
         `/api/admin/crm/leads/${lead.value.id}/merge`,
         'POST',
         {
           duplicateId,
         }
-      )
-      toast.success('Duplicate merged.')
+      ))
+      flashToast('Duplicate merged.', 'success')
       emit('removed', duplicateId)
       await reload()
     } catch (e) {
-      toast.error(e, "Couldn't merge the leads. Try again.")
+      flashToast(typeof e === 'string' ? e : (e instanceof Error && e.message ? e.message : "Couldn't merge the leads. Try again."), 'error')
     }
   }
 
@@ -223,20 +224,20 @@ export function useCrmLeadDrawer(
     if (!lead.value || !mode) return
     const id = lead.value.id
     try {
-      await adminApiSend(
+      resolveApiHandleData(await apiRequest(
         `/api/admin/crm/leads/${id}${mode === 'anonymise' ? '?mode=anonymise' : ''}`,
         'DELETE'
-      )
+      ))
       if (mode === 'delete') {
-        toast.success('Lead deleted.')
+        flashToast('Lead deleted.', 'success')
         emit('removed', id)
         emit('close')
       } else {
-        toast.success('Lead anonymised.')
+        flashToast('Lead anonymised.', 'success')
         await reload()
       }
     } catch (e) {
-      toast.error(e, "Couldn't update the lead. Try again.")
+      flashToast(typeof e === 'string' ? e : (e instanceof Error && e.message ? e.message : "Couldn't update the lead. Try again."), 'error')
     }
   }
 

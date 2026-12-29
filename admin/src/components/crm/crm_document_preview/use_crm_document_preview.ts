@@ -1,10 +1,11 @@
-import { adminApiSend, downloadText, useAdminToast } from '@admin'
+import { downloadText } from '@admin'
 import { defaultLeadTemplateValues } from 'nuc_crm'
 import { computed, reactive, ref, watch } from 'vue'
 import type { CrmDocumentPreviewProps } from './types'
 
+import { apiRequest, flashToast, resolveApiHandleData } from '@shared_modules'
+
 export function useCrmDocumentPreview(props: CrmDocumentPreviewProps) {
-  const toast = useAdminToast()
   const leadId = ref('')
   const values = reactive<Record<string, string>>({})
   const html = ref('')
@@ -50,16 +51,20 @@ export function useCrmDocumentPreview(props: CrmDocumentPreviewProps) {
     if (!props.document) return
     loading.value = !html.value
     try {
-      const result = await adminApiSend<{
+      const result = resolveApiHandleData<{
+        kind: 'html' | 'pdf'
+        html?: string
+        url?: string
+      }>(await apiRequest<{
         kind: 'html' | 'pdf'
         html?: string
         url?: string
       }>(`/api/admin/crm/documents/${props.document.id}/preview`, 'POST', {
         values: { ...values },
-      })
+      }))
       html.value = result?.html ?? ''
     } catch (e) {
-      toast.error(e, "Couldn't render the preview.")
+      flashToast(typeof e === 'string' ? e : (e instanceof Error && e.message ? e.message : "Couldn't render the preview."), 'error')
     } finally {
       loading.value = false
     }

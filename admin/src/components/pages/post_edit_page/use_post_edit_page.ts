@@ -1,14 +1,15 @@
 import type { AdminAction } from '@admin'
-import { adminApiSend, useAdminToast, useDocumentForm } from '@admin'
+import { useDocumentForm } from '@admin'
 import { navigateTo, useHead, useRoute, useRuntimeConfig } from '#imports'
 import { computed, onMounted, ref } from 'vue'
+
+import { apiRequest, flashToast, resolveApiHandleData } from '@shared_modules'
 
 export function usePostEditPage() {
   useHead({ title: 'Post' })
 
   const route = useRoute()
   const config = useRuntimeConfig()
-  const toast = useAdminToast()
   const lang = computed(() => String(route.params.lang || 'en'))
   const idParam = computed(() => String(route.params.id || ''))
   const isNew = computed(() => idParam.value === 'new')
@@ -80,7 +81,7 @@ export function usePostEditPage() {
       onClick: async () => {
         const path = `/${model.value.locale || 'en'}/blog/${model.value.slug || ''}`
         await navigator.clipboard.writeText(path)
-        toast.success('Permalink copied.')
+        flashToast('Permalink copied.', 'success')
       },
     },
     {
@@ -119,7 +120,7 @@ export function usePostEditPage() {
       disabled: !documentId.value,
       onClick: async () => {
         try {
-          const doc = await adminApiSend<Record<string, unknown>>(
+          const doc = resolveApiHandleData<Record<string, unknown>>(await apiRequest<Record<string, unknown>>(
             '/api/admin/collections/posts',
             'POST',
             {
@@ -135,13 +136,13 @@ export function usePostEditPage() {
                 seo: model.value.seo,
               },
             }
-          )
+          ))
           if (doc?.id) {
-            toast.success('Duplicated.')
+            flashToast('Duplicated.', 'success')
             await navigateTo(`/${lang.value}/collections/posts/${doc.id}`)
           }
         } catch (e) {
-          toast.error(e, "Couldn't duplicate this post. Try again.")
+          flashToast(typeof e === 'string' ? e : (e instanceof Error && e.message ? e.message : "Couldn't duplicate this post. Try again."), 'error')
         }
       },
     },

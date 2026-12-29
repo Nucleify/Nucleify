@@ -1,5 +1,3 @@
-import { adminApiSend } from '@admin'
-
 import {
   DASHBOARD_LAYOUT_KEY,
   DASHBOARD_PRESETS,
@@ -12,6 +10,8 @@ import {
   type DashboardStatId,
   type DashboardWidgetId,
 } from '../utils/dashboard_layout'
+
+import { apiRequest, resolveApiHandleData } from '@shared_modules'
 
 export function useDashboardLayout() {
   const layout = ref<DashboardLayout>(defaultDashboardLayout())
@@ -36,9 +36,9 @@ export function useDashboardLayout() {
     if (syncing) return
     syncing = true
     try {
-      await adminApiSend('/api/admin/me', 'PATCH', {
+      resolveApiHandleData(await apiRequest('/api/admin/me', 'PATCH', {
         preferences: { dashboard_layout: layout.value },
-      })
+      }))
     } catch {
       /* local copy still saved */
     } finally {

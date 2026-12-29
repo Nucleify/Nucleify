@@ -1,14 +1,14 @@
 import type { AdminAction } from '@admin'
-import { adminApiGet, adminApiSend, useAdminToast } from '@admin'
 import { navigateTo, useHead, useRoute, useRuntimeConfig } from '#imports'
 import { computed, onMounted, ref } from 'vue'
+
+import { apiRequest, flashToast, resolveApiHandleData } from '@shared_modules'
 
 export function usePostsListPage() {
   useHead({ title: 'Posts' })
 
   const route = useRoute()
   const config = useRuntimeConfig()
-  const toast = useAdminToast()
   const lang = computed(() => String(route.params.lang || 'en'))
 
   const rows = ref<Record<string, unknown>[]>([])
@@ -33,7 +33,7 @@ export function usePostsListPage() {
     {
       id: 'import',
       label: 'Import JSON…',
-      onClick: () => toast.info('Create a draft and paste JSON in Advanced.'),
+      onClick: () => flashToast('Create a draft and paste JSON in Advanced.', 'info'),
     },
   ])
 
@@ -53,9 +53,9 @@ export function usePostsListPage() {
     try {
       if (query.value.trim()) {
         const data =
-          (await adminApiGet<Record<string, unknown>[]>(
+          (resolveApiHandleData<Record<string, unknown>[]>(await apiRequest<Record<string, unknown>[]>(
             `/api/admin/search?q=${encodeURIComponent(query.value.trim())}`
-          )) ?? []
+          ))) ?? []
         rows.value = data
           .filter((row) => row.collection_slug === 'posts')
           .map((row) => ({
@@ -67,9 +67,9 @@ export function usePostsListPage() {
       } else {
         const qs = statusFilter.value === 'trash' ? '?status=trash' : ''
         const data =
-          (await adminApiGet<Record<string, unknown>[]>(
+          (resolveApiHandleData<Record<string, unknown>[]>(await apiRequest<Record<string, unknown>[]>(
             `/api/admin/collections/posts${qs}`
-          )) ?? []
+          ))) ?? []
         rows.value = data.map((row) => ({
           ...row,
           updated_at: row.updated_at
@@ -79,7 +79,7 @@ export function usePostsListPage() {
       }
     } catch (e) {
       error.value = e instanceof Error ? e.message : 'Failed to load posts'
-      toast.error(e, "Couldn't load posts. Try refreshing.")
+      flashToast(typeof e === 'string' ? e : (e instanceof Error && e.message ? e.message : "Couldn't load posts. Try refreshing."), 'error')
     } finally {
       hydrated.value = true
     }
@@ -109,19 +109,17 @@ export function usePostsListPage() {
   async function bulk(action: 'publish' | 'trash') {
     if (!selected.value.length) return
     try {
-      await adminApiSend('/api/admin/collections/posts/bulk', 'POST', {
+      resolveApiHandleData(await apiRequest('/api/admin/collections/posts/bulk', 'POST', {
         ids: selected.value,
         action,
-      })
+      }))
       selected.value = []
-      toast.success(
-        action === 'publish'
+      flashToast(action === 'publish'
           ? 'Published selected posts.'
-          : 'Moved selected posts to trash.'
-      )
+          : 'Moved selected posts to trash.', 'success')
       await load()
     } catch (e) {
-      toast.error(e, "Couldn't update selected posts. Try again.")
+      flashToast(typeof e === 'string' ? e : (e instanceof Error && e.message ? e.message : "Couldn't update selected posts. Try again."), 'error')
     }
   }
 
@@ -146,7 +144,7 @@ export function usePostsListPage() {
         label: 'Copy slug',
         onClick: async () => {
           await navigator.clipboard.writeText(slug)
-          toast.success('Slug copied.')
+          flashToast('Slug copied.', 'success')
         },
       },
       {
@@ -165,10 +163,10 @@ export function usePostsListPage() {
         label: 'Trash',
         danger: true,
         onClick: async () => {
-          await adminApiSend('/api/admin/collections/posts/bulk', 'POST', {
+          resolveApiHandleData(await apiRequest('/api/admin/collections/posts/bulk', 'POST', {
             ids: [id],
             action: 'trash',
-          })
+          }))
           await load()
         },
       },

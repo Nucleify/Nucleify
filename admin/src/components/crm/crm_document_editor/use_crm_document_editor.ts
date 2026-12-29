@@ -1,13 +1,13 @@
-import { adminApiSend, useAdminToast } from '@admin'
 import { extractPlaceholders, type NucCrmDocumentInterface } from 'nuc_crm'
 import { computed, reactive, ref, watch } from 'vue'
 import type { CrmDocumentEditorEmit, CrmDocumentEditorProps } from './types'
+
+import { apiRequest, flashToast, resolveApiHandleData } from '@shared_modules'
 
 export function useCrmDocumentEditor(
   props: CrmDocumentEditorProps,
   emit: CrmDocumentEditorEmit
 ) {
-  const toast = useAdminToast()
   const saving = ref(false)
   const error = ref('')
   const file = ref<File | null>(null)
@@ -51,7 +51,7 @@ export function useCrmDocumentEditor(
     try {
       let saved: NucCrmDocumentInterface
       if (props.document) {
-        saved = await adminApiSend<NucCrmDocumentInterface>(
+        saved = resolveApiHandleData<NucCrmDocumentInterface>(await apiRequest<NucCrmDocumentInterface>(
           `/api/admin/crm/documents/${props.document.id}`,
           'PATCH',
           {
@@ -61,9 +61,9 @@ export function useCrmDocumentEditor(
               ? { htmlTemplate: form.html }
               : {}),
           }
-        )
+        ))
       } else if (props.kind === 'html') {
-        saved = await adminApiSend<NucCrmDocumentInterface>(
+        saved = resolveApiHandleData<NucCrmDocumentInterface>(await apiRequest<NucCrmDocumentInterface>(
           '/api/admin/crm/documents',
           'POST',
           {
@@ -72,13 +72,13 @@ export function useCrmDocumentEditor(
             description: form.description,
             htmlTemplate: form.html,
           }
-        )
+        ))
       } else {
         if (!file.value) {
           error.value = 'Choose a PDF file.'
           return
         }
-        saved = await adminApiSend<NucCrmDocumentInterface>(
+        saved = resolveApiHandleData<NucCrmDocumentInterface>(await apiRequest<NucCrmDocumentInterface>(
           '/api/admin/crm/documents',
           'POST',
           {
@@ -88,9 +88,9 @@ export function useCrmDocumentEditor(
             fileName: file.value.name,
             fileBase64: await readBase64(file.value),
           }
-        )
+        ))
       }
-      toast.success('Document saved.')
+      flashToast('Document saved.', 'success')
       emit('saved', saved)
     } catch (e) {
       error.value = e instanceof Error ? e.message : 'Could not save document.'

@@ -1,15 +1,15 @@
 import type { AdminAction } from '@admin'
-import { adminApiGet, adminApiSend, useAdminToast } from '@admin'
 import { useHead } from '#imports'
 import { computed, onMounted, ref } from 'vue'
 import { useFilePreview } from '../../../composables/use_file_preview'
 import { formatFileSize } from '../../../utils/format_file_size'
 import type { MediaRow } from './types'
 
+import { apiRequest, flashToast, resolveApiHandleData } from '@shared_modules'
+
 export function useMediaLibraryPage() {
   useHead({ title: 'Media' })
 
-  const toast = useAdminToast()
   const rows = ref<Record<string, unknown>[]>([])
   const loading = ref(true)
   const uploading = ref(false)
@@ -136,7 +136,7 @@ export function useMediaLibraryPage() {
     loading.value = true
     error.value = ''
     try {
-      const data = (await adminApiGet<MediaRow[]>('/api/admin/media')) ?? []
+      const data = (resolveApiHandleData<MediaRow[]>(await apiRequest<MediaRow[]>('/api/admin/media'))) ?? []
       rows.value = data.map((row) => ({
         ...row,
         size: formatFileSize(row.size),
@@ -144,7 +144,7 @@ export function useMediaLibraryPage() {
       }))
     } catch (e) {
       error.value = e instanceof Error ? e.message : 'Failed to load media'
-      toast.error(e, "Couldn't load media. Try refreshing.")
+      flashToast(typeof e === 'string' ? e : (e instanceof Error && e.message ? e.message : "Couldn't load media. Try refreshing."), 'error')
     } finally {
       loading.value = false
     }
@@ -152,22 +152,22 @@ export function useMediaLibraryPage() {
 
   async function upload() {
     if (!pendingFile.value) {
-      toast.error('Choose a file to upload.')
+      flashToast('Choose a file to upload.', 'error')
       return
     }
     uploading.value = true
     error.value = ''
     try {
       const contentBase64 = await readAsBase64(pendingFile.value)
-      await adminApiSend('/api/admin/media', 'POST', {
+      resolveApiHandleData(await apiRequest('/api/admin/media', 'POST', {
         filename: pendingFile.value.name,
         mime: pendingFile.value.type || 'application/octet-stream',
         size: pendingFile.value.size,
         alt: alt.value,
         folder: folder.value || undefined,
         contentBase64,
-      })
-      toast.success('Uploaded.')
+      }))
+      flashToast('Uploaded.', 'success')
       setPending(null)
       clearPreview()
       alt.value = ''
@@ -176,7 +176,7 @@ export function useMediaLibraryPage() {
       await load()
     } catch (e) {
       error.value = e instanceof Error ? e.message : 'Upload failed'
-      toast.error(e, "Couldn't upload. Check the file and try again.")
+      flashToast(typeof e === 'string' ? e : (e instanceof Error && e.message ? e.message : "Couldn't upload. Check the file and try again."), 'error')
     } finally {
       uploading.value = false
     }
@@ -193,38 +193,38 @@ export function useMediaLibraryPage() {
   async function bulkTrash() {
     try {
       for (const id of selected.value) {
-        await adminApiSend(`/api/admin/media/${id}`, 'DELETE')
+        resolveApiHandleData(await apiRequest(`/api/admin/media/${id}`, 'DELETE'))
       }
       selected.value = []
-      toast.success('Moved to trash.')
+      flashToast('Moved to trash.', 'success')
       await load()
     } catch (e) {
-      toast.error(e, "Couldn't trash media. Try again.")
+      flashToast(typeof e === 'string' ? e : (e instanceof Error && e.message ? e.message : "Couldn't trash media. Try again."), 'error')
     }
   }
 
   async function copyUrl(row: Record<string, unknown>) {
     const url = thumb(row)
     await navigator.clipboard.writeText(url)
-    toast.success('URL copied.')
+    flashToast('URL copied.', 'success')
   }
 
   async function copyId(id: string) {
     await navigator.clipboard.writeText(id)
-    toast.success('ID copied.')
+    flashToast('ID copied.', 'success')
   }
 
   async function patchDetail(key: string, value: string) {
     if (!detail.value) return
     detail.value = { ...detail.value, [key]: value }
     try {
-      await adminApiSend(`/api/admin/media/${detail.value.id}`, 'PATCH', {
+      resolveApiHandleData(await apiRequest(`/api/admin/media/${detail.value.id}`, 'PATCH', {
         [key]: value,
-      })
-      toast.success('Media updated.')
+      }))
+      flashToast('Media updated.', 'success')
       await load()
     } catch (e) {
-      toast.error(e, "Couldn't update media. Try again.")
+      flashToast(typeof e === 'string' ? e : (e instanceof Error && e.message ? e.message : "Couldn't update media. Try again."), 'error')
     }
   }
 
@@ -254,11 +254,11 @@ export function useMediaLibraryPage() {
         danger: true,
         onClick: async () => {
           try {
-            await adminApiSend(`/api/admin/media/${id}`, 'DELETE')
-            toast.success('Moved to trash.')
+            resolveApiHandleData(await apiRequest(`/api/admin/media/${id}`, 'DELETE'))
+            flashToast('Moved to trash.', 'success')
             await load()
           } catch (e) {
-            toast.error(e, "Couldn't trash media. Try again.")
+            flashToast(typeof e === 'string' ? e : (e instanceof Error && e.message ? e.message : "Couldn't trash media. Try again."), 'error')
           }
         },
       },

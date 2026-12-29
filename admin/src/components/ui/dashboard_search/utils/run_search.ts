@@ -1,7 +1,8 @@
 import { matchNavDestinations, visibleApiMatch, mapApiSearchRow, mergeSearchHits } from '../../../../utils/admin_search'
 import type { AdminSearchApiRow, AdminSearchHit } from '../../../../utils/admin_search'
-import { adminApiGet } from '@admin'
 import type { Ctx } from '../types'
+
+import { apiRequest, resolveApiHandleData } from '@shared_modules'
 
 export async function runSearch(ctx: Ctx) {
   const q = ctx.query.value.trim()
@@ -17,9 +18,9 @@ export async function runSearch(ctx: Ctx) {
   const nav = matchNavDestinations(ctx.props.lang, q)
   try {
     const rows =
-      (await adminApiGet<AdminSearchApiRow[]>(
+      (resolveApiHandleData<AdminSearchApiRow[]>(await apiRequest<AdminSearchApiRow[]>(
         `/api/admin/search?q=${encodeURIComponent(q)}`
-      )) ?? []
+      ))) ?? []
     if (id !== ctx.req) return
     const filtered = rows.filter(
       (row) => visibleApiMatch(row, q) || q.length >= 3

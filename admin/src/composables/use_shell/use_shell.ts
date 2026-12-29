@@ -1,9 +1,10 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import type { AdminRailGroup } from '../../components/shell/rail/types'
-import { apiGet } from '../use_api'
 import { useAuth } from '../use_auth'
 import { COLLECTION_LABELS, SHORTCUTS } from './constants'
 import type { AdminBreadcrumb } from './types'
+
+import { apiRequest, resolveApiHandleData } from '@shared_modules'
 
 export function useShell() {
   const route = useRoute()
@@ -53,11 +54,11 @@ export function useShell() {
     }
 
     const [dashRes, commRes, crmRes] = await Promise.allSettled([
-      apiGet<{ drafts?: unknown[]; contactNew?: unknown[] }>(
+      apiRequest<{ drafts?: unknown[]; contactNew?: unknown[] }>(
         '/api/admin/dashboard'
-      ),
-      apiGet<unknown[]>('/api/admin/comments?status=pending'),
-      apiGet<{ counts?: { actionable?: number } }>('/api/admin/crm/summary'),
+      ).then(resolveApiHandleData<{ drafts?: unknown[]; contactNew?: unknown[] }>),
+      apiRequest<unknown[]>('/api/admin/comments?status=pending').then(resolveApiHandleData<unknown[]>),
+      apiRequest<{ counts?: { actionable?: number } }>('/api/admin/crm/summary').then(resolveApiHandleData<{ counts?: { actionable?: number } }>),
     ])
 
     if (dashRes.status === 'fulfilled' && dashRes.value) {

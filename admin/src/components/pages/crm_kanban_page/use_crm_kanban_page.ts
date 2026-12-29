@@ -1,11 +1,5 @@
 import type { AdminAction } from '@admin'
-import {
-  adminApiSend,
-  downloadText,
-  useAdminToast,
-  useCrmLeads,
-  useCrmSummary,
-} from '@admin'
+import { downloadText, useCrmLeads, useCrmSummary } from '@admin'
 import { useHead, useRoute, useRouter } from '#imports'
 import {
   buildLeadsCsv,
@@ -17,12 +11,13 @@ import {
 } from 'nuc_crm'
 import { computed, onMounted, reactive, ref } from 'vue'
 
+import { apiRequest, flashToast, resolveApiHandleData } from '@shared_modules'
+
 export function useCrmKanbanPage() {
   useHead({ title: 'CRM · Kanban' })
 
   const route = useRoute()
   const router = useRouter()
-  const toast = useAdminToast()
   const {
     permissions,
     settings,
@@ -93,15 +88,15 @@ export function useCrmKanbanPage() {
     const previous = { ...lead }
     upsert({ ...lead, stage, lost_reason: lostReason })
     try {
-      const updated = await adminApiSend<NucCrmLeadInterface>(
+      const updated = resolveApiHandleData<NucCrmLeadInterface>(await apiRequest<NucCrmLeadInterface>(
         `/api/admin/crm/leads/${id}`,
         'PATCH',
         { stage, lostReason }
-      )
+      ))
       if (updated) upsert(updated)
     } catch (e) {
       upsert(previous)
-      toast.error(e, "Couldn't move the lead. Try again.")
+      flashToast(typeof e === 'string' ? e : (e instanceof Error && e.message ? e.message : "Couldn't move the lead. Try again."), 'error')
     }
   }
 
@@ -121,17 +116,19 @@ export function useCrmKanbanPage() {
 
   async function runFollowupCheck() {
     try {
-      const result = await adminApiSend<{
+      const result = resolveApiHandleData<{
         remindersLogged: number
         digestSent: boolean
         digestError: string | null
-      }>('/api/admin/crm/followups/check', 'POST', {})
-      toast.success(
-        `Follow-up check done: ${result?.remindersLogged ?? 0} reminders logged${result?.digestSent ? ', digest sent' : ''}.`
-      )
-      if (result?.digestError) toast.error(result.digestError)
+      }>(await apiRequest<{
+        remindersLogged: number
+        digestSent: boolean
+        digestError: string | null
+      }>('/api/admin/crm/followups/check', 'POST', {}))
+      flashToast(`Follow-up check done: ${result?.remindersLogged ?? 0} reminders logged${result?.digestSent ? ', digest sent' : ''}.`, 'success')
+      if (result?.digestError) flashToast(result.digestError, 'error')
     } catch (e) {
-      toast.error(e, "Couldn't run the follow-up check.")
+      flashToast(typeof e === 'string' ? e : (e instanceof Error && e.message ? e.message : "Couldn't run the follow-up check."), 'error')
     }
   }
 

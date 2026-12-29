@@ -1,4 +1,4 @@
-export type { Ctx } from '../types'
-export { onAdd } from './on_add'
-export { titleFor } from './title_for'
-export { useDashboardEditBar } from './use_dashboard_edit_bar'
+export * from '../types'
+export * from './on_add'
+export * from './title_for'
+export * from './use_dashboard_edit_bar'

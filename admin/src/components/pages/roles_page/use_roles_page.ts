@@ -1,14 +1,14 @@
 import type { AdminAction } from '@admin'
-import { adminApiGet, adminApiSend, useAdminToast } from '@admin'
 import { useHead } from '#imports'
 import { computed, onMounted, ref } from 'vue'
 import { ACTION_ORDER } from './constants'
 import type { MatrixRow, PermRow, RoleRow } from './types'
 
+import { apiRequest, flashToast, resolveApiHandleData } from '@shared_modules'
+
 export function useRolesPage() {
   useHead({ title: 'Roles' })
 
-  const toast = useAdminToast()
   const roles = ref<RoleRow[]>([])
   const permissions = ref<PermRow[]>([])
   const draft = ref<Record<string, string[]>>({})
@@ -249,8 +249,8 @@ export function useRolesPage() {
     error.value = ''
     try {
       const [roleRows, permRows] = await Promise.all([
-        adminApiGet<RoleRow[]>('/api/admin/roles'),
-        adminApiGet<PermRow[]>('/api/admin/permissions'),
+        apiRequest<RoleRow[]>('/api/admin/roles').then(resolveApiHandleData<RoleRow[]>),
+        apiRequest<PermRow[]>('/api/admin/permissions').then(resolveApiHandleData<PermRow[]>),
       ])
       roles.value = roleRows ?? []
       permissions.value = permRows ?? []
@@ -270,7 +270,7 @@ export function useRolesPage() {
       }
     } catch (e) {
       error.value = e instanceof Error ? e.message : 'Failed to load roles'
-      toast.error(e, "Couldn't load roles. Try refreshing.")
+      flashToast(typeof e === 'string' ? e : (e instanceof Error && e.message ? e.message : "Couldn't load roles. Try refreshing."), 'error')
     } finally {
       loading.value = false
     }
@@ -282,14 +282,14 @@ export function useRolesPage() {
     saving.value = true
     error.value = ''
     try {
-      await adminApiSend(`/api/admin/roles/${role.id}/permissions`, 'PUT', {
+      resolveApiHandleData(await apiRequest(`/api/admin/roles/${role.id}/permissions`, 'PUT', {
         permission_slugs: draft.value[role.id] ?? [],
-      })
-      toast.success('Role saved.')
+      }))
+      flashToast('Role saved.', 'success')
       await load({ quiet: true })
     } catch (e) {
       error.value = e instanceof Error ? e.message : 'Save failed'
-      toast.error(e, "Couldn't save role. Try again.")
+      flashToast(typeof e === 'string' ? e : (e instanceof Error && e.message ? e.message : "Couldn't save role. Try again."), 'error')
     } finally {
       saving.value = false
     }

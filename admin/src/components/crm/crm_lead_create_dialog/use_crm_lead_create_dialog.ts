@@ -1,4 +1,3 @@
-import { adminApiSend, useAdminToast } from '@admin'
 import { CRM_UNASSIGNED_OWNER, type NucCrmLeadInterface } from 'nuc_crm'
 import { computed, reactive, ref, watch } from 'vue'
 import type {
@@ -6,11 +5,12 @@ import type {
   CrmLeadCreateDialogProps,
 } from './types'
 
+import { apiRequest, flashToast, resolveApiHandleData } from '@shared_modules'
+
 export function useCrmLeadCreateDialog(
   props: CrmLeadCreateDialogProps,
   emit: CrmLeadCreateDialogEmit
 ) {
-  const toast = useAdminToast()
   const saving = ref(false)
   const error = ref('')
 
@@ -57,7 +57,7 @@ export function useCrmLeadCreateDialog(
     saving.value = true
     error.value = ''
     try {
-      const lead = await adminApiSend<NucCrmLeadInterface>(
+      const lead = resolveApiHandleData<NucCrmLeadInterface>(await apiRequest<NucCrmLeadInterface>(
         '/api/admin/crm/leads',
         'POST',
         {
@@ -66,8 +66,8 @@ export function useCrmLeadCreateDialog(
             ? new Date(form.nextActionAt).toISOString()
             : null,
         }
-      )
-      toast.success('Lead added.')
+      ))
+      flashToast('Lead added.', 'success')
       emit('created', lead)
     } catch (e) {
       error.value = e instanceof Error ? e.message : 'Could not add lead.'

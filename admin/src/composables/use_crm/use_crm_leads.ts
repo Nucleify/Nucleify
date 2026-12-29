@@ -1,6 +1,6 @@
 import type { NucCrmLeadInterface } from 'nuc_crm'
 import { ref } from 'vue'
-import { apiGet } from '../use_api'
+import { apiRequest, resolveApiHandleData } from '@shared_modules'
 
 export function useCrmLeads() {
   const leads = useState<NucCrmLeadInterface[]>('crm-leads', () => [])
@@ -13,7 +13,7 @@ export function useCrmLeads() {
     error.value = ''
     try {
       leads.value =
-        (await apiGet<NucCrmLeadInterface[]>('/api/admin/crm/leads')) ?? []
+        (resolveApiHandleData<NucCrmLeadInterface[]>(await apiRequest<NucCrmLeadInterface[]>('/api/admin/crm/leads'))) ?? []
       loaded.value = true
     } catch (e) {
       error.value = e instanceof Error ? e.message : 'Failed to load leads'

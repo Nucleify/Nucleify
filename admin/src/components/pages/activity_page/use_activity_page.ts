@@ -1,13 +1,12 @@
 import type { AdminAction } from '@admin'
-import { adminApiGet, useAdminToast } from '@admin'
 import { useHead } from '#imports'
 import { computed, onMounted, ref } from 'vue'
 import type { ActivityRow } from './types'
 
+import { apiRequest, flashToast, resolveApiHandleData } from '@shared_modules'
+
 export function useActivityPage() {
   useHead({ title: 'Activity' })
-
-  const toast = useAdminToast()
 
   const rows = ref<Record<string, unknown>[]>([])
   const loading = ref(true)
@@ -42,7 +41,7 @@ export function useActivityPage() {
           ? `?filter=${encodeURIComponent(filter)}`
           : ''
       const data =
-        (await adminApiGet<ActivityRow[]>(`/api/admin/activity${qs}`)) ?? []
+        (resolveApiHandleData<ActivityRow[]>(await apiRequest<ActivityRow[]>(`/api/admin/activity${qs}`))) ?? []
       rows.value = data.map((row) => ({
         ...row,
         entity_id: row.entity_id || '—',
@@ -50,7 +49,7 @@ export function useActivityPage() {
       }))
     } catch (e) {
       error.value = e instanceof Error ? e.message : 'Failed to load activity'
-      toast.error(e, "Couldn't load activity. Try refreshing.")
+      flashToast(typeof e === 'string' ? e : (e instanceof Error && e.message ? e.message : "Couldn't load activity. Try refreshing."), 'error')
     } finally {
       loading.value = false
     }

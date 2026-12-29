@@ -1,11 +1,5 @@
 import type { AdminAction } from '@admin'
-import {
-  adminApiGet,
-  adminApiSend,
-  useAdminToast,
-  useCrmLeads,
-  useCrmSummary,
-} from '@admin'
+import { useCrmLeads, useCrmSummary } from '@admin'
 import { useHead } from '#imports'
 import {
   type CrmDocumentKind,
@@ -15,10 +9,11 @@ import {
 } from 'nuc_crm'
 import { computed, onMounted, ref } from 'vue'
 
+import { apiRequest, flashToast, resolveApiHandleData } from '@shared_modules'
+
 export function useCrmDocumentsPage() {
   useHead({ title: 'CRM · Documents' })
 
-  const toast = useAdminToast()
   const { permissions, ensure: ensureSummary } = useCrmSummary()
   const { leads, ensure: ensureLeads } = useCrmLeads()
 
@@ -55,9 +50,9 @@ export function useCrmDocumentsPage() {
     error.value = ''
     try {
       documents.value =
-        (await adminApiGet<NucCrmDocumentInterface[]>(
+        (resolveApiHandleData<NucCrmDocumentInterface[]>(await apiRequest<NucCrmDocumentInterface[]>(
           '/api/admin/crm/documents'
-        )) ?? []
+        ))) ?? []
     } catch (e) {
       error.value = e instanceof Error ? e.message : 'Failed to load documents'
     } finally {
@@ -85,14 +80,14 @@ export function useCrmDocumentsPage() {
 
   async function openPdf(doc: NucCrmDocumentInterface) {
     try {
-      const result = await adminApiSend<{ url?: string }>(
+      const result = resolveApiHandleData<{ url?: string }>(await apiRequest<{ url?: string }>(
         `/api/admin/crm/documents/${doc.id}/preview`,
         'POST',
         {}
-      )
+      ))
       if (result?.url) window.open(result.url, '_blank', 'noopener')
     } catch (e) {
-      toast.error(e, "Couldn't open the PDF.")
+      flashToast(typeof e === 'string' ? e : (e instanceof Error && e.message ? e.message : "Couldn't open the PDF."), 'error')
     }
   }
 
@@ -101,11 +96,11 @@ export function useCrmDocumentsPage() {
     deleting.value = null
     if (!doc) return
     try {
-      await adminApiSend(`/api/admin/crm/documents/${doc.id}`, 'DELETE')
+      resolveApiHandleData(await apiRequest(`/api/admin/crm/documents/${doc.id}`, 'DELETE'))
       documents.value = documents.value.filter((row) => row.id !== doc.id)
-      toast.success('Document deleted.')
+      flashToast('Document deleted.', 'success')
     } catch (e) {
-      toast.error(e, "Couldn't delete the document.")
+      flashToast(typeof e === 'string' ? e : (e instanceof Error && e.message ? e.message : "Couldn't delete the document."), 'error')
     }
   }
 
@@ -170,15 +165,15 @@ export function useCrmDocumentsPage() {
             label: 'Restore default templates',
             onClick: async () => {
               try {
-                const result = await adminApiSend<{ restored: number }>(
+                const result = resolveApiHandleData<{ restored: number }>(await apiRequest<{ restored: number }>(
                   '/api/admin/crm/documents/reset',
                   'POST',
                   {}
-                )
-                toast.success(`Restored ${result?.restored ?? 0} templates.`)
+                ))
+                flashToast(`Restored ${result?.restored ?? 0} templates.`, 'success')
                 await load()
               } catch (e) {
-                toast.error(e, "Couldn't restore templates.")
+                flashToast(typeof e === 'string' ? e : (e instanceof Error && e.message ? e.message : "Couldn't restore templates."), 'error')
               }
             },
           },

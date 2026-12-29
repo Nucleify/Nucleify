@@ -1,4 +1,3 @@
-import { adminApiSend, useAdminToast } from '@admin'
 import {
   filterKnowledgeArticles,
   type NucCrmKnowledgeBaseInterface,
@@ -9,11 +8,12 @@ import type {
   CrmSettingsKnowledgeProps,
 } from './types'
 
+import { apiRequest, flashToast, resolveApiHandleData } from '@shared_modules'
+
 export function useCrmSettingsKnowledge(
   props: CrmSettingsKnowledgeProps,
   emit: CrmSettingsKnowledgeEmit
 ) {
-  const toast = useAdminToast()
   const base = ref<NucCrmKnowledgeBaseInterface>(clone(props.knowledge))
   const snapshot = ref(JSON.stringify(props.knowledge))
   const folderId = ref('')
@@ -88,7 +88,7 @@ export function useCrmSettingsKnowledge(
     const folder = activeFolder.value
     if (!folder) return
     if (folderCount(folder.id) > 0) {
-      toast.error('Move or delete the articles in this folder first.')
+      flashToast('Move or delete the articles in this folder first.', 'error')
       return
     }
     base.value.folders = base.value.folders.filter((f) => f.id !== folder.id)
@@ -123,15 +123,15 @@ export function useCrmSettingsKnowledge(
     if (saving.value) return
     saving.value = true
     try {
-      const saved = await adminApiSend<NucCrmKnowledgeBaseInterface>(
+      const saved = resolveApiHandleData<NucCrmKnowledgeBaseInterface>(await apiRequest<NucCrmKnowledgeBaseInterface>(
         '/api/admin/crm/knowledge',
         'PUT',
         { base: base.value }
-      )
+      ))
       if (saved) emit('saved', saved)
-      toast.success('Knowledge saved.')
+      flashToast('Knowledge saved.', 'success')
     } catch (e) {
-      toast.error(e, "Couldn't save knowledge.")
+      flashToast(typeof e === 'string' ? e : (e instanceof Error && e.message ? e.message : "Couldn't save knowledge."), 'error')
     } finally {
       saving.value = false
     }

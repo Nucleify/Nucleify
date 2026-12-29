@@ -1,14 +1,14 @@
 import type { AdminAction } from '@admin'
-import { adminApiGet, adminApiSend, useAdminToast } from '@admin'
 import { navigateTo, useHead, useRoute } from '#imports'
 import { computed, onMounted, ref } from 'vue'
 import type { UserRow } from './types'
+
+import { apiRequest, flashToast, resolveApiHandleData } from '@shared_modules'
 
 export function useUsersListPage() {
   useHead({ title: 'Users' })
 
   const route = useRoute()
-  const toast = useAdminToast()
   const lang = computed(() => String(route.params.lang || 'en'))
 
   const users = ref<UserRow[]>([])
@@ -89,10 +89,10 @@ export function useUsersListPage() {
       const path = search
         ? `/api/admin/users?search=${encodeURIComponent(search)}`
         : '/api/admin/users'
-      users.value = (await adminApiGet<UserRow[]>(path)) ?? []
+      users.value = (resolveApiHandleData<UserRow[]>(await apiRequest<UserRow[]>(path))) ?? []
     } catch (e) {
       error.value = e instanceof Error ? e.message : 'Failed to load users'
-      toast.error(e, "Couldn't load users. Try refreshing.")
+      flashToast(typeof e === 'string' ? e : (e instanceof Error && e.message ? e.message : "Couldn't load users. Try refreshing."), 'error')
     } finally {
       loading.value = false
     }
@@ -104,35 +104,35 @@ export function useUsersListPage() {
     const password = newPassword.value
     if (!email) {
       error.value = 'Enter an email address.'
-      toast.error(error.value)
+      flashToast(error.value, 'error')
       return
     }
     if (!email.includes('@')) {
       error.value = 'Enter a valid email address.'
-      toast.error(error.value)
+      flashToast(error.value, 'error')
       return
     }
     if (password.length < 8) {
       error.value = 'Password must be at least 8 characters.'
-      toast.error(error.value)
+      flashToast(error.value, 'error')
       return
     }
     creating.value = true
     try {
-      await adminApiSend('/api/admin/users', 'POST', {
+      resolveApiHandleData(await apiRequest('/api/admin/users', 'POST', {
         email,
         password,
         display_name: newName.value.trim(),
-      })
+      }))
       showCreate.value = false
       newEmail.value = ''
       newPassword.value = ''
       newName.value = ''
-      toast.success('User created.')
+      flashToast('User created.', 'success')
       await load()
     } catch (e) {
       error.value = e instanceof Error ? e.message : 'Create failed'
-      toast.error(e, "Couldn't create user. Check the details and try again.")
+      flashToast(typeof e === 'string' ? e : (e instanceof Error && e.message ? e.message : "Couldn't create user. Check the details and try again."), 'error')
     } finally {
       creating.value = false
     }

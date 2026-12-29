@@ -4,8 +4,9 @@ import {
   type NucCrmSummaryInterface,
 } from 'nuc_crm'
 import { computed, ref } from 'vue'
-import { apiGet } from '../use_api'
 import { DEFAULT_SETTINGS, NO_PERMISSIONS } from './constants'
+
+import { apiRequest, resolveApiHandleData } from '@shared_modules'
 
 /** Permissions, owner options and settings shared by every CRM page. */
 export function useCrmSummary() {
@@ -17,9 +18,9 @@ export function useCrmSummary() {
 
   async function refresh() {
     try {
-      summary.value = await apiGet<NucCrmSummaryInterface>(
+      summary.value = resolveApiHandleData<NucCrmSummaryInterface>(await apiRequest<NucCrmSummaryInterface>(
         '/api/admin/crm/summary'
-      )
+      ))
       error.value = ''
     } catch (e) {
       error.value = e instanceof Error ? e.message : 'Failed to load CRM'

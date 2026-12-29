@@ -1,7 +1,6 @@
 import { useRuntimeConfig } from '#imports'
 import { computed, ref, watch } from 'vue'
 import { useFilePreview } from '../../../../composables/use_file_preview'
-import { useAdminToast } from '../../../../composables/use_toast'
 import type {
   Ctx,
   MediaPickerModalEmit,
@@ -19,7 +18,6 @@ export function useMediaPickerModal(
   props: MediaPickerModalProps,
   emit: MediaPickerModalEmit
 ) {
-  const toast = useAdminToast()
 
   const config = useRuntimeConfig()
 
@@ -63,7 +61,6 @@ export function useMediaPickerModal(
   const ctx: Ctx = {
     props,
     emit,
-    toast,
     config,
     supabaseUrl,
     rows,

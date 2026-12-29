@@ -1,6 +1,5 @@
 import type { AdminAction } from '@admin'
-import { adminApiGet, adminApiSend, useAdminToast } from '@admin'
-import { getSupabaseClient } from '@shared_modules'
+import { getSupabaseClient, apiRequest, flashToast, resolveApiHandleData } from '@shared_modules'
 import { useHead } from '#imports'
 import { setupNui } from 'nuc_ui'
 import { computed, onMounted, ref } from 'vue'
@@ -9,7 +8,6 @@ import type { Me } from './types'
 export function useSettingsPage() {
   useHead({ title: 'Settings' })
 
-  const toast = useAdminToast()
   const me = ref<Me | null>(null)
   const loading = ref(true)
   const saving = ref(false)
@@ -38,14 +36,14 @@ export function useSettingsPage() {
       onClick: () => {
         displayName.value = me.value?.display_name || ''
         locale.value = me.value?.locale || 'en'
-        toast.info('Form reset.')
+        flashToast('Form reset.', 'info')
       },
     },
     {
       id: 'session',
       label: 'Session info',
       onClick: () => {
-        toast.info(me.value?.email || 'Signed in')
+        flashToast(me.value?.email || 'Signed in', 'info')
       },
     },
     {
@@ -60,7 +58,7 @@ export function useSettingsPage() {
     loading.value = true
     error.value = ''
     try {
-      me.value = await adminApiGet<Me>('/api/admin/me')
+      me.value = resolveApiHandleData<Me>(await apiRequest<Me>('/api/admin/me'))
       displayName.value = me.value?.display_name || ''
       locale.value = me.value?.locale || 'en'
       theme.value = document.documentElement.classList.contains('p-dark')
@@ -68,7 +66,7 @@ export function useSettingsPage() {
         : 'light'
     } catch (e) {
       error.value = e instanceof Error ? e.message : 'Failed to load settings'
-      toast.error(e, "Couldn't load settings. Try refreshing.")
+      flashToast(typeof e === 'string' ? e : (e instanceof Error && e.message ? e.message : "Couldn't load settings. Try refreshing."), 'error')
     } finally {
       loading.value = false
     }
@@ -78,14 +76,14 @@ export function useSettingsPage() {
     saving.value = true
     error.value = ''
     try {
-      me.value = await adminApiSend<Me>('/api/admin/me', 'PATCH', {
+      me.value = resolveApiHandleData<Me>(await apiRequest<Me>('/api/admin/me', 'PATCH', {
         display_name: displayName.value,
         locale: locale.value || 'en',
-      })
-      toast.success('Profile saved.')
+      }))
+      flashToast('Profile saved.', 'success')
     } catch (e) {
       error.value = e instanceof Error ? e.message : 'Save failed'
-      toast.error(e, "Couldn't save profile. Try again.")
+      flashToast(typeof e === 'string' ? e : (e instanceof Error && e.message ? e.message : "Couldn't save profile. Try again."), 'error')
     } finally {
       saving.value = false
     }
@@ -97,7 +95,7 @@ export function useSettingsPage() {
     const password = newPassword.value
     if (password.length < 8) {
       error.value = 'Password must be at least 8 characters.'
-      toast.error(error.value)
+      flashToast(error.value, 'error')
       changingPw.value = false
       return
     }
@@ -106,11 +104,11 @@ export function useSettingsPage() {
         password,
       })
       if (authError) throw authError
-      toast.success('Password updated.')
+      flashToast('Password updated.', 'success')
       newPassword.value = ''
     } catch (e) {
       error.value = e instanceof Error ? e.message : 'Password update failed'
-      toast.error(e, "Couldn't update password. Try again.")
+      flashToast(typeof e === 'string' ? e : (e instanceof Error && e.message ? e.message : "Couldn't update password. Try again."), 'error')
     } finally {
       changingPw.value = false
     }
@@ -135,7 +133,7 @@ export function useSettingsPage() {
     } catch {
       /* ignore */
     }
-    toast.info(`Density: ${density.value}`)
+    flashToast(`Density: ${density.value}`, 'info')
   }
 
   onMounted(() => {

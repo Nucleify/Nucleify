@@ -1,26 +1,26 @@
 import type { Ctx } from '../types'
 
+import { flashToast } from '@shared_modules'
+
 export function confirmAddLink(ctx: Ctx) {
   const label = ctx.draftLabel.value.trim()
   const href = ctx.draftHref.value.trim()
   if (!label) {
-    ctx.toast.error('Enter a label for this link.')
+    flashToast('Enter a label for this link.', 'error')
     return
   }
   if (!href) {
-    ctx.toast.error('Enter a URL for this link.')
+    flashToast('Enter a URL for this link.', 'error')
     return
   }
   if (!ctx.isValidFooterHref(href)) {
-    ctx.toast.error(
-      'Use a full URL (https://…) or a site path starting with /.'
-    )
+    flashToast('Use a full URL (https://…) or a site path starting with /.', 'error')
     return
   }
   // Empty rows are stripped by normalizeFooterGlobalData — only persist filled links.
   ctx.patchActive({
     links: [...ctx.activeLinks.value, { label, href }],
   })
-  ctx.toast.success('Link added.')
+  flashToast('Link added.', 'success')
   ctx.closeAddLink()
 }

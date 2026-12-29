@@ -1,11 +1,4 @@
-import {
-  adminApiGet,
-  adminApiSend,
-  downloadText,
-  useAdminToast,
-  useCrmLeads,
-  useCrmSummary,
-} from '@admin'
+import { downloadText, useCrmLeads, useCrmSummary } from '@admin'
 import { useHead, useRoute, useRouter } from '#imports'
 import {
   buildLeadsCsv,
@@ -17,12 +10,13 @@ import { computed, onMounted, ref } from 'vue'
 import { CRM_SETTINGS_TABS } from './constants'
 import type { CrmSettingsTab } from './types'
 
+import { apiRequest, flashToast, resolveApiHandleData } from '@shared_modules'
+
 export function useCrmSettingsPage() {
   useHead({ title: 'CRM · Settings' })
 
   const route = useRoute()
   const router = useRouter()
-  const toast = useAdminToast()
   const { summary, error, ensure, applySettings, permissions, settings } =
     useCrmSummary()
   const { leads, ensure: ensureLeads } = useCrmLeads()
@@ -43,11 +37,11 @@ export function useCrmSettingsPage() {
 
   async function loadKnowledge() {
     try {
-      knowledge.value = await adminApiGet<NucCrmKnowledgeBaseInterface>(
+      knowledge.value = resolveApiHandleData<NucCrmKnowledgeBaseInterface>(await apiRequest<NucCrmKnowledgeBaseInterface>(
         '/api/admin/crm/knowledge'
-      )
+      ))
     } catch (e) {
-      toast.error(e, "Couldn't load reply knowledge.")
+      flashToast(typeof e === 'string' ? e : (e instanceof Error && e.message ? e.message : "Couldn't load reply knowledge."), 'error')
     }
   }
 
@@ -100,14 +94,14 @@ export function useCrmSettingsPage() {
       ) {
         return
       }
-      knowledge.value = await adminApiSend<NucCrmKnowledgeBaseInterface>(
+      knowledge.value = resolveApiHandleData<NucCrmKnowledgeBaseInterface>(await apiRequest<NucCrmKnowledgeBaseInterface>(
         '/api/admin/crm/knowledge',
         'PUT',
         { base }
-      )
-      toast.success('Knowledge imported.')
+      ))
+      flashToast('Knowledge imported.', 'success')
     } catch (e) {
-      toast.error(e, "Couldn't import the file.")
+      flashToast(typeof e === 'string' ? e : (e instanceof Error && e.message ? e.message : "Couldn't import the file."), 'error')
     }
   }
 

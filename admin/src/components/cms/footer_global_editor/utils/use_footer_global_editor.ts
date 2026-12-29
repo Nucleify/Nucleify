@@ -1,15 +1,5 @@
-import {
-  FOOTER_SEPARATOR_DOT,
-  FOOTER_TEMPLATE_HOME,
-  FOOTER_TEMPLATE_OPTIONS,
-  type FooterLink,
-  type FooterSeparatorId,
-  type FooterTemplateId,
-  type FooterTemplatesMap,
-  normalizeFooterGlobalData,
-} from '@shared_modules'
+import { FOOTER_SEPARATOR_DOT, FOOTER_TEMPLATE_HOME, FOOTER_TEMPLATE_OPTIONS, type FooterLink, type FooterSeparatorId, type FooterTemplateId, type FooterTemplatesMap, normalizeFooterGlobalData } from '@shared_modules'
 import { computed, onMounted, ref } from 'vue'
-import { useAdminToast } from '../../../../composables/use_toast'
 import type { AdminViewport } from '../../../ui/viewport'
 import { FOOTER_SEPARATOR_SELECT_OPTIONS } from '../constants'
 import type {
@@ -34,7 +24,6 @@ export function useFooterGlobalEditor(
   props: FooterGlobalEditorProps,
   emit: FooterGlobalEditorEmit
 ) {
-  const toast = useAdminToast()
 
   const year = new Date().getFullYear()
 
@@ -84,7 +73,6 @@ export function useFooterGlobalEditor(
   })
 
   const ctx: Ctx = {
-    toast,
     props,
     emit,
     year,

@@ -1,10 +1,5 @@
 import type { AdminAction } from '@admin'
-import {
-  adminApiGet,
-  adminApiSend,
-  useAdminToast,
-  useDocumentForm,
-} from '@admin'
+import { useDocumentForm } from '@admin'
 import {
   navigateTo,
   onBeforeRouteLeave,
@@ -15,12 +10,13 @@ import {
 import { computed, onMounted, ref } from 'vue'
 import type { PageRevision } from './types'
 
+import { apiRequest, flashToast, resolveApiHandleData } from '@shared_modules'
+
 export function usePageEditPage() {
   useHead({ title: 'Page' })
 
   const route = useRoute()
   const config = useRuntimeConfig()
-  const toast = useAdminToast()
   const lang = computed(() => String(route.params.lang || 'en'))
   const idParam = computed(() => String(route.params.id || ''))
   const isNew = computed(() => idParam.value === 'new')
@@ -87,7 +83,7 @@ export function usePageEditPage() {
 
   async function openCreator() {
     if (!creatorHref.value) {
-      toast.error('Save a draft first, then open the interactive creator.')
+      flashToast('Save a draft first, then open the interactive creator.', 'error')
       return
     }
     await navigateTo(creatorHref.value)
@@ -154,7 +150,7 @@ export function usePageEditPage() {
       onClick: async () => {
         const path = `/${model.value.locale || 'en'}/${model.value.slug || ''}`
         await navigator.clipboard.writeText(path)
-        toast.success('Permalink copied.')
+        flashToast('Permalink copied.', 'success')
       },
     },
     {
@@ -190,13 +186,13 @@ export function usePageEditPage() {
       onClick: async () => {
         const from = window.prompt('Copy content from locale code', 'en')
         if (!from || !documentId.value) return
-        await adminApiSend(
+        await apiRequest(
           `/api/admin/collections/pages/${documentId.value}/copy-locale`,
           'POST',
           { fromLocale: from }
         ).catch(() => null)
         await load(documentId.value)
-        toast.info('Requested locale copy (if supported).')
+        flashToast('Requested locale copy (if supported).', 'info')
       },
     },
     {
@@ -204,7 +200,7 @@ export function usePageEditPage() {
       label: locked.value ? 'Unlock editing' : 'Lock editing',
       onClick: () => {
         locked.value = !locked.value
-        toast.info(locked.value ? 'Editing locked.' : 'Editing unlocked.')
+        flashToast(locked.value ? 'Editing locked.' : 'Editing unlocked.', 'info')
       },
     },
     {
@@ -213,7 +209,7 @@ export function usePageEditPage() {
       disabled: !documentId.value,
       onClick: async () => {
         try {
-          const doc = await adminApiSend<Record<string, unknown>>(
+          const doc = resolveApiHandleData<Record<string, unknown>>(await apiRequest<Record<string, unknown>>(
             '/api/admin/collections/pages',
             'POST',
             {
@@ -235,13 +231,13 @@ export function usePageEditPage() {
                 footerTemplate: model.value.footerTemplate,
               },
             }
-          )
+          ))
           if (doc?.id) {
-            toast.success('Duplicated.')
+            flashToast('Duplicated.', 'success')
             await navigateTo(`/${lang.value}/collections/pages/${doc.id}`)
           }
         } catch (e) {
-          toast.error(e, "Couldn't duplicate this page. Try again.")
+          flashToast(typeof e === 'string' ? e : (e instanceof Error && e.message ? e.message : "Couldn't duplicate this page. Try again."), 'error')
         }
       },
     },
@@ -258,7 +254,7 @@ export function usePageEditPage() {
 
   function onModel(next: typeof model.value) {
     if (locked.value) {
-      toast.info('Editing is locked.')
+      flashToast('Editing is locked.', 'info')
       return
     }
     model.value = next
@@ -272,9 +268,9 @@ export function usePageEditPage() {
     }
     try {
       revisions.value =
-        (await adminApiGet(
+        (resolveApiHandleData(await apiRequest(
           `/api/admin/collections/pages/${documentId.value}/revisions`
-        )) ?? []
+        ))) ?? []
     } catch {
       revisions.value = []
     }
@@ -324,30 +320,30 @@ export function usePageEditPage() {
     if (!documentId.value) return
     try {
       await save(undefined, { silent: true })
-      await adminApiSend(
+      resolveApiHandleData(await apiRequest(
         `/api/admin/collections/pages/${documentId.value}/revisions`,
         'POST',
         { note: 'Manual revision' }
-      )
+      ))
       await refreshRevisions()
-      toast.success('Revision saved.')
+      flashToast('Revision saved.', 'success')
     } catch (e) {
-      toast.error(e, "Couldn't save revision. Try again.")
+      flashToast(typeof e === 'string' ? e : (e instanceof Error && e.message ? e.message : "Couldn't save revision. Try again."), 'error')
     }
   }
 
   async function restoreRevision(revisionId: string) {
     if (!documentId.value) return
     try {
-      await adminApiSend(
+      resolveApiHandleData(await apiRequest(
         `/api/admin/collections/pages/${documentId.value}/revisions/${revisionId}/restore`,
         'POST'
-      )
+      ))
       await load(documentId.value)
       await refreshRevisions()
-      toast.success('Revision restored.')
+      flashToast('Revision restored.', 'success')
     } catch (e) {
-      toast.error(e, "Couldn't restore revision. Try again.")
+      flashToast(typeof e === 'string' ? e : (e instanceof Error && e.message ? e.message : "Couldn't restore revision. Try again."), 'error')
     }
   }
 

@@ -1,5 +1,4 @@
 import type { AdminAction } from '@admin'
-import { adminApiGet, adminApiSend, useAdminToast } from '@admin'
 import { navigateTo, useHead, useRoute } from '#imports'
 import { computed, onMounted, ref } from 'vue'
 import { useDashboardLayout } from '../../../../composables/use_dashboard_layout'
@@ -23,11 +22,12 @@ import { formatRelative } from './format_relative'
 import { mimeLabel } from './mime_label'
 import { truncate } from './truncate'
 
+import { apiRequest, flashToast, resolveApiHandleData } from '@shared_modules'
+
 export function useDashboardPage() {
   useHead({ title: 'Dashboard' })
 
   const route = useRoute()
-  const toast = useAdminToast()
   const lang = computed(() => String(route.params.lang || 'en'))
 
   const {
@@ -442,7 +442,7 @@ export function useDashboardPage() {
     loading.value = true
     error.value = ''
     try {
-      const next = await adminApiGet<Dash>('/api/admin/dashboard')
+      const next = resolveApiHandleData<Dash>(await apiRequest<Dash>('/api/admin/dashboard'))
       if (next) {
         data.value = {
           drafts: next.drafts ?? [],
@@ -471,7 +471,7 @@ export function useDashboardPage() {
       }
     } catch (e) {
       error.value = e instanceof Error ? e.message : 'Failed to load dashboard'
-      toast.error(e, "Couldn't load dashboard. Try refreshing.")
+      flashToast(typeof e === 'string' ? e : (e instanceof Error && e.message ? e.message : "Couldn't load dashboard. Try refreshing."), 'error')
     } finally {
       loading.value = false
     }
@@ -479,7 +479,7 @@ export function useDashboardPage() {
 
   async function loadPreferences() {
     try {
-      const me = await adminApiGet<{ preferences?: unknown }>('/api/admin/me')
+      const me = resolveApiHandleData<{ preferences?: unknown }>(await apiRequest<{ preferences?: unknown }>('/api/admin/me'))
       if (me?.preferences) loadFromPreferences(me.preferences)
     } catch {
       /* keep local layout */
@@ -488,15 +488,15 @@ export function useDashboardPage() {
 
   async function promoteScheduled() {
     try {
-      const result = await adminApiSend<{ promoted: number }>(
+      const result = resolveApiHandleData<{ promoted: number }>(await apiRequest<{ promoted: number }>(
         '/api/admin/cms/promote-scheduled',
         'POST'
-      )
-      toast.success(`Promoted ${result?.promoted ?? 0} scheduled document(s).`)
+      ))
+      flashToast(`Promoted ${result?.promoted ?? 0} scheduled document(s).`, 'success')
       await load()
     } catch (e) {
       error.value = e instanceof Error ? e.message : 'Promote failed'
-      toast.error(e, "Couldn't promote scheduled documents. Try again.")
+      flashToast(typeof e === 'string' ? e : (e instanceof Error && e.message ? e.message : "Couldn't promote scheduled documents. Try again."), 'error')
     }
   }
 

@@ -1,1 +1,1 @@
-export { useAuth as useAdminAuth, useAuth } from './use_auth'
+export * from './use_auth'

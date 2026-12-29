@@ -1,9 +1,9 @@
-import { adminApiGet, useAdminToast } from '@admin'
 import type { NucCrmIntegrationsInterface } from 'nuc_crm'
 import { computed, onMounted, ref } from 'vue'
 
+import { apiRequest, flashToast, resolveApiHandleData } from '@shared_modules'
+
 export function useCrmSettingsIntegrations() {
-  const toast = useAdminToast()
   const integrations = ref<NucCrmIntegrationsInterface | null>(null)
   const error = ref('')
   const origin = ref('https://your-site')
@@ -16,18 +16,18 @@ export function useCrmSettingsIntegrations() {
   async function copy() {
     try {
       await navigator.clipboard.writeText(curl.value)
-      toast.success('Copied.')
+      flashToast('Copied.', 'success')
     } catch (e) {
-      toast.error(e, "Couldn't copy.")
+      flashToast(typeof e === 'string' ? e : (e instanceof Error && e.message ? e.message : "Couldn't copy."), 'error')
     }
   }
 
   onMounted(async () => {
     origin.value = window.location.origin
     try {
-      integrations.value = await adminApiGet<NucCrmIntegrationsInterface>(
+      integrations.value = resolveApiHandleData<NucCrmIntegrationsInterface>(await apiRequest<NucCrmIntegrationsInterface>(
         '/api/admin/crm/integrations'
-      )
+      ))
     } catch (e) {
       error.value =
         e instanceof Error ? e.message : 'Failed to load integrations'

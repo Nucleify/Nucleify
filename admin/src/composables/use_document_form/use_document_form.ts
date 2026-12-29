@@ -1,15 +1,17 @@
-import type { CollectionConfig } from '@shared_modules'
-import { getCollectionConfig } from '@shared_modules'
+import {
+  apiRequest,
+  flashToast,
+  getCollectionConfig,
+  resolveApiHandleData,
+  type CollectionConfig,
+} from '@shared_modules'
 
-import { adminApiGet, adminApiSend } from '@admin'
-import { useToast } from '../use_toast'
 import { emptyModel } from './empty_model'
 import { fromDocument } from './from_document'
 import { toPayload } from './to_payload'
 import type { CmsDocumentRow, DocumentFormModel } from './types'
 
 export function useDocumentForm(collectionSlug: string) {
-  const toast = useToast()
   const config = computed<CollectionConfig | undefined>(() =>
     getCollectionConfig(collectionSlug)
   )
@@ -62,13 +64,13 @@ export function useDocumentForm(collectionSlug: string) {
     ok.value = ''
     conflict.value = false
     try {
-      const doc = await adminApiGet<CmsDocumentRow>(
+      const doc = resolveApiHandleData<CmsDocumentRow>(await apiRequest<CmsDocumentRow>(
         colUrl(encodeURIComponent(id))
-      )
+      ))
       applyDoc(doc)
     } catch (e) {
       error.value = e instanceof Error ? e.message : 'Failed to load document'
-      toast.error(e, "Couldn't load this document. Try refreshing.")
+      flashToast(typeof e === 'string' ? e : (e instanceof Error && e.message ? e.message : "Couldn't load this document. Try refreshing."), 'error')
     } finally {
       loading.value = false
     }
@@ -104,7 +106,7 @@ export function useDocumentForm(collectionSlug: string) {
     const method = documentId.value ? 'PATCH' : 'POST'
 
     try {
-      const doc = await adminApiSend<CmsDocumentRow>(url, method, payload)
+      const doc = resolveApiHandleData<CmsDocumentRow>(await apiRequest<CmsDocumentRow>(url, method, payload))
       applyDoc(doc)
       if (!opts?.silent) {
         const message = doc.has_draft
@@ -115,7 +117,7 @@ export function useDocumentForm(collectionSlug: string) {
               ? 'Scheduled.'
               : 'Draft saved.'
         ok.value = message
-        toast.success(message)
+        flashToast(message, 'success')
       }
       return doc
     } catch (e) {
@@ -125,7 +127,7 @@ export function useDocumentForm(collectionSlug: string) {
       }
       if (!opts?.silent) {
         error.value = message
-        toast.error(message)
+        flashToast(message, 'error')
       }
       return null
     } finally {
@@ -139,15 +141,15 @@ export function useDocumentForm(collectionSlug: string) {
     error.value = ''
     ok.value = ''
     try {
-      const doc = await adminApiSend<CmsDocumentRow>(endpoint, 'POST')
+      const doc = resolveApiHandleData<CmsDocumentRow>(await apiRequest<CmsDocumentRow>(endpoint, 'POST'))
       applyDoc(doc)
       ok.value = actionLabel
-      toast.success(actionLabel)
+      flashToast(actionLabel, 'success')
       return doc
     } catch (e) {
       const message = e instanceof Error ? e.message : `${actionLabel} failed`
       error.value = message
-      toast.error(message)
+      flashToast(message, 'error')
       return null
     } finally {
       saving.value = false
@@ -172,10 +174,10 @@ export function useDocumentForm(collectionSlug: string) {
 
   async function preview() {
     if (!documentId.value && !(await save('draft'))) return null
-    return adminApiSend<{ token: string; path: string }>(
+    return apiRequest<{ token: string; path: string }>(
       colUrl(`${encodeURIComponent(documentId.value!)}/preview-token`),
       'POST'
-    )
+    ).then(resolveApiHandleData<{ token: string; path: string }>)
   }
 
   async function remove(hard = false) {
@@ -184,15 +186,15 @@ export function useDocumentForm(collectionSlug: string) {
     error.value = ''
     try {
       const qs = hard ? '?hard=1' : ''
-      await adminApiSend(
+      resolveApiHandleData(await apiRequest(
         colUrl(`${encodeURIComponent(documentId.value)}${qs}`),
         'DELETE'
-      )
-      toast.success(hard ? 'Deleted permanently.' : 'Moved to trash.')
+      ))
+      flashToast(hard ? 'Deleted permanently.' : 'Moved to trash.', 'success')
       return true
     } catch (e) {
       error.value = e instanceof Error ? e.message : 'Delete failed'
-      toast.error(e, "Couldn't delete. Try again.")
+      flashToast(typeof e === 'string' ? e : (e instanceof Error && e.message ? e.message : "Couldn't delete. Try again."), 'error')
       return false
     } finally {
       saving.value = false

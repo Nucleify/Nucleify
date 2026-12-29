@@ -1,12 +1,11 @@
 import type { AdminAction } from '@admin'
-import { useAdminToast, useGlobalForm } from '@admin'
-import { defaultFooterGlobalData } from '@shared_modules'
+import { useGlobalForm } from '@admin'
+import { defaultFooterGlobalData, flashToast } from '@shared_modules'
 import { useHead, useRoute } from '#imports'
 import { computed, ref, watch } from 'vue'
 
 export function useGlobalEditPage() {
   const route = useRoute()
-  const toast = useAdminToast()
   const slug = computed(() => String(route.params.slug || ''))
   const isFooter = computed(() => slug.value === 'footer')
 
@@ -38,9 +37,7 @@ export function useGlobalEditPage() {
       onClick: () => {
         if (isFooter.value) {
           model.value = defaultFooterGlobalData(locale.value || 'en')
-          toast.info(
-            'Restored home / investor / company footer packs — save to persist.'
-          )
+          flashToast('Restored home / investor / company footer packs — save to persist.', 'info')
           return
         }
         const next: Record<string, unknown> = {}
@@ -55,11 +52,9 @@ export function useGlobalEditPage() {
           }
         }
         model.value = next
-        toast.info(
-          Object.keys(next).length
+        flashToast(Object.keys(next).length
             ? 'Restored field defaults — save to persist.'
-            : 'Cleared local draft fields — save to persist.'
-        )
+            : 'Cleared local draft fields — save to persist.', 'info')
       },
     },
     {
@@ -72,11 +67,9 @@ export function useGlobalEditPage() {
           null,
           2
         )
-        toast.info(
-          current === published
+        flashToast(current === published
             ? 'No diff vs last loaded published snapshot.'
-            : 'Draft differs from last loaded snapshot (check JSON export).'
-        )
+            : 'Draft differs from last loaded snapshot (check JSON export).', 'info')
       },
     },
     {
@@ -109,9 +102,7 @@ export function useGlobalEditPage() {
   }
 
   function onPreviewImpact() {
-    toast.info(
-      'Globals apply site-wide after publish — open the public site to verify.'
-    )
+    flashToast('Globals apply site-wide after publish — open the public site to verify.', 'info')
   }
 
   useHead({ title: () => title.value })

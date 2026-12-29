@@ -1,4 +1,3 @@
-import { adminApiSend, useAdminToast } from '@admin'
 import {
   CRM_DEFAULT_KPIS,
   CRM_KPI_METRIC_META,
@@ -9,11 +8,12 @@ import {
 import { ref, watch } from 'vue'
 import type { CrmSettingsKpisEmit, CrmSettingsKpisProps } from './types'
 
+import { apiRequest, flashToast, resolveApiHandleData } from '@shared_modules'
+
 export function useCrmSettingsKpis(
   props: CrmSettingsKpisProps,
   emit: CrmSettingsKpisEmit
 ) {
-  const toast = useAdminToast()
   const saving = ref(false)
   const kpis = ref<NucCrmKpiInterface[]>([])
 
@@ -50,15 +50,15 @@ export function useCrmSettingsKpis(
     if (saving.value) return
     saving.value = true
     try {
-      const settings = await adminApiSend<NucCrmSettingsInterface>(
+      const settings = resolveApiHandleData<NucCrmSettingsInterface>(await apiRequest<NucCrmSettingsInterface>(
         '/api/admin/crm/settings',
         'PATCH',
         { kpis: kpis.value }
-      )
-      toast.success('KPIs saved.')
+      ))
+      flashToast('KPIs saved.', 'success')
       if (settings) emit('saved', settings)
     } catch (e) {
-      toast.error(e, "Couldn't save KPIs.")
+      flashToast(typeof e === 'string' ? e : (e instanceof Error && e.message ? e.message : "Couldn't save KPIs."), 'error')
     } finally {
       saving.value = false
     }

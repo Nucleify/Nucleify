@@ -1,21 +1,15 @@
 import type { AdminAction } from '@admin'
-import {
-  adminApiGet,
-  adminApiSend,
-  crmLeadLink,
-  useAdminToast,
-  useCrmLeads,
-  useCrmSummary,
-} from '@admin'
+import { crmLeadLink, useCrmLeads, useCrmSummary } from '@admin'
 import { navigateTo, useHead, useRoute } from '#imports'
 import type { NucCrmLeadInterface } from 'nuc_crm'
 import { computed, onMounted, ref } from 'vue'
+
+import { apiRequest, flashToast, resolveApiHandleData } from '@shared_modules'
 
 export function useCrmContactPage() {
   useHead({ title: 'CRM · Contact inbox' })
 
   const route = useRoute()
-  const toast = useAdminToast()
   const { permissions, ensure: ensureSummary } = useCrmSummary()
   const { upsert } = useCrmLeads()
   const rows = ref<Record<string, unknown>[]>([])
@@ -50,9 +44,9 @@ export function useCrmContactPage() {
     next: 'read' | 'archived'
   ) {
     for (const row of targets) {
-      await adminApiSend(`/api/admin/contact/${row.id}`, 'PATCH', {
+      resolveApiHandleData(await apiRequest(`/api/admin/contact/${row.id}`, 'PATCH', {
         status: next,
-      })
+      }))
     }
   }
 
@@ -64,10 +58,10 @@ export function useCrmContactPage() {
       onClick: async () => {
         try {
           await setStatus(filtered.value, 'read')
-          toast.success('Marked read.')
+          flashToast('Marked read.', 'success')
           await load()
         } catch (e) {
-          toast.error(e, "Couldn't update messages. Try again.")
+          flashToast(typeof e === 'string' ? e : (e instanceof Error && e.message ? e.message : "Couldn't update messages. Try again."), 'error')
         }
       },
     },
@@ -81,10 +75,10 @@ export function useCrmContactPage() {
       onClick: async () => {
         try {
           await setStatus(filtered.value, 'archived')
-          toast.success('Archived visible messages.')
+          flashToast('Archived visible messages.', 'success')
           await load()
         } catch (e) {
-          toast.error(e, "Couldn't archive messages. Try again.")
+          flashToast(typeof e === 'string' ? e : (e instanceof Error && e.message ? e.message : "Couldn't archive messages. Try again."), 'error')
         }
       },
     },
@@ -93,9 +87,9 @@ export function useCrmContactPage() {
   async function loadLinks() {
     try {
       links.value =
-        (await adminApiGet<Record<string, string>>(
+        (resolveApiHandleData<Record<string, string>>(await apiRequest<Record<string, string>>(
           '/api/admin/crm/contact'
-        )) ?? {}
+        ))) ?? {}
     } catch {
       links.value = {}
     }
@@ -106,7 +100,7 @@ export function useCrmContactPage() {
     error.value = ''
     try {
       const [data] = await Promise.all([
-        adminApiGet<Record<string, unknown>[]>('/api/admin/contact'),
+        apiRequest<Record<string, unknown>[]>('/api/admin/contact').then(resolveApiHandleData<Record<string, unknown>[]>),
         loadLinks(),
       ])
       rows.value = (data ?? []).map((row) => ({
@@ -118,7 +112,7 @@ export function useCrmContactPage() {
       }))
     } catch (e) {
       error.value = e instanceof Error ? e.message : 'Failed to load inbox'
-      toast.error(e, "Couldn't load inbox. Try refreshing.")
+      flashToast(typeof e === 'string' ? e : (e instanceof Error && e.message ? e.message : "Couldn't load inbox. Try refreshing."), 'error')
     } finally {
       loading.value = false
     }
@@ -126,18 +120,18 @@ export function useCrmContactPage() {
 
   async function convert(id: string) {
     try {
-      const lead = await adminApiSend<NucCrmLeadInterface>(
+      const lead = resolveApiHandleData<NucCrmLeadInterface>(await apiRequest<NucCrmLeadInterface>(
         `/api/admin/crm/contact/${id}/convert`,
         'POST',
         {}
-      )
+      ))
       if (!lead) return
       upsert(lead)
       links.value = { ...links.value, [id]: lead.id }
-      toast.success('Lead created.')
+      flashToast('Lead created.', 'success')
       await navigateTo(crmLeadLink(lang.value, lead.id))
     } catch (e) {
-      toast.error(e, "Couldn't create the lead.")
+      flashToast(typeof e === 'string' ? e : (e instanceof Error && e.message ? e.message : "Couldn't create the lead."), 'error')
     }
   }
 
@@ -167,10 +161,10 @@ export function useCrmContactPage() {
         onClick: async () => {
           try {
             await setStatus([row], 'read')
-            toast.success('Marked read.')
+            flashToast('Marked read.', 'success')
             await load()
           } catch (e) {
-            toast.error(e, "Couldn't update message. Try again.")
+            flashToast(typeof e === 'string' ? e : (e instanceof Error && e.message ? e.message : "Couldn't update message. Try again."), 'error')
           }
         },
       },
@@ -180,10 +174,10 @@ export function useCrmContactPage() {
         onClick: async () => {
           try {
             await setStatus([row], 'archived')
-            toast.success('Archived.')
+            flashToast('Archived.', 'success')
             await load()
           } catch (e) {
-            toast.error(e, "Couldn't archive message. Try again.")
+            flashToast(typeof e === 'string' ? e : (e instanceof Error && e.message ? e.message : "Couldn't archive message. Try again."), 'error')
           }
         },
       }

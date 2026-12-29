@@ -1,2 +1,2 @@
-export type { GlobalDocumentRow } from './types'
-export { useGlobalForm } from './use_global_form'
+export * from './types'
+export * from './use_global_form'

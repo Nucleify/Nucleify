@@ -1,13 +1,13 @@
 import type { AdminAction } from '@admin'
-import { adminApiGet, adminApiSend, useAdminToast } from '@admin'
 import { useHead } from '#imports'
 import { computed, onMounted, reactive, ref } from 'vue'
 import type { RedirectRow } from './types'
 
+import { apiRequest, flashToast, resolveApiHandleData } from '@shared_modules'
+
 export function useRedirectsPage() {
   useHead({ title: 'Redirects' })
 
-  const toast = useAdminToast()
   const rows = ref<RedirectRow[]>([])
   const loading = ref(true)
   const creating = ref(false)
@@ -62,10 +62,10 @@ export function useRedirectsPage() {
     error.value = ''
     try {
       rows.value =
-        (await adminApiGet<RedirectRow[]>('/api/admin/redirects')) ?? []
+        (resolveApiHandleData<RedirectRow[]>(await apiRequest<RedirectRow[]>('/api/admin/redirects'))) ?? []
     } catch (e) {
       error.value = e instanceof Error ? e.message : 'Failed to load redirects'
-      toast.error(e, "Couldn't load redirects. Try refreshing.")
+      flashToast(typeof e === 'string' ? e : (e instanceof Error && e.message ? e.message : "Couldn't load redirects. Try refreshing."), 'error')
     } finally {
       loading.value = false
     }
@@ -77,40 +77,37 @@ export function useRedirectsPage() {
     const toPath = draft.to_path.trim()
     if (!fromPath) {
       error.value = 'Enter the path to redirect from.'
-      toast.error(error.value)
+      flashToast(error.value, 'error')
       return
     }
     if (!fromPath.startsWith('/')) {
       error.value = 'From path must start with /.'
-      toast.error(error.value)
+      flashToast(error.value, 'error')
       return
     }
     if (!toPath) {
       error.value = 'Enter the destination path or URL.'
-      toast.error(error.value)
+      flashToast(error.value, 'error')
       return
     }
     creating.value = true
     try {
-      await adminApiSend('/api/admin/redirects', 'POST', {
+      resolveApiHandleData(await apiRequest('/api/admin/redirects', 'POST', {
         from_path: fromPath,
         to_path: toPath,
         status_code: Number(draft.status_code),
         enabled: draft.enabled,
-      })
+      }))
       showCreate.value = false
       draft.from_path = ''
       draft.to_path = ''
       draft.status_code = '301'
       draft.enabled = true
-      toast.success('Redirect created.')
+      flashToast('Redirect created.', 'success')
       await load()
     } catch (e) {
       error.value = e instanceof Error ? e.message : 'Create failed'
-      toast.error(
-        e,
-        "Couldn't create redirect. Check the paths and try again."
-      )
+      flashToast(typeof e === 'string' ? e : (e instanceof Error && e.message ? e.message : "Couldn't create redirect. Check the paths and try again."), 'error')
     } finally {
       creating.value = false
     }
@@ -124,11 +121,11 @@ export function useRedirectsPage() {
         danger: true,
         onClick: async () => {
           try {
-            await adminApiSend(`/api/admin/redirects/${row.id}`, 'DELETE')
-            toast.success('Redirect deleted.')
+            resolveApiHandleData(await apiRequest(`/api/admin/redirects/${row.id}`, 'DELETE'))
+            flashToast('Redirect deleted.', 'success')
             await load()
           } catch (e) {
-            toast.error(e, "Couldn't delete redirect. Try again.")
+            flashToast(typeof e === 'string' ? e : (e instanceof Error && e.message ? e.message : "Couldn't delete redirect. Try again."), 'error')
           }
         },
       },

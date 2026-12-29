@@ -1,12 +1,12 @@
 import type { AdminAction } from '@admin'
-import { adminApiGet, adminApiSend, useAdminToast } from '@admin'
 import { useHead } from '#imports'
 import { computed, onMounted, ref } from 'vue'
+
+import { apiRequest, flashToast, resolveApiHandleData } from '@shared_modules'
 
 export function useCommentsPage() {
   useHead({ title: 'Comments' })
 
-  const toast = useAdminToast()
   const rows = ref<Record<string, unknown>[]>([])
   const loading = ref(true)
   const error = ref('')
@@ -22,9 +22,9 @@ export function useCommentsPage() {
           for (const row of rows.value) {
             await setStatusRow(String(row.id), 'approved')
           }
-          toast.success('Approved visible comments.')
+          flashToast('Approved visible comments.', 'success')
         } catch (e) {
-          toast.error(e, "Couldn't approve comments. Try again.")
+          flashToast(typeof e === 'string' ? e : (e instanceof Error && e.message ? e.message : "Couldn't approve comments. Try again."), 'error')
         }
       },
     },
@@ -41,9 +41,9 @@ export function useCommentsPage() {
           for (const row of rows.value) {
             await setStatusRow(String(row.id), 'spam')
           }
-          toast.success('Marked visible comments as spam.')
+          flashToast('Marked visible comments as spam.', 'success')
         } catch (e) {
-          toast.error(e, "Couldn't update comments. Try again.")
+          flashToast(typeof e === 'string' ? e : (e instanceof Error && e.message ? e.message : "Couldn't update comments. Try again."), 'error')
         }
       },
     },
@@ -63,9 +63,9 @@ export function useCommentsPage() {
           ? ''
           : `?status=${encodeURIComponent(status.value)}`
       const data =
-        (await adminApiGet<Record<string, unknown>[]>(
+        (resolveApiHandleData<Record<string, unknown>[]>(await apiRequest<Record<string, unknown>[]>(
           `/api/admin/comments${qs}`
-        )) ?? []
+        ))) ?? []
       rows.value = data.map((row) => ({
         ...row,
         body: String(row.body || '').slice(0, 100),
@@ -75,14 +75,14 @@ export function useCommentsPage() {
       }))
     } catch (e) {
       error.value = e instanceof Error ? e.message : 'Failed to load comments'
-      toast.error(e, "Couldn't load comments. Try refreshing.")
+      flashToast(typeof e === 'string' ? e : (e instanceof Error && e.message ? e.message : "Couldn't load comments. Try refreshing."), 'error')
     } finally {
       loading.value = false
     }
   }
 
   async function setStatusRow(id: string, next: string) {
-    await adminApiSend(`/api/admin/comments/${id}`, 'PATCH', { status: next })
+    resolveApiHandleData(await apiRequest(`/api/admin/comments/${id}`, 'PATCH', { status: next }))
   }
 
   function rowActions(row: Record<string, unknown>): AdminAction[] {
@@ -94,10 +94,10 @@ export function useCommentsPage() {
         onClick: async () => {
           try {
             await setStatusRow(id, 'approved')
-            toast.success('Comment approved.')
+            flashToast('Comment approved.', 'success')
             await load()
           } catch (e) {
-            toast.error(e, "Couldn't approve comment. Try again.")
+            flashToast(typeof e === 'string' ? e : (e instanceof Error && e.message ? e.message : "Couldn't approve comment. Try again."), 'error')
           }
         },
       },
@@ -108,10 +108,10 @@ export function useCommentsPage() {
         onClick: async () => {
           try {
             await setStatusRow(id, 'spam')
-            toast.success('Marked as spam.')
+            flashToast('Marked as spam.', 'success')
             await load()
           } catch (e) {
-            toast.error(e, "Couldn't update comment. Try again.")
+            flashToast(typeof e === 'string' ? e : (e instanceof Error && e.message ? e.message : "Couldn't update comment. Try again."), 'error')
           }
         },
       },
@@ -121,10 +121,10 @@ export function useCommentsPage() {
         onClick: async () => {
           try {
             await setStatusRow(id, 'archived')
-            toast.success('Comment archived.')
+            flashToast('Comment archived.', 'success')
             await load()
           } catch (e) {
-            toast.error(e, "Couldn't archive comment. Try again.")
+            flashToast(typeof e === 'string' ? e : (e instanceof Error && e.message ? e.message : "Couldn't archive comment. Try again."), 'error')
           }
         },
       },

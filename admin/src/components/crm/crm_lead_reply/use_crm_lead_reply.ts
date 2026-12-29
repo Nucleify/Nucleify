@@ -1,4 +1,3 @@
-import { adminApiSend, useAdminToast } from '@admin'
 import { getReplySnippets, leadLocale } from 'nuc_crm'
 import { computed, reactive, ref, watch } from 'vue'
 import type {
@@ -7,11 +6,12 @@ import type {
   CrmLeadReplyProps,
 } from './types'
 
+import { apiRequest, flashToast, resolveApiHandleData } from '@shared_modules'
+
 export function useCrmLeadReply(
   props: CrmLeadReplyProps,
   emit: CrmLeadReplyEmit
 ) {
-  const toast = useAdminToast()
   const busy = ref<CrmLeadReplyBusy>('')
   const locale = ref<string>(props.defaultLocale)
   const edit = reactive({ category: '', subject: '', body: '' })
@@ -72,16 +72,19 @@ export function useCrmLeadReply(
   ) {
     busy.value = kind
     try {
-      const result = await adminApiSend<{
+      const result = resolveApiHandleData<{
         sent?: boolean
         error?: string | null
-      }>(draftsPath(), 'POST', payload)
-      if (result?.error && payload.sendEmail) toast.error(result.error)
-      else toast.success(success)
+      }>(await apiRequest<{
+        sent?: boolean
+        error?: string | null
+      }>(draftsPath(), 'POST', payload))
+      if (result?.error && payload.sendEmail) flashToast(result.error, 'error')
+      else flashToast(success, 'success')
       emit('changed')
       return result
     } catch (e) {
-      toast.error(e, "Couldn't update the draft. Try again.")
+      flashToast(typeof e === 'string' ? e : (e instanceof Error && e.message ? e.message : "Couldn't update the draft. Try again."), 'error')
       return null
     } finally {
       busy.value = ''

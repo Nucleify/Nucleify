@@ -1,5 +1,5 @@
-import { useAdminToast, useDocumentForm } from '@admin'
-import type { PreviewLivePayload } from '@shared_modules'
+import { useDocumentForm } from '@admin'
+import { flashToast, type PreviewLivePayload } from '@shared_modules'
 import {
   navigateTo,
   onBeforeRouteLeave,
@@ -14,7 +14,6 @@ export function usePageCreatorPage() {
 
   const route = useRoute()
   const config = useRuntimeConfig()
-  const toast = useAdminToast()
   const lang = computed(() => String(route.params.lang || 'en'))
   const idParam = computed(() => String(route.params.id || ''))
 
@@ -106,7 +105,7 @@ export function usePageCreatorPage() {
     try {
       const url = await buildPreviewUrl()
       if (!url) {
-        toast.error('Could not open preview. Save a draft first.')
+        flashToast('Could not open preview. Save a draft first.', 'error')
         await navigateTo(editorPath.value, { replace: true })
         return
       }
@@ -115,7 +114,7 @@ export function usePageCreatorPage() {
     } catch (e) {
       const message = e instanceof Error ? e.message : 'Failed to load preview'
       error.value = message
-      toast.error(message)
+      flashToast(message, 'error')
     } finally {
       creatorRefreshing.value = false
     }
@@ -133,7 +132,7 @@ export function usePageCreatorPage() {
       const message =
         e instanceof Error ? e.message : 'Failed to refresh preview'
       error.value = message
-      toast.error(message)
+      flashToast(message, 'error')
     } finally {
       creatorRefreshing.value = false
     }

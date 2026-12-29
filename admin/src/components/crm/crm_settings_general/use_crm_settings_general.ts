@@ -1,13 +1,13 @@
-import { adminApiSend, useAdminToast } from '@admin'
 import type { CrmOverviewPeriod, NucCrmSettingsInterface } from 'nuc_crm'
 import { reactive, ref, watch } from 'vue'
 import type { CrmSettingsGeneralEmit, CrmSettingsGeneralProps } from './types'
+
+import { apiRequest, flashToast, resolveApiHandleData } from '@shared_modules'
 
 export function useCrmSettingsGeneral(
   props: CrmSettingsGeneralProps,
   emit: CrmSettingsGeneralEmit
 ) {
-  const toast = useAdminToast()
   const saving = ref(false)
   const sla = reactive({ ...props.settings.sla })
   const preferences = reactive<{ chartPeriod: string; draftLocale: string }>(
@@ -28,7 +28,7 @@ export function useCrmSettingsGeneral(
     if (!props.canEdit || saving.value) return
     saving.value = true
     try {
-      const settings = await adminApiSend<NucCrmSettingsInterface>(
+      const settings = resolveApiHandleData<NucCrmSettingsInterface>(await apiRequest<NucCrmSettingsInterface>(
         '/api/admin/crm/settings',
         'PATCH',
         {
@@ -38,11 +38,11 @@ export function useCrmSettingsGeneral(
             draftLocale: preferences.draftLocale,
           },
         }
-      )
-      toast.success('Settings saved.')
+      ))
+      flashToast('Settings saved.', 'success')
       if (settings) emit('saved', settings)
     } catch (e) {
-      toast.error(e, "Couldn't save settings.")
+      flashToast(typeof e === 'string' ? e : (e instanceof Error && e.message ? e.message : "Couldn't save settings."), 'error')
     } finally {
       saving.value = false
     }

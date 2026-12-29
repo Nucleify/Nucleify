@@ -1,4 +1,3 @@
-import { adminApiGet, adminApiSend, useAdminToast } from '@admin'
 import {
   getCrmDocumentLocale,
   leadLocale,
@@ -7,11 +6,12 @@ import {
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import type { CrmLeadEstimateEmit, CrmLeadEstimateProps } from './types'
 
+import { apiRequest, flashToast, resolveApiHandleData } from '@shared_modules'
+
 export function useCrmLeadEstimate(
   props: CrmLeadEstimateProps,
   emit: CrmLeadEstimateEmit
 ) {
-  const toast = useAdminToast()
   const busy = ref<'' | 'generate' | 'send'>('')
   const documents = ref<NucCrmDocumentInterface[]>([])
 
@@ -65,9 +65,9 @@ export function useCrmLeadEstimate(
   onMounted(async () => {
     try {
       documents.value =
-        (await adminApiGet<NucCrmDocumentInterface[]>(
+        (resolveApiHandleData<NucCrmDocumentInterface[]>(await apiRequest<NucCrmDocumentInterface[]>(
           '/api/admin/crm/documents'
-        )) ?? []
+        ))) ?? []
       pickDefaultTemplate()
     } catch {
       documents.value = []
@@ -76,31 +76,33 @@ export function useCrmLeadEstimate(
 
   async function submit(mode: 'generate' | 'send') {
     if (!form.source || !form.target) {
-      toast.error('Choose source and target frameworks.')
+      flashToast('Choose source and target frameworks.', 'error')
       return
     }
     busy.value = mode
     try {
-      const result = await adminApiSend<{
+      const result = resolveApiHandleData<{
+        quoteRef: string
+        sent: boolean
+        error?: string | null
+      }>(await apiRequest<{
         quoteRef: string
         sent: boolean
         error?: string | null
       }>(`/api/admin/crm/leads/${props.lead.id}/estimate`, 'POST', {
         ...form,
         mode,
-      })
+      }))
       if (mode === 'send' && !result?.sent) {
-        toast.error(result?.error || 'Estimate generated but not sent.')
+        flashToast(result?.error || 'Estimate generated but not sent.', 'error')
       } else {
-        toast.success(
-          mode === 'send'
+        flashToast(mode === 'send'
             ? `Estimate ${result?.quoteRef} sent.`
-            : `Estimate ${result?.quoteRef} generated.`
-        )
+            : `Estimate ${result?.quoteRef} generated.`, 'success')
       }
       emit('changed')
     } catch (e) {
-      toast.error(e, "Couldn't generate the estimate. Try again.")
+      flashToast(typeof e === 'string' ? e : (e instanceof Error && e.message ? e.message : "Couldn't generate the estimate. Try again."), 'error')
     } finally {
       busy.value = ''
     }
@@ -108,12 +110,12 @@ export function useCrmLeadEstimate(
 
   async function openStored() {
     try {
-      const result = await adminApiGet<{ url: string }>(
+      const result = resolveApiHandleData<{ url: string }>(await apiRequest<{ url: string }>(
         `/api/admin/crm/leads/${props.lead.id}/estimate`
-      )
+      ))
       if (result?.url) window.open(result.url, '_blank', 'noopener')
     } catch (e) {
-      toast.error(e, "Couldn't open the estimate.")
+      flashToast(typeof e === 'string' ? e : (e instanceof Error && e.message ? e.message : "Couldn't open the estimate."), 'error')
     }
   }
 

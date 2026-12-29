@@ -1,13 +1,13 @@
 import type { AdminAction } from '@admin'
-import { adminApiGet, adminApiSend, useAdminToast } from '@admin'
 import { useHead } from '#imports'
 import { computed, onMounted, ref } from 'vue'
 import type { MenuItem } from './types'
 
+import { apiRequest, flashToast, resolveApiHandleData } from '@shared_modules'
+
 export function useMenusPage() {
   useHead({ title: 'Menus' })
 
-  const toast = useAdminToast()
   const dialogOpen = ref(false)
   const slug = ref('')
   const label = ref('')
@@ -69,7 +69,7 @@ export function useMenusPage() {
     slug.value = `${slug.value}-copy`
     label.value = `${label.value} copy`.trim()
     editingSlug.value = null
-    toast.info('Slug unlocked — save to create a copy.')
+    flashToast('Slug unlocked — save to create a copy.', 'info')
   }
 
   function onItems(value: unknown) {
@@ -162,7 +162,7 @@ export function useMenusPage() {
     error.value = ''
     try {
       const data =
-        (await adminApiGet<Record<string, unknown>[]>('/api/admin/menus')) ??
+        (resolveApiHandleData<Record<string, unknown>[]>(await apiRequest<Record<string, unknown>[]>('/api/admin/menus'))) ??
         []
       rows.value = data.map((row) => ({
         ...row,
@@ -173,7 +173,7 @@ export function useMenusPage() {
       }))
     } catch (e) {
       error.value = e instanceof Error ? e.message : 'Failed to load menus'
-      toast.error(e, "Couldn't load menus. Try refreshing.")
+      flashToast(typeof e === 'string' ? e : (e instanceof Error && e.message ? e.message : "Couldn't load menus. Try refreshing."), 'error')
     } finally {
       loading.value = false
     }
@@ -183,23 +183,23 @@ export function useMenusPage() {
     error.value = ''
     if (!slug.value.trim()) {
       error.value = 'Enter a menu slug.'
-      toast.error(error.value)
+      flashToast(error.value, 'error')
       return
     }
     saving.value = true
     try {
-      await adminApiSend('/api/admin/menus', 'POST', {
+      resolveApiHandleData(await apiRequest('/api/admin/menus', 'POST', {
         slug: slug.value,
         label: label.value,
         locale: locale.value,
         items: menuItems.value,
-      })
-      toast.success(editingSlug.value ? 'Menu updated.' : 'Menu created.')
+      }))
+      flashToast(editingSlug.value ? 'Menu updated.' : 'Menu created.', 'success')
       dialogOpen.value = false
       await load()
     } catch (e) {
       error.value = e instanceof Error ? e.message : 'Save failed'
-      toast.error(e, "Couldn't save menu. Check the fields and try again.")
+      flashToast(typeof e === 'string' ? e : (e instanceof Error && e.message ? e.message : "Couldn't save menu. Check the fields and try again."), 'error')
     } finally {
       saving.value = false
     }
