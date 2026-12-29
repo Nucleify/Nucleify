@@ -1,2 +1,2 @@
-export { useHeadings } from './use_headings'
-export type { UseHeadingsInterface } from './types'
+export * from './use_headings'
+export * from './types'

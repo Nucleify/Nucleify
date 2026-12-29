@@ -1,5 +1,5 @@
 export * from './constants/crm'
-export type * from './types/crm'
+export * from './types/crm'
 export * from './utils/crm'
 export * from './utils/documents'
 export * from './utils/funnel_report'

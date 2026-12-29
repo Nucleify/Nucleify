@@ -1,2 +1,2 @@
-export { isSmashedSegment } from './is_smashed_segment'
-export { redirectTargetForPath } from './redirect_target_for_path'
+export * from './is_smashed_segment'
+export * from './redirect_target_for_path'

@@ -1,1 +1,1 @@
-export { default } from './frame_sections'
+export * from './frame_sections'

@@ -1,1 +1,1 @@
-export { useFrameSectionReveal } from './use_frame_section_reveal'
+export * from './use_frame_section_reveal'

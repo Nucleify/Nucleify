@@ -1,2 +1,2 @@
-export type { ShellMenuLink } from './types'
-export { useFrameFooterLinks } from './use_frame_footer_links'
+export * from './types'
+export * from './use_frame_footer_links'

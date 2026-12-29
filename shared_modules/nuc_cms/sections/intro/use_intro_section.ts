@@ -13,7 +13,7 @@ import {
   useInvestorCmsCopy,
   useSectionDomId,
 } from '../../cms/use_section_props'
-import { scrollFrameTo } from '../../utils/frame_scroll'
+import { scrollFrameTo } from '../../utils/frame_scroll/scroll_frame_to'
 
 export function useIntroSection() {
   const cms = useCmsAttrs()

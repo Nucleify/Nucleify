@@ -1,1 +1,1 @@
-export { registerDefaultWidgets } from './register_default_widgets'
+export * from './register_default_widgets'

@@ -22,11 +22,9 @@ import {
   settleSlidePanel,
   settleVisibleShellPanels,
 } from '../../../utils/frame_motion'
-import {
-  freezeScrollerForReorder,
-  scrollToSlideIndex,
-  unfreezeScroller,
-} from '../../../utils/frame_scroll'
+import { freezeScrollerForReorder } from '../../../utils/frame_scroll/freeze_scroller_for_reorder'
+import { scrollToSlideIndex } from '../../../utils/frame_scroll/scroll_to_slide_index'
+import { unfreezeScroller } from '../../../utils/frame_scroll/unfreeze_scroller'
 import {
   markShellScrollReady,
   playSlideEntrance,

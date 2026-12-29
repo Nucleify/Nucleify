@@ -1,2 +1,2 @@
-export { getDocPageStaticPaths } from './get_doc_page_static_paths'
-export type { DocPageProps } from './types'
+export * from './get_doc_page_static_paths'
+export * from './types'

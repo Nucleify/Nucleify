@@ -13,7 +13,7 @@ import { selectorForSectionId } from './utils/selector_for_section_id'
 import { stampSectionEl } from './utils/stamp_section_el'
 
 /** Render-fn host — avoids template `v-bind="obj"` (compiler convert cannot emit it). */
-export default defineComponent({
+export const FrameSections = defineComponent({
   name: 'FrameSections',
   props: {
     sections: {

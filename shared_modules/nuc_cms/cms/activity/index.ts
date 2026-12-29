@@ -1,2 +1,2 @@
-export { buildSearchText } from './build_search_text'
-export { recordCmsActivity } from './record_cms_activity'
+export * from './build_search_text'
+export * from './record_cms_activity'

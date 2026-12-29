@@ -10,7 +10,7 @@ import {
   INVESTOR_SECTION_DEFAULTS,
   THANK_YOU_PAGE_SEO,
   THANK_YOU_SECTION_DEFAULTS,
-} from '../defaults/marketing_props'
+} from '../defaults/marketing_props/constants/section_defaults'
 
 /** Canonical home composition — matches published `home` layout sections. */
 export const DEFAULT_HOME_SECTIONS: PageSection[] = [

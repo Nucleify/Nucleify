@@ -1,1 +1,1 @@
-export { ensureNuiRegistered } from './ensure_nui_registered'
+export * from './ensure_nui_registered'

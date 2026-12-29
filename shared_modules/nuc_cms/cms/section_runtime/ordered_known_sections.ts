@@ -1,6 +1,7 @@
 import { isKnownCmsSection } from '../registry'
-import { isSectionVisible } from '../use_section_props'
 import type { PageSection } from '../validate_layout'
+
+import { isSectionVisible } from '../use_section_props/is_section_visible'
 
 export function orderedKnownSections(
   sections: PageSection[] | undefined | null

@@ -1,2 +1,2 @@
-export { registerDefaultCmsPack } from './register_default_cms_pack'
-export { registerNucCms } from './register_nuc_cms'
+export * from './register_default_cms_pack'
+export * from './register_nuc_cms'

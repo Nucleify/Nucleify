@@ -1,2 +1,2 @@
-export type { BooleanStoreInterface } from './types'
-export { useBooleanStore } from './use_boolean_store'
+export * from './types'
+export * from './use_boolean_store'

@@ -11,7 +11,7 @@ import {
 } from '../../../cms/use_section_props'
 import { useAutoRotateIndex } from '../../../composables/use_auto_rotate_index'
 import { useFrameSectionReveal } from '../../../composables/use_frame_section_reveal'
-import { scrollFrameTo } from '../../../utils/frame_scroll'
+import { scrollFrameTo } from '../../../utils/frame_scroll/scroll_frame_to'
 import {
   hideCopiedTip,
   type NuiTooltipEl,

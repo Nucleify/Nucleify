@@ -1,2 +1,2 @@
-export { marked } from './constants'
-export { resetHeadingSlugCounters } from './reset_heading_slug_counters'
+export * from './constants'
+export * from './reset_heading_slug_counters'

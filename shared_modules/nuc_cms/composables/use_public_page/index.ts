@@ -1,2 +1,2 @@
-export type { PublicPagePayload } from './types'
-export { usePublicPage } from './use_public_page'
+export * from './types'
+export * from './use_public_page'

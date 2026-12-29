@@ -1,6 +1,2 @@
-export { handleContactFormSubmission } from './handle_contact_form_submission'
-export type {
-  ContactFormError,
-  ContactFormOk,
-  ContactFormRuntimeConfig,
-} from './types'
+export * from './handle_contact_form_submission'
+export * from './types'

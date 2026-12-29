@@ -1,7 +1,5 @@
-import {
-  activeSlideIndex,
-  freezeScrollerForReorder,
-} from '../../utils/frame_scroll'
+import { activeSlideIndex } from '../../utils/frame_scroll/active_slide_index'
+import { freezeScrollerForReorder } from '../../utils/frame_scroll/freeze_scroller_for_reorder'
 
 export function captureSlideIndex(opts?: { softReorder?: boolean }): number {
   if (!import.meta.client) return 0

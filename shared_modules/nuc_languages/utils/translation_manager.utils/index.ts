@@ -1,4 +1,4 @@
-export { collectChangedTranslations } from './collect_changed_translations'
-export { countChangedTranslations } from './count_changed_translations'
-export { mergeTranslationItems } from './merge_translation_items'
-export { parseTranslationPage } from './parse_translation_page'
+export * from './collect_changed_translations'
+export * from './count_changed_translations'
+export * from './merge_translation_items'
+export * from './parse_translation_page'

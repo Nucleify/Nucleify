@@ -1,1 +1,1 @@
-export { readMarkdownFile } from './read_markdown_file'
+export * from './read_markdown_file'

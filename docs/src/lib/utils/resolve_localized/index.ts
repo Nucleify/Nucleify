@@ -1,2 +1,2 @@
-export { resolveLocalized } from './resolve_localized'
-export type { LocalizedString } from './types'
+export * from './resolve_localized'
+export * from './types'

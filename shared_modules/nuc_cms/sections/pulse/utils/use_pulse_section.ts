@@ -10,7 +10,7 @@ import {
   useSectionDomId,
 } from '../../../cms/use_section_props'
 import { useFrameSectionReveal } from '../../../composables/use_frame_section_reveal'
-import { scrollFrameTo } from '../../../utils/frame_scroll'
+import { scrollFrameTo } from '../../../utils/frame_scroll/scroll_frame_to'
 import { isAutomatedAudit } from '../../../utils/is_lab'
 
 export function usePulseSection() {

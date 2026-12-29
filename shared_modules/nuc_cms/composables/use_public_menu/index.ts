@@ -1,2 +1,2 @@
-export type { PublicMenuItem, PublicMenuPayload } from './types'
-export { usePublicMenu } from './use_public_menu'
+export * from './types'
+export * from './use_public_menu'

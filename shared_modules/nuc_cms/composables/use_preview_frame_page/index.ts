@@ -1,1 +1,1 @@
-export { usePreviewFramePage } from './use_preview_frame_page'
+export * from './use_preview_frame_page'

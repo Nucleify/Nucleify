@@ -1,1 +1,1 @@
-export { parseHeadings } from './parse_headings'
+export * from './parse_headings'

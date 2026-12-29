@@ -1,1 +1,1 @@
-export { scoreCrmLead } from './score_crm_lead'
+export * from './score_crm_lead'

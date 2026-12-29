@@ -14,7 +14,7 @@
 </template>
 
 <script setup lang="ts">
-import FrameSections from '@shared_modules/nuc_cms/components/FrameSections'
+import { FrameSections } from '@shared_modules/nuc_cms/components/FrameSections'
 
 import { usePreviewPage } from './use_preview_page'
 
