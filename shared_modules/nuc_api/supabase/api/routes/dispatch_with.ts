@@ -1,6 +1,4 @@
-import { type ApiHandlerResult } from '../response'
-
-import type { ApiContext } from '../../../types/context'
+import type { ApiContext, ApiHandlerResult } from '../../../types/context'
 
 export async function dispatchWith<T>(
   routes: ((ctx: ApiContext, arg: T) => Promise<ApiHandlerResult | null>)[],

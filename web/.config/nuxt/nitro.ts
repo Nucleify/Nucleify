@@ -1,7 +1,7 @@
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { injectFontPreloadsFromOutput } from "./hooks";
+import { injectFontPreloadsFromOutput } from "./font_preloads";
 
 const root = resolve(fileURLToPath(import.meta.url), "../../..");
 

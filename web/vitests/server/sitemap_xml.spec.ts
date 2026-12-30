@@ -1,13 +1,14 @@
 import type { H3Event } from 'h3'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import handler, {
+import handler from '../../src/server/routes/sitemap.xml'
+import {
   buildSitemapXml,
   escapeXml,
   formatLastmod,
   getLocaleFallbackUrls,
   resolveSiteOrigin,
-} from '../../src/server/routes/sitemap.xml'
+} from '../../src/server/sitemap'
 
 describe('sitemap.xml server route', () => {
   // The Nuxt test environment loads the root .env, which sets the deploy origin.

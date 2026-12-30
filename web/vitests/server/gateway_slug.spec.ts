@@ -21,9 +21,8 @@ vi.mock(
   }
 )
 
-import handler, {
-  _resetSupabaseClientCache,
-} from '../../src/server/api/[...slug]'
+import handler from '../../src/server/api/[...slug]'
+import { _resetSupabaseClientCache } from '../../src/server/nuc_server'
 
 describe('API Gateway [...slug] handler', () => {
   beforeEach(() => {

@@ -1,8 +1,7 @@
 import { match } from './match'
 import type { ApiAuthRoute, RouteMatch } from './types'
-import { type ApiHandlerResult } from '../response'
 
-import type { ApiContext } from '../../../types/context'
+import type { ApiContext, ApiHandlerResult } from '../../../types/context'
 
 export function whenAuth(
   spec: RouteMatch,
