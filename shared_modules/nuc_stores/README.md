@@ -1,6 +1,6 @@
 # <img src="https://nucleify.io/img/holo-cube.svg" width="22" height="22" alt="" /> &nbsp; nuc_stores
 
-Module that contains store functions.
+Cookie and localStorage helpers.
 
 <br>
 

@@ -1,5 +1,1 @@
-export function localStorageSetItem(item: string, value: string): void {
-  if (typeof window !== 'undefined') {
-    localStorage.setItem(item, value)
-  }
-}
+export * from './local_storage_set_item'
