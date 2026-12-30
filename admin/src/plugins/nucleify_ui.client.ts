@@ -2,12 +2,14 @@ import { defineNuxtPlugin } from 'nuxt/app'
 
 import { resolveThemeMode, setupNui } from '@shared_modules'
 
+import { eclipse } from 'nucleify-ui/themes/eclipse'
+
 export default defineNuxtPlugin({
   name: 'nucleify_ui',
   enforce: 'pre',
   async setup() {
     try {
-      await setupNui({ palette: 'nuxt', mode: resolveThemeMode() })
+      await setupNui({ preset: eclipse, mode: resolveThemeMode() })
       if (document.fonts?.ready) {
         await Promise.race([
           document.fonts.ready.catch(() => undefined),

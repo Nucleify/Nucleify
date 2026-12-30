@@ -135,7 +135,7 @@ Barrel export: `shared_modules/index.ts` + `exports` w package. Każdy moduł je
 
 ## `shared_modules/nuc_ui/`
 
-Design tokeny i rejestracja custom elements Lit dla `nucleify-ui` (tagi `nui-*`). Referencjonowany przez Nuxt przez alias `nuc_ui` w `web/.config/nuxt/structure.ts`. Hosty importują `setupNui` z `@shared_modules`.
+Design tokeny i rejestracja custom elements Lit dla `nucleify-ui` (tagi `nui-*`). Referencjonowany przez Nuxt przez alias `nuc_ui` w `web/.config/nuxt/structure.ts`. Hosty importują `setupNui` z `@shared_modules` i podają preset kolorów: `prism` w `web/`, `eclipse` w `admin/`.
 
 ---
 

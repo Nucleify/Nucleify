@@ -1,7 +1,8 @@
-import type { Palette, ThemeMode } from 'nucleify-ui/theme'
+import type { Preset, ThemeMode } from 'nucleify-ui/theme'
 
 export type SetupNuiOptions = {
-  palette: Palette
+  /** Color preset, e.g. `prism` from `nucleify-ui/themes/prism`. */
+  preset: Preset
   mode?: ThemeMode
   /** When true (default), toggle `p-dark` on html/body from `mode`. */
   syncDarkClass?: boolean

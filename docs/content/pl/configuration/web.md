@@ -171,7 +171,9 @@ Prefiksy locale do prerenderowania kontroluje `PRERENDER_LOCALES` w `.env`.
 
 - **Komponenty web Lit** z `nucleify-ui` (`nui-button`, `nui-icon`, …)
 - **Design tokeny** i rejestracja w `shared_modules/nuc_ui/`
-- Rejestrowane przez plugin `nucleify_ui.client.ts`
+- Rejestrowane przez plugin `nucleify_ui.client.ts`, który ustawia preset kolorów przez `setupNui({ preset, mode })`: `prism` w `web/`, `eclipse` w `admin/`
+- Presety pochodzą z `nucleify-ui/themes/*` i ustawiają tylko kolory. Promienie i przejścia zostają w `tokens.css` i stylach aplikacji
+- `web/` steruje odcieniem `prism` własną animacją `--rainbow-hue`, więc opcjonalny pakiet `nui-rainbow` nie jest instalowany. Oba pliki `vite.ts` wykluczają `nucleify-ui/theme` z `optimizeDeps`; bez tego serwer dev nie potrafi rozwiązać `nui-rainbow`
 - Autorstwo przenośne (`*.nuc.tsx`) mapuje `nui-*` na cele emisji
 
 ---

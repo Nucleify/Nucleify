@@ -1,6 +1,6 @@
 <template>
   <div>
-    <nui-toast position="top-right" />
+    <nui-toast position="top-right" multiple />
     <NuxtRouteAnnouncer />
     <NuxtLayout>
       <NuxtPage />

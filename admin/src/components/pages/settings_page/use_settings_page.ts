@@ -9,6 +9,7 @@ import {
   setupNui,
 } from '@shared_modules'
 import { useHead } from '#imports'
+import { eclipse } from 'nucleify-ui/themes/eclipse'
 import { computed, onMounted, ref } from 'vue'
 import type { Me } from './types'
 
@@ -124,7 +125,7 @@ export function useSettingsPage() {
   function applyTheme(mode: string) {
     const next = mode === 'light' ? 'light' : 'dark'
     theme.value = next
-    setupNui({ palette: 'nuxt', mode: next })
+    setupNui({ preset: eclipse, mode: next })
     try {
       localStorageSetItem('admin-theme', next)
     } catch {

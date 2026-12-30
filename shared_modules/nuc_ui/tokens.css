@@ -1,15 +1,28 @@
 /**
- * Global → nucleify-ui token bridge.
- * Lit `nui-*` reads `--nui-*`.
- * No components here - only CSS variables.
+ * Global → nucleify-ui token bridge, loaded after the nucleify-ui stylesheets.
+ * Lit `nui-*` reads `--nui-*`. Colors come from the preset passed to `setupNui`.
+ * No components here - only shared geometry, fonts and `nui-*` host defaults.
  */
+
+:root {
+  --font-family-base: system-ui, -apple-system, sans-serif;
+  --border-radius-sm: var(--spacing-2xs);
+  --border-radius-md: var(--spacing-xs);
+  --border-radius-lg: var(--spacing-sm);
+  --nui-card-border-radius: 1rem;
+  --transition-slow: 0.4s;
+}
 
 :root,
 :root body {
-  --nui-primary-color: hsl(var(--rainbow-hue) 55% 52%);
-  --nui-primary-hover-color: hsl(var(--rainbow-hue) 58% 46%);
-  --nui-primary-color-darker: hsl(var(--rainbow-hue) 58% 40%);
-  --nui-primary-highlight-color: hsl(var(--rainbow-hue) 55% 52% / 12%);
-  --nui-primary-focus-color: hsl(var(--rainbow-hue) 55% 52% / 50%);
   --nui-on-primary: #04110c;
+}
+
+nui-select {
+  --nui-select-panel-border-radius: var(--border-radius-sm);
+}
+
+/* Hosts paint `nui-*` before upgrade; nucleify-ui global.css would hide them. */
+:not(:defined) {
+  opacity: 1;
 }
