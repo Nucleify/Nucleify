@@ -1,7 +1,10 @@
-import type { NucCrmIntegrationsInterface } from 'nuc_crm'
+import {
+  apiRequest,
+  flashToast,
+  type NucCrmIntegrationsInterface,
+  resolveApiHandleData,
+} from '@shared_modules'
 import { computed, onMounted, ref } from 'vue'
-
-import { apiRequest, flashToast, resolveApiHandleData } from '@shared_modules'
 
 export function useCrmSettingsIntegrations() {
   const integrations = ref<NucCrmIntegrationsInterface | null>(null)

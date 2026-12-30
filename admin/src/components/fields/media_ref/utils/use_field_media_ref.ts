@@ -1,7 +1,6 @@
 import { useRuntimeConfig } from '#imports'
 import { computed, onMounted, ref, watch } from 'vue'
-import { isMediaUrl, mediaPublicUrl } from '../../../../utils/media_url'
-import { getWebOrigin } from '../../../../utils/web_origin'
+import { getWebOrigin, isMediaUrl, mediaPublicUrl } from '@admin'
 import type { Ctx, FieldMediaRefEmit, MediaRow } from '../types'
 import { clear as clearUtil } from './clear'
 import { onSelect as onSelectUtil } from './on_select'

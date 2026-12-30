@@ -1,4 +1,4 @@
-import type { NucCrmDocumentInterface, NucCrmLeadInterface } from 'nuc_crm'
+import type { NucCrmDocumentInterface, NucCrmLeadInterface } from '@shared_modules'
 
 export interface CrmDocumentPreviewProps {
   document: NucCrmDocumentInterface | null

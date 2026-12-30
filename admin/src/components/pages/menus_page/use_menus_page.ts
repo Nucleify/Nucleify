@@ -1,4 +1,4 @@
-import type { AdminAction } from '@admin'
+import type { Action } from '@admin'
 import { useHead } from '#imports'
 import { computed, onMounted, ref } from 'vue'
 import type { MenuItem } from './types'
@@ -23,7 +23,7 @@ export function useMenusPage() {
     editingSlug.value ? `Edit menu · ${editingSlug.value}` : 'New menu'
   )
 
-  const primary = computed((): AdminAction[] => [
+  const primary = computed((): Action[] => [
     {
       id: 'new',
       label: 'Create menu',
@@ -31,7 +31,7 @@ export function useMenusPage() {
     },
   ])
 
-  const more = computed((): AdminAction[] => [
+  const more = computed((): Action[] => [
     { id: 'refresh', label: 'Refresh', onClick: () => load() },
   ])
 
@@ -102,7 +102,7 @@ export function useMenusPage() {
     parent.children = copy
   }
 
-  function itemActions(index: number): AdminAction[] {
+  function itemActions(index: number): Action[] {
     return [
       {
         id: 'child',
@@ -136,7 +136,7 @@ export function useMenusPage() {
     ]
   }
 
-  function childActions(index: number, cIndex: number): AdminAction[] {
+  function childActions(index: number, cIndex: number): Action[] {
     return [
       {
         id: 'del',
@@ -205,7 +205,7 @@ export function useMenusPage() {
     }
   }
 
-  function rowActions(row: Record<string, unknown>): AdminAction[] {
+  function rowActions(row: Record<string, unknown>): Action[] {
     return [
       {
         id: 'edit',

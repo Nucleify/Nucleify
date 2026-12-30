@@ -1,17 +1,18 @@
-import type { AdminAction } from '@admin'
+import type { Action } from '@admin'
 import { downloadText, useCrmLeads, useCrmSummary } from '@admin'
 import { useHead, useRoute, useRouter } from '#imports'
 import {
+  apiRequest,
   buildLeadsCsv,
   CRM_EMPTY_FILTERS,
   type CrmLostReason,
   type CrmStage,
   filterCrmLeads,
+  flashToast,
   type NucCrmLeadInterface,
-} from 'nuc_crm'
+  resolveApiHandleData,
+} from '@shared_modules'
 import { computed, onMounted, reactive, ref } from 'vue'
-
-import { apiRequest, flashToast, resolveApiHandleData } from '@shared_modules'
 
 export function useCrmKanbanPage() {
   useHead({ title: 'CRM · Kanban' })
@@ -132,7 +133,7 @@ export function useCrmKanbanPage() {
     }
   }
 
-  const primary = computed((): AdminAction[] =>
+  const primary = computed((): Action[] =>
     permissions.value.write
       ? [
           {
@@ -146,7 +147,7 @@ export function useCrmKanbanPage() {
       : []
   )
 
-  const more = computed((): AdminAction[] => [
+  const more = computed((): Action[] => [
     {
       id: 'refresh',
       label: 'Refresh',

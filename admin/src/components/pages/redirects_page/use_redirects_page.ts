@@ -1,4 +1,4 @@
-import type { AdminAction } from '@admin'
+import type { Action } from '@admin'
 import { useHead } from '#imports'
 import { computed, onMounted, reactive, ref } from 'vue'
 import type { RedirectRow } from './types'
@@ -28,7 +28,7 @@ export function useRedirectsPage() {
     }))
   )
 
-  const primary = computed((): AdminAction[] => [
+  const primary = computed((): Action[] => [
     {
       id: 'new',
       label: 'New redirect',
@@ -38,7 +38,7 @@ export function useRedirectsPage() {
     },
   ])
 
-  const more = computed((): AdminAction[] => [
+  const more = computed((): Action[] => [
     { id: 'refresh', label: 'Refresh', onClick: () => load() },
     {
       id: 'export',
@@ -113,7 +113,7 @@ export function useRedirectsPage() {
     }
   }
 
-  function rowActions(row: Record<string, unknown>): AdminAction[] {
+  function rowActions(row: Record<string, unknown>): Action[] {
     return [
       {
         id: 'delete',

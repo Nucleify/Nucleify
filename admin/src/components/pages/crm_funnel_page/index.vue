@@ -86,7 +86,7 @@
 </template>
 
 <script setup lang="ts">
-import { CRM_LANES } from 'nuc_crm'
+import { CRM_LANES } from '@shared_modules'
 import { CRM_FUNNEL_LANE_OPTIONS as laneOptions } from './constants'
 import { useCrmFunnelPage } from './use_crm_funnel_page'
 

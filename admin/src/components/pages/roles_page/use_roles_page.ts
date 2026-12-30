@@ -1,4 +1,4 @@
-import type { AdminAction } from '@admin'
+import type { Action } from '@admin'
 import { useHead } from '#imports'
 import { computed, onMounted, ref } from 'vue'
 import { ACTION_ORDER } from './constants'
@@ -83,7 +83,7 @@ export function useRolesPage() {
     selectionState(selected.value?.id, allSlugs.value)
   )
 
-  const primary = computed((): AdminAction[] => {
+  const primary = computed((): Action[] => {
     const role = selected.value
     return [
       {
@@ -95,7 +95,7 @@ export function useRolesPage() {
     ]
   })
 
-  const more = computed((): AdminAction[] => [
+  const more = computed((): Action[] => [
     {
       id: 'reset',
       label: 'Discard changes',

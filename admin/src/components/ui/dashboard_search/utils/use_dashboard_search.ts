@@ -1,5 +1,5 @@
 import { onBeforeUnmount, onMounted, ref } from 'vue'
-import type { AdminSearchHit } from '../../../../utils/admin_search'
+import type { AdminSearchHit } from '@admin'
 import type { Ctx, DashboardSearchProps, SearchHit } from '../types'
 import { go as goUtil } from './go'
 import { onDocClick as onDocClickUtil } from './on_doc_click'

@@ -1,3 +1,4 @@
+import { localStorageSetItem } from '@shared_modules'
 import type { Ctx } from '../types'
 
 export function toggleGroup(ctx: Ctx, label: string) {
@@ -5,10 +6,8 @@ export function toggleGroup(ctx: Ctx, label: string) {
     ...ctx.groupCollapsed.value,
     [label]: !ctx.groupCollapsed.value[label],
   }
-  if (import.meta.client) {
-    localStorage.setItem(
-      'admin-rail-groups',
-      JSON.stringify(ctx.groupCollapsed.value)
-    )
-  }
+  localStorageSetItem(
+    'admin-rail-groups',
+    JSON.stringify(ctx.groupCollapsed.value)
+  )
 }

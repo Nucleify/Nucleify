@@ -1,4 +1,4 @@
-import type { ThemeMode } from './types'
+import type { ThemeMode } from 'nucleify-ui/theme'
 
 export function resolveThemeMode(): ThemeMode {
   if (typeof document === 'undefined') return 'dark'

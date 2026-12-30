@@ -1,8 +1,7 @@
-import type { AdminAction } from '@admin'
+import type { Action } from '@admin'
 import { useHead } from '#imports'
 import { computed, onMounted, ref } from 'vue'
-import { useFilePreview } from '../../../composables/use_file_preview'
-import { formatFileSize } from '../../../utils/format_file_size'
+import { formatFileSize, useFilePreview } from '@admin'
 import type { MediaRow } from './types'
 
 import { apiRequest, flashToast, resolveApiHandleData } from '@shared_modules'
@@ -54,7 +53,7 @@ export function useMediaLibraryPage() {
     return list
   })
 
-  const primary = computed((): AdminAction[] => [
+  const primary = computed((): Action[] => [
     {
       id: 'upload',
       label: 'Upload media',
@@ -73,7 +72,7 @@ export function useMediaLibraryPage() {
     if (fileInput.value) fileInput.value.value = ''
   }
 
-  const more = computed((): AdminAction[] => [
+  const more = computed((): Action[] => [
     {
       id: 'trash-view',
       label: showTrash.value ? 'Hide trash' : 'View trash',
@@ -95,7 +94,7 @@ export function useMediaLibraryPage() {
     },
   ])
 
-  const bulkActions = computed((): AdminAction[] => [
+  const bulkActions = computed((): Action[] => [
     {
       id: 'trash',
       label: 'Bulk trash',
@@ -228,7 +227,7 @@ export function useMediaLibraryPage() {
     }
   }
 
-  function rowActions(row: Record<string, unknown>): AdminAction[] {
+  function rowActions(row: Record<string, unknown>): Action[] {
     const id = String(row.id)
     return [
       {

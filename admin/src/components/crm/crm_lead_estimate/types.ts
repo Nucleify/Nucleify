@@ -1,4 +1,4 @@
-import type { NucCrmLeadInterface } from 'nuc_crm'
+import type { NucCrmLeadInterface } from '@shared_modules'
 
 export interface CrmLeadEstimateProps {
   lead: NucCrmLeadInterface

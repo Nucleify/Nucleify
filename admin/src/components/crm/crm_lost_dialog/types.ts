@@ -1,4 +1,4 @@
-import type { CrmLostReason } from 'nuc_crm'
+import type { CrmLostReason } from '@shared_modules'
 
 export interface CrmLostDialogProps {
   open: boolean

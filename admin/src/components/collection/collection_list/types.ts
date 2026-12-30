@@ -1,4 +1,4 @@
-import type { AdminAction } from '../../../types/actions'
+import type { Action } from '@admin'
 
 export type Ctx = {
   // Component state shared with extracted functions.
@@ -26,8 +26,8 @@ export interface CollectionListProps {
   statusFilters?: { label: string; value: string }[]
   selectable?: boolean
   selected?: string[]
-  bulkActions?: AdminAction[]
-  rowActionsFor?: (row: Record<string, unknown>) => AdminAction[]
+  bulkActions?: Action[]
+  rowActionsFor?: (row: Record<string, unknown>) => Action[]
   storageKey?: string
   showToolbar?: boolean
   perPage?: number

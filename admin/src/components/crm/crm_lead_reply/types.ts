@@ -1,4 +1,4 @@
-import type { NucCrmLeadInterface, NucCrmReplyDraftInterface } from 'nuc_crm'
+import type { NucCrmLeadInterface, NucCrmReplyDraftInterface } from '@shared_modules'
 
 export type CrmLeadReplyBusy = '' | 'create' | 'save' | 'copy' | 'send'
 

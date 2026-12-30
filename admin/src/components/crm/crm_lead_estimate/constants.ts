@@ -1,4 +1,4 @@
-import { CRM_FRAMEWORKS, CRM_QUOTE_RANGES, CRM_SIZES } from 'nuc_crm'
+import { CRM_FRAMEWORKS, CRM_QUOTE_RANGES, CRM_SIZES } from '@shared_modules'
 
 export const CRM_ESTIMATE_FRAMEWORK_OPTIONS = [
   { label: '—', value: '' },

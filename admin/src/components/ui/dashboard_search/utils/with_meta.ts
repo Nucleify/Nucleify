@@ -1,4 +1,4 @@
-import type { AdminSearchHit } from '../../../../utils/admin_search'
+import type { AdminSearchHit } from '@admin'
 import type { SearchHit } from '../types'
 import type { Ctx } from '../types'
 

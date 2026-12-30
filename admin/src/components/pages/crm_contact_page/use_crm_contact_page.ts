@@ -1,10 +1,13 @@
-import type { AdminAction } from '@admin'
+import type { Action } from '@admin'
 import { crmLeadLink, useCrmLeads, useCrmSummary } from '@admin'
 import { navigateTo, useHead, useRoute } from '#imports'
-import type { NucCrmLeadInterface } from 'nuc_crm'
+import {
+  apiRequest,
+  flashToast,
+  type NucCrmLeadInterface,
+  resolveApiHandleData,
+} from '@shared_modules'
 import { computed, onMounted, ref } from 'vue'
-
-import { apiRequest, flashToast, resolveApiHandleData } from '@shared_modules'
 
 export function useCrmContactPage() {
   useHead({ title: 'CRM · Contact inbox' })
@@ -50,7 +53,7 @@ export function useCrmContactPage() {
     }
   }
 
-  const primary = computed((): AdminAction[] => [
+  const primary = computed((): Action[] => [
     {
       id: 'mark-all',
       label: 'Mark all read',
@@ -67,7 +70,7 @@ export function useCrmContactPage() {
     },
   ])
 
-  const more = computed((): AdminAction[] => [
+  const more = computed((): Action[] => [
     { id: 'refresh', label: 'Refresh', onClick: () => load() },
     {
       id: 'archive-all',
@@ -135,10 +138,10 @@ export function useCrmContactPage() {
     }
   }
 
-  function rowActions(row: Record<string, unknown>): AdminAction[] {
+  function rowActions(row: Record<string, unknown>): Action[] {
     const id = String(row.id)
     const leadId = links.value[id]
-    const actions: AdminAction[] = []
+    const actions: Action[] = []
     if (leadId) {
       actions.push({
         id: 'open-lead',

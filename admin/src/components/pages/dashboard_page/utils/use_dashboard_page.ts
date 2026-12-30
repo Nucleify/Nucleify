@@ -1,12 +1,12 @@
-import type { AdminAction } from '@admin'
+import type { Action } from '@admin'
 import { navigateTo, useHead, useRoute } from '#imports'
 import { computed, onMounted, ref } from 'vue'
-import { useDashboardLayout } from '../../../../composables/use_dashboard_layout'
 import {
   DASHBOARD_PRESETS,
   type DashboardPresetId,
-} from '../../../../utils/dashboard_layout'
-import type { DashboardFeedRow } from '../../../ui/dashboard_feed/types'
+  useDashboardLayout,
+} from '@admin'
+import type { DashboardFeedRow } from '@admin/components/ui/dashboard_feed/types'
 import {
   DASHBOARD_ACCENT,
   DASHBOARD_ACCENT_FILL,
@@ -366,7 +366,7 @@ export function useDashboardPage() {
     }
   })
 
-  const primary = computed((): AdminAction[] => [
+  const primary = computed((): Action[] => [
     {
       id: 'page',
       label: 'New page',
@@ -376,7 +376,7 @@ export function useDashboardPage() {
     },
   ])
 
-  const secondary = computed((): AdminAction[] => [
+  const secondary = computed((): Action[] => [
     {
       id: 'post',
       label: 'New post',
@@ -407,7 +407,7 @@ export function useDashboardPage() {
     },
   ])
 
-  const more = computed((): AdminAction[] => [
+  const more = computed((): Action[] => [
     {
       id: 'trash',
       label: 'Open pages trash',

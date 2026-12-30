@@ -1,4 +1,4 @@
-import { CRM_LANES, CRM_SIZES } from 'nuc_crm'
+import { CRM_LANES, CRM_SIZES } from '@shared_modules'
 
 export const CRM_KANBAN_LANE_OPTIONS = [
   { label: 'All lanes', value: 'all' },

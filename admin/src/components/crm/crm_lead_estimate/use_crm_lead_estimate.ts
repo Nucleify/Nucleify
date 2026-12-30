@@ -1,12 +1,13 @@
 import {
+  apiRequest,
+  flashToast,
   getCrmDocumentLocale,
   leadLocale,
   type NucCrmDocumentInterface,
-} from 'nuc_crm'
+  resolveApiHandleData,
+} from '@shared_modules'
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import type { CrmLeadEstimateEmit, CrmLeadEstimateProps } from './types'
-
-import { apiRequest, flashToast, resolveApiHandleData } from '@shared_modules'
 
 export function useCrmLeadEstimate(
   props: CrmLeadEstimateProps,

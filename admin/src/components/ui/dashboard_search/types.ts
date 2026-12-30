@@ -1,4 +1,4 @@
-import type { AdminSearchHit } from '../../../utils/admin_search'
+import type { AdminSearchHit } from '@admin'
 
 export type Ctx = {
   // Component state shared with extracted functions.

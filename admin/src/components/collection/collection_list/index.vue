@@ -214,8 +214,6 @@ import { COLLECTION_LIST_DEFAULTS } from './constants'
 import type { CollectionListEmit, CollectionListProps } from './types'
 import { useCollectionList } from './utils'
 
-export type { CollectionColumn } from './types'
-
 const props = withDefaults(
   defineProps<CollectionListProps>(),
   COLLECTION_LIST_DEFAULTS

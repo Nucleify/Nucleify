@@ -1,6 +1,7 @@
 export * from './nuc_admin'
 export * from './nuc_api'
 export * from './nuc_cms'
+export * from './nuc_crm'
 export * from './nuc_globals'
 export * from './nuc_languages'
 export * from './nuc_stores'

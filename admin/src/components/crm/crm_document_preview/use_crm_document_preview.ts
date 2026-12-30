@@ -1,9 +1,12 @@
 import { downloadText } from '@admin'
-import { defaultLeadTemplateValues } from 'nuc_crm'
+import {
+  apiRequest,
+  defaultLeadTemplateValues,
+  flashToast,
+  resolveApiHandleData,
+} from '@shared_modules'
 import { computed, reactive, ref, watch } from 'vue'
 import type { CrmDocumentPreviewProps } from './types'
-
-import { apiRequest, flashToast, resolveApiHandleData } from '@shared_modules'
 
 export function useCrmDocumentPreview(props: CrmDocumentPreviewProps) {
   const leadId = ref('')

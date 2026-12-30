@@ -3,7 +3,7 @@ import type {
   NucCrmPermissionsInterface,
   NucCrmPreferencesInterface,
   NucCrmSlaSettingsInterface,
-} from 'nuc_crm'
+} from '@shared_modules'
 
 export interface CrmLeadDrawerProps {
   leadId: string

@@ -1,16 +1,17 @@
 import { formatCrmDate } from '@admin'
 import {
+  apiRequest,
   CRM_ACTIVITY_LABELS,
   crmStageLabel,
+  flashToast,
   getDuplicatePeers,
   type NucCrmLeadDetailInterface,
   type NucCrmLeadInterface,
+  resolveApiHandleData,
   scoreCrmLead,
-} from 'nuc_crm'
+} from '@shared_modules'
 import { computed, reactive, ref, watch } from 'vue'
 import type { CrmLeadDrawerEmit, CrmLeadDrawerProps } from './types'
-
-import { apiRequest, flashToast, resolveApiHandleData } from '@shared_modules'
 
 export function useCrmLeadDrawer(
   props: CrmLeadDrawerProps,

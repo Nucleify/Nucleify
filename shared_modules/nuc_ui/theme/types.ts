@@ -1,7 +1,5 @@
 import type { Palette, ThemeMode } from 'nucleify-ui/theme'
 
-export type { Palette, ThemeMode }
-
 export type SetupNuiOptions = {
   palette: Palette
   mode?: ThemeMode

@@ -6,7 +6,7 @@ import {
   groupDuplicateLeads,
   type NucCrmLeadInterface,
   scoreCrmLead,
-} from 'nuc_crm'
+} from '@shared_modules'
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import type { CrmKanbanBoardEmit, CrmKanbanBoardProps } from './types'
 

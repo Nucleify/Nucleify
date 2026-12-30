@@ -38,14 +38,14 @@
 </template>
 
 <script setup lang="ts">
-import type { AdminAction } from '../../../types/actions'
+import type { Action } from '@admin'
 import { ACTION_BAR_DEFAULTS } from './constants'
 
 withDefaults(
   defineProps<{
-    primary?: AdminAction[]
-    secondary?: AdminAction[]
-    more?: AdminAction[]
+    primary?: Action[]
+    secondary?: Action[]
+    more?: Action[]
     meta?: string
     sticky?: boolean
     disabled?: boolean

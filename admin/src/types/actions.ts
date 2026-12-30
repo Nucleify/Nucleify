@@ -6,5 +6,3 @@ export type Action = {
   danger?: boolean
   onClick: () => void | Promise<void>
 }
-
-export type AdminAction = Action

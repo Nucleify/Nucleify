@@ -1,4 +1,4 @@
-import type { NucCrmSettingsInterface } from 'nuc_crm'
+import type { NucCrmSettingsInterface } from '@shared_modules'
 
 export interface CrmSettingsKpisProps {
   settings: NucCrmSettingsInterface

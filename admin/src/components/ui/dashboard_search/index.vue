@@ -68,8 +68,6 @@
 import type { DashboardSearchProps } from './types'
 import { useDashboardSearch } from './utils'
 
-export type { SearchHit } from './types'
-
 const props = defineProps<DashboardSearchProps>()
 
 const {

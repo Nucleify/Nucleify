@@ -2,7 +2,7 @@ import type {
   CrmStage,
   NucCrmLeadInterface,
   NucCrmSlaSettingsInterface,
-} from 'nuc_crm'
+} from '@shared_modules'
 
 export interface CrmKanbanBoardProps {
   leads: NucCrmLeadInterface[]

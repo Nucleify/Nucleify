@@ -1,4 +1,4 @@
-import { mediaPublicUrl } from '../../../../utils/media_url'
+import { mediaPublicUrl } from '@admin'
 import type { MediaRow } from '../types'
 import type { Ctx } from '../types'
 

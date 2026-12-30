@@ -1,4 +1,4 @@
-import { CRM_FRAMEWORKS, CRM_LANES, CRM_SIZES, CRM_STAGES } from 'nuc_crm'
+import { CRM_FRAMEWORKS, CRM_LANES, CRM_SIZES, CRM_STAGES } from '@shared_modules'
 
 export const CRM_LANE_OPTIONS = CRM_LANES.map((lane) => ({
   label: lane.charAt(0).toUpperCase() + lane.slice(1),

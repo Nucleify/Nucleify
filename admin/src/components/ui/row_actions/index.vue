@@ -3,9 +3,9 @@
 </template>
 
 <script setup lang="ts">
-import type { AdminAction } from '../../../types/actions'
+import type { Action } from '@admin'
 
 defineProps<{
-  actions: AdminAction[]
+  actions: Action[]
 }>()
 </script>

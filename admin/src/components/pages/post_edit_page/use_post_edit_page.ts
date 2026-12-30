@@ -1,4 +1,4 @@
-import type { AdminAction } from '@admin'
+import type { Action } from '@admin'
 import { useDocumentForm } from '@admin'
 import { navigateTo, useHead, useRoute, useRuntimeConfig } from '#imports'
 import { computed, onMounted, ref } from 'vue'
@@ -55,7 +55,7 @@ export function usePostEditPage() {
     return `${slug} · ${locale}`
   })
 
-  const moreActions = computed((): AdminAction[] => [
+  const moreActions = computed((): Action[] => [
     {
       id: 'schedule',
       label: 'Schedule…',

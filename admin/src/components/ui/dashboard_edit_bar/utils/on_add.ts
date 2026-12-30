@@ -1,4 +1,4 @@
-import type { DashboardWidgetId } from '../../../../utils/dashboard_layout'
+import type { DashboardWidgetId } from '@admin'
 import type { Ctx } from '../types'
 
 export function onAdd(ctx: Ctx, id: DashboardWidgetId) {

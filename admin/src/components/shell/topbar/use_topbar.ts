@@ -1,11 +1,11 @@
 import { navigateTo } from '#imports'
 import { computed } from 'vue'
-import type { AdminAction } from '../../../types/actions'
+import type { Action } from '@admin'
 import type { TopbarEmit, TopbarProps } from './types'
 
 export function useTopbar(props: TopbarProps, emit: TopbarEmit) {
-  const userActions = computed((): AdminAction[] => {
-    const actions: AdminAction[] = []
+  const userActions = computed((): Action[] => {
+    const actions: Action[] = []
     if (props.accountTo) {
       actions.push({
         id: 'account',

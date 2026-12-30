@@ -1,10 +1,15 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import type { AdminRailGroup } from '../../components/shell/rail/types'
+import type { RailGroup } from '../../components/shell/rail/types'
 import { useAuth } from '../use_auth'
 import { COLLECTION_LABELS, SHORTCUTS } from './constants'
-import type { AdminBreadcrumb } from './types'
+import type { Breadcrumb } from './types'
 
-import { apiRequest, resolveApiHandleData } from '@shared_modules'
+import {
+  apiRequest,
+  localStorageGetItem,
+  localStorageSetItem,
+  resolveApiHandleData,
+} from '@shared_modules'
 
 export function useShell() {
   const route = useRoute()
@@ -49,7 +54,7 @@ export function useShell() {
 
   onMounted(async () => {
     if (import.meta.client) {
-      railCollapsed.value = localStorage.getItem('admin-rail-collapsed') === '1'
+      railCollapsed.value = localStorageGetItem('admin-rail-collapsed') === '1'
       window.addEventListener('keydown', onKeydown)
     }
 
@@ -81,15 +86,10 @@ export function useShell() {
 
   function toggleCollapse() {
     railCollapsed.value = !railCollapsed.value
-    if (import.meta.client) {
-      localStorage.setItem(
-        'admin-rail-collapsed',
-        railCollapsed.value ? '1' : '0'
-      )
-    }
+    localStorageSetItem('admin-rail-collapsed', railCollapsed.value ? '1' : '0')
   }
 
-  const navGroups = computed((): AdminRailGroup[] => {
+  const navGroups = computed((): RailGroup[] => {
     const base = `/${lang.value}`
     return [
       {
@@ -170,10 +170,10 @@ export function useShell() {
     return 'Admin'
   })
 
-  const crumbs = computed((): AdminBreadcrumb[] => {
+  const crumbs = computed((): Breadcrumb[] => {
     const path = route.path.replace(/\/$/, '') || '/'
     const base = `/${lang.value}`
-    const parts: AdminBreadcrumb[] = [{ label: 'Admin', to: base }]
+    const parts: Breadcrumb[] = [{ label: 'Admin', to: base }]
 
     if (path === `${base}/crm` || path.startsWith(`${base}/crm/`)) {
       parts.push({ label: 'CRM', to: `${base}/crm` })

@@ -1,7 +1,8 @@
-import type { AdminAction } from '@admin'
+import type { Action } from '@admin'
 import { useCrmLeads, useCrmSummary } from '@admin'
 import { navigateTo, useHead, useRoute } from '#imports'
 import {
+  apiRequest,
   buildLaneBreakdown,
   buildMigrationPairsBreakdown,
   buildPipelineSummary,
@@ -13,13 +14,13 @@ import {
   type CrmOverviewPeriod,
   evaluateCrmKpi,
   filterLeadsByPeriod,
+  flashToast,
   getEstimateFollowupDue,
   isNextActionDue,
   isReplyOverdue,
-} from 'nuc_crm'
+  resolveApiHandleData,
+} from '@shared_modules'
 import { computed, onMounted, ref } from 'vue'
-
-import { apiRequest, flashToast, resolveApiHandleData } from '@shared_modules'
 
 export function useCrmOverviewPage() {
   useHead({ title: 'CRM' })
@@ -109,7 +110,7 @@ export function useCrmOverviewPage() {
     ],
   }))
 
-  const primary = computed((): AdminAction[] => [
+  const primary = computed((): Action[] => [
     {
       id: 'kanban',
       label: 'Open kanban',
@@ -119,7 +120,7 @@ export function useCrmOverviewPage() {
     },
   ])
 
-  const more = computed((): AdminAction[] => [
+  const more = computed((): Action[] => [
     {
       id: 'refresh',
       label: 'Refresh',

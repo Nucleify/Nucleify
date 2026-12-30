@@ -1,5 +1,5 @@
 import { nextTick, ref, watch } from 'vue'
-import type { AdminSearchHit } from '../../../../utils/admin_search'
+import type { AdminSearchHit } from '@admin'
 import type { CommandPaletteEmit, CommandPaletteProps, Ctx } from '../types'
 import { go as goUtil } from './go'
 import { goActive as goActiveUtil } from './go_active'

@@ -1,5 +1,5 @@
 import { ref, watch } from 'vue'
-import type { DashboardWidgetId } from '../../../../utils/dashboard_layout'
+import type { DashboardWidgetId } from '@admin'
 import { DASHBOARD_EDIT_PRESETS } from '../constants'
 import type {
   Ctx,

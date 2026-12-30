@@ -1,4 +1,4 @@
-import type { AdminAction } from '@admin'
+import type { Action } from '@admin'
 import { useGlobalForm } from '@admin'
 import { defaultFooterGlobalData, flashToast } from '@shared_modules'
 import { useHead, useRoute } from '#imports'
@@ -30,7 +30,7 @@ export function useGlobalEditPage() {
 
   const crumbs = computed(() => [{ label: 'Globals' }, { label: title.value }])
 
-  const moreActions = computed((): AdminAction[] => [
+  const moreActions = computed((): Action[] => [
     {
       id: 'reset',
       label: 'Reset to defaults',

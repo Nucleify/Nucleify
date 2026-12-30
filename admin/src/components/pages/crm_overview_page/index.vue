@@ -164,7 +164,7 @@
 
 <script setup lang="ts">
 import { crmLeadLink } from '@admin'
-import { CRM_OVERVIEW_PERIODS, crmStageLabel, formatCrmUsd } from 'nuc_crm'
+import { CRM_OVERVIEW_PERIODS, crmStageLabel, formatCrmUsd } from '@shared_modules'
 import { CRM_OVERVIEW_BAR_CHART_OPTIONS as barChartOptions } from './constants'
 import { useCrmOverviewPage } from './use_crm_overview_page'
 

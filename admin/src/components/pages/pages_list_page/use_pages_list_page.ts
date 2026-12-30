@@ -1,4 +1,4 @@
-import type { AdminAction } from '@admin'
+import type { Action } from '@admin'
 import { navigateTo, useHead, useRoute, useRuntimeConfig } from '#imports'
 import { computed, onMounted, ref } from 'vue'
 import type { PageRow } from './types'
@@ -18,7 +18,7 @@ export function usePagesListPage() {
   const selected = ref<string[]>([])
   const statusFilter = ref('all')
 
-  const primary = computed((): AdminAction[] => [
+  const primary = computed((): Action[] => [
     {
       id: 'new',
       label: 'Create page',
@@ -28,7 +28,7 @@ export function usePagesListPage() {
     },
   ])
 
-  const more = computed((): AdminAction[] => [
+  const more = computed((): Action[] => [
     {
       id: 'refresh',
       label: 'Refresh',
@@ -74,7 +74,7 @@ export function usePagesListPage() {
     }
   }
 
-  const bulkActions = computed((): AdminAction[] => [
+  const bulkActions = computed((): Action[] => [
     {
       id: 'publish',
       label: 'Publish',
@@ -114,7 +114,7 @@ export function usePagesListPage() {
     }
   }
 
-  function rowActionsFor(row: Record<string, unknown>): AdminAction[] {
+  function rowActionsFor(row: Record<string, unknown>): Action[] {
     const id = String(row.id)
     const slug = String(row.slug || '')
     const locale = String(row.locale || 'en')

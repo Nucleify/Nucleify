@@ -247,8 +247,6 @@ import { LAYOUT_EDITOR_DEFAULTS } from './constants'
 import type { LayoutEditorEmit, LayoutEditorProps } from './types'
 import { useLayoutEditor } from './utils'
 
-export type { Section } from './types'
-
 const props = withDefaults(
   defineProps<LayoutEditorProps>(),
   LAYOUT_EDITOR_DEFAULTS

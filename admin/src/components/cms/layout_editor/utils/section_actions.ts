@@ -1,8 +1,8 @@
-import type { AdminAction } from '../../../../types/actions'
+import type { Action } from '@admin'
 import type { Section } from '../types'
 import type { Ctx } from '../types'
 
-export function sectionActions(ctx: Ctx, section: Section, index: number): AdminAction[] {
+export function sectionActions(ctx: Ctx, section: Section, index: number): Action[] {
   return [
     {
       id: 'dup',

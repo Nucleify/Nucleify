@@ -1,5 +1,5 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
-import type { AdminAction } from '../../../../types/actions'
+import type { Action } from '@admin'
 import type { Ctx, OverflowMenuProps } from '../types'
 import { onDocClick as onDocClickUtil } from './on_doc_click'
 import { onPick as onPickUtil } from './on_pick'
@@ -27,7 +27,7 @@ export function useOverflowMenu(props: OverflowMenuProps) {
     return onDocClickUtil(ctx, event)
   }
 
-  async function onPick(action: AdminAction) {
+  async function onPick(action: Action) {
     return onPickUtil(ctx, action)
   }
 

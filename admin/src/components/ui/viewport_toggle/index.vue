@@ -3,7 +3,7 @@
     <span v-if="label" class="admin-viewport-toggle-label">{{ label }}</span>
     <div class="admin-viewport-toggle-btns">
       <button
-        v-for="opt in ADMIN_VIEWPORT_OPTIONS"
+        v-for="opt in VIEWPORT_OPTIONS"
         :key="opt.value"
         type="button"
         class="admin-viewport-toggle-btn"
@@ -19,14 +19,11 @@
 </template>
 
 <script setup lang="ts">
-import {
-  ADMIN_VIEWPORT_OPTIONS,
-  type AdminViewport,
-} from '../viewport'
+import { VIEWPORT_OPTIONS, type Viewport } from '../viewport'
 
 withDefaults(
   defineProps<{
-    modelValue: AdminViewport
+    modelValue: Viewport
     label?: string
   }>(),
   {
@@ -35,7 +32,7 @@ withDefaults(
 )
 
 const emit = defineEmits<{
-  'update:modelValue': [value: AdminViewport]
+  'update:modelValue': [value: Viewport]
 }>()
 </script>
 

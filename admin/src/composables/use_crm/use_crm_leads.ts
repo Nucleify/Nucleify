@@ -1,6 +1,9 @@
-import type { NucCrmLeadInterface } from 'nuc_crm'
+import {
+  apiRequest,
+  type NucCrmLeadInterface,
+  resolveApiHandleData,
+} from '@shared_modules'
 import { ref } from 'vue'
-import { apiRequest, resolveApiHandleData } from '@shared_modules'
 
 export function useCrmLeads() {
   const leads = useState<NucCrmLeadInterface[]>('crm-leads', () => [])

@@ -91,7 +91,7 @@
 
 <script setup lang="ts">
 import { formatCrmDate } from '@admin'
-import { CRM_DRAFT_STATUS_LABELS, mailtoHref } from 'nuc_crm'
+import { CRM_DRAFT_STATUS_LABELS, mailtoHref } from '@shared_modules'
 import { CRM_DRAFT_CATEGORY_OPTIONS as categoryOptions } from './constants'
 import type { CrmLeadReplyEmit, CrmLeadReplyProps } from './types'
 import { useCrmLeadReply } from './use_crm_lead_reply'

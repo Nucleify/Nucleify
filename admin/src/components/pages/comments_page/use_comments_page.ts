@@ -1,4 +1,4 @@
-import type { AdminAction } from '@admin'
+import type { Action } from '@admin'
 import { useHead } from '#imports'
 import { computed, onMounted, ref } from 'vue'
 
@@ -12,7 +12,7 @@ export function useCommentsPage() {
   const error = ref('')
   const status = ref('pending')
 
-  const primary = computed((): AdminAction[] => [
+  const primary = computed((): Action[] => [
     {
       id: 'approve-all',
       label: 'Approve visible',
@@ -30,7 +30,7 @@ export function useCommentsPage() {
     },
   ])
 
-  const more = computed((): AdminAction[] => [
+  const more = computed((): Action[] => [
     { id: 'refresh', label: 'Refresh', onClick: () => load() },
     {
       id: 'spam-all',
@@ -85,7 +85,7 @@ export function useCommentsPage() {
     resolveApiHandleData(await apiRequest(`/api/admin/comments/${id}`, 'PATCH', { status: next }))
   }
 
-  function rowActions(row: Record<string, unknown>): AdminAction[] {
+  function rowActions(row: Record<string, unknown>): Action[] {
     const id = String(row.id)
     return [
       {

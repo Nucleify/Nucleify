@@ -11,7 +11,12 @@ import {
   type DashboardWidgetId,
 } from '../utils/dashboard_layout'
 
-import { apiRequest, resolveApiHandleData } from '@shared_modules'
+import {
+  apiRequest,
+  localStorageGetItem,
+  localStorageSetItem,
+  resolveApiHandleData,
+} from '@shared_modules'
 
 export function useDashboardLayout() {
   const layout = ref<DashboardLayout>(defaultDashboardLayout())
@@ -21,8 +26,7 @@ export function useDashboardLayout() {
   let syncing = false
 
   function persistLocal() {
-    if (typeof localStorage === 'undefined') return
-    localStorage.setItem(DASHBOARD_LAYOUT_KEY, JSON.stringify(layout.value))
+    localStorageSetItem(DASHBOARD_LAYOUT_KEY, JSON.stringify(layout.value))
   }
 
   function scheduleServerSync() {
@@ -57,9 +61,8 @@ export function useDashboardLayout() {
   }
 
   function load() {
-    if (typeof localStorage === 'undefined') return
     try {
-      const raw = localStorage.getItem(DASHBOARD_LAYOUT_KEY)
+      const raw = localStorageGetItem(DASHBOARD_LAYOUT_KEY)
       if (!raw) return
       applyParsed(JSON.parse(raw))
     } catch {

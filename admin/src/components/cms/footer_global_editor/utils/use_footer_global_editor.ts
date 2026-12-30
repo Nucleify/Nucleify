@@ -1,6 +1,6 @@
 import { FOOTER_SEPARATOR_DOT, FOOTER_TEMPLATE_HOME, FOOTER_TEMPLATE_OPTIONS, type FooterLink, type FooterSeparatorId, type FooterTemplateId, type FooterTemplatesMap, normalizeFooterGlobalData } from '@shared_modules'
 import { computed, onMounted, ref } from 'vue'
-import type { AdminViewport } from '../../../ui/viewport'
+import type { Viewport } from '@admin'
 import { FOOTER_SEPARATOR_SELECT_OPTIONS } from '../constants'
 import type {
   Ctx,
@@ -29,7 +29,7 @@ export function useFooterGlobalEditor(
 
   const activeId = ref<FooterTemplateId>(FOOTER_TEMPLATE_HOME)
 
-  const viewport = ref<AdminViewport>('desktop')
+  const viewport = ref<Viewport>('desktop')
 
   const locale = computed(() => props.locale || 'en')
 
