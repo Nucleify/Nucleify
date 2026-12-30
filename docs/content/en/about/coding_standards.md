@@ -53,7 +53,7 @@ shared_modules/nuc_example/
 
 **Import rules:**
 
-- Inside modules: relative imports only
+- Inside a module: relative imports for its own files; other modules come from `@shared_modules` (server code uses the module aliases)
 - Never import from `web/`, `admin/`, or `docs/` inside modules
 - Never `import from 'nucleify'` inside modules (circular)
 - Apps import client helpers via `@shared_modules` (server handlers import `nuc_api`)

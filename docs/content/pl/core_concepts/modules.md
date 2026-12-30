@@ -96,7 +96,7 @@ plugins: [
 
 ## Zasady importów
 
-**Wewnątrz modułu** - tylko importy względne. Nigdy z `web/`, `admin/` ani `docs/`.
+**Wewnątrz modułu** - importy względne dla własnych plików. Kod przeglądarkowy importuje inny moduł z `@shared_modules` i używa go wewnątrz funkcji, nie na najwyższym poziomie pliku, bo root barrel importuje ten moduł z powrotem. Kod serwerowy używa aliasów modułów. Nigdy z `web/`, `admin/` ani `docs/`.
 
 **Z aplikacji** - barrel pakietu:
 

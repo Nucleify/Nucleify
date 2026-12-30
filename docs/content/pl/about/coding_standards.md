@@ -53,7 +53,7 @@ shared_modules/nuc_example/
 
 **Reguły importu:**
 
-- Wewnątrz modułów: tylko importy względne
+- Wewnątrz modułu: importy względne dla własnych plików; inne moduły z `@shared_modules` (kod serwerowy używa aliasów modułów)
 - Nigdy nie importuj z `web/`, `admin/` ani `docs/` wewnątrz modułów
 - Nigdy `import from 'nucleify'` wewnątrz modułów (cykl)
 - Aplikacje importują helpery klienta przez `@shared_modules` (handlery serwera importują `nuc_api`)

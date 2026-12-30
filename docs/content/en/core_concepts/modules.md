@@ -96,7 +96,7 @@ plugins: [
 
 ## Import rules
 
-**Inside a module** - relative imports only. Never import from `web/`, `admin/`, or `docs/`.
+**Inside a module** - relative imports for its own files. Browser code imports another module from `@shared_modules`, inside functions rather than at module top level, because the root barrel imports the module back. Server code uses the module aliases. Never import from `web/`, `admin/`, or `docs/`.
 
 **From an app** - package barrels:
 

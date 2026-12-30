@@ -11,7 +11,7 @@ Separate Nuxt app for admin UI. Source under `admin/src/`.
 ## Conventions
 
 - Vue SFCs: always `<template>` first, then `<script setup lang="ts">`, then `<style>`
-- Shared code: import from `@shared_modules` or `nuc_*`
+- Shared code: import from `@shared_modules` in browser code; `nuc_*` aliases only in `src/server/`
 - HTTP: `apiRequest` + `resolveApiHandleData`. Toasts: `flashToast`. Do not add admin `apiSend` / `useToast` wrappers.
 - Admin-only UI: keep in `admin/src/` - do not put in `web/` or `shared_modules/`
 - Overrides: `overrides/admin/`

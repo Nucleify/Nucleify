@@ -111,7 +111,7 @@ Osiem eksportowanych modułów funkcjonalnych w `shared_modules/`:
 | `nuc_crm` | Leady CRM, dokumenty, skrzynka kontaktu |
 | `nuc_globals` | Media queries, style globalne, współdzielone typy |
 | `nuc_languages` | i18n, komunikaty locale, API tłumaczeń |
-| `nuc_stores` | Utils cookie/localStorage/session |
+| `nuc_stores` | Utils cookie/localStorage |
 | `nuc_ui` | Design tokeny, Lit `nui-*`, tryb ciemny |
 
 Aplikacje importują moduły bezpośrednio lub przez alias `modules` (skonfigurowany w `web/.config/nuxt/structure.ts`). Rejestracja dla aplikacji web odbywa się w `web/src/plugins/modules.ts`.
