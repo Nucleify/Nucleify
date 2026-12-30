@@ -3,8 +3,7 @@ import type { NuxtApp } from 'nuxt/app'
 import { fetchAndCacheLocale } from './fetch_and_cache_locale'
 import { getTranslationState } from './get_translation_state'
 import { resolveActiveLocale } from './resolve_active_locale'
-
-import { SUPPORTED_LOCALES } from '../utils/fetch_locale_messages'
+import { SUPPORTED_LOCALES } from '../fetch_locale_messages'
 
 export function prefetchAllLocaleTranslations(nuxtApp: NuxtApp): void {
   if (import.meta.server) return

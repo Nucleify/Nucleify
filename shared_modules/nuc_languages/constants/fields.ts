@@ -1,7 +1,4 @@
-import type {
-  EntityFieldInterface,
-  UseFieldsInterface,
-} from '../../nuc_api/types/entity'
+import type { EntityFieldInterface, UseFieldsInterface } from '@shared_modules'
 
 export function useTranslationFields(): UseFieldsInterface<EntityFieldInterface> {
   const fieldData: readonly [string, string, string][] = [

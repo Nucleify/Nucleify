@@ -6,8 +6,7 @@ import { ensureLocaleTranslations } from './ensure_locale_translations'
 import { prefetchAllLocaleTranslations } from './prefetch_all_locale_translations'
 import { resolveActiveLocale } from './resolve_active_locale'
 import type { TranslationMessages } from './types'
-
-import { isSupportedLocale } from '../utils/fetch_locale_messages'
+import { isSupportedLocale } from '../fetch_locale_messages'
 
 export async function preloadTranslations(nuxtApp: NuxtApp): Promise<void> {
   const i18n = nuxtApp.$i18n as { locale: { value: string } } | undefined

@@ -1,6 +1,6 @@
-import { unwrapApiBody } from '../translation_api'
+import { apiRequest } from '@shared_modules'
 
-import { apiRequest } from '../../../nuc_api/utils/api_request'
+import { unwrapApiBody } from '../translation_api'
 
 export async function requestTranslation<T>(
   url: string

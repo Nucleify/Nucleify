@@ -1,8 +1,7 @@
 import { defineNuxtRouteMiddleware, useNuxtApp } from 'nuxt/app'
 
-import { ensureLocaleTranslations } from '../nuc_languages'
-
 import { isSupportedLocale } from '../utils/fetch_locale_messages'
+import { ensureLocaleTranslations } from '../utils/translations'
 
 export default defineNuxtRouteMiddleware(async (to) => {
   const lang = to.params.lang

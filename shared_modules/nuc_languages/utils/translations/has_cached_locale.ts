@@ -1,6 +1,5 @@
 import { getTranslationState } from './get_translation_state'
-
-import { type SupportedLocale } from '../utils/fetch_locale_messages'
+import { type SupportedLocale } from '../fetch_locale_messages'
 
 export function hasCachedLocale(
   translationState: ReturnType<typeof getTranslationState>,

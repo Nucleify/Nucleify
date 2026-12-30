@@ -4,8 +4,7 @@ import { applyDbMessagesToI18n } from './apply_db_messages_to_i18n'
 import { STATE_KEY } from './constants'
 import { resolveActiveLocale } from './resolve_active_locale'
 import type { TranslationMessages } from './types'
-
-import { requireLocaleMessages } from '../utils/fetch_locale_messages'
+import { requireLocaleMessages } from '../fetch_locale_messages'
 
 export async function refreshTranslationMessages(): Promise<void> {
   if (import.meta.server) return

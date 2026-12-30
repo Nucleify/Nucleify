@@ -1,6 +1,6 @@
-import { TRANSLATIONS_URL } from './constants'
+import { apiHandle } from '@shared_modules'
 
-import { apiHandle } from '../../../nuc_api/utils/api_handle'
+import { TRANSLATIONS_URL } from './constants'
 
 export async function updateTranslationValue(
   id: number,

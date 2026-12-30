@@ -1,4 +1,4 @@
-import { resolveApiUrl } from '../../../nuc_api/utils/api_request'
+import { resolveApiUrl } from '@shared_modules'
 
 export function buildTranslationsUrl(locale: string): string {
   const path = `/translations/locale/${locale}`

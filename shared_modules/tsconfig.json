@@ -5,6 +5,8 @@
     "moduleResolution": "bundler",
     "strict": true,
     "paths": {
+      "@shared_modules": ["./index.ts"],
+      "@shared_modules/*": ["./*"],
       "nucleify": ["."],
       "nuc_api": ["./nuc_api/supabase/api/server.ts"],
       "nuc_admin": ["./nuc_admin/index.ts"],

@@ -3,7 +3,7 @@ import type { NuxtApp } from 'nuxt/app'
 import {
   isSupportedLocale,
   type SupportedLocale,
-} from '../utils/fetch_locale_messages'
+} from '../fetch_locale_messages'
 
 export function resolveActiveLocale(
   nuxtApp: NuxtApp,

@@ -4,9 +4,6 @@ export const FOOTER_TEMPLATE_HOME = 'home' as const
 export const FOOTER_TEMPLATE_INVESTOR = 'investor' as const
 export const FOOTER_TEMPLATE_COMPANY = 'company' as const
 
-/** @deprecated use FOOTER_TEMPLATE_HOME — kept for legacy global drafts */
-export const FOOTER_TEMPLATE_CLOSE = FOOTER_TEMPLATE_HOME
-
 export const FOOTER_TEMPLATE_IDS = [
   FOOTER_TEMPLATE_HOME,
   FOOTER_TEMPLATE_INVESTOR,

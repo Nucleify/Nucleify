@@ -1,8 +1,7 @@
 import type { NuxtApp } from 'nuxt/app'
 
-import { ensureLocaleTranslations } from './ensure_locale_translations'
-
-import { isSupportedLocale } from '../utils/fetch_locale_messages'
+import { isSupportedLocale } from './utils/fetch_locale_messages'
+import { ensureLocaleTranslations } from './utils/translations'
 
 /** UI wiped - re-register components after rewrite. */
 export function registerNucLanguages(nuxtApp: NuxtApp): void {

@@ -1,6 +1,7 @@
+import { flashToast } from '@shared_modules'
+
 import type { HomeContactPayload } from './types'
 
-import { flashToast } from '../../../nuc_api/utils/use_toast'
 import { NUC_HOME_COPY } from '../../cms/defaults/content/home'
 
 export async function submitHomeContactForm(
