@@ -18,10 +18,10 @@ There is no root-level `modules/` folder. Apps import from `@shared_modules` or 
 | `nuc_crm` | CRM leads, documents, contact inbox | `supabase/api/handle/` |
 | `nuc_globals` | Media queries, image helpers, global styles, shared types | `media/`, `styles/` |
 | `nuc_languages` | i18n, locale messages, translations API | `plugins/nuc_translations.ts`, `supabase/api/handle.ts` |
-| `nuc_stores` | Pinia/Zustand helpers, cookie/localStorage/session utils | `pinia/`, `zustand/`, `cookie/` |
+| `nuc_stores` | Cookie/localStorage utils | `cookie/`, `localStorage/` |
 | `nuc_ui` | Design tokens, fonts, Lit `nui-*` registration, dark mode | `tokens.css`, `theme/`, `register/`, `dark_mode/` |
 
-These modules are listed in `package.json` `exports`. The root barrel is `shared_modules/index.ts`. Import `nuc_crm` from `nuc_crm` or `@shared_modules/nuc_crm`.
+These modules are listed in `package.json` `exports`. The root barrel is `shared_modules/index.ts`. Browser code imports from `@shared_modules`; server code uses the module aliases (`nuc_api`, `nuc_crm`, …).
 
 ---
 

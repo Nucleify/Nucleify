@@ -126,7 +126,7 @@ Eight exported feature modules (not git submodules):
 | CRM leads & inbox | `shared_modules/nuc_crm/` |
 | Globals & media | `shared_modules/nuc_globals/` |
 | i18n & translations | `shared_modules/nuc_languages/` |
-| Storage & state helpers | `shared_modules/nuc_stores/` |
+| Storage helpers | `shared_modules/nuc_stores/` |
 | Tokens, theme, dark mode | `shared_modules/nuc_ui/` |
 
 Barrel export: `shared_modules/index.ts` + package `exports`. Each module is self-contained with optional `supabase/`, `utils/`, `types/`, and `vitests/`. Auth lives in `nuc_api`.
