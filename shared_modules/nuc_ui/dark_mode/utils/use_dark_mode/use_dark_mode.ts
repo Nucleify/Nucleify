@@ -1,40 +1,29 @@
-import { useCookie } from 'nuxt/app'
-import type { Ref } from 'vue'
-import { watch } from 'vue'
+import { useCookie, useState } from 'nuxt/app'
 
-import { readBrowserCookie } from './read_browser_cookie'
-import { darkModeState } from './state'
+import { cookieGetItem, cookieSetItem } from '@shared_modules'
+
 import { applyDarkMode } from '../apply_dark_mode'
 
-import { COOKIE_KEY, COOKIE_MAX_AGE } from '../../constants'
+import { COOKIE_KEY } from '../../constants'
 import type { UseDarkModeInterface } from '../../types/interfaces'
 
 export function useDarkMode(): UseDarkModeInterface {
-  const isDark = useCookie<boolean>(COOKIE_KEY, {
-    default: () => true,
-    maxAge: COOKIE_MAX_AGE,
-    path: '/',
-    sameSite: 'lax',
-  }) as unknown as Ref<boolean>
+  const isDark = useState<boolean>(
+    COOKIE_KEY,
+    () =>
+      useCookie<boolean>(COOKIE_KEY, { default: () => true, readonly: true })
+        .value
+  )
 
   if (import.meta.client) {
-    const actual = readBrowserCookie()
-    if (isDark.value !== actual) {
-      isDark.value = actual
-    }
-
+    isDark.value = cookieGetItem(COOKIE_KEY) !== 'false'
     applyDarkMode(isDark.value)
-
-    if (!darkModeState.clientWatchRegistered) {
-      watch(isDark, (value) => {
-        applyDarkMode(value)
-      })
-      darkModeState.clientWatchRegistered = true
-    }
   }
 
   function toggleDarkMode(): void {
     isDark.value = !isDark.value
+    cookieSetItem(COOKIE_KEY, String(isDark.value))
+    applyDarkMode(isDark.value)
   }
 
   return { isDark, toggleDarkMode }

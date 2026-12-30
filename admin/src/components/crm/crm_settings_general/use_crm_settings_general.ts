@@ -1,8 +1,12 @@
-import type { CrmOverviewPeriod, NucCrmSettingsInterface } from 'nuc_crm'
+import {
+  apiRequest,
+  type CrmOverviewPeriod,
+  flashToast,
+  type NucCrmSettingsInterface,
+  resolveApiHandleData,
+} from '@shared_modules'
 import { reactive, ref, watch } from 'vue'
 import type { CrmSettingsGeneralEmit, CrmSettingsGeneralProps } from './types'
-
-import { apiRequest, flashToast, resolveApiHandleData } from '@shared_modules'
 
 export function useCrmSettingsGeneral(
   props: CrmSettingsGeneralProps,

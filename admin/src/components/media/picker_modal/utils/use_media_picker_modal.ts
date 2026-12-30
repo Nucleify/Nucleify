@@ -1,6 +1,6 @@
 import { useRuntimeConfig } from '#imports'
 import { computed, ref, watch } from 'vue'
-import { useFilePreview } from '../../../../composables/use_file_preview'
+import { useFilePreview } from '@admin'
 import type {
   Ctx,
   MediaPickerModalEmit,

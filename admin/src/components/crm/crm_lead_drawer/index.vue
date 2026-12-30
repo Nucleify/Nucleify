@@ -244,7 +244,7 @@
 
 <script setup lang="ts">
 import { formatCrmDate } from '@admin'
-import { CRM_TIER_LABELS, crmStageLabel, isReplyOverdue } from 'nuc_crm'
+import { CRM_TIER_LABELS, crmStageLabel, isReplyOverdue } from '@shared_modules'
 import {
   CRM_DRAWER_LOST_OPTIONS as lostOptions,
   CRM_DRAWER_SIZE_OPTIONS as sizeOptions,

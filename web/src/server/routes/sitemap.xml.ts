@@ -8,8 +8,6 @@ import {
   SITEMAP_HEADERS,
 } from '../sitemap'
 
-export * from '../sitemap'
-
 /**
  * Dynamic XML sitemap route for search engines and crawlers.
  */

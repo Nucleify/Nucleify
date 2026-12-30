@@ -1,8 +1,9 @@
 import type {
   EntityRequests,
   EntityResultsType,
-} from '../../../../nuc_api/types/entity'
-import type { LoadingRefType } from '../../../../nuc_globals/loading/types/loading/variables'
+  LoadingRefType,
+} from '@shared_modules'
+
 import type { NucTranslationObjectInterface } from '../../object/translation/interfaces'
 import type {
   CategoryItem,

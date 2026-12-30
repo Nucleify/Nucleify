@@ -126,7 +126,7 @@ Osiem eksportowanych modułów funkcjonalnych (nie submoduły git):
 | Leady CRM i skrzynka | `shared_modules/nuc_crm/` |
 | Globalne i media | `shared_modules/nuc_globals/` |
 | i18n i tłumaczenia | `shared_modules/nuc_languages/` |
-| Storage i helpery stanu | `shared_modules/nuc_stores/` |
+| Helpery storage | `shared_modules/nuc_stores/` |
 | Tokeny, motyw, tryb ciemny | `shared_modules/nuc_ui/` |
 
 Barrel export: `shared_modules/index.ts` + `exports` w package. Każdy moduł jest samodzielny z opcjonalnym `supabase/`, `utils/`, `types/` i `vitests/`. Auth żyje w `nuc_api`.
@@ -135,7 +135,7 @@ Barrel export: `shared_modules/index.ts` + `exports` w package. Każdy moduł je
 
 ## `shared_modules/nuc_ui/`
 
-Design tokeny i rejestracja custom elements Lit dla `nucleify-ui` (tagi `nui-*`). Referencjonowany przez Nuxt przez alias `nuc_ui` w `web/.config/nuxt/structure.ts`. Hosty importują `setupNui` z `@shared_modules`.
+Design tokeny i rejestracja custom elements Lit dla `nucleify-ui` (tagi `nui-*`). Referencjonowany przez Nuxt przez alias `nuc_ui` w `web/.config/nuxt/structure.ts`. Hosty importują `setupNui` z `@shared_modules` i podają preset kolorów: `prism` w `web/`, `eclipse` w `admin/`.
 
 ---
 

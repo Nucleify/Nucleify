@@ -1,5 +1,5 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import type { AdminViewport } from '../../../ui/viewport'
+import type { Viewport } from '@admin'
 import type {
   Ctx,
   InteractiveCreatorEmit,
@@ -37,7 +37,7 @@ export function useInteractiveCreator(
   /** Preview content is in the iframe — drop the cube so iris/section motion can play. */
   const framePainted = ref(false)
 
-  const viewport = ref<AdminViewport>('desktop')
+  const viewport = ref<Viewport>('desktop')
 
   /** Cube loader while doc/preview boot — not the empty "Preview not ready" state. */
   const showBoot = computed(() => {

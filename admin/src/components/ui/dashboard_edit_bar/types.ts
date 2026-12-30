@@ -2,7 +2,7 @@ import type {
   DashboardPresetId,
   DashboardWidget,
   DashboardWidgetId,
-} from '../../../utils/dashboard_layout'
+} from '@admin'
 
 export type Ctx = {
   // Component state shared with extracted functions.

@@ -71,8 +71,6 @@
 import type { FieldMediaRefEmit } from './types'
 import { useFieldMediaRef } from './utils'
 
-export type { MediaRow } from './types'
-
 const props = withDefaults(
   defineProps<{
     label?: string

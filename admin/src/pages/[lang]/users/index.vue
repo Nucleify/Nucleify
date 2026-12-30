@@ -3,7 +3,7 @@
 </template>
 
 <script setup lang="ts">
-import { useLangRedirect } from '../../../composables/use_lang_redirect'
+import { useLangRedirect } from '@admin'
 
 await useLangRedirect('/collections/users', {
   redirectCode: 302,

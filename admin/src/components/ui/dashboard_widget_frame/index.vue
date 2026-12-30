@@ -49,7 +49,7 @@
 </template>
 
 <script setup lang="ts">
-import type { DashboardSpan } from '../../../utils/dashboard_layout'
+import type { DashboardSpan } from '@admin'
 import type { DashboardWidgetFrameEmit } from './types'
 import { useDashboardWidgetFrame } from './utils'
 

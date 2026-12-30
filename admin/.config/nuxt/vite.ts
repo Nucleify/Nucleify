@@ -1,4 +1,8 @@
 export const viteConfig = {
+  optimizeDeps: {
+    // Pre-bundling turns its optional `nui-rainbow` import into a hard one.
+    exclude: ['nucleify-ui/theme'],
+  },
   vue: {
     template: {
       compilerOptions: {

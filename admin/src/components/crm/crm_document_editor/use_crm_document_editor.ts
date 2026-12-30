@@ -1,8 +1,12 @@
-import { extractPlaceholders, type NucCrmDocumentInterface } from 'nuc_crm'
+import {
+  apiRequest,
+  extractPlaceholders,
+  flashToast,
+  type NucCrmDocumentInterface,
+  resolveApiHandleData,
+} from '@shared_modules'
 import { computed, reactive, ref, watch } from 'vue'
 import type { CrmDocumentEditorEmit, CrmDocumentEditorProps } from './types'
-
-import { apiRequest, flashToast, resolveApiHandleData } from '@shared_modules'
 
 export function useCrmDocumentEditor(
   props: CrmDocumentEditorProps,

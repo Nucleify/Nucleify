@@ -58,5 +58,7 @@ export const viteConfig = {
 	},
 	optimizeDeps: {
 		include: ["vue", "vue-router", "lit", "animejs"],
+		// Pre-bundling turns its optional `nui-rainbow` import into a hard one.
+		exclude: ["nucleify-ui/theme"],
 	},
 };

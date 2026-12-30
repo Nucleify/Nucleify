@@ -1,16 +1,17 @@
 import { downloadText, useCrmLeads, useCrmSummary } from '@admin'
 import { useHead, useRoute, useRouter } from '#imports'
 import {
+  apiRequest,
   buildLeadsCsv,
+  flashToast,
   knowledgeToMarkdown,
   type NucCrmKnowledgeBaseInterface,
   parseKnowledgeBase,
-} from 'nuc_crm'
+  resolveApiHandleData,
+} from '@shared_modules'
 import { computed, onMounted, ref } from 'vue'
 import { CRM_SETTINGS_TABS } from './constants'
 import type { CrmSettingsTab } from './types'
-
-import { apiRequest, flashToast, resolveApiHandleData } from '@shared_modules'
 
 export function useCrmSettingsPage() {
   useHead({ title: 'CRM · Settings' })

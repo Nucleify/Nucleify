@@ -1,4 +1,4 @@
-import type { AdminAction } from '@admin'
+import type { Action } from '@admin'
 import { useDocumentForm } from '@admin'
 import {
   navigateTo,
@@ -97,7 +97,7 @@ export function usePageEditPage() {
     )
   }
 
-  const moreActions = computed((): AdminAction[] => [
+  const moreActions = computed((): Action[] => [
     {
       id: 'creator',
       label: 'Interactive creator',

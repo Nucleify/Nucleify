@@ -29,4 +29,3 @@ export const VIEWPORT_OPTIONS: {
     height: null,
   },
 ]
-export const ADMIN_VIEWPORT_OPTIONS = VIEWPORT_OPTIONS

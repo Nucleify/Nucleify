@@ -1,12 +1,12 @@
 import {
+  apiRequest,
   CRM_UNASSIGNED_OWNER,
   type NucCrmSettingsInterface,
   type NucCrmSummaryInterface,
-} from 'nuc_crm'
+  resolveApiHandleData,
+} from '@shared_modules'
 import { computed, ref } from 'vue'
 import { DEFAULT_SETTINGS, NO_PERMISSIONS } from './constants'
-
-import { apiRequest, resolveApiHandleData } from '@shared_modules'
 
 /** Permissions, owner options and settings shared by every CRM page. */
 export function useCrmSummary() {

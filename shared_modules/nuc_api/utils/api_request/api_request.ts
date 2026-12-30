@@ -1,5 +1,6 @@
+import { cookieGetItem } from '@shared_modules'
+
 import { buildRequestUrl } from './build_request_url'
-import { getBrowserCookieValue } from './get_browser_cookie_value'
 import { parseApiError } from './parse_api_error'
 import { inflightGetRequests } from './state'
 
@@ -19,7 +20,7 @@ export async function apiRequest<T>(
 
   const fetchUrl = buildRequestUrl(url, id, params)
   const isFormData = data instanceof FormData
-  const xsrfTokenValue = getBrowserCookieValue('XSRF-TOKEN')
+  const xsrfToken = cookieGetItem('XSRF-TOKEN')
 
   if (method === 'GET') {
     const cached = inflightGetRequests.get(fetchUrl)
@@ -34,8 +35,8 @@ export async function apiRequest<T>(
   if (!isFormData) {
     headers['Content-Type'] = 'application/json'
   }
-  if (xsrfTokenValue) {
-    headers['X-XSRF-TOKEN'] = xsrfTokenValue
+  if (xsrfToken) {
+    headers['X-XSRF-TOKEN'] = decodeURIComponent(xsrfToken)
   }
 
   try {

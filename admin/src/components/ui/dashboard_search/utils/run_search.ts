@@ -1,5 +1,11 @@
-import { matchNavDestinations, visibleApiMatch, mapApiSearchRow, mergeSearchHits } from '../../../../utils/admin_search'
-import type { AdminSearchApiRow, AdminSearchHit } from '../../../../utils/admin_search'
+import {
+  type AdminSearchApiRow,
+  type AdminSearchHit,
+  mapApiSearchRow,
+  matchNavDestinations,
+  mergeSearchHits,
+  visibleApiMatch,
+} from '@admin'
 import type { Ctx } from '../types'
 
 import { apiRequest, resolveApiHandleData } from '@shared_modules'

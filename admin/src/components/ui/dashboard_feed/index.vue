@@ -55,8 +55,6 @@ import { DASHBOARD_FEED_DEFAULTS } from './constants'
 import type { DashboardFeedRow } from './types'
 import { useDashboardFeed } from './utils'
 
-export type { DashboardFeedRow } from './types'
-
 withDefaults(
   defineProps<{
     title: string

@@ -1,4 +1,5 @@
 import { useRoute } from '#imports'
+import { localStorageGetItem } from '@shared_modules'
 import { computed, onMounted, ref } from 'vue'
 import type { Ctx, RailEmit, RailProps } from '../types'
 import { iconSvg as iconSvgUtil } from './icon_svg'
@@ -36,10 +37,9 @@ export function useRail(props: RailProps, emit: RailEmit) {
   }
 
   onMounted(() => {
-    if (!import.meta.client) return
     try {
       groupCollapsed.value = JSON.parse(
-        localStorage.getItem('admin-rail-groups') || '{}'
+        localStorageGetItem('admin-rail-groups') || '{}'
       ) as Record<string, boolean>
     } catch {
       groupCollapsed.value = {}

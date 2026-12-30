@@ -1,4 +1,4 @@
-import type { AdminAction } from '@admin'
+import type { Action } from '@admin'
 import { useHead } from '#imports'
 import { computed, onMounted, ref } from 'vue'
 import type { ActivityRow } from './types'
@@ -13,7 +13,7 @@ export function useActivityPage() {
   const error = ref('')
   const activityFilter = ref('all')
 
-  const more = computed((): AdminAction[] => [
+  const more = computed((): Action[] => [
     { id: 'refresh', label: 'Refresh', onClick: () => load() },
   ])
 

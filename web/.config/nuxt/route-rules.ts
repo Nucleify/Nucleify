@@ -1,10 +1,5 @@
+import { isPrerenderEnabled } from './is_prerender_enabled'
 import { smashedUrlRedirects } from './site'
-
-function isPrerenderEnabled(): boolean {
-	if (process.env.CI === 'true') return false
-	if (process.env.PRERENDER === 'false') return false
-	return true
-}
 
 export function getRouteRules(locales: readonly { code: string }[]) {
 	const isLocal = process.env.APP_ENV === 'local'

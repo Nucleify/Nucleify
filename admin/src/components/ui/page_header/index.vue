@@ -11,18 +11,18 @@
       <h1>{{ title }}</h1>
       <p v-if="description">{{ description }}</p>
     </div>
-    <AdminActionBar
+    <ActionBar
       :primary="primary"
       :secondary="secondary"
       :more="more"
     >
       <slot />
-    </AdminActionBar>
+    </ActionBar>
   </div>
 </template>
 
 <script setup lang="ts">
-import type { AdminAction } from '../../../types/actions'
+import type { Action } from '@admin'
 import { PAGE_HEADER_DEFAULTS } from './constants'
 
 withDefaults(
@@ -30,9 +30,9 @@ withDefaults(
     title: string
     description?: string
     crumbs?: { label: string; to?: string }[]
-    primary?: AdminAction[]
-    secondary?: AdminAction[]
-    more?: AdminAction[]
+    primary?: Action[]
+    secondary?: Action[]
+    more?: Action[]
   }>(),
   PAGE_HEADER_DEFAULTS
 )

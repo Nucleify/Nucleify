@@ -1,4 +1,4 @@
-import type { AdminAction } from '../../../types/actions'
+import type { Action } from '@admin'
 
 export interface DocumentHeaderProps {
   title: string
@@ -14,7 +14,7 @@ export interface DocumentHeaderProps {
   publishDisabled?: boolean
   unpublishDisabled?: boolean
   showUnpublish?: boolean
-  more?: AdminAction[]
+  more?: Action[]
 }
 
 export type DocumentHeaderEmit = {

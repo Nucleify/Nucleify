@@ -14,8 +14,6 @@
 import type { FieldSelectEmit, FieldSelectOption } from './types'
 import { useFieldSelect } from './utils'
 
-export type { FieldSelectOption } from './types'
-
 withDefaults(
   defineProps<{
     label?: string

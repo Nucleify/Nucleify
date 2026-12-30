@@ -1,4 +1,4 @@
-import type { CrmDocumentKind, NucCrmDocumentInterface } from 'nuc_crm'
+import type { CrmDocumentKind, NucCrmDocumentInterface } from '@shared_modules'
 
 export interface CrmDocumentEditorProps {
   open: boolean

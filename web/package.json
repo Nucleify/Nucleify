@@ -21,7 +21,7 @@
 		"@supabase/supabase-js": "^2.121.0",
 		"animejs": "^4.5.0",
 		"lit": "^3.3.3",
-		"nucleify-ui": "^0.3.7",
+		"nucleify-ui": "^1.1.1",
 		"nuxt": "4.7.1",
 		"nuxt-schema-org": "7.2.0",
 		"nuxt-seo-utils": "9.2.1",

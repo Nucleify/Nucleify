@@ -1,6 +1,7 @@
+import { apiHandle } from '@shared_modules'
+
 import { TRANSLATIONS_URL } from './constants'
 
-import { apiHandle } from '../../../nuc_api/utils/api_handle'
 import type { TranslationBatchItem } from '../../types/api/translation/core/interfaces'
 
 export async function batchUpdateTranslations(

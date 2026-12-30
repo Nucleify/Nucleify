@@ -1,4 +1,4 @@
-import { CRM_KPI_METRIC_META } from 'nuc_crm'
+import { CRM_KPI_METRIC_META } from '@shared_modules'
 
 export const CRM_KPI_METRIC_OPTIONS = Object.entries(CRM_KPI_METRIC_META).map(
   ([value, meta]) => ({ label: meta.label, value })

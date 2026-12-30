@@ -1,12 +1,16 @@
-import { getReplySnippets, leadLocale } from 'nuc_crm'
+import {
+  apiRequest,
+  flashToast,
+  getReplySnippets,
+  leadLocale,
+  resolveApiHandleData,
+} from '@shared_modules'
 import { computed, reactive, ref, watch } from 'vue'
 import type {
   CrmLeadReplyBusy,
   CrmLeadReplyEmit,
   CrmLeadReplyProps,
 } from './types'
-
-import { apiRequest, flashToast, resolveApiHandleData } from '@shared_modules'
 
 export function useCrmLeadReply(
   props: CrmLeadReplyProps,

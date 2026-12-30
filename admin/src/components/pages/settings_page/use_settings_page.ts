@@ -1,7 +1,15 @@
-import type { AdminAction } from '@admin'
-import { getSupabaseClient, apiRequest, flashToast, resolveApiHandleData } from '@shared_modules'
+import type { Action } from '@admin'
+import {
+  apiRequest,
+  flashToast,
+  getSupabaseClient,
+  localStorageGetItem,
+  localStorageSetItem,
+  resolveApiHandleData,
+  setupNui,
+} from '@shared_modules'
 import { useHead } from '#imports'
-import { setupNui } from 'nuc_ui'
+import { eclipse } from 'nucleify-ui/themes/eclipse'
 import { computed, onMounted, ref } from 'vue'
 import type { Me } from './types'
 
@@ -20,7 +28,7 @@ export function useSettingsPage() {
   const locale = ref('en')
   const newPassword = ref('')
 
-  const primary = computed((): AdminAction[] => [
+  const primary = computed((): Action[] => [
     {
       id: 'save',
       label: saving.value ? 'Saving…' : 'Save profile',
@@ -29,7 +37,7 @@ export function useSettingsPage() {
     },
   ])
 
-  const more = computed((): AdminAction[] => [
+  const more = computed((): Action[] => [
     {
       id: 'reset',
       label: 'Reset form',
@@ -117,9 +125,9 @@ export function useSettingsPage() {
   function applyTheme(mode: string) {
     const next = mode === 'light' ? 'light' : 'dark'
     theme.value = next
-    setupNui({ palette: 'nuxt', mode: next })
+    setupNui({ preset: eclipse, mode: next })
     try {
-      localStorage.setItem('admin-theme', next)
+      localStorageSetItem('admin-theme', next)
     } catch {
       /* ignore */
     }
@@ -129,7 +137,7 @@ export function useSettingsPage() {
     density.value = mode === 'comfortable' ? 'comfortable' : 'compact'
     document.documentElement.dataset.adminDensity = density.value
     try {
-      localStorage.setItem('admin-density', density.value)
+      localStorageSetItem('admin-density', density.value)
     } catch {
       /* ignore */
     }
@@ -138,9 +146,9 @@ export function useSettingsPage() {
 
   onMounted(() => {
     try {
-      const stored = localStorage.getItem('admin-theme')
+      const stored = localStorageGetItem('admin-theme')
       if (stored === 'light' || stored === 'dark') applyTheme(stored)
-      const dens = localStorage.getItem('admin-density')
+      const dens = localStorageGetItem('admin-density')
       if (dens === 'compact' || dens === 'comfortable') applyDensity(dens)
     } catch {
       /* ignore */

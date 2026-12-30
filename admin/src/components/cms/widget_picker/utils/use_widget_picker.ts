@@ -1,4 +1,8 @@
-import { listWidgets, postBlockWidgets } from '@shared_modules'
+import {
+  listWidgets,
+  localStorageGetItem,
+  postBlockWidgets,
+} from '@shared_modules'
 import { computed, onMounted, ref } from 'vue'
 import type { Ctx, WidgetPickerEmit, WidgetPickerProps } from '../types'
 import { pick as pickUtil } from './pick'
@@ -72,10 +76,9 @@ export function useWidgetPicker(
   }
 
   onMounted(() => {
-    if (!import.meta.client) return
     try {
       recentTypes.value = JSON.parse(
-        localStorage.getItem('admin-widget-recent') || '[]'
+        localStorageGetItem('admin-widget-recent') || '[]'
       ) as string[]
     } catch {
       recentTypes.value = []

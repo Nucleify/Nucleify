@@ -1,4 +1,4 @@
-import { CRM_OVERVIEW_PERIODS } from 'nuc_crm'
+import { CRM_OVERVIEW_PERIODS } from '@shared_modules'
 
 export const CRM_PERIOD_OPTIONS = CRM_OVERVIEW_PERIODS.map((p) => ({
   label: p.label,

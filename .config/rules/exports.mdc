@@ -1,0 +1,55 @@
+---
+description: Barrels with export * from, named exports, no aliases, import paths
+globs: "**/*.{ts,vue}"
+alwaysApply: true
+---
+
+# Exports and barrels
+
+Applies to `web/`, `admin/`, `docs/`, `shared_modules/`. The compiler has its own rules in `compiler/.cursor/rules/`.
+
+## Barrels
+
+- `index.ts` and other barrels (`server.ts`, `nuc_server.ts`, `index.server.ts`): only `export * from './file'`. Use `export type * from` for type-only sources.
+- Vue SFC is the one exception, because `export *` skips `default`: `export { default as Name } from './index.vue'`.
+- No logic in barrels. Deliberate side-effect imports may stay (`import './cms/register_default_widgets'`).
+- Only barrels re-export. Other files export their own symbols.
+- `supabase/functions/*/index.ts` are entrypoints, not barrels.
+
+```ts
+// ✅
+export * from './types'
+export * from './use_shell'
+
+// ❌
+export { useShell } from './use_shell'
+export type { Shell } from './types'
+export { viewportWidth as adminViewportWidth } from './viewport_width'
+```
+
+## Files and names
+
+- One function per `.ts` file, file named after it: `viewport_width.ts` → `export function viewportWidth()`.
+- Named exports only. `export default` only where the framework needs it (config, plugin, middleware, handler).
+- Types go in `types.ts` or `types/`, constants in `constants.ts` or `constants/`.
+- Never alias a function, constant or type (`export { a as b }`, `export const b = a`, `export type B = A`). On a name clash, rename the original and its callers.
+- No `admin` prefix unless there is a real clash.
+- Do not wrap or redeclare what `nuc_api` already has: `apiRequest`, `resolveApiHandleData`, `flashToast`, `ApiContext`.
+- Browser storage goes through `nuc_stores` (`localStorageGetItem`, `localStorageSetItem`, `localStorageRemoveItem`, `cookieGetItem`, …), not `localStorage` or `document.cookie` directly.
+- No nested `nuc_x/nuc_x/`. Registration lives in `nuc_x/nuc_x.ts`.
+
+## Imports
+
+- `nuc_api` is the server barrel (`nuc_api/supabase/api/server.ts`). Never import it in browser code; client helpers come from `@shared_modules`.
+- Browser code imports every module from the root barrel: `import { crmStageLabel } from '@shared_modules'`, not `from 'nuc_crm'`. Server code (`server/`, `supabase/`) keeps the module aliases, so Nitro does not load browser code.
+- `admin/src` and `web/src`: no deep relative imports (`../../../`). Import from `@admin` / `@web`, and add the export to that barrel if it is missing: `import type { Action } from '@admin'`.
+- `shared_modules/nuc_*`: relative imports only within the same module. Another module comes from `@shared_modules`: `import { cookieGetItem } from '@shared_modules'`, not `'../../../nuc_stores'`. Use such imports inside functions, not at module top level, because the barrel imports the module back.
+- Elsewhere, relative imports are for the same feature folder (`./types`, `../constants`) and for files the barrel itself re-exports (otherwise a cycle).
+- Server exception: `admin/src/server` reaches `nuc_api` internals by relative path, because the `nuc_api` barrel imports `nuc_server` back.
+- A new alias goes in every config that needs it: `tsconfig.json`, `.config/nuxt/structure.ts` and `.config/nuxt/nitro.ts` in the app (`web/`, `admin/`), `shared_modules/tsconfig.json` (the editor uses it for those files, `pnpm typeslint` does not), and the root `vitest.config.ts`.
+
+## `export *` traps
+
+- The same name from two different files is a TS error or silently disappears. Remove the duplicate.
+- `export *` publishes the whole file. Leave private helpers out of the barrel.
+- Keep `node:*` and secrets out of client barrels. `nuc_cms/cms/preview_token` is left out on purpose.

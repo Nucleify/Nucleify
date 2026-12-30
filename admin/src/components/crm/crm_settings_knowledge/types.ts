@@ -1,4 +1,4 @@
-import type { NucCrmKnowledgeBaseInterface } from 'nuc_crm'
+import type { NucCrmKnowledgeBaseInterface } from '@shared_modules'
 
 export interface CrmSettingsKnowledgeProps {
   knowledge: NucCrmKnowledgeBaseInterface

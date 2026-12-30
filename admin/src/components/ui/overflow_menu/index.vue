@@ -79,12 +79,12 @@
 </template>
 
 <script setup lang="ts">
-import type { AdminAction } from '../../../types/actions'
+import type { Action } from '@admin'
 import { useOverflowMenu } from './utils'
 
 const props = withDefaults(
   defineProps<{
-    actions: AdminAction[]
+    actions: Action[]
     label?: string
     text?: string
     disabled?: boolean

@@ -1,4 +1,4 @@
-import { isMediaId } from '../../../../utils/media_url'
+import { isMediaId } from '@admin'
 import type { Ctx } from '../types'
 
 import { apiRequest, resolveApiHandleData } from '@shared_modules'

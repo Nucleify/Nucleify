@@ -1,9 +1,14 @@
 import { navigateTo, useHead, useRoute } from '#imports'
 import { computed, onMounted, ref } from 'vue'
-import { useAuth } from '../../../composables/use_auth'
+import { useAuth } from '@admin'
 import { REMEMBER_EMAIL_KEY } from './constants'
 
-import { flashToast } from '@shared_modules'
+import {
+  flashToast,
+  localStorageGetItem,
+  localStorageRemoveItem,
+  localStorageSetItem,
+} from '@shared_modules'
 
 export function useLoginPage() {
   useHead({ title: 'Sign in' })
@@ -23,8 +28,7 @@ export function useLoginPage() {
   })
 
   onMounted(() => {
-    if (typeof localStorage === 'undefined') return
-    const saved = localStorage.getItem(REMEMBER_EMAIL_KEY)
+    const saved = localStorageGetItem(REMEMBER_EMAIL_KEY)
     if (!saved) return
     email.value = saved
     remember.value = true
@@ -47,12 +51,10 @@ export function useLoginPage() {
     loading.value = true
     try {
       await auth.signIn(nextEmail, password.value)
-      if (typeof localStorage !== 'undefined') {
-        if (remember.value) {
-          localStorage.setItem(REMEMBER_EMAIL_KEY, nextEmail)
-        } else {
-          localStorage.removeItem(REMEMBER_EMAIL_KEY)
-        }
+      if (remember.value) {
+        localStorageSetItem(REMEMBER_EMAIL_KEY, nextEmail)
+      } else {
+        localStorageRemoveItem(REMEMBER_EMAIL_KEY)
       }
       await navigateTo(auth.homePath(lang.value))
     } catch (e) {

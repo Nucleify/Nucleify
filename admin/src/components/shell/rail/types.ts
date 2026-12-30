@@ -13,10 +13,6 @@ export type RailItem = {
 
 export type RailGroup = { label: string; items: RailItem[] }
 
-export type AdminRailItem = RailItem
-
-export type AdminRailGroup = RailGroup
-
 export interface RailProps {
   lang: string
   email: string

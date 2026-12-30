@@ -1,3 +1,4 @@
+import { localStorageSetItem } from '@shared_modules'
 import type { Ctx } from '../types'
 
 export function pick(ctx: Ctx, type: string) {
@@ -6,8 +7,6 @@ export function pick(ctx: Ctx, type: string) {
     8
   )
   ctx.recentTypes.value = next
-  if (import.meta.client) {
-    localStorage.setItem('admin-widget-recent', JSON.stringify(next))
-  }
+  localStorageSetItem('admin-widget-recent', JSON.stringify(next))
   ctx.emit('pick', type)
 }

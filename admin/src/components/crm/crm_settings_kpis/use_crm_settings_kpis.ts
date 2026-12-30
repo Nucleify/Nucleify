@@ -1,14 +1,15 @@
 import {
+  apiRequest,
   CRM_DEFAULT_KPIS,
   CRM_KPI_METRIC_META,
   type CrmKpiMetric,
+  flashToast,
   type NucCrmKpiInterface,
   type NucCrmSettingsInterface,
-} from 'nuc_crm'
+  resolveApiHandleData,
+} from '@shared_modules'
 import { ref, watch } from 'vue'
 import type { CrmSettingsKpisEmit, CrmSettingsKpisProps } from './types'
-
-import { apiRequest, flashToast, resolveApiHandleData } from '@shared_modules'
 
 export function useCrmSettingsKpis(
   props: CrmSettingsKpisProps,

@@ -1,4 +1,4 @@
-import { fieldsFromPropsSchema } from '../../../../utils/widget_props_fields'
+import { fieldsFromPropsSchema } from '@admin'
 import type { Ctx } from '../types'
 
 export function propsFields(ctx: Ctx, type: string) {

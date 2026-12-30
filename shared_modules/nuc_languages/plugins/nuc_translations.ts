@@ -1,8 +1,7 @@
 import { addRouteMiddleware, defineNuxtPlugin } from 'nuxt/app'
 
-import { preloadTranslations } from '../nuc_languages'
-
 import translationsGlobalMiddleware from '../middlewares/translations.global'
+import { preloadTranslations } from '../utils/translations'
 
 export default defineNuxtPlugin({
   name: 'nuc_translations',

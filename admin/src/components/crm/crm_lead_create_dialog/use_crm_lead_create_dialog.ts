@@ -1,11 +1,15 @@
-import { CRM_UNASSIGNED_OWNER, type NucCrmLeadInterface } from 'nuc_crm'
+import {
+  apiRequest,
+  CRM_UNASSIGNED_OWNER,
+  flashToast,
+  type NucCrmLeadInterface,
+  resolveApiHandleData,
+} from '@shared_modules'
 import { computed, reactive, ref, watch } from 'vue'
 import type {
   CrmLeadCreateDialogEmit,
   CrmLeadCreateDialogProps,
 } from './types'
-
-import { apiRequest, flashToast, resolveApiHandleData } from '@shared_modules'
 
 export function useCrmLeadCreateDialog(
   props: CrmLeadCreateDialogProps,

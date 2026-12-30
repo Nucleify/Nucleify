@@ -101,7 +101,7 @@ import {
   isNextActionDue,
   isReplyOverdue,
   ownerInitials,
-} from 'nuc_crm'
+} from '@shared_modules'
 import type { CrmKanbanBoardEmit, CrmKanbanBoardProps } from './types'
 import { useCrmKanbanBoard } from './use_crm_kanban_board'
 

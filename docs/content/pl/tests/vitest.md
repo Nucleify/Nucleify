@@ -135,7 +135,7 @@ Pre-push jest no-op. Napraw błędy lokalnie przed commitem.
 Jeden plik:
 
 ```bash
-pnpm vitest run shared_modules/nuc_stores/cookie/get_item/index.test.ts
+pnpm vitest run shared_modules/nuc_api/vitests/api_request.test.ts
 pnpm vitest run --project web web/vitests/some.test.ts
 ```
 

@@ -1,7 +1,7 @@
-import type { AdminAction } from '@admin'
+import type { Action } from '@admin'
 import { downloadText, useCrmLeads } from '@admin'
 import { useHead } from '#imports'
-import { CRM_LANES, CRM_SIZE_COLORS, funnelReport, sortedCounts } from 'nuc_crm'
+import { CRM_LANES, CRM_SIZE_COLORS, funnelReport, sortedCounts } from '@shared_modules'
 import { computed, onMounted, ref } from 'vue'
 
 export function useCrmFunnelPage() {
@@ -67,7 +67,7 @@ export function useCrmFunnelPage() {
     )
   }
 
-  const more = computed((): AdminAction[] => [
+  const more = computed((): Action[] => [
     { id: 'refresh', label: 'Refresh', onClick: () => load() },
     {
       id: 'csv',

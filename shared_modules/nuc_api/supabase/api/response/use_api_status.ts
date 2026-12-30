@@ -1,5 +1,6 @@
-import type { ApiHandlerResult, ApiStatusInput } from './types'
+import type { ApiStatusInput } from './types'
 
+import type { ApiHandlerResult } from '../../../types/context'
 import { humanizeSupabaseError } from '../../../utils/humanize_supabase_error'
 
 export function useApiStatus(input?: ApiStatusInput): ApiHandlerResult {

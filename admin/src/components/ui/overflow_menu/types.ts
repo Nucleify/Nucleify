@@ -1,4 +1,4 @@
-import type { AdminAction } from '../../../types/actions'
+import type { Action } from '@admin'
 
 export type Ctx = {
   // Component state shared with extracted functions.
@@ -6,7 +6,7 @@ export type Ctx = {
 }
 
 export interface OverflowMenuProps {
-  actions: AdminAction[]
+  actions: Action[]
   label: string
   text: string
   disabled: boolean

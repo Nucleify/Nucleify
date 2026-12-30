@@ -1,5 +1,5 @@
 import { computed, provide } from 'vue'
-import { defaultCanonicalUrl } from '../../../utils/web_origin'
+import { defaultCanonicalUrl } from '@admin'
 import { FIELD_PLACEHOLDERS_KEY } from '../../cms/field_placeholders'
 import type { DocumentFormProps } from './types'
 

@@ -24,12 +24,10 @@
 </template>
 
 <script setup lang="ts">
-import { formatCrmUsd } from 'nuc_crm'
+import { formatCrmUsd } from '@shared_modules'
 import { CRM_BREAKDOWN_BARS_DEFAULTS } from './constants'
 import type { CrmBreakdownBarsProps } from './types'
 import { useCrmBreakdownBars } from './use_crm_breakdown_bars'
-
-export type { CrmBreakdownBarItem } from './types'
 
 const props = withDefaults(
   defineProps<CrmBreakdownBarsProps>(),

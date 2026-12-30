@@ -1,7 +1,7 @@
 import { createError, defineEventHandler, readBody } from 'h3'
 import { useRuntimeConfig } from 'nitropack/runtime'
 
-import { handleContactFormSubmission } from '../../../../shared_modules/nuc_cms/server/handle_contact_form'
+import { handleContactFormSubmission } from 'nuc_cms/server/handle_contact_form'
 
 export default defineEventHandler(async (event) => {
   const config = useRuntimeConfig(event)

@@ -1,5 +1,4 @@
-import type { FieldConfig } from '@shared_modules'
-import type { WidgetPropSchema } from '@shared_modules'
+import type { FieldConfig, WidgetPropSchema } from '@shared_modules'
 
 /** Map widget propsSchema → FieldConfig[] for SchemaFormRenderer. */
 export function fieldsFromPropsSchema(schema: WidgetPropSchema): FieldConfig[] {

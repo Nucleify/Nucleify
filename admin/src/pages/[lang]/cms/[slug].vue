@@ -3,7 +3,7 @@
 </template>
 
 <script setup lang="ts">
-import { useLangRedirect } from '../../../composables/use_lang_redirect'
+import { useLangRedirect } from '@admin'
 
 // Legacy markdown editor removed from nav — send editors to JSON pages.
 await useLangRedirect('/collections/pages', {

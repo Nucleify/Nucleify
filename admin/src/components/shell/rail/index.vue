@@ -75,13 +75,6 @@
 import type { RailEmit, RailProps } from './types'
 import { useRail } from './utils'
 
-export type {
-  AdminRailGroup,
-  AdminRailItem,
-  RailGroup,
-  RailItem,
-} from './types'
-
 const props = defineProps<RailProps>()
 
 const emit = defineEmits<RailEmit>()

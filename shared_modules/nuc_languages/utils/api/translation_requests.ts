@@ -1,15 +1,17 @@
+import type { CloseDialogType, UseLoadingInterface } from '@shared_modules'
+import {
+  apiSuccess,
+  createEntityRequests,
+  createRequestState,
+  useLoading,
+} from '@shared_modules'
+
 import { batchUpdateTranslations } from './batch_update_translations'
 import { TRANSLATIONS_URL } from './constants'
 import { getTranslationCategories } from './get_translation_categories'
 import { getTranslationsPage } from './get_translations_page'
 import { updateTranslationValue } from './update_translation_value'
 
-import type { CloseDialogType } from '../../../nuc_api/types/request'
-import { apiSuccess } from '../../../nuc_api/utils/api_success'
-import { createEntityRequests } from '../../../nuc_api/utils/entity_requests'
-import { createRequestState } from '../../../nuc_api/utils/entity_state'
-import type { UseLoadingInterface } from '../../../nuc_globals/loading/types/loading/interfaces'
-import { useLoading } from '../../../nuc_globals/loading/utils/use_loading'
 import type { NucTranslationRequestsInterface } from '../../types/api/translation/interfaces'
 import type { NucTranslationObjectInterface } from '../../types/object/translation/interfaces'
 

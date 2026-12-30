@@ -1,14 +1,15 @@
 import {
+  apiRequest,
   filterKnowledgeArticles,
+  flashToast,
   type NucCrmKnowledgeBaseInterface,
-} from 'nuc_crm'
+  resolveApiHandleData,
+} from '@shared_modules'
 import { computed, ref, watch } from 'vue'
 import type {
   CrmSettingsKnowledgeEmit,
   CrmSettingsKnowledgeProps,
 } from './types'
-
-import { apiRequest, flashToast, resolveApiHandleData } from '@shared_modules'
 
 export function useCrmSettingsKnowledge(
   props: CrmSettingsKnowledgeProps,

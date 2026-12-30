@@ -4,7 +4,7 @@ import {
   CRM_DEFAULT_SLA,
   type NucCrmPermissionsInterface,
   type NucCrmSettingsInterface,
-} from 'nuc_crm'
+} from '@shared_modules'
 
 export const NO_PERMISSIONS: NucCrmPermissionsInterface = {
   read: false,

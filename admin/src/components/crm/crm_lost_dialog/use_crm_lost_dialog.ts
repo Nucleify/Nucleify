@@ -1,4 +1,4 @@
-import type { CrmLostReason } from 'nuc_crm'
+import type { CrmLostReason } from '@shared_modules'
 import { ref, watch } from 'vue'
 import type { CrmLostDialogEmit, CrmLostDialogProps } from './types'
 

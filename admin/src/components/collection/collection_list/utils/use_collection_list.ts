@@ -1,5 +1,6 @@
 import { computed, onMounted, ref, watch } from 'vue'
-import type { AdminAction } from '../../../../types/actions'
+import type { Action } from '@admin'
+import { localStorageGetItem, localStorageSetItem } from '@shared_modules'
 import { SKELETON_CELL } from '../constants'
 import type {
   CollectionListEmit,
@@ -56,7 +57,7 @@ export function useCollectionList(
     Math.max(1, Math.min(props.skeletonRows, props.perPage))
   )
 
-  const screenMore = computed((): AdminAction[] => [
+  const screenMore = computed((): Action[] => [
     {
       id: 'screen',
       label: showScreenOptions.value ? 'Hide screen options' : 'Screen options',
@@ -221,9 +222,9 @@ export function useCollectionList(
   }
 
   onMounted(() => {
-    if (!props.storageKey || !import.meta.client) return
+    if (!props.storageKey) return
     try {
-      const raw = localStorage.getItem(`admin-list:${props.storageKey}`)
+      const raw = localStorageGetItem(`admin-list:${props.storageKey}`)
       if (!raw) return
       const parsed = JSON.parse(raw) as {
         visibleKeys?: string[]
@@ -240,8 +241,8 @@ export function useCollectionList(
   })
 
   watch([visibleKeys, perPageLocal], () => {
-    if (!props.storageKey || !import.meta.client) return
-    localStorage.setItem(
+    if (!props.storageKey) return
+    localStorageSetItem(
       `admin-list:${props.storageKey}`,
       JSON.stringify({
         visibleKeys: visibleKeys.value,

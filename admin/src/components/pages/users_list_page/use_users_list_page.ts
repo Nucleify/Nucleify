@@ -1,4 +1,4 @@
-import type { AdminAction } from '@admin'
+import type { Action } from '@admin'
 import { navigateTo, useHead, useRoute } from '#imports'
 import { computed, onMounted, ref } from 'vue'
 import type { UserRow } from './types'
@@ -29,7 +29,7 @@ export function useUsersListPage() {
     }))
   )
 
-  const primary = computed((): AdminAction[] => [
+  const primary = computed((): Action[] => [
     {
       id: 'create',
       label: 'Invite user',
@@ -39,7 +39,7 @@ export function useUsersListPage() {
     },
   ])
 
-  const more = computed((): AdminAction[] => [
+  const more = computed((): Action[] => [
     { id: 'refresh', label: 'Refresh', onClick: () => load() },
     {
       id: 'export',
@@ -62,7 +62,7 @@ export function useUsersListPage() {
     return `/${lang.value}/collections/users/${row.id}`
   }
 
-  function rowActions(row: Record<string, unknown>): AdminAction[] {
+  function rowActions(row: Record<string, unknown>): Action[] {
     return [
       {
         id: 'edit',

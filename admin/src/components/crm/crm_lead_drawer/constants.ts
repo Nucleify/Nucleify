@@ -1,4 +1,4 @@
-import { CRM_LOST_REASONS, CRM_SIZES, CRM_STAGES } from 'nuc_crm'
+import { CRM_LOST_REASONS, CRM_SIZES, CRM_STAGES } from '@shared_modules'
 
 export const CRM_DRAWER_STAGE_OPTIONS = CRM_STAGES.map((s) => ({
   label: s.label,

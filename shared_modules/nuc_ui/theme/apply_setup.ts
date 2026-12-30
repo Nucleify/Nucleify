@@ -1,11 +1,11 @@
 import { applyDarkClass } from './apply_dark_class'
 import type { SetupNuiOptions } from './types'
 
-import { applyTheme } from 'nucleify-ui/theme'
+import { applyPreset } from 'nucleify-ui/theme'
 
 /**
- * Apply nucleify-ui palette/mode.
- * Registers Lit elements on the client before applying theme.
+ * Apply nucleify-ui preset colors and mode.
+ * Preset radii and transitions are left out: `tokens.css` and the hosts own them.
  */
 export function applySetup(opts: SetupNuiOptions): void {
   const mode = opts.mode ?? 'dark'
@@ -20,5 +20,8 @@ export function applySetup(opts: SetupNuiOptions): void {
   applyDarkClass(document.documentElement, syncDark, mode === 'dark')
   applyDarkClass(document.body, syncDark, mode === 'dark')
 
-  applyTheme(opts.palette, mode)
+  applyPreset(
+    { ...opts.preset, tokens: { semantic: opts.preset.tokens.semantic } },
+    { mode }
+  )
 }

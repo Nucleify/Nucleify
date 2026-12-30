@@ -60,7 +60,7 @@
 
 <script setup lang="ts">
 import { formatCrmDate } from '@admin'
-import { CRM_QUOTE_RANGES, type CrmLeadSize } from 'nuc_crm'
+import { CRM_QUOTE_RANGES, type CrmLeadSize } from '@shared_modules'
 import {
   CRM_ESTIMATE_FRAMEWORK_OPTIONS as frameworkOptions,
   CRM_ESTIMATE_SIZE_OPTIONS as sizeOptions,

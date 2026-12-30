@@ -1,5 +1,5 @@
 import { computed } from 'vue'
-import type { AdminAction } from '../../../types/actions'
+import type { Action } from '@admin'
 import type { DocumentHeaderEmit, DocumentHeaderProps } from './types'
 
 export function useDocumentHeader(
@@ -12,8 +12,8 @@ export function useDocumentHeader(
     return ''
   })
 
-  const secondaryActions = computed((): AdminAction[] => {
-    const actions: AdminAction[] = [
+  const secondaryActions = computed((): Action[] => {
+    const actions: Action[] = [
       {
         id: 'preview',
         label: 'Preview',
@@ -41,7 +41,7 @@ export function useDocumentHeader(
     return actions
   })
 
-  const primaryActions = computed((): AdminAction[] => [
+  const primaryActions = computed((): Action[] => [
     {
       id: 'publish',
       label: props.publishLabel ?? '',

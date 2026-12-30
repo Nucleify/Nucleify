@@ -130,8 +130,6 @@
 import type { MediaPickerModalEmit, MediaPickerModalProps } from './types'
 import { useMediaPickerModal } from './utils'
 
-export type { MediaRow } from './types'
-
 const props = defineProps<MediaPickerModalProps>()
 
 const emit = defineEmits<MediaPickerModalEmit>()

@@ -1,15 +1,16 @@
-import type { AdminAction } from '@admin'
+import type { Action } from '@admin'
 import { useCrmLeads, useCrmSummary } from '@admin'
 import { useHead } from '#imports'
 import {
+  apiRequest,
   type CrmDocumentKind,
   filterCrmDocuments,
+  flashToast,
   getCrmDocumentLocale,
   type NucCrmDocumentInterface,
-} from 'nuc_crm'
+  resolveApiHandleData,
+} from '@shared_modules'
 import { computed, onMounted, ref } from 'vue'
-
-import { apiRequest, flashToast, resolveApiHandleData } from '@shared_modules'
 
 export function useCrmDocumentsPage() {
   useHead({ title: 'CRM · Documents' })
@@ -108,10 +109,10 @@ export function useCrmDocumentsPage() {
     return documents.value.find((doc) => doc.id === row.id) ?? null
   }
 
-  function rowActions(row: Record<string, unknown>): AdminAction[] {
+  function rowActions(row: Record<string, unknown>): Action[] {
     const doc = findDoc(row)
     if (!doc) return []
-    const actions: AdminAction[] = [
+    const actions: Action[] = [
       {
         id: 'preview',
         label: doc.kind === 'pdf' ? 'Open PDF' : 'Preview',
@@ -139,7 +140,7 @@ export function useCrmDocumentsPage() {
     return actions
   }
 
-  const primary = computed((): AdminAction[] =>
+  const primary = computed((): Action[] =>
     permissions.value.documents
       ? [
           {
@@ -151,7 +152,7 @@ export function useCrmDocumentsPage() {
       : []
   )
 
-  const more = computed((): AdminAction[] => [
+  const more = computed((): Action[] => [
     { id: 'refresh', label: 'Refresh', onClick: () => load() },
     ...(permissions.value.documents
       ? [

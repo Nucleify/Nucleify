@@ -81,6 +81,7 @@ export default defineConfig({
         root: sharedPkg,
         resolve: {
           alias: {
+            '@shared_modules': sharedPkg,
             nucleify: path.join(sharedPkg, 'index.ts'),
             nuc_api: path.join(
               sharedPkg,

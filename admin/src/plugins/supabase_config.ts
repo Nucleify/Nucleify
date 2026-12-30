@@ -5,7 +5,6 @@ import { configureSupabaseClient, setBrowserSupabaseClient } from '@shared_modul
 import {
   createAdminBrowserClient,
   createAdminServerClient,
-  migrateLegacyLocalStorageSession,
 } from '../utils/supabase_auth'
 import { useAuth } from '../composables/use_auth'
 
@@ -34,8 +33,6 @@ export default defineNuxtPlugin({
 
     const client = createAdminBrowserClient()
     setBrowserSupabaseClient(client, { supabaseUrl, supabaseKey })
-
-    await migrateLegacyLocalStorageSession(client)
 
     const { data } = await client.auth.getSession()
     auth.applySession(data.session ?? null)

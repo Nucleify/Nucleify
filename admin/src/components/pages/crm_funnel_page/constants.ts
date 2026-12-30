@@ -1,4 +1,4 @@
-import { CRM_LANES } from 'nuc_crm'
+import { CRM_LANES } from '@shared_modules'
 
 export const CRM_FUNNEL_LANE_OPTIONS = [
   { label: 'All lanes', value: 'all' },

@@ -111,7 +111,7 @@ Eight exported feature modules live in `shared_modules/`:
 | `nuc_crm` | CRM leads, documents, contact inbox |
 | `nuc_globals` | Media queries, global styles, shared types |
 | `nuc_languages` | i18n, locale messages, translations API |
-| `nuc_stores` | Pinia/Zustand helpers, cookie/localStorage utils |
+| `nuc_stores` | Cookie/localStorage utils |
 | `nuc_ui` | Design tokens, Lit `nui-*`, dark mode |
 
 Apps import modules directly or via the `modules` alias (configured in `web/.config/nuxt/structure.ts`). Registration for the web app happens in `web/src/plugins/modules.ts`.
