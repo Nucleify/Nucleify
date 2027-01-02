@@ -27,7 +27,7 @@ Nucleify is a **pnpm workspace** that bundles everything for a modern product:
 
 Supporting directories:
 
-- `shared_modules/nuc_ui/` - design tokens and Lit `nui-*` registration
+- `shared_modules/nuc_ui/` - fonts, Lit `nui-*` registration, and `setupNui`
 - `overrides/` - per-package file overrides (`overrides/{web,admin,docs,shared_modules}/`)
 - `supabase/` - DB config, migrations, edge functions
 - `.config/` - Biome, Vitest, bash scripts, Make shim (`.config/bin/make`)
@@ -44,7 +44,7 @@ Supporting directories:
 
 **Canonical Nuxt** is where this monorepo develops daily. **Product convert** takes that tree **or any external framework app** via `--path` / `--git` as-is and emits another host - **no** `*.nuc.tsx` rewrite and **no** `shared_modules` refactor first. Portable emit demos are optional shared-UI samples. The docs site itself stays in tracked `docs/`; `web_astro/` is a converted product emit, not that site.
 
-Inside this monorepo, apps can share `shared_modules/`, Supabase, and design tokens - that layout is a nucleus benefit, not a migrate gate for an external app.
+Inside this monorepo, apps can share `shared_modules/`, Supabase, and `nucleify-ui` theme setup - that layout is a nucleus benefit, not a migrate gate for an external app.
 
 ---
 
@@ -112,7 +112,7 @@ Eight exported feature modules live in `shared_modules/`:
 | `nuc_globals` | Media queries, global styles, shared types |
 | `nuc_languages` | i18n, locale messages, translations API |
 | `nuc_stores` | Cookie/localStorage utils |
-| `nuc_ui` | Design tokens, Lit `nui-*`, dark mode |
+| `nuc_ui` | Fonts, Lit `nui-*`, always-dark preset setup |
 
 Apps import modules directly or via the `modules` alias (configured in `web/.config/nuxt/structure.ts`). Registration for the web app happens in `web/src/plugins/modules.ts`.
 
@@ -136,7 +136,7 @@ Module handlers register in `shared_modules/nuc_api/supabase/api/gateway_dispatc
 
 ## Design system
 
-UI primitives are **Lit web components** from `nucleify-ui` (`nui-button`, `nui-icon`, …). Design tokens and registration live in `shared_modules/nuc_ui/`. Every host consumes the same custom elements; the compiler maps `nui-*` tags in `*.nuc.tsx` across emit targets (Vue, React, Solid, Svelte, and related hosts).
+UI primitives are **Lit web components** from `nucleify-ui` (`nui-button`, `nui-icon`, …). Fonts, registration, and `setupNui` live in `shared_modules/nuc_ui/`. Every host consumes the same custom elements; the compiler maps `nui-*` tags in `*.nuc.tsx` across emit targets (Vue, React, Solid, Svelte, and related hosts).
 
 ---
 

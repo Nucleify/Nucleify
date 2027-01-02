@@ -22,6 +22,7 @@
 		"animejs": "^4.5.0",
 		"lit": "^3.3.3",
 		"nucleify-ui": "^1.1.1",
+		"nui-rainbow": "0.2.0",
 		"nuxt": "4.7.1",
 		"nuxt-schema-org": "7.2.0",
 		"nuxt-seo-utils": "9.2.1",

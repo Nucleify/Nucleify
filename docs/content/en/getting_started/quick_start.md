@@ -64,13 +64,12 @@ curl http://localhost:8888/api/test
 Modules resolve via the `modules` alias (`web/.config/nuxt/structure.ts` → `shared_modules/`):
 
 ```typescript
-import { useDarkMode, apiRequest } from '@shared_modules'
+import { apiRequest, setupNui } from '@shared_modules'
 ```
 
 These modules register automatically at app startup in `web/src/plugins/modules.ts`:
 
 - `nuc_globals`
-- `nuc_ui/dark_mode`
 - `nuc_languages`
 - `nuc_cms`
 

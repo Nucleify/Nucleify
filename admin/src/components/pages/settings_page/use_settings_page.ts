@@ -6,10 +6,8 @@ import {
   localStorageGetItem,
   localStorageSetItem,
   resolveApiHandleData,
-  setupNui,
 } from '@shared_modules'
 import { useHead } from '#imports'
-import { eclipse } from 'nucleify-ui/themes/eclipse'
 import { computed, onMounted, ref } from 'vue'
 import type { Me } from './types'
 
@@ -21,7 +19,6 @@ export function useSettingsPage() {
   const saving = ref(false)
   const changingPw = ref(false)
   const error = ref('')
-  const theme = ref<'dark' | 'light'>('dark')
   const density = ref('compact')
 
   const displayName = ref('')
@@ -69,9 +66,6 @@ export function useSettingsPage() {
       me.value = resolveApiHandleData<Me>(await apiRequest<Me>('/api/admin/me'))
       displayName.value = me.value?.display_name || ''
       locale.value = me.value?.locale || 'en'
-      theme.value = document.documentElement.classList.contains('p-dark')
-        ? 'dark'
-        : 'light'
     } catch (e) {
       error.value = e instanceof Error ? e.message : 'Failed to load settings'
       flashToast(typeof e === 'string' ? e : (e instanceof Error && e.message ? e.message : "Couldn't load settings. Try refreshing."), 'error')
@@ -122,17 +116,6 @@ export function useSettingsPage() {
     }
   }
 
-  function applyTheme(mode: string) {
-    const next = mode === 'light' ? 'light' : 'dark'
-    theme.value = next
-    setupNui({ preset: eclipse, mode: next })
-    try {
-      localStorageSetItem('admin-theme', next)
-    } catch {
-      /* ignore */
-    }
-  }
-
   function applyDensity(mode: string) {
     density.value = mode === 'comfortable' ? 'comfortable' : 'compact'
     document.documentElement.dataset.adminDensity = density.value
@@ -146,8 +129,6 @@ export function useSettingsPage() {
 
   onMounted(() => {
     try {
-      const stored = localStorageGetItem('admin-theme')
-      if (stored === 'light' || stored === 'dark') applyTheme(stored)
       const dens = localStorageGetItem('admin-density')
       if (dens === 'compact' || dens === 'comfortable') applyDensity(dens)
     } catch {
@@ -162,7 +143,6 @@ export function useSettingsPage() {
     saving,
     changingPw,
     error,
-    theme,
     density,
     displayName,
     locale,
@@ -171,7 +151,6 @@ export function useSettingsPage() {
     more,
     onSaveProfile,
     onChangePassword,
-    applyTheme,
     applyDensity,
   }
 }

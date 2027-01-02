@@ -13,6 +13,6 @@ Currently absorbed (not git submodules):
 - `nuc_globals`
 - `nuc_languages`
 - `nuc_stores`
-- `nuc_ui` (includes `dark_mode`)
+- `nuc_ui`
 
 Apps import from here directly (or via the `modules` / `@shared_modules` aliases). There is no app-local `modules/` copy.

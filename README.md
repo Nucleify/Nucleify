@@ -28,7 +28,7 @@ UI with [nucleify-ui](https://www.npmjs.com/package/nucleify-ui).
 ⭐ **Shared modules** - optional nucleus benefit: API, SQL, and UI stay one product across frameworks <br>
 ⭐ **Product convert first** - existing apps as-is; optional portable emit; import back - whole apps, not orphaned snippets <br>
 ⭐ **CLI first** - `npm i -g @nucleify/cli` then `nuc emit` (interactive shell for your product) <br>
-⭐ **Modern UI** - [nucleify-ui](https://www.npmjs.com/package/nucleify-ui) + design tokens ready to brand <br>
+⭐ **Modern UI** - [nucleify-ui](https://www.npmjs.com/package/nucleify-ui) Lit `nui-*` components <br>
 
 <br>
 <hr>

@@ -84,11 +84,11 @@ web/src/
 | Kind | Convention | Example |
 |------|------------|---------|
 | Vue component | `snake_case` folder, `index.vue` | `frame_page/index.vue` |
-| Composable | `use_` + snake_case | `use_dark_mode.ts` |
+| Composable | `use_` + snake_case | `use_web_app_head.ts` |
 | Portable component | PascalCase + `.nuc.tsx` | `Counter.nuc.tsx` |
 | Utils | snake_case | `api_request.ts` |
 | Types | snake_case files | `interfaces.ts`, `variables.ts` |
-| Tests | `*.test.ts` in `vitests/` | `darken_color.test.ts` |
+| Tests | `*.test.ts` in `vitests/` | `api_request.test.ts` |
 | SCSS partials | `_name.scss` | `_mixins.scss` |
 
 ---

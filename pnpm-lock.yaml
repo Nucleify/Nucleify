@@ -86,7 +86,7 @@ importers:
         version: 3.3.3
       nucleify-ui:
         specifier: ^1.1.1
-        version: 1.1.1(chart.js@4.5.1)(lit@3.3.3)(rollup@4.71.1)
+        version: 1.1.1(lit@3.3.3)(nui-rainbow@0.2.0)(rollup@4.71.1)
       nuxt:
         specifier: 4.7.1
         version: 4.7.1(@babel/plugin-syntax-jsx@7.29.17(@babel/core@7.29.21))(@babel/plugin-syntax-typescript@7.29.17(@babel/core@7.29.21))(@biomejs/biome@2.4.16)(@oxc-project/types@0.164.0)(@parcel/watcher@2.6.0)(@types/node@26.6.12)(@vue/compiler-sfc@3.5.48)(acorn@8.19.2)(bare-buffer@3.7.4)(confbox@0.3.2)(db0@0.3.4)(dotenv@16.6.1)(esbuild@0.28.2)(giget@3.3.2)(lightningcss@1.33.0)(meow@13.2.0)(mlly@1.8.2)(oxc-parser@0.161.0)(rolldown@1.6.0)(rollup-plugin-visualizer@7.3.0(rolldown@1.6.0)(rollup@4.71.1))(rollup@4.71.1)(sass@1.89.0)(srvx@1.0.11)(stylelint@16.26.1(typescript@5.8.3))(terser@5.51.4)(tsx@4.23.16)(typescript@5.8.3)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.89.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(vue-tsc@3.4.4(typescript@5.8.3))(yaml@2.9.1)
@@ -195,7 +195,10 @@ importers:
         version: 3.3.3
       nucleify-ui:
         specifier: ^1.1.1
-        version: 1.1.1(chart.js@4.5.1)(lit@3.3.3)(rollup@4.71.1)
+        version: 1.1.1(lit@3.3.3)(nui-rainbow@0.2.0)(rollup@4.71.1)
+      nui-rainbow:
+        specifier: 0.2.0
+        version: 0.2.0
       nuxt:
         specifier: 4.7.1
         version: 4.7.1(@babel/plugin-syntax-jsx@7.29.17(@babel/core@7.29.21))(@babel/plugin-syntax-typescript@7.29.17(@babel/core@7.29.21))(@biomejs/biome@2.4.16)(@oxc-project/types@0.164.0)(@parcel/watcher@2.6.0)(@types/node@26.6.12)(@vue/compiler-sfc@3.5.48)(acorn@8.19.2)(bare-buffer@3.7.4)(confbox@0.3.2)(db0@0.3.4)(dotenv@17.4.2)(esbuild@0.28.2)(giget@3.3.2)(lightningcss@1.33.0)(meow@13.2.0)(mlly@1.8.2)(oxc-parser@0.161.0)(rolldown@1.6.0)(rollup-plugin-visualizer@7.3.0(rolldown@1.6.0)(rollup@4.71.1))(rollup@4.71.1)(sass@1.89.0)(srvx@1.0.11)(stylelint@16.26.1(typescript@5.8.3))(terser@5.51.4)(tsx@4.23.16)(typescript@5.8.3)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.89.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(vue-tsc@3.4.4(typescript@5.8.3))(yaml@2.9.1)
@@ -5265,14 +5268,14 @@ packages:
     resolution: {integrity: sha512-nkvToyIfUFZY2Sudku6YuZN7C/6Q77E/kAs742trLeSA4VzUcF1hK38O7sKuZCFKzIQue9a7UI8pta2bZ0dQ2g==}
     hasBin: true
     peerDependencies:
-      chart.js: 4.5.1
       lit: 3.0.0
       nui-rainbow: '>=0.2.0'
     peerDependenciesMeta:
-      chart.js:
-        optional: true
       nui-rainbow:
         optional: true
+
+  nui-rainbow@0.2.0:
+    resolution: {integrity: sha512-ws9dc9tP/7IIZMn8nGBTIQBeCjKhrxF33DKUeDJDCrcnKxQ+iqlckdsteWDSK8hp4s3QU/BBkAOZuj/Zk+8o5A==}
 
   nuxt-link-checker@6.1.0:
     resolution: {integrity: sha512-UOsi7DAQEXNQ4Hom4enpIKZHil3XYlEOarQqLZtEW8EXRj/TWKp39n3CUT6f8SdaNuwLF7w6ZSLzocjpN/P2gA==}
@@ -12161,21 +12164,24 @@ snapshots:
     dependencies:
       boolbase: 1.0.0
 
-  nucleify-ui@1.1.1(chart.js@4.5.1)(lit@3.3.3)(rollup@4.71.1):
+  nucleify-ui@1.1.1(lit@3.3.3)(nui-rainbow@0.2.0)(rollup@4.71.1):
     dependencies:
       '@web/dev-server': 1.0.2
       '@web/dev-server-rollup': 1.0.2
+      chart.js: 4.5.1
       esbuild: 0.28.1
       iconify-icon: 3.0.0
       lit: 3.3.3
       rollup-plugin-esbuild: 6.2.1(esbuild@0.28.1)(rollup@4.71.1)
     optionalDependencies:
-      chart.js: 4.5.1
+      nui-rainbow: 0.2.0
     transitivePeerDependencies:
       - bufferutil
       - rollup
       - supports-color
       - utf-8-validate
+
+  nui-rainbow@0.2.0: {}
 
   nuxt-link-checker@6.1.0(96a5b70089de0a77dadd50018f6ecf5c):
     dependencies:

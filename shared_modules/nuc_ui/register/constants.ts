@@ -3,7 +3,6 @@ export const NUI_TAGS = [
   'nui-chart',
   'nui-icon',
   'nui-checkbox',
-  'nui-data-table',
   'nui-dialog',
   'nui-input-text',
   'nui-select',

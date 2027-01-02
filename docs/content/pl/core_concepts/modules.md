@@ -19,7 +19,7 @@ Nie ma katalogu `modules/` w root. Aplikacje importują z `@shared_modules` albo
 | `nuc_globals` | Media queries, helpery obrazów, globalne style, wspólne typy | `media/`, `styles/` |
 | `nuc_languages` | i18n, komunikaty locale, API tłumaczeń | `plugins/nuc_translations.ts`, `supabase/api/handle.ts` |
 | `nuc_stores` | Utils cookie/localStorage | `cookie/`, `localStorage/` |
-| `nuc_ui` | Design tokeny, fonty, rejestracja Lit `nui-*`, tryb ciemny | `tokens.css`, `theme/`, `register/`, `dark_mode/` |
+| `nuc_ui` | Fonty, rejestracja Lit `nui-*`, setup zawsze ciemnego presetu | `theme/`, `register/`, `fonts/` |
 
 Te moduły są w `exports` w `package.json`. Root barrel to `shared_modules/index.ts`. Kod przeglądarkowy importuje z `@shared_modules`, a serwerowy z aliasów modułów (`nuc_api`, `nuc_crm`, …).
 
@@ -59,7 +59,7 @@ shared_modules/nuc_example/
 ```typescript
 import { defineNuxtPlugin, useRuntimeConfig } from 'nuxt/app'
 
-import { registerNucDarkMode, registerNucGlobals } from '@shared_modules'
+import { registerNucGlobals } from '@shared_modules'
 import { registerNucCms } from '@shared_modules/nuc_cms/nuc_cms'
 import { registerNucLanguages } from '@shared_modules/nuc_languages/nuc_languages'
 
@@ -74,7 +74,6 @@ export default defineNuxtPlugin({
         : String(config.public.appUrl || '')
 
     registerNucGlobals(nuxtApp.vueApp, { assetPrefix })
-    registerNucDarkMode(nuxtApp.vueApp)
     registerNucLanguages(nuxtApp)
     registerNucCms(nuxtApp.vueApp)
   },
@@ -101,7 +100,7 @@ plugins: [
 **Z aplikacji** - barrel pakietu:
 
 ```typescript
-import { useDarkMode, apiRequest } from '@shared_modules'
+import { apiRequest, setupNui } from '@shared_modules'
 ```
 
 **Publiczne API** - eksport przez `index.ts` i root barrel `shared_modules/index.ts`. Nie importuj `from 'nucleify'` w modułach (zależność cykliczna).

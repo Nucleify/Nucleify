@@ -3,7 +3,7 @@ import type { SetupNuiOptions } from './types'
 import { ensureNuiRegistered } from '../register'
 
 /**
- * Apply nucleify-ui preset/mode.
+ * Apply nucleify-ui preset in dark mode.
  * Registers Lit elements on the client before applying theme.
  * Resolves when every registered `nui-*` tag is defined.
  */

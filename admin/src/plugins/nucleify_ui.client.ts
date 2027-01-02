@@ -1,6 +1,6 @@
 import { defineNuxtPlugin } from 'nuxt/app'
 
-import { resolveThemeMode, setupNui } from '@shared_modules'
+import { setupNui } from '@shared_modules'
 
 import { eclipse } from 'nucleify-ui/themes/eclipse'
 
@@ -9,7 +9,10 @@ export default defineNuxtPlugin({
   enforce: 'pre',
   async setup() {
     try {
-      await setupNui({ preset: eclipse, mode: resolveThemeMode() })
+      await setupNui({
+        preset: eclipse,
+        loadFonts: false,
+      })
       if (document.fonts?.ready) {
         await Promise.race([
           document.fonts.ready.catch(() => undefined),

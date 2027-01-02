@@ -1,6 +1,6 @@
 export const appConfig = {
 	head: {
-		htmlAttrs: { class: "p-dark" },
+		htmlAttrs: { class: "p-dark nui-rainbow", "reduced-motion": "ignore" },
 		bodyAttrs: {
 			class: "p-dark nui-rainbow",
 			"reduced-motion": "ignore",

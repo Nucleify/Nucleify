@@ -20,7 +20,6 @@ export function ensureNuiRegistered(): Promise<void> {
       import('nucleify-ui/components/nui-chart'),
       import('nucleify-ui/components/nui-icon'),
       import('nucleify-ui/components/nui-checkbox'),
-      import('nucleify-ui/components/nui-data-table'),
       import('nucleify-ui/components/nui-dialog'),
       import('nucleify-ui/components/nui-input-text'),
       import('nucleify-ui/components/nui-select'),

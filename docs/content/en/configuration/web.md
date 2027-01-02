@@ -91,7 +91,7 @@ Shared modules register as Vue plugins in `web/src/plugins/modules.ts`:
 ```typescript
 import { defineNuxtPlugin, useRuntimeConfig } from 'nuxt/app'
 
-import { registerNucDarkMode, registerNucGlobals } from '@shared_modules'
+import { registerNucGlobals } from '@shared_modules'
 import { registerNucCms } from '@shared_modules/nuc_cms/nuc_cms'
 import { registerNucLanguages } from '@shared_modules/nuc_languages/nuc_languages'
 
@@ -106,7 +106,6 @@ export default defineNuxtPlugin({
         : String(config.public.appUrl || '')
 
     registerNucGlobals(nuxtApp.vueApp, { assetPrefix })
-    registerNucDarkMode(nuxtApp.vueApp)
     registerNucLanguages(nuxtApp)
     registerNucCms(nuxtApp.vueApp)
   },
@@ -170,10 +169,12 @@ Prerender locale prefixes are controlled by `PRERENDER_LOCALES` in `.env`.
 ## UI system
 
 - **Lit web components** from `nucleify-ui` (`nui-button`, `nui-icon`, …)
-- **Design tokens** and registration in `shared_modules/nuc_ui/`
-- Registered via `nucleify_ui.client.ts` plugin, which applies a color preset with `setupNui({ preset, mode })`: `prism` in `web/`, `eclipse` in `admin/`
-- Presets come from `nucleify-ui/themes/*` and set colors only. Radii and transitions stay in `tokens.css` and the app styles
-- `web/` drives the `prism` hue with its own `--rainbow-hue` animation, so the optional `nui-rainbow` package is not installed. Both `vite.ts` files exclude `nucleify-ui/theme` from `optimizeDeps`; without that the dev server fails to resolve `nui-rainbow`
+- Fonts, Lit registration, and `setupNui` in `shared_modules/nuc_ui/`
+- Nuxt `css[]` loads `nucleify-ui/styles/variables.css` and `global.css` so SSR paints preset tokens before the client plugin
+- `nucleify_ui.client.ts` applies an always-dark color preset with `setupNui({ preset })`: `prism` in `web/`, `eclipse` in `admin/`. Shells stay dark. Admin Settings keeps density only
+- Product plugins pass `loadFonts: false`. `web/` loads Instrument Sans and JetBrains Mono via `@nuxtjs/google-fonts`; `admin/` links the same families from `useAdminHead`
+- Presets come from `nucleify-ui/themes/*` and set colors only. Radii and transitions stay in the app styles
+- `web/` installs `nui-rainbow` and loads `nui-rainbow/styles.css`. The web plugin calls `registerRainbowLoader(() => import('nui-rainbow'))` so `prism` can call `applyRainbow`. `html` and `body` keep class `nui-rainbow` and `reduced-motion="ignore"`. Primary colors come from the preset. `admin/` still excludes `nucleify-ui/theme` from `optimizeDeps` because that app does not install `nui-rainbow`
 - Portable authoring (`*.nuc.tsx`) maps `nui-*` across emit targets
 
 ---

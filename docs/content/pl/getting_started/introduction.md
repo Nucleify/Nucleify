@@ -27,7 +27,7 @@ Nucleify to **workspace pnpm**, który łączy wszystko, czego potrzebuje nowocz
 
 Katalogi wspierające:
 
-- `shared_modules/nuc_ui/` - design tokeny i rejestracja Lit `nui-*`
+- `shared_modules/nuc_ui/` - fonty, rejestracja Lit `nui-*` i `setupNui`
 - `overrides/` - nadpisania plików per pakiet (`overrides/{web,admin,docs,shared_modules}/`)
 - `supabase/` - konfiguracja DB, migracje, edge functions
 - `.config/` - Biome, Vitest, skrypty bash, shim Make (`.config/bin/make`)
@@ -44,7 +44,7 @@ Katalogi wspierające:
 
 **Kanoniczny Nuxt** to codzienna praca w tym monorepo. **Konwersja produktu** bierze to drzewo **albo dowolną zewnętrzną aplikację frameworkową** przez `--path` / `--git` takim, jakie jest, i emituje inny host - **bez** przepisywania na `*.nuc.tsx` i **bez** wcześniejszego refaktoru do `shared_modules`. Demo emisji przenośnej to opcjonalne przykłady współdzielonego UI. Witryna docs zostaje w śledzonym `docs/`; `web_astro/` to emit produktu, nie ta witryna.
 
-W tym monorepo aplikacje mogą współdzielić `shared_modules/`, Supabase i design tokeny - to korzyść jądra, nie warunek migracji zewnętrznej aplikacji.
+W tym monorepo aplikacje mogą współdzielić `shared_modules/`, Supabase i setup motywu `nucleify-ui` - to korzyść jądra, nie warunek migracji zewnętrznej aplikacji.
 
 ---
 
@@ -112,7 +112,7 @@ Osiem eksportowanych modułów funkcjonalnych w `shared_modules/`:
 | `nuc_globals` | Media queries, style globalne, współdzielone typy |
 | `nuc_languages` | i18n, komunikaty locale, API tłumaczeń |
 | `nuc_stores` | Utils cookie/localStorage |
-| `nuc_ui` | Design tokeny, Lit `nui-*`, tryb ciemny |
+| `nuc_ui` | Fonty, Lit `nui-*`, setup zawsze ciemnego presetu |
 
 Aplikacje importują moduły bezpośrednio lub przez alias `modules` (skonfigurowany w `web/.config/nuxt/structure.ts`). Rejestracja dla aplikacji web odbywa się w `web/src/plugins/modules.ts`.
 
@@ -136,7 +136,7 @@ Handlery modułów rejestrują się w `shared_modules/nuc_api/supabase/api/gatew
 
 ## System designu
 
-Prymitywy UI to **komponenty web Lit** z `nucleify-ui` (`nui-button`, `nui-icon`, …). Design tokeny i rejestracja są w `shared_modules/nuc_ui/`. Każdy host konsumuje te same custom elements; kompilator mapuje tagi `nui-*` w `*.nuc.tsx` na cele emisji (Vue, React, Solid, Svelte i powiązane hosty).
+Prymitywy UI to **komponenty web Lit** z `nucleify-ui` (`nui-button`, `nui-icon`, …). Fonty, rejestracja i `setupNui` są w `shared_modules/nuc_ui/`. Każdy host konsumuje te same custom elements; kompilator mapuje tagi `nui-*` w `*.nuc.tsx` na cele emisji (Vue, React, Solid, Svelte i powiązane hosty).
 
 ---
 

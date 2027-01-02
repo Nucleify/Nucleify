@@ -6,6 +6,11 @@ body {
   height: auto;
   min-height: 100%;
   overflow: auto;
-  background: #070908;
+  background: #03050c;
   color: #e7ebe8;
+}
+
+/* nucleify-ui global.css hides undefined tags; keep them visible until upgrade. */
+:not(:defined) {
+  opacity: 1;
 }

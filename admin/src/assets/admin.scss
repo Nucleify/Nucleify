@@ -87,6 +87,11 @@ html:root body {
   overflow-y: auto;
 }
 
+/* nucleify-ui global.css hides undefined tags; keep them visible until upgrade. */
+:not(:defined) {
+  opacity: 1;
+}
+
 html,
 body {
   margin: 0;

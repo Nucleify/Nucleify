@@ -36,6 +36,10 @@ export const structureConfig = {
 	},
 	srcDir: "src",
 	serverDir: "src/server",
+	css: [
+		"nucleify-ui/styles/variables.css",
+		"nucleify-ui/styles/global.css",
+	],
 	dir: {
 		modules: "src/modules",
 		public: "public",

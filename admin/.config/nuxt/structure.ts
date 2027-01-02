@@ -6,11 +6,9 @@ const adminSrc = resolve(process.cwd(), 'src')
 export const structureConfig = {
   srcDir: 'src',
   serverDir: 'src/server',
-  // Bundle nui tokens with the render-blocking sheet (not only the client plugin chunk).
   css: [
     'nucleify-ui/styles/variables.css',
     'nucleify-ui/styles/global.css',
-    resolve(root, 'shared_modules/nuc_ui/tokens.css'),
     // primitives.scss is @use'd from admin.scss (Nuxt css[] missed ~/components/…).
     '~/assets/admin.scss',
   ],

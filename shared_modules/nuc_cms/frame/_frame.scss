@@ -93,11 +93,6 @@ html.nuc-no-iris .nuc-frame {
   --frame-card-border: color-mix(in srgb, var(--frame-accent) 38%, var(--frame-holo-line));
   --frame-card-bg: rgb(6 10 18 / 78%);
   --frame-card-shadow: 0 0 32px color-mix(in srgb, var(--frame-accent) 10%, transparent);
-  --nui-primary-color: var(--frame-accent);
-  --nui-primary-hover-color: var(--frame-accent-hover);
-  --nui-primary-color-darker: hsl(var(--rainbow-hue) 58% 40%);
-  --nui-primary-highlight-color: hsl(var(--rainbow-hue) 55% 52% / 12%);
-  --nui-primary-focus-color: hsl(var(--rainbow-hue) 55% 52% / 50%);
 
   // Dark marketing surface: filled primary CTAs need dark label on bright accent.
   --frame-on-accent: var(--nui-on-primary, #04110c);
@@ -140,11 +135,6 @@ html.nuc-no-iris .nuc-frame {
   }
 
   nui-button {
-    --nui-primary-color: var(--frame-accent);
-    --nui-primary-hover-color: var(--frame-accent-hover);
-    --nui-primary-color-darker: hsl(var(--rainbow-hue) 58% 40%);
-    --nui-primary-highlight-color: hsl(var(--rainbow-hue) 55% 52% / 12%);
-    --nui-primary-focus-color: hsl(var(--rainbow-hue) 55% 52% / 50%);
     --nui-primary-white-text-color: var(--frame-on-accent);
     --font-weight-medium: 600;
   }

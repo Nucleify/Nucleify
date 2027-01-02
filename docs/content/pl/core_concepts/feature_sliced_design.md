@@ -52,7 +52,7 @@ Osiem eksportowanych modułów mapuje się na cross-cutting domeny produktu:
 | `nuc_globals` | Breakpointy, wspólne typy, globalny SCSS |
 | `nuc_languages` | Locale, fetch tłumaczeń, plugin i18n |
 | `nuc_stores` | Abstrakcje persystencji klienta |
-| `nuc_ui` | Tokeny, rejestracja Lit, tryb ciemny |
+| `nuc_ui` | Fonty, rejestracja Lit, setup zawsze ciemnego presetu |
 
 Każdy slice jest importowany przez `web/` i `admin/` bez duplikacji.
 

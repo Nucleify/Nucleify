@@ -2,7 +2,7 @@
   <div>
     <AdminPageHeader
       title="Settings"
-      description="Your profile, password, and theme preference."
+      description="Your profile, password, and density preference."
       :primary="primary"
       :more="more"
     />
@@ -63,17 +63,11 @@
       <AdminPanel title="Preferences">
         <AdminFormSkeleton
           v-if="loading"
-          :field-count="2"
+          :field-count="1"
           max-width="none"
           :submit="false"
         />
         <template v-else>
-          <FieldSelect
-            :model-value="theme"
-            label="Theme"
-            :options="themeOptions"
-            @update:model-value="applyTheme"
-          />
           <FieldSelect
             :model-value="density"
             label="Density"
@@ -87,10 +81,7 @@
 </template>
 
 <script setup lang="ts">
-import {
-  DENSITY_OPTIONS as densityOptions,
-  THEME_OPTIONS as themeOptions,
-} from './constants'
+import { DENSITY_OPTIONS as densityOptions } from './constants'
 import { useSettingsPage } from './use_settings_page'
 
 const {
@@ -99,7 +90,6 @@ const {
   saving,
   changingPw,
   error,
-  theme,
   density,
   displayName,
   locale,
@@ -108,7 +98,6 @@ const {
   more,
   onSaveProfile,
   onChangePassword,
-  applyTheme,
   applyDensity,
 } = useSettingsPage()
 </script>

@@ -127,7 +127,7 @@ Eight exported feature modules (not git submodules):
 | Globals & media | `shared_modules/nuc_globals/` |
 | i18n & translations | `shared_modules/nuc_languages/` |
 | Storage helpers | `shared_modules/nuc_stores/` |
-| Tokens, theme, dark mode | `shared_modules/nuc_ui/` |
+| Fonts, theme, Lit registration | `shared_modules/nuc_ui/` |
 
 Barrel export: `shared_modules/index.ts` + package `exports`. Each module is self-contained with optional `supabase/`, `utils/`, `types/`, and `vitests/`. Auth lives in `nuc_api`.
 
@@ -135,7 +135,7 @@ Barrel export: `shared_modules/index.ts` + package `exports`. Each module is sel
 
 ## `shared_modules/nuc_ui/`
 
-Design tokens and Lit custom element registration for `nucleify-ui` (`nui-*` tags). Referenced by Nuxt via alias `nuc_ui` in `web/.config/nuxt/structure.ts`. Hosts import `setupNui` from `@shared_modules` and pass a color preset: `prism` in `web/`, `eclipse` in `admin/`.
+Fonts, Lit custom element registration, and `setupNui` for `nucleify-ui` (`nui-*` tags). Referenced by Nuxt via alias `nuc_ui` in `web/.config/nuxt/structure.ts`. Hosts import `setupNui` from `@shared_modules` and pass an always-dark color preset: `prism` in `web/`, `eclipse` in `admin/`.
 
 ---
 

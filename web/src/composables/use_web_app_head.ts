@@ -36,11 +36,6 @@ export function useWebAppHead(): void {
   }
 
   useHead({
-    htmlAttrs: { class: 'p-dark' },
-    bodyAttrs: {
-      class: 'p-dark nui-rainbow',
-      ...{ 'reduced-motion': 'ignore' },
-    },
     link: [
       {
         key: 'canonical',
@@ -59,7 +54,7 @@ export function useWebAppHead(): void {
     style: [
       {
         key: 'nuc-critical-shell',
-        textContent: 'html,body{margin:0;background:#070908;color:#e7ebe8}',
+        textContent: 'html,body{margin:0;background:#03050c;color:#e7ebe8}',
       },
     ],
   })

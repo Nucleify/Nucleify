@@ -52,7 +52,7 @@ The eight exported modules map to cross-cutting product domains:
 | `nuc_globals` | Breakpoints, shared types, global SCSS |
 | `nuc_languages` | Locales, translation fetch, i18n plugin |
 | `nuc_stores` | Client persistence abstractions |
-| `nuc_ui` | Tokens, Lit registration, dark mode |
+| `nuc_ui` | Fonts, Lit registration, always-dark preset setup |
 
 Each slice is imported by `web/` and `admin/` without duplication.
 
